@@ -1,0 +1,561 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "baseline": "2.31 Fabulously Optimized 5.2.8 plus controller dependencies",
+  "mods": [
+    {
+      "filename": "advancementinfo-1.20-fabric0.83.0-1.4.jar",
+      "id": "advancementinfo",
+      "version": "1.20-fabric0.83.0-1.4",
+      "license": "not declared",
+      "source": "https://github.com/gbl/AdvancementInfo",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "a8655dc41193781ad5e2a03dcc637012e457bcfba327f9670b579017f73f9f3f"
+        }
+      ],
+      "bundledLicenseIdentification": "MIT",
+      "metadataLicenseMissing": true
+    },
+    {
+      "filename": "animatica-0.6+1.20.jar",
+      "id": "animatica",
+      "version": "0.6+1.20",
+      "license": "LGPLv3",
+      "source": "https://github.com/FoundationGames/Animatica",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "antighost-1.20-fabric0.83.0-1.1.5.jar",
+      "id": "antighost",
+      "version": "1.20-fabric0.83.0-1.1.5",
+      "license": "not declared",
+      "source": "https://github.com/gbl/AntiGhost",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "a8655dc41193781ad5e2a03dcc637012e457bcfba327f9670b579017f73f9f3f"
+        }
+      ],
+      "bundledLicenseIdentification": "MIT",
+      "metadataLicenseMissing": true
+    },
+    {
+      "filename": "bettermounthud-1.2.2.jar",
+      "id": "bettermounthud",
+      "version": "1.2.2",
+      "license": "GPL-3.0",
+      "source": "https://github.com/Lortseam/better-mount-hud",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "60385511bb08c871b46907195ac1144cacf5dfe6f74529267242c8ed6396e052"
+        }
+      ]
+    },
+    {
+      "filename": "borderless-mining-1.1.8+1.20.1.jar",
+      "id": "borderlessmining",
+      "version": "1.1.8+1.20.1",
+      "license": "MIT",
+      "source": "https://github.com/comp500/BorderlessMining",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "capes-1.5.2+1.20-fabric.jar",
+      "id": "capes",
+      "version": "1.5.2+1.20",
+      "license": "GNU Lesser General Public License v2.1",
+      "source": "https://github.com/CaelTheColher/Capes",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+        }
+      ]
+    },
+    {
+      "filename": "CITResewn-1.1.3+1.20.jar",
+      "id": "citresewn",
+      "version": "1.1.3+1.20",
+      "license": "MIT",
+      "source": "https://github.com/SHsuperCM/CITResewn",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "cloth-config-11.1.106-fabric.jar",
+      "id": "cloth-config",
+      "version": "11.1.106",
+      "license": "GNU LGPLv3",
+      "source": "https://github.com/shedaniel/ClothConfig",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "c084d3d0560c3731716fc2f2d7993647953810bba5d880e2aa2290d1c66d18d6"
+        }
+      ]
+    },
+    {
+      "filename": "continuity-3.0.0-beta.3+1.20.1.jar",
+      "id": "continuity",
+      "version": "3.0.0-beta.3+1.20.1",
+      "license": "LGPL-3.0-only",
+      "source": "https://github.com/PepperCode1/Continuity",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "Controlify-1.6.0+1.20.jar",
+      "id": "controlify",
+      "version": "1.6.0+1.20",
+      "license": "LGPL-3.0-or-later",
+      "source": "https://github.com/isXander/Controlify",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "Debugify-1.20.1+2.0.jar",
+      "id": "debugify",
+      "version": "1.20.1+2.0",
+      "license": "LGPLv3",
+      "source": "https://github.com/isXander/Debugify",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "dynamic-fps-3.0.0+minecraft-1.20.jar",
+      "id": "dynamic_fps",
+      "version": "3.0.0",
+      "license": "MIT",
+      "source": "https://github.com/juliand665/Dynamic-FPS",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "e4mc-4.0.1+1.19.4-fabric.jar",
+      "id": "e4mc_minecraft",
+      "version": "4.0.1",
+      "license": "MIT",
+      "source": "https://git.skye.vg/me/e4mc_minecraft",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "enhancedblockentities-0.9+1.20.jar",
+      "id": "enhancedblockentities",
+      "version": "0.9+1.20",
+      "license": "LGPLv3",
+      "source": "https://github.com/FoundationGames/EnhancedBlockEntities",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "entity_model_features_fabric_1.20-0.2.13.jar",
+      "id": "entity_model_features",
+      "version": "0.2.13",
+      "license": "LGPL-3.0",
+      "source": "https://github.com/Traben-0/Entity_Texture_Features",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "entity_texture_features_fabric_1.20-4.5.1.jar",
+      "id": "entity_texture_features",
+      "version": "4.5.1",
+      "license": "LGPL-3.0",
+      "source": "https://github.com/Traben-0/Entity_Texture_Features",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "entityculling-fabric-1.6.2-mc1.20.jar",
+      "id": "entityculling",
+      "version": "1.6.2-mc1.20",
+      "license": "tr7zw Protective License",
+      "source": "https://github.com/tr7zw/EntityCulling-Fabric",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "01fe1d07bb129afe599c57ec7f6786a4184d438ef4ead3f6ee1374d866342bad"
+        }
+      ]
+    },
+    {
+      "filename": "fabric-api-0.88.0+1.20.1.jar",
+      "id": "fabric-api",
+      "version": "0.88.0+1.20.1",
+      "license": "Apache-2.0",
+      "source": "https://github.com/FabricMC/fabric",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "fabric-language-kotlin-1.10.10+kotlin.1.9.10.jar",
+      "id": "fabric-language-kotlin",
+      "version": "1.10.10+kotlin.1.9.10",
+      "license": "Apache-2.0",
+      "source": "https://github.com/FabricMC/fabric-language-kotlin",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "fabricskyboxes-0.7.2+mc1.20.1.jar",
+      "id": "fabricskyboxes",
+      "version": "0.7.2+mc1.20.1",
+      "license": "MIT",
+      "source": "",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "c27a411ddafba1097f47ea4e8edd82d4963943a35278b8bedd0cc14e2ea78d28"
+        }
+      ]
+    },
+    {
+      "filename": "fabrishot-1.10.0.jar",
+      "id": "fabrishot",
+      "version": "1.10.0",
+      "license": [
+        "MIT"
+      ],
+      "source": "https://github.com/ramidzkh/fabrishot",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "fd8e5c5c11620b030c0863b3dd954ba2f882b1dd3bb91fc612c992fdb98635ef"
+        }
+      ]
+    },
+    {
+      "filename": "fadeless-1.0.1.jar",
+      "id": "fadeless",
+      "version": "1.0.1",
+      "license": "MIT",
+      "source": "https://github.com/DerpDerpling/Fadeless",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "farsight-fabric-1.20.1-3.9.jar",
+      "id": "holdthatchunk",
+      "version": "2.0.1",
+      "license": "MIT",
+      "source": "https://github.com/dlee13/hold-that-chunk",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "fastquit-3.0.0-beta.2+1.20+.jar",
+      "id": "fastquit",
+      "version": "3.0.0-beta.2+1.20+",
+      "license": "MIT",
+      "source": "https://github.com/KingContaria/FastQuit",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "ferritecore-6.0.0-fabric.jar",
+      "id": "ferritecore",
+      "version": "6.0.0",
+      "license": "MIT",
+      "source": "",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "fsb-interop-1.3.4+mc1.20-build.47.jar",
+      "id": "fsb-interop",
+      "version": "1.3.4+mc1.20-build.47",
+      "license": "MIT",
+      "source": "",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "ImmediatelyFast-1.2.1+1.20.1.jar",
+      "id": "immediatelyfast",
+      "version": "1.2.1+1.20.1",
+      "license": "LGPL-3.0",
+      "source": "https://github.com/RaphiMC/ImmediatelyFast",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "indium-1.0.21+mc1.20.1.jar",
+      "id": "indium",
+      "version": "1.0.21+mc1.20.1",
+      "license": "Apache-2.0",
+      "source": "https://github.com/comp500/Indium",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ]
+    },
+    {
+      "filename": "iris-mc1.20-1.6.4.jar",
+      "id": "iris",
+      "version": "1.6.4",
+      "license": "LGPL-3.0-only",
+      "source": "https://github.com/IrisShaders/Iris.git",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "lambdynamiclights-2.3.1+1.20.1.jar",
+      "id": "lambdynlights",
+      "version": "2.3.1+1.20.1",
+      "license": "MIT",
+      "source": "https://github.com/LambdAurora/LambDynamicLights.git",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "language-reload-1.5.8+1.20.1.jar",
+      "id": "languagereload",
+      "version": "1.5.8+1.20.1",
+      "license": "MIT",
+      "source": "https://github.com/Jerozgen/LanguageReload",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "fd4ea5374bb87932fd3f65b831659ca02b65276055d1c752ba54434edce45c86"
+        }
+      ]
+    },
+    {
+      "filename": "lithium-fabric-mc1.20.1-0.11.2.jar",
+      "id": "lithium",
+      "version": "0.11.2",
+      "license": "LGPL-3.0-only",
+      "source": "https://github.com/CaffeineMC/lithium-fabric",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        }
+      ]
+    },
+    {
+      "filename": "main-menu-credits-1.1.2.jar",
+      "id": "isxander-main-menu-credits",
+      "version": "1.1.2",
+      "license": "LGPLv3",
+      "source": "https://github.com/isXander/main-menu-credits",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "memoryleakfix-fabric-1.17+-1.1.2.jar",
+      "id": "memoryleakfix",
+      "version": "1.1.2",
+      "license": "LGPL-2.1-only",
+      "source": "https://github.com/fxmorin/memoryleakfix",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+        }
+      ]
+    },
+    {
+      "filename": "mixintrace-1.1.1+1.17.jar",
+      "id": "mixintrace",
+      "version": "1.1.1+1.17",
+      "license": "MIT",
+      "source": "https://github.com/comp500/mixintrace",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "modelfix-1.14-fabric.jar",
+      "id": "modelfix",
+      "version": "1.14",
+      "license": "GPL-3",
+      "source": "",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "modmenu-7.1.0.jar",
+      "id": "modmenu",
+      "version": "7.1.0",
+      "license": "MIT",
+      "source": "https://github.com/TerraformersMC/ModMenu",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "b2ab036e21f4dbfa7b1a3d5b1b73bcd0ed4180878f99f137f413f2252a9a4aa5"
+        }
+      ]
+    },
+    {
+      "filename": "morechathistory-1.19.1-1.1.1.jar",
+      "id": "morechathistory",
+      "version": "1.1.1",
+      "license": "CC0-1.0",
+      "source": "",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+        }
+      ]
+    },
+    {
+      "filename": "moreculling-1.20.1-0.19.0.jar",
+      "id": "moreculling",
+      "version": "1.20.1-0.19.0",
+      "license": "LGPL-2.1-only",
+      "source": "https://github.com/fxmorin/moreculling",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+        }
+      ]
+    },
+    {
+      "filename": "NoChatReports-FABRIC-1.20.1-v2.2.2.jar",
+      "id": "nochatreports",
+      "version": "1.20.1-v2.2.2",
+      "license": "WTFPL",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/no-chat-reports",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "6cacd45bf083ed667c5700aa12f6348f9ad1f463dc10bb1f20218c9c6dfdbf79"
+        }
+      ]
+    },
+    {
+      "filename": "optigui-2.1.5.jar",
+      "id": "optigui",
+      "version": "2.1.5",
+      "license": "MIT",
+      "source": "https://github.com/opekope2/OptiGUI",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "puzzle-1.5.2+1.20.jar",
+      "id": "puzzle",
+      "version": "1.5.2+1.20",
+      "license": "MIT",
+      "source": "https://github.com/TeamMidnightDust/Puzzle",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "reeses_sodium_options-1.6.3+mc1.20.1-build.92.jar",
+      "id": "reeses-sodium-options",
+      "version": "1.6.3+mc1.20.1-build.92",
+      "license": "MIT",
+      "source": "https://github.com/FlashyReese/reeses-sodium-options.git",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "6b735fbe36118cd0062767f858e48288e1424e91a7467fa410bf97410d16961f"
+        }
+      ]
+    },
+    {
+      "filename": "Rrls-3.2.0-1.20.1-fabric.jar",
+      "id": "rrls",
+      "version": "3.2.0-1.20.1-fabric",
+      "license": "AGPL-3.0-only",
+      "source": "https://github.com/dima-dencep/rrls",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    },
+    {
+      "filename": "sodium-extra-0.4.27+mc1.20.1-build.110.jar",
+      "id": "sodium-extra",
+      "version": "0.4.27+mc1.20.1-build.110",
+      "license": "LGPLv3",
+      "source": "https://github.com/FlashyReese/sodium-extra-fabric",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b"
+        }
+      ]
+    },
+    {
+      "filename": "sodium-fabric-mc1.20-0.4.10+build.27.jar",
+      "id": "sodium",
+      "version": "0.4.10+build.27",
+      "license": "LGPL-3.0-only",
+      "source": "https://github.com/CaffeineMC/sodium-fabric",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        }
+      ]
+    },
+    {
+      "filename": "yet-another-config-lib-fabric-3.1.1+1.20.jar",
+      "id": "yet_another_config_lib_v3",
+      "version": "3.1.1+1.20",
+      "license": "LGPL-3.0-or-later",
+      "source": "https://github.com/isXander/YetAnotherConfigLib",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        }
+      ]
+    },
+    {
+      "filename": "yosbr-0.1.2.jar",
+      "id": "yosbr",
+      "version": "0.1.2",
+      "license": "LGPL-3.0-only",
+      "source": "",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b"
+        }
+      ]
+    },
+    {
+      "filename": "Zoomify-2.11.2.jar",
+      "id": "zoomify",
+      "version": "2.11.2",
+      "license": "LGPLv3",
+      "source": "https://github.com/isXander/Zoomify",
+      "review": "redistribution and corresponding-source obligations not yet approved for alpha",
+      "bundledLicenseFiles": []
+    }
+  ],
+  "licenseApproval": false,
+  "scope": "Declared upstream mod metadata only; not proof of permission or complete nested-JAR obligations."
+}

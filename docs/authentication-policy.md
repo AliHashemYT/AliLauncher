@@ -63,6 +63,7 @@ Register AliLauncher with Microsoft, enable public-client/device-code flow,
 obtain required Minecraft Services access, verify the actual consent identity,
 exercise refresh/revocation/sign-out on PS4, and pass the registration policy
 and token-redaction tests. No public binary may silently identify as Prism.
+
 ## Explicit private test selection (alpha development)
 
 AliHashemYT requested a private test using Prism's public registration on
@@ -78,4 +79,3 @@ there is no fallback to an owned account or automatic demo launch.
 A syntactically valid GUID is insufficient. An invited-tester alpha is also
 gated by a registration authorization review in `scripts/alpha-gate.py`.
 The private test does not satisfy that release gate.
-

@@ -29,6 +29,12 @@ Build scripts retain their provenance and many currently require ignored local
 receipts/external build archives. A fully portable clean-machine build remains
 release work; see [component map](docs/components.md).
 
+`alpha/readiness` contains the separate install-and-play alpha audit and source
+fixes. **No tester-ready alpha, alpha tag or prerelease exists yet.** Earlier
+gameplay on the development PS4 does not satisfy a fresh-console test.
+See [alpha readiness and blockers](docs/alpha-readiness.md),
+[build scope](docs/alpha-build.md) and [physical acceptance matrix](docs/alpha-testing.md).
+
 ## Documentation
 
 - [Creator and upstream credits](CREDITS.md)
@@ -39,8 +45,10 @@ release work; see [component map](docs/components.md).
 - [Current2.31 source/evidence guide](docs/alilauncher-2.31.md)
 
 Only authorized Microsoft registrations may be enabled in new configurations.
-The Prism public ID is recorded as disabled pending permission; full Minecraft
-launch requires legitimate Java entitlement. TLS and ownership checks remain.
+The Prism public ID is disabled in distribution defaults. A separately selected
+private development test is available at the creator's request; it records no
+Prism permission or Minecraft Services approval. Full launch still requires
+legitimate Java entitlement. TLS and ownership checks remain.
 
 Original integration work uses the root MIT license. Upstream and derived
 components retain their own notices and terms. See CREDITS.md before reuse.

@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "observedUtc": "2026-11-02T09:23:13.276708+00:00",
+  "scope": "pc-source-and-preparation-only",
+  "runtimeSourceCommit": "e2833a9ed6c2c91fbc4179a2dce953dbcee45f37",
+  "sourceCheck": {
+    "schema": 1,
+    "status": "pc_source_checks_passed",
+    "physicalPs4": false,
+    "pkgBuilt": false,
+    "freshCloneBuildProven": false,
+    "verificationScript": {
+      "bytes": 3918,
+      "sha256": "63f206cb34c34e5fa6a1a9282af620ea382d8b324bd4ae3ee71a2b7b06d5ed5c"
+    },
+    "dependencyBridge": {
+      "bytes": 368383,
+      "sha256": "2a3f3bb6d6f0d99310da2690e21860f4435bf92ec226c867c06629ad83569219"
+    },
+    "sources": {
+      "native/alpha/services/OfficialGameInstall.java": {
+        "bytes": 12439,
+        "sha256": "042f0dfdb9f03716a243c73bd20d0ebe68d84938caf9ff0161a428087f43de1b"
+      },
+      "native/alpha/services/LauncherServicesWorker.java": {
+        "bytes": 69223,
+        "sha256": "54b7332bb4147c533fd674a9ca834e0ebb27e2014846a2f67db3b83a44098f20"
+      },
+      "native/alpha/services/Legacy189Content.java": {
+        "bytes": 20566,
+        "sha256": "ab6108b3d905cfc85686be874e78eab19e463768535dd01ff2d2c0b7512076de"
+      },
+      "native/alpha/services/OfficialDownloadCache.java": {
+        "bytes": 1579,
+        "sha256": "859e156291b1a98b2ea04ef5e1831a07aeeb9fd5d3e226cd21ed58cccc969cf8"
+      },
+      "native/alpha/services/AlphaInstallReference.java": {
+        "bytes": 4682,
+        "sha256": "fcd4fb4b4810c99dfcd4150def9177501cdfb658351348117e85aab970bd6332"
+      },
+      "native/alpha/auth/AccountSession.java": {
+        "bytes": 34695,
+        "sha256": "184cc81edb5f113cdd2fdc715668f50cad59437f6b98515cf312b4735a7e7c7d"
+      },
+      "native/alpha/auth/FirstRunReference.java": {
+        "bytes": 1859,
+        "sha256": "532fa9ebc6999a365c9f7ba414c3b7679e7b55dd8f1212aed9628331c0b33a88"
+      },
+      "native/launcher-v231/services/Json.java": {
+        "bytes": 6167,
+        "sha256": "e3e066d6055f9a3a05b3a0373f0fa5e606c870fa35602004d0e1519c362d6ffa"
+      },
+      "native/launcher-v231/services/TrustedHttps.java": {
+        "bytes": 2344,
+        "sha256": "4c5fd0db702ba32dc9519395d0912835603dfab83f07537aa8901a24e9468ed0"
+      },
+      "native/launcher-v231/services/ContentLibrary.java": {
+        "bytes": 21327,
+        "sha256": "b2d5d64b5f80dd14e4c97855305f23d40131449400b8a3f341894136e078dc89"
+      },
+      "native/launcher-v231/services/ServicesReference.java": {
+        "bytes": 18093,
+        "sha256": "fb39eaddfa2255477930c4dac537e4d69ce7005cbe3abbd5bddf04177d8ee08a"
+      },
+      "native/alpha/network/dns_config.h": {
+        "bytes": 293,
+        "sha256": "da6a808490f503b0b2aa237bdd24ccc6c6f9235a4903f42c92e5adb45338497a"
+      },
+      "native/alpha/network/dns_config.cpp": {
+        "bytes": 2878,
+        "sha256": "8ff01f09f79d86bcda5f43de41460e4edcab7c272569aded523cad28e2e9870a"
+      },
+      "native/alpha/network/dns_wrap.cpp": {
+        "bytes": 1116,
+        "sha256": "91456314fe6f3c3cbf6d041f2e72bb61c70db577f3e074edc02618ea356a8d56"
+      },
+      "native/alpha/network/reference.cpp": {
+        "bytes": 1134,
+        "sha256": "02acbf4903a2c106c37046d5584feecd7fe1979e5cb5cf909ed5c81afc9f0613"
+      }
+    },
+    "steps": [
+      {
+        "step": "compile-alpha-java",
+        "exitCode": 0,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "step": "existing-service-regressions",
+        "exitCode": 0,
+        "log": {
+          "bytes": 258,
+          "sha256": "9c96ba9a33efabfc9566fa3209086aa67aeee28252e4597794d03654cb443b96"
+        }
+      },
+      {
+        "step": "download-asset-recovery",
+        "exitCode": 0,
+        "log": {
+          "bytes": 183,
+          "sha256": "0e075cf7fa323d4d785ea4f6c6ddb7a2ecca31b92218940f052a777948d3fdd2"
+        }
+      },
+      {
+        "step": "first-run-public-defaults",
+        "exitCode": 0,
+        "log": {
+          "bytes": 137,
+          "sha256": "09d5c1e8e6984ea8eeb9fcf4e72f8ee5902685fa71b106fe44cbdc63d43f0977"
+        }
+      },
+      {
+        "step": "compile-dns-host",
+        "exitCode": 0,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "step": "dns-policy-boundaries",
+        "exitCode": 0,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "step": "compile-orbis-dns_config",
+        "exitCode": 0,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "step": "compile-orbis-dns_wrap",
+        "exitCode": 0,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "limitations": [
+      "Inherited bridge used as compile/runtime dependency; does not prove whole-runtime reproducibility.",
+      "Host fixtures use synthetic content, not Minecraft or a Microsoft account.",
+      "Orbis objects compiled only; alpha engine linkage and physical execution pending."
+    ]
+  },
+  "portableBranding": {
+    "outputsMatchedStable": [
+      "font.bin",
+      "icon0.png",
+      "creator.png",
+      "creator-qr.png",
+      "cover-0.png",
+      "cover-1.png",
+      "cover-2.png",
+      "cover-3.png",
+      "cover-4.png",
+      "cover-5.png",
+      "core/font.h"
+    ],
+    "python": "3.12.0",
+    "Pillow": "11.3.0",
+    "qrcode": "8.2"
+  },
+  "portableTrustStore": {
+    "bytes": 138581,
+    "sha256": "7b9c36bf5aac025102472bbab02fe0a00443cbf9c89fa25861632ab3f488b4b1"
+  },
+  "frozen231SourceBindingsUnchanged": 323,
+  "alphaPkgBuilt": false,
+  "freshConsoleTested": false,
+  "fullRuntimeCleanCloneBuildPassed": false,
+  "pinnedGitSource": {
+    "id": "lwjgl3",
+    "commit": "ad602750ad87939276d1889b28a757061e90715b",
+    "tree": "dc05ff0dc4b07272d324a7601a106fbf11f6135b",
+    "cleanOfflineReusePassed": true,
+    "dirtyCacheRejectedWithoutDeletion": true,
+    "orbisBinaryBuilt": false
+  }
+}

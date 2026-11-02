@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "status": "blocked-not-a-release",
+  "sourceCommit": "",
+  "package": {
+    "bytes": 0,
+    "sha256": ""
+  },
+  "dependencyLockSha256": "",
+  "freshConsole": {
+    "separatePhysicalTesterConsole": false,
+    "noPriorAliLauncherData": false,
+    "noReusedGameCache": false,
+    "testerOwnLegitimateAccount": false,
+    "firmware": "11.00",
+    "model": "base-ps4"
+  },
+  "tests": {
+    "clean_clone_runtime_build": {
+      "result": "unverified",
+      "scope": "pc-clean-clone",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "redistribution_and_corresponding_source": {
+      "result": "unverified",
+      "scope": "license-review",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "registration_permission_and_minecraft_access": {
+      "result": "unverified",
+      "scope": "authorization-review",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "fresh_launch_branding_navigation": {
+      "result": "unverified",
+      "scope": "physical-ps4-fresh",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "new_account_login_entitlement": {
+      "result": "unverified",
+      "scope": "physical-ps4-fresh",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "refresh_cold_restart_signout_revocation": {
+      "result": "unverified",
+      "scope": "physical-ps4-fresh",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "official_download_resume_repair": {
+      "result": "unverified",
+      "scope": "physical-ps4-fresh",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "vanilla_189_world_controls_audio_save_reload": {
+      "result": "unverified",
+      "scope": "physical-ps4-fresh",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "vanilla_1201_world_controls_audio_save_reload": {
+      "result": "unverified",
+      "scope": "physical-ps4-fresh",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "fabric_optimized_isolation": {
+      "result": "unverified",
+      "scope": "physical-ps4-fresh",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "profiles_restart_persistence": {
+      "result": "unverified",
+      "scope": "physical-ps4-fresh",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "save_quit_return_launcher": {
+      "result": "unverified",
+      "scope": "physical-ps4-fresh",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "offline_corruption_auth_failure_recovery": {
+      "result": "unverified",
+      "scope": "physical-ps4-fresh",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "upgrade_preserves_existing_user_data": {
+      "result": "unverified",
+      "scope": "physical-ps4-upgrade",
+      "sourceCommit": "",
+      "packageSha256": "",
+      "dependencyLockSha256": "",
+      "evidence": {
+        "path": "",
+        "sha256": ""
+      }
+    }
+  }
+}

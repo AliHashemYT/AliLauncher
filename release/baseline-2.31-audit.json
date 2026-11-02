@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "baseline": "AliLauncher 2.31",
+  "package": {
+    "bytes": 972292096,
+    "sha256": "5bb5c01c0549053e2f21b6c754c2475f8dc956b4fff23ec8bb22c07897965446"
+  },
+  "payloadCount": 3547,
+  "payloadBytes": 740378025,
+  "allPayloadBindingsVerified": true,
+  "jarCount": 143,
+  "forbiddenPayloads": [],
+  "noticeOrLicenseFileCount": 207,
+  "compiledObjectCount": 56,
+  "staticArchives": [
+    {
+      "name": "liborbis-compat-audio.a",
+      "bytes": 178454,
+      "sha256": "b2f2db659e48feca6eadf0a08e9bf925eb82bebd13e887a41dedf9537d077d1c",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libEGL.a",
+      "bytes": 5787086,
+      "sha256": "997f960e4f5a98590e23dc2226b022d52f22e7e339bcc8da437fb0b12162d1bd",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libglapi.a",
+      "bytes": 61048,
+      "sha256": "600e3543e335f862f39597c68bf8abbcf2314b6a4681cbd9ddb0f964665e75c4",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libexpat.a",
+      "bytes": 312926,
+      "sha256": "7b981426215437c6fe20506a675a6c2dcd6c8ab155fe69821c700e1150deb840",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libinet-address-orbis-v1.a",
+      "bytes": 195046,
+      "sha256": "01cffe913d823fbb6a68a18cee2dc652e0018f6ec961bb60f46037f660a06275",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libmanagement-orbis-private.a",
+      "bytes": 336354,
+      "sha256": "1d2f1a9a5e0418a7460d955486c0f6d5a2122a8600c9bb95ab20a2f9d3b273bb",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libnio-lan-orbis.a",
+      "bytes": 162200,
+      "sha256": "a57653b1a135a9e60c00988a43686bdc2bcca55027b58ebf63bf67805d550779",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libnio-metadata-orbis.a",
+      "bytes": 152000,
+      "sha256": "4685643d57cb52e872c7a21110edb44a8daa63882c8c1337e6b3ff789be9ad2a",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libzip-orbis.a",
+      "bytes": 316770,
+      "sha256": "95351a32e7d328829b1614a603f7471aab482f2b1e1da239fa6270e9684b0fc6",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "liblwjgl_orbis_opengl.a",
+      "bytes": 8040746,
+      "sha256": "81bb212376ccc50f736430d67a5e914e40238e368989b848140219e0fb01905d",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "liblwjgl_orbis_stb.a",
+      "bytes": 2873974,
+      "sha256": "e33dcbdbbc3c585cdf9a53aa3eb70412e4b4322219cc48ab9f0030e80c57e238",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libnio-net-initializers-orbis.a",
+      "bytes": 100888,
+      "sha256": "0eb7c61049746f9e6dac2b0adda15439bd3b6994340ee0aaa69684a1dc1b3cea",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libnio-mutation-orbis-v2.a",
+      "bytes": 155978,
+      "sha256": "9e4d258b43e9c9169e9347843ca3dd625f339a36be943762f73de6bbba0c7545",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libnio-realpath-orbis-v1.a",
+      "bytes": 76246,
+      "sha256": "91c8973d6bec82ada2090fd67f3b903da1b24c382f549cab6717d6a234974e8b",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libnio-socket-options-orbis-v1.a",
+      "bytes": 38484,
+      "sha256": "c3a1cc663e34e09520845b69a5a053b65ce2ee6528156916a0fef53e6ee17c69",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libnio-stream-orbis-v1.a",
+      "bytes": 89586,
+      "sha256": "e1ed90d3932a34159e85f749de613b298f715cbf818d977dd9cb29321d81d9de",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libnio-tcp-selector-orbis-v1.a",
+      "bytes": 248422,
+      "sha256": "b182ffa243f6d847625fc46ae8e532134316ccc8db37fc0e85a47951f1b1760e",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libopenal-cwd.a",
+      "bytes": 2721264,
+      "sha256": "252debbcd98577911db5066467aafbd361048b6aa3871c70cc425d010ecc54ac",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "liblwjgl_orbis_core_builtin.a",
+      "bytes": 3194240,
+      "sha256": "9a9dfc8b2ea7e0b589e8ec6e1d4d573658e5c1105b7bf5f7dfd5f69ea839f2a6",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libjava-zero-runtime.a",
+      "bytes": 2097862,
+      "sha256": "7a07cb6bf870ad6746cc5fa7fabbfda0d15d0300c05704a9997544113e382b84",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libjimage-zero-with-libzip.a",
+      "bytes": 291314,
+      "sha256": "d9c5b3cceded612cea0215938f21861a9736d35f0c33184113cd74242e4eaa50",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libvulkan_radeon.a",
+      "bytes": 37159264,
+      "sha256": "768f1ec7a9551399998dd53e1388abec20c6a8e36cef956ee7a21bf294798070",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libglfw_orbis_gpu_input_legacy.a",
+      "bytes": 832792,
+      "sha256": "f5c2e6040063d21fb1ba33aa25dad08e2105147c590df581300a2d25695842f1",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libclang_rt.builtins-x86_64.a",
+      "bytes": 260850,
+      "sha256": "fff0b4a5717e607bd9834e7349368a577d985022efb5868581786f89590d762f",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libclang_rt.builtins-x86_64.a",
+      "bytes": 260850,
+      "sha256": "fff0b4a5717e607bd9834e7349368a577d985022efb5868581786f89590d762f",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libffi.a",
+      "bytes": 217536,
+      "sha256": "d38b3074d8a805442e185456ece5aa41f0db654f380ad758175a98a3fa3e2aa8",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libfdlibm.a",
+      "bytes": 285504,
+      "sha256": "7cb6de6ba624c1dfbfa604d07f09b152e1e9df456845fdf9c620ba4db29d493d",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libz.a",
+      "bytes": 350332,
+      "sha256": "c6362d2de1324f052eb6a171b345f7bab60b9e066d9a46d6c2bdbf003033e432",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libnio-fs-copy-orbis.a",
+      "bytes": 153146,
+      "sha256": "fbe30e0f7bed0929e2903710141f4e81dcb56fa4ab106b2f3e7a01fd4c77db39",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libhotspot-orbis-c1-metadata.a",
+      "bytes": 469458144,
+      "sha256": "7fa3994465369c452ec628440f90173672b7a950a64cabc86d69d2e7b4c8102a",
+      "portableProviderRecipeVerified": false
+    },
+    {
+      "name": "libgallium-26.3.0-devel.a",
+      "bytes": 43326328,
+      "sha256": "782ec67ad04037456c2c80930fdbabca96e1543fa8eb2c7707e63bf6d13b1f08",
+      "portableProviderRecipeVerified": false
+    }
+  ],
+  "sourceTreeBindingCount": 323,
+  "sourceCommit": "05682a082cbcdf017f3c774d8d587b01f7cc2b22",
+  "physicalBaseline": "User reported 2.31 Minecraft launch succeeded; no fresh-install alpha claim.",
+  "findings": [
+    {
+      "id": "build.receipt_chain",
+      "status": "blocked",
+      "reason": "Builder reads ignored prior receipts, inherited objects, generated headers and previous complete package trees."
+    },
+    {
+      "id": "build.runtime_recipes",
+      "status": "blocked",
+      "reason": "Static archive/object closure has not been rebuilt from a clean clone with the pinned inputs."
+    },
+    {
+      "id": "first_run.registration",
+      "status": "blocked",
+      "reason": "2.31 package has no initial public Microsoft registration configuration."
+    },
+    {
+      "id": "first_run.dns",
+      "status": "blocked",
+      "reason": "Historical generated engine hardcodes the development router resolver; alpha wrapper not physically verified."
+    },
+    {
+      "id": "license.corresponding_source",
+      "status": "unverified",
+      "reason": "Bundled notices/source archives exist, but complete modified GPL/LGPL corresponding source and relinking coverage are not proven."
+    },
+    {
+      "id": "acceptance.fresh_hardware",
+      "status": "unverified",
+      "reason": "Earlier gameplay on the development PS4 is not this alpha candidate on a fresh tester console."
+    }
+  ],
+  "alphaReady": false,
+  "freshInstallVerified": false,
+  "fullBuildReproducible": false,
+  "scope": "Read-only historical payload hash and selected forbidden-content inventory, not exhaustive legal authorization or a token-value scan.",
+  "wholePkgChecksumVerified": true
+}

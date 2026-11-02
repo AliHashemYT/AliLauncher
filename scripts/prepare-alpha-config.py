@@ -19,6 +19,6 @@ def main():
     (out/'network-default.ini').write_bytes((ROOT/'config/network-default.ini').read_bytes())
     result.update(schema=1,creator='AliHashemYT',accountDefaultSha256=hashlib.sha256((out/'account-default.ini').read_bytes()).hexdigest(),
                   freshPs4SignInVerified=False,alphaReleaseAllowed=False)
-    (out/'configuration-policy.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
+    (out/'configuration-policy.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8',newline='\n')
     print(json.dumps(result))
 if __name__=='__main__':main()

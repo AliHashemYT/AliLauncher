@@ -2,6 +2,18 @@
 # AliLauncher — created and maintained by AliHashemYT.
 set -eu
 repo=$(git rev-parse --show-toplevel)
+# The current private-repository plan rejects server branch protection. This is
+# a local accident guard, not a claim that the GitHub branches are protected.
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/stable)
+      if [ "${ALILAUNCHER_VALIDATED_BASELINE_UPDATE:-}" != "1" ]; then
+        echo "Push blocked: preserve main/stable. Push a development branch; update the baseline only after validation and explicit ALILAUNCHER_VALIDATED_BASELINE_UPDATE=1." >&2
+        exit 1
+      fi
+      ;;
+  esac
+done
 python "$repo/scripts/repository-audit.py" --history --report "$repo/artifacts/repository-pre-push-audit.json"
 scanner=${GITLEAKS_BIN:-"$repo/.deps/gitleaks-audit/gitleaks.exe"}
 if [ ! -x "$scanner" ]; then

@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "target": "Native base PS4 FW11.00 / stable Java17",
+  "completeRuntimeBuildRecipe": false,
+  "downloads": [
+    {
+      "id": "openorbis",
+      "version": "0.5.4",
+      "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz",
+      "sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526",
+      "filename": "toolchain-llvm-18.tar.gz",
+      "license": "Mixed GPL-3.0, MIT and LLVM component licenses",
+      "licenseReview": "Retain OpenOrbis and runtime component notices; package redistribution review pending"
+    },
+    {
+      "id": "llvm-mingw",
+      "version": "20250709",
+      "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20250709/llvm-mingw-20250709-ucrt-x86_64.zip",
+      "sha256": "82babcd6aae4dc3606e8e0471d816989c384b4bf86a139f184a8b4a1b2c2758d",
+      "filename": "llvm-mingw-20250709-ucrt-x86_64.zip",
+      "license": "LLVM/Apache-2.0 WITH LLVM-exception; bundled components retain licenses",
+      "licenseReview": "Host tool only; keep bundled licenses, not linked into PS4 executable"
+    },
+    {
+      "id": "host-jdk17",
+      "version": "17.0.16+8",
+      "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.16%2B8/OpenJDK17U-jdk_x64_windows_hotspot_17.0.16_8.zip",
+      "sha256": "8c7cfff78a55c56ebaf470ed6a89c6466b47d8274bdabdda997d7507c20325c5",
+      "filename": "OpenJDK17U-jdk_x64_windows_hotspot_17.0.16_8.zip",
+      "license": "GPL-2.0 WITH Classpath-exception and retained component notices",
+      "licenseReview": "Host tool only; keep bundled licenses, not linked into PS4 executable"
+    },
+    {
+      "id": "cmake",
+      "version": "3.31.8",
+      "url": "https://github.com/Kitware/CMake/releases/download/v3.31.8/cmake-3.31.8-windows-x86_64.zip",
+      "sha256": "81aa9964dbabd71fe02e7ec50472fd3ad56138c49944515ece9001efbff8d719",
+      "filename": "cmake-3.31.8-windows-x86_64.zip",
+      "license": "BSD-3-Clause and retained component notices",
+      "licenseReview": "Host tool only; keep bundled licenses, not linked into PS4 executable"
+    },
+    {
+      "id": "ninja",
+      "version": "1.13.1",
+      "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.1/ninja-win.zip",
+      "sha256": "26a40fa8595694dec2fad4911e62d29e10525d2133c9a4230b66397774ae25bf",
+      "filename": "ninja-1.13.1-win.zip",
+      "license": "Apache-2.0",
+      "licenseReview": "Host tool only; keep bundled licenses, not linked into PS4 executable"
+    },
+    {
+      "id": "libffi",
+      "version": "3.4.8",
+      "url": "https://github.com/libffi/libffi/releases/download/v3.4.8/libffi-3.4.8.tar.gz",
+      "sha256": "bc9842a18898bfacb0ed1252c4febcc7e78fa139fd27fdc7a3e30d9d9356119b",
+      "filename": "libffi-3.4.8.tar.gz",
+      "license": "MIT",
+      "licenseReview": "Retain MIT copyright and permission notice"
+    },
+    {
+      "id": "zlib",
+      "version": "1.3.2",
+      "url": "https://zlib.net/zlib-1.3.2.tar.gz",
+      "sha256": "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16",
+      "filename": "zlib-1.3.2.tar.gz",
+      "license": "Zlib",
+      "licenseReview": "Retain upstream zlib license and notices"
+    },
+    {
+      "id": "openal-soft",
+      "version": "1.24.3",
+      "url": "https://codeload.github.com/kcat/openal-soft/tar.gz/dc7d7054a5b4f3bec1dc23a42fd616a0847af948",
+      "sha256": "dd733d74c33b106b90f83a0e0e9917b39aa401162ff8da23d7948615dcb92ef7",
+      "filename": "openal-soft-dc7d7054a5b4f3bec1dc23a42fd616a0847af948.tar.gz",
+      "license": "LGPL-2.0-or-later with per-component notices",
+      "licenseReview": "Static-link relinking/corresponding-source and license delivery still require review"
+    },
+    {
+      "id": "mesa-ps4",
+      "version": "1a59cc147b54e3970814b37313e2f27357672e9d",
+      "url": "https://codeload.github.com/orbis-ports/mesa-ps4/tar.gz/1a59cc147b54e3970814b37313e2f27357672e9d",
+      "sha256": "d542c2d9388315fdf8bb46bb06c1d0c6ecd273d16c60016f1b445ca15e9d1018",
+      "filename": "mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d.tar.gz",
+      "license": "predominantly MIT; per-file SPDX and component licenses apply",
+      "licenseReview": "Pinned archive observed in 2.31; full modified-source and relinking review pending"
+    },
+    {
+      "id": "orbis-compat",
+      "version": "91732677835cbe35f6da1f35464a2fb0352996db",
+      "url": "https://codeload.github.com/orbis-ports/orbis-compat/tar.gz/91732677835cbe35f6da1f35464a2fb0352996db",
+      "sha256": "04a487684883815e9c68467a538cf74646dd2884df1f57ea1fa01b1ecbe1b6a4",
+      "filename": "orbis-compat-91732677835cbe35f6da1f35464a2fb0352996db.tar.gz",
+      "license": "MIT except include/sys/ioccom.h BSD-3-Clause; retained third-party notices apply",
+      "licenseReview": "Pinned archive observed in 2.31; full modified-source and relinking review pending"
+    },
+    {
+      "id": "orbis-porting-kit",
+      "version": "0aff500d98f1f1472c95421053de7468d6adaabc",
+      "url": "https://codeload.github.com/orbis-ports/orbis-porting-kit/tar.gz/0aff500d98f1f1472c95421053de7468d6adaabc",
+      "sha256": "01c2f80b181d7f1205c7deaf6a7f8a12ac98ab8d2daae996275dbbbf015fbb23",
+      "filename": "orbis-porting-kit-0aff500d98f1f1472c95421053de7468d6adaabc.tar.gz",
+      "license": "MIT except cmake/orbis-tls.ld GPL-3.0-only",
+      "licenseReview": "Pinned archive observed in 2.31; full modified-source and relinking review pending"
+    },
+    {
+      "id": "mozilla-ca",
+      "version": "2026-10-20",
+      "url": "https://curl.se/ca/cacert-2026-10-20.pem",
+      "sha256": "796f1389bfea13c0ed78f663b765baaff54a508e5483786bd6ece73c5e3e3cbe",
+      "filename": "cacert-2026-10-20.pem",
+      "license": "MPL-2.0",
+      "licenseReview": "Public Mozilla CA export only; no private/system-user trust material"
+    }
+  ],
+  "gitSources": [
+    {
+      "id": "openjdk17-bsd",
+      "url": "https://github.com/battleblow/jdk17u.git",
+      "commit": "4393b4c31a406bdf46aea1c092c1828846a5b962",
+      "license": "GPL-2.0 WITH Classpath-exception; ASSEMBLY_EXCEPTION and additional licenses apply",
+      "tree": "ccbdd42b8a7fe46cb4d2719ef21d94c02c01b467"
+    },
+    {
+      "id": "lwjgl3",
+      "url": "https://github.com/LWJGL/lwjgl3.git",
+      "commit": "ad602750ad87939276d1889b28a757061e90715b",
+      "license": "BSD-3-Clause; retained third-party notices apply",
+      "tree": "dc05ff0dc4b07272d324a7601a106fbf11f6135b"
+    }
+  ]
+}

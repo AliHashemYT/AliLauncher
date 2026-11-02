@@ -40,7 +40,8 @@ def main():
         run('compile-orbis-'+name,[a.compiler,'--target=x86_64-pc-freebsd12-elf','-std=c++17','-fPIC','-fno-exceptions','-fno-rtti','-D__ORBIS__','--sysroot='+str(a.toolchain),
             '-isystem',a.toolchain/'include','-isystem',a.toolchain/'include/c++/v1','-c',HERE/'network'/(name+'.cpp'),'-o',out/(name+'.o')])
     result={'schema':1,'status':'pc_source_checks_passed','physicalPs4':False,'pkgBuilt':False,'freshCloneBuildProven':False,
-        'dependencyBridge':bind(a.dependency_bridge),'sources':{str(s.relative_to(ROOT)):bind(s) for s in sources+list((HERE/'network').glob('*')) if s.is_file()},
+        'verificationScript':bind(Path(__file__)),
+        'dependencyBridge':bind(a.dependency_bridge),'sources':{s.relative_to(ROOT).as_posix():bind(s) for s in sources+list((HERE/'network').glob('*')) if s.is_file()},
         'steps':steps,'limitations':['Inherited bridge used as compile/runtime dependency; does not prove whole-runtime reproducibility.',
             'Host fixtures use synthetic content, not Minecraft or a Microsoft account.',
             'Orbis objects compiled only; alpha engine linkage and physical execution pending.']}
