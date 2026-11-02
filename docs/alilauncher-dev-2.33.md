@@ -1,6 +1,6 @@
-# AliLauncher Dev2.33 — personal recovery candidate
+# AliLauncher Dev2.33 â€” personal recovery candidate
 
-AliLauncher — created and maintained by AliHashemYT.
+AliLauncher â€” created and maintained by AliHashemYT.
 
 This is a private personal-console development candidate. Do not publish or
 redistribute this package. It does not establish Prism's permission for use in
@@ -61,3 +61,14 @@ checks;165 authentication assertions;41 failure-preservation assertions;34 priva
 service-chain/isolation assertions;37 rejected capsule cases; actual native account
 adapter with injected storage/handoff; unchanged production release-policy tests;
 DNS host checks and Orbis component compilation. These are not new PS4 passes.
+
+## Delivered personal candidate
+
+`/data/pkg/AliLauncher-Dev-2.33.pkg` — 975831040 bytes. The complete
+FTP readback matched SHA-256
+`9a304167f48c1964e6cef9a820123621f847dcfeacdd61d8bf5681c4d812c1b4`.
+
+Source: `2a75358273554b633b5826c530e0691069aa0631` on `dev/private-2.33`. Build:
+`alilauncher-dev233-e2a9ff4cfe434df6`. All3,586 extracted payload hashes and all15
+native game-preflight inputs matched. [Candidate evidence](../release/dev233-candidate.json).
+No physical Dev2.33 sign-in/gameplay pass is claimed yet.

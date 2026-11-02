@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "project": "AliLauncher",
+  "creator": "AliHashemYT",
+  "version": "2.33",
+  "track": "personal_private_recovery_not_distributable",
+  "sourceCommit": "2a75358273554b633b5826c530e0691069aa0631",
+  "sourceBranch": "dev/private-2.33",
+  "buildId": "alilauncher-dev233-e2a9ff4cfe434df6",
+  "titleId": "PSJV00004",
+  "packageFilename": "AliLauncher-Dev-2.33.pkg",
+  "packageBytes": 975831040,
+  "packageSha256": "9a304167f48c1964e6cef9a820123621f847dcfeacdd61d8bf5681c4d812c1b4",
+  "packagingPassed": true,
+  "extractedPayloadHashesVerified": 3586,
+  "nativePreflightInputs": 15,
+  "nativePreflightMatchesExtractedPackage": true,
+  "keystoneSha256": "d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac",
+  "engineBaseline": "preserved_physically_verified_2.31_providers",
+  "nativeRuntimeProvidersUnchanged": true,
+  "retainedLinkProviders": 178,
+  "recompiledNativeUnits": 23,
+  "changedInheritedPayloads": [
+    "ALILAUNCHER-README.md",
+    "alilauncher-build.json",
+    "c1-payload-manifest.json",
+    "eboot.bin",
+    "runtime/ps4-real-minecraft-launch.jar",
+    "sce_sys/param.sfo"
+  ],
+  "bridge": {
+    "compiledFromSource": true,
+    "classes": 180,
+    "bytes": 725919,
+    "sha256": "be2cc83ae11f2935a05a8974a6694efad7658d297103632df7d9b5138243775e"
+  },
+  "authentication": {
+    "permanentProvider": "AliLauncher",
+    "ownClientId": "00000000-0000-0000-0000-000000000000",
+    "ownMinecraftApproval": "submitted_awaiting_approval",
+    "selectedPersonalProvider": "Prism Launcher",
+    "selectedPersonalClientId": "c36a9fb6-4f2a-41ff-90bd-ae7cc92031eb",
+    "explicitPersonalSelection": true,
+    "memoryOnly": true,
+    "productionPolicyUnchanged": true,
+    "prismPermissionVerified": false,
+    "distributionPermitted": false,
+    "ownershipChecksRequired": true,
+    "tlsValidationRequired": true,
+    "globalCredentialStorageReadOrMutated": false
+  },
+  "pc": {
+    "sourceChecksPassed": true,
+    "checks": [
+      "compile-alpha-java",
+      "existing-service-regressions",
+      "download-asset-recovery",
+      "first-run-public-defaults",
+      "existing-auth-regressions",
+      "auth-failure-preservation",
+      "private-personal-auth-isolation",
+      "production-auth-distribution-policy",
+      "private-capsule-boundaries",
+      "private-native-account-guards",
+      "compile-dns-host",
+      "dns-policy-boundaries",
+      "compile-orbis-dns_config",
+      "compile-orbis-dns_wrap"
+    ],
+    "authAssertions": 165,
+    "authFailureAssertions": 41,
+    "privateIsolationAssertions": 34,
+    "liveAccountRequests": false,
+    "physicalProof": false
+  },
+  "delivery": {
+    "status": "uploaded_and_complete_sha256_readback_verified",
+    "remotePath": "/data/pkg/AliLauncher-Dev-2.33.pkg",
+    "uploadSucceeded": true,
+    "fullReadbackVerified": true,
+    "readbackBytes": 975831040,
+    "readbackSha256": "9a304167f48c1964e6cef9a820123621f847dcfeacdd61d8bf5681c4d812c1b4",
+    "elapsedSeconds": 347.766,
+    "utc": "2026-11-02T16:55:34.515128+00:00",
+    "installOrLaunchPerformed": false
+  },
+  "physicalPs4": {
+    "status": "pending",
+    "restoredPlayabilityConfirmed": false
+  },
+  "preservation": {
+    "worldsTouched": false,
+    "accountsRead": false,
+    "saveDataPathsChanged": false,
+    "worldMigration": false,
+    "rescuePackagePreserved": true
+  },
+  "limitations": [
+    "Private development only; inherited native archives and package tree, not clean-clone reproducible",
+    "Explicit personal Prism override only; no upstream permission or redistribution approval claimed; own Minecraft Services review pending",
+    "Temporary private session is memory-only; cold start can require QR again",
+    "No new physical gameplay or download recovery pass yet",
+    "DNS remains the working development-router configuration; no system setting changed"
+  ]
+}
