@@ -1,0 +1,106 @@
+package org.ps4java.services;
+
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.security.MessageDigest;
+import java.util.*;
+import java.util.zip.*;
+import static org.ps4java.services.LauncherServicesWorker.*;
+
+/** Native launcher content projection. No game/runtime changes and no global mod folder. */
+final class ContentLibrary {
+ final LauncherServicesWorker w;final Path root;
+ static final String[] KINDS={"mods","datapacks","resourcepacks","shaderpacks","saves","logs","screenshots"};
+ ContentLibrary(LauncherServicesWorker worker){w=worker;root=w.rootDirectory();}
+ static byte[] limited(InputStream in,int max)throws IOException{ByteArrayOutputStream b=new ByteArrayOutputStream();byte[] part=new byte[8192];for(int n;(n=in.read(part))>=0;){if(b.size()+n>max)throw new IOException("Content metadata exceeds limit");b.write(part,0,n);}return b.toByteArray();}
+ static String digest(String value)throws Exception{byte[] b=MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8));StringBuilder s=new StringBuilder();for(byte c:b)s.append(String.format(Locale.ROOT,"%02x",c&255));return s.toString();}
+ Path icon(Path archive,String name)throws Exception{
+  if(name.isEmpty()||name.startsWith("/")||name.contains("\\")||Arrays.asList(name.split("/")).contains(".."))return null;
+  String key=digest(archive.toString()+":"+Files.size(archive)+":"+Files.getLastModifiedTime(archive)+":"+name);Path dir=root.resolve("cache/artwork");w.mkdir(dir);Path dest=dir.resolve(key+".png");if(Files.isRegularFile(dest,LinkOption.NOFOLLOW_LINKS))return dest;
+  try(ZipFile z=new ZipFile(archive.toFile())){ZipEntry e=z.getEntry(name);if(e==null||e.isDirectory()||e.getSize()>2*1024*1024)return null;byte[] bytes;try(InputStream in=z.getInputStream(e)){bytes=limited(in,2*1024*1024);}Path stage=dir.resolve(key+".pending");Files.write(stage,bytes,StandardOpenOption.CREATE_NEW,LinkOption.NOFOLLOW_LINKS);try{moveNew(stage,dest);}finally{Files.deleteIfExists(stage);}return dest;}
+ }
+ Map<String,Object> metadata(Path archive)throws Exception{
+  Map<String,Object> m=new LinkedHashMap<>();try(ZipFile z=new ZipFile(archive.toFile())){
+   ZipEntry e=z.getEntry("fabric.mod.json");if(e!=null){try(InputStream in=z.getInputStream(e)){m.putAll(Json.object(Json.parse(new String(limited(in,512*1024),StandardCharsets.UTF_8))));}}
+   else {e=z.getEntry("mcmod.info");if(e!=null)try(InputStream in=z.getInputStream(e)){Object v=Json.parse(new String(limited(in,512*1024),StandardCharsets.UTF_8));if(v instanceof List&&!Json.array(v).isEmpty())m.putAll(Json.object(Json.array(v).get(0)));else if(v instanceof Map)m.putAll(Json.object(v));}}
+  }return m;
+ }
+ static String author(Map<String,Object> m)throws IOException{Object v=m.get("authors");if(v==null)v=m.get("authorList");List<String> names=new ArrayList<>();if(v instanceof List)for(Object a:Json.array(v)){if(a instanceof String)names.add((String)a);else if(a instanceof Map)names.add(Json.text(Json.object(a),"name",""));}return String.join(", ",names);}
+ Map<String,Object> enrich(Path instance,Map<String,Object> records)throws Exception{
+  for(Object value:records.values()){w.control();Map<String,Object> row=Json.object(value);String file=Json.text(row,"filename","");Path p=relative(instance.resolve("game/mods"),file+(Json.flag(row,"enabled",true)?"":".disabled"));
+   if(!Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS))continue;
+   try{Map<String,Object> m=metadata(p);row.put("name",Json.text(m,"name",Json.text(row,"name",file)));row.put("author",author(m));row.put("version",Json.text(m,"version",Json.text(row,"version","")));Object a=m.get("icon");String iconName=a instanceof String?(String)a:"";if(a instanceof Map){for(Object k:Json.object(a).values())if(k instanceof String){iconName=(String)k;break;}}if(iconName.isEmpty())iconName=Json.text(m,"logoFile","");Path image=icon(p,iconName);if(image!=null)row.put("iconPath",image.toString());}
+   catch(Exception e){row.put("description","Metadata unavailable; original JAR retained");}
+   row.put("path",p.toString());row.put("updateAvailable",false);
+  }return records;
+ }
+ int category(Map<String,Object> q)throws IOException{int c=(int)Json.number(q,"category",0);if(c<0||c>=KINDS.length)throw new IOException("Invalid content category");return c;}
+ List<Path> directories(Path p,int c)throws Exception{
+  Path game=p.resolve("game");List<Path> result=new ArrayList<>();if(c==1){Path saves=checked(root,game.resolve("saves"));if(Files.isDirectory(saves,LinkOption.NOFOLLOW_LINKS))try(DirectoryStream<Path>d=Files.newDirectoryStream(saves)){for(Path world:d){checked(root,world);if(Files.isDirectory(world,LinkOption.NOFOLLOW_LINKS)&&!Files.isSymbolicLink(world)){Path data=world.resolve("datapacks");if(!Files.exists(data,LinkOption.NOFOLLOW_LINKS)||Files.isDirectory(data,LinkOption.NOFOLLOW_LINKS))result.add(checked(root,data));}}}}else result.add(checked(root,game.resolve(KINDS[c])));return result;
+ }
+ List<Object> files(Path p,int c)throws Exception{List<Object> rows=new ArrayList<>();for(Path dir:directories(p,c)){if(!Files.isDirectory(dir,LinkOption.NOFOLLOW_LINKS))continue;try(DirectoryStream<Path>d=Files.newDirectoryStream(dir)){for(Path f:d){w.control();checked(root,f);if(Files.isSymbolicLink(f))throw new IOException("Linked content rejected");String name=f.getFileName().toString();if(name.startsWith("."))continue;if(rows.size()>=2048)throw new IOException("Content list limit reached");boolean folder=Files.isDirectory(f,LinkOption.NOFOLLOW_LINKS);if(folder&&c!=1&&c!=2&&c!=4)continue;
+    String id=p.resolve("game").relativize(f).toString().replace('\\','/');Map<String,Object> r=Json.map("id",id,"title",name,"filename",name,"path",f.toString(),"enabled",!name.endsWith(".disabled"),"description",c==1?"World: "+dir.getParent().getFileName():folder?"World / folder":"","ps4Compatibility","Local instance content","bytes",folder?0:Files.size(f));
+    Path image=folder?f.resolve(c==4?"icon.png":"pack.png"):null;
+    if(image!=null&&Files.isRegularFile(checked(root,image),LinkOption.NOFOLLOW_LINKS))r.put("iconPath",image.toString());
+    else if(!folder&&(c==1||c==2)&&name.matches(".*\\.zip(\\.disabled)?")){try{image=icon(f,"pack.png");if(image!=null)r.put("iconPath",image.toString());}catch(Exception ignored){r.put("description","Pack artwork unavailable");}}
+    if(c==6&&name.toLowerCase(Locale.ROOT).matches(".*\\.(png|jpg|jpeg)"))r.put("iconPath",f.toString());rows.add(r);
+   }}}
+  rows.sort((a,b)->{try{return Json.text(Json.object(a),"title","").compareToIgnoreCase(Json.text(Json.object(b),"title",""));}catch(IOException e){throw new IllegalArgumentException(e);}});return rows;
+ }
+ Object list(Map<String,Object> q)throws Exception{
+  Path p=w.instance(q);int c=category(q);Map<String,Object> result=Json.map("instanceId",p.getFileName().toString(),"category",c);
+  List<Object> rows=new ArrayList<>();if(c==0){Map<String,Object> records=enrich(p,w.observedMods(p));for(Map.Entry<String,Object> e:records.entrySet()){Map<String,Object> r=Json.object(e.getValue());r.put("id",e.getKey());rows.add(r);}}else rows=files(p,c);
+  String query=Json.text(q,"query","").toLowerCase(Locale.ROOT);int filter=(int)Json.number(q,"filter",0);List<Object> found=new ArrayList<>();for(Object r:rows){Map<String,Object> m=Json.object(r);if(!(Json.text(m,"title",Json.text(m,"name",""))+" "+Json.text(m,"filename","")).toLowerCase(Locale.ROOT).contains(query))continue;if(filter==1&&!Json.flag(m,"enabled",true)||filter==2&&Json.flag(m,"enabled",true))continue;found.add(m);}
+  found.sort((a,b)->{try{Map<String,Object>x=Json.object(a),y=Json.object(b);return Json.text(x,"title",Json.text(x,"name","")).compareToIgnoreCase(Json.text(y,"title",Json.text(y,"name","")));}catch(IOException e){throw new IllegalArgumentException(e);}});if(Json.number(q,"sort",0)!=0)Collections.reverse(found);result.put("rows",found);List<Object> counts=new ArrayList<>();for(int n=0;n<KINDS.length;n++)counts.add(n==c?rows.size():n==0?w.observedMods(p).size():files(p,n).size());result.put("counts",counts);result.put("message",found.size()+" "+KINDS[c]+" in this instance");return result;
+ }
+ Object change(Map<String,Object> q,String action)throws Exception{
+  Path p=w.instance(q);int c=category(q);if(c==0){Map<String,Object> m=new LinkedHashMap<>(q);String project=Json.text(q,"contentId","");m.put("projectId",project);if(action.equals("content.remove")){Map<String,Object> records=w.observedMods(p);if(!records.containsKey(project))throw new IOException("Mod not installed");Map<String,Object> record=Json.object(records.get(project));String filename=Json.text(record,"filename","")+(Json.flag(record,"enabled",true)?"":".disabled");Path source=relative(p.resolve("game/mods"),filename),trash=p.resolve("content-trash");w.mkdir(trash);Path item=trash.resolve("removed-"+System.currentTimeMillis());w.mkdir(item);copyVerified(source,item.resolve("content"));atomic(item.resolve("restore.json"),Json.encode(Json.map("relative","mods/"+filename,"category",0,"projectId",project,"record",record)));}w.changeMod(m,action.equals("content.toggle")?"mods.toggle":"mods.uninstall");return list(q);}
+  String name=Json.text(q,"contentId","");Path f=relative(p.resolve("game"),name);boolean allowed=false;for(Path dir:directories(p,c))if(f.getParent().equals(dir))allowed=true;if(!allowed||Files.isSymbolicLink(f)||!Files.exists(f,LinkOption.NOFOLLOW_LINKS))throw new IOException("Content path is outside selected category");
+  if(action.equals("content.toggle")){if(c==4||c>=5)throw new IOException("This content cannot be toggled");String file=f.getFileName().toString();Path dest=f.resolveSibling(file.endsWith(".disabled")?file.substring(0,file.length()-9):file+".disabled");moveNew(f,dest);}
+  else{Path trash=p.resolve("content-trash");w.mkdir(trash);String id="removed-"+System.currentTimeMillis();Path item=trash.resolve(id);w.mkdir(item);atomic(item.resolve("restore.json"),Json.encode(Json.map("relative",name,"category",c)));moveNew(f,item.resolve("content"));}
+  return list(q);
+ }
+ Object preview(Map<String,Object> q)throws Exception{Path p=w.instance(q);int c=category(q);String id=Json.text(q,"contentId","");Path f=relative(p.resolve("game"),id);boolean allowed=false;for(Path dir:directories(p,c))if(f.getParent().equals(dir))allowed=true;if(!allowed)throw new IOException("Preview outside category");if(c==6)return Json.map("rows",Arrays.asList(Json.map("id",id,"title",f.getFileName().toString(),"iconPath",f.toString(),"description","Screenshot saved in this instance")),"message","Screenshot preview");if(c!=5)throw new IOException("Select a log or screenshot");
+  List<Object> lines=new ArrayList<>();try(BufferedReader in=Files.newBufferedReader(f,StandardCharsets.UTF_8)){String line;int count=0;while((line=in.readLine())!=null&&count++<10000){String lower=line.toLowerCase(Locale.ROOT);if(lower.matches(".*(token|password|authorization|device.code|secret).*"))line="[credential-bearing log line hidden]";if(lines.size()==200)lines.remove(0);lines.add(Json.map("id","line-"+count,"title",line,"ps4Compatibility","Read only"));}}return Json.map("rows",lines,"message","Last 200 lines (credential-bearing lines hidden)");}
+ Object covers(Map<String,Object> q)throws Exception{List<Object> rows=new ArrayList<>();String[]names={"Emerald Isles","Cyan Caverns","Sunset Valley","Snowbound","Amber Forge","Creator artwork"};for(int n=0;n<names.length;n++)rows.add(Json.map("id","builtin-"+n,"title",names[n],"iconPath","/app0/launcher/assets/cover-"+n+".png","ps4Compatibility","Built-in original artwork"));
+  for(Path base:Arrays.asList(root.resolve("imports/images"),Paths.get("/mnt/usb0"),Paths.get("/mnt/usb1"))){if(!Files.isDirectory(base,LinkOption.NOFOLLOW_LINKS)||Files.isSymbolicLink(base))continue;try(DirectoryStream<Path> d=Files.newDirectoryStream(base)){for(Path f:d){String name=f.getFileName().toString();if(rows.size()>=128)break;if(name.toLowerCase(Locale.ROOT).matches(".*\\.(png|jpg|jpeg)")&&Files.isRegularFile(f,LinkOption.NOFOLLOW_LINKS)&&!Files.isSymbolicLink(f)&&Files.size(f)<=16*1024*1024)rows.add(Json.map("id",f.toString(),"title",name,"path",f.toString(),"iconPath",f.toString(),"ps4Compatibility","Import / center crop"));}}}return Json.map("rows",rows,"message","Choose a cover. USB PNG/JPG files or imports/images are supported.");}
+ Object appearance(Map<String,Object> q)throws Exception{Path p=w.instance(q);Path file=p.resolve("appearance.ini");Properties old=Files.exists(file,LinkOption.NOFOLLOW_LINKS)?properties(file):new Properties();String choice=Json.text(q,"cover","");if(!choice.isEmpty()){
+   if(choice.matches("builtin-[0-5]")){old.setProperty("builtin",choice.substring(8));old.remove("cover");}
+   else{Path source=Paths.get(choice).toAbsolutePath().normalize();boolean permitted=false;for(Path b:Arrays.asList(root.resolve("imports/images"),Paths.get("/mnt/usb0"),Paths.get("/mnt/usb1")))if(source.getParent().equals(b.toAbsolutePath().normalize()))permitted=true;if(!permitted||Files.isSymbolicLink(source)||!Files.isRegularFile(source,LinkOption.NOFOLLOW_LINKS)||Files.size(source)>16*1024*1024)throw new IOException("Select an image from the import picker");checked(source.getParent(),source);String ext=source.toString().toLowerCase(Locale.ROOT).endsWith(".png")?"png":"jpg";String dest="cover-"+digest(source.toString()+Files.getLastModifiedTime(source)).substring(0,16)+"."+ext;Path target=p.resolve(dest);if(!Files.exists(target,LinkOption.NOFOLLOW_LINKS))copyVerified(source,target);old.setProperty("cover",dest);}
+  }if(q.containsKey("group")){String group=Json.text(q,"group","");if(!group.matches("[A-Za-z0-9 _.\\-]{0,48}"))throw new IOException("Group name contains unsupported characters");old.setProperty("group",group);}
+  StringBuilder out=new StringBuilder("schema=1\n");for(String key:Arrays.asList("builtin","cover","group"))if(old.containsKey(key))out.append(key).append('=').append(old.getProperty(key)).append('\n');atomic(file,out.toString());return Json.map("message","Instance appearance saved; worlds untouched");}
+ static void copyVerified(Path from,Path to)throws Exception{Path stage=to.resolveSibling(to.getFileName()+".pending");Files.copy(from,stage);if(!hash(from,"SHA-256").equals(hash(stage,"SHA-256"))){Files.deleteIfExists(stage);throw new IOException("Imported image hash mismatch");}moveNew(stage,to);}
+ Object updates(Map<String,Object> q,boolean apply)throws Exception{Path p=w.instance(q);Map<String,Object> records=enrich(p,w.observedMods(p));List<Object> rows=new ArrayList<>();List<Object> selected=q.get("selected") instanceof List?Json.array(q.get("selected")):Collections.emptyList();String mc=properties(p.resolve("instance.ini")).getProperty("minecraft","1.20.1");int changed=0;
+  for(Map.Entry<String,Object> e:records.entrySet()){w.control();String id=e.getKey();Map<String,Object> r=Json.object(e.getValue());r.put("id",id);if(id.startsWith("local")||Json.text(r,"versionId","").isEmpty()){rows.add(r);continue;}
+   List<Object> candidates=Json.array(w.versions(Json.map("projectId",id,"version",mc)));for(Object value:candidates){Map<String,Object> v=Json.object(value);if(!Json.text(v,"version_type","").equals("release"))continue;String next=Json.text(v,"id","");boolean newer=!next.equals(Json.text(r,"versionId",""));r.put("updateAvailable",newer);if(newer&&apply&&(selected.isEmpty()||selected.contains(id))){w.install(Json.map("instanceId",p.getFileName().toString(),"versionId",next));changed++;}break;}rows.add(r);
+  }return apply?list(q):Json.map("rows",rows,"message","Repository update check complete; PS4 compatibility remains separate");}
+ Object trash(Map<String,Object> q,boolean instances)throws Exception{
+  Path base=instances?root.resolve("trash"):w.instance(q).resolve("content-trash");List<Object> rows=new ArrayList<>();if(Files.isDirectory(base,LinkOption.NOFOLLOW_LINKS))try(DirectoryStream<Path> d=Files.newDirectoryStream(base)){for(Path f:d){checked(root,f);if(!Files.isDirectory(f,LinkOption.NOFOLLOW_LINKS))continue;String id=f.getFileName().toString(),title=id;if(instances){Path meta=f.resolve("instance.ini");if(Files.isRegularFile(meta,LinkOption.NOFOLLOW_LINKS))title=properties(meta).getProperty("name",id);}else{Map<String,Object> m=Json.object(Json.parse(readText(f.resolve("restore.json"),8192)));title=Json.text(m,"relative",id);}rows.add(Json.map("id",id,"title",title,"description","Select to restore without overwriting an existing file","ps4Compatibility","Recoverable Trash"));}}return Json.map("rows",rows,"message","Select an item to restore");
+ }
+ Object restore(Map<String,Object> q,boolean instances)throws Exception{
+  String id=Json.text(q,"contentId","");if(!id.matches(instances?"i-[a-z0-9-]{1,45}":"removed-[0-9]+"))throw new IOException("Invalid recovery item");if(Files.exists(root.resolve("active.lock"),LinkOption.NOFOLLOW_LINKS))throw new IOException("Close the game before restoring content");
+  if(instances){Path from=checked(root,root.resolve("trash").resolve(id));moveNew(from,root.resolve("instances").resolve(id));}
+  else{Path p=w.instance(q),from=checked(root,p.resolve("content-trash").resolve(id));Map<String,Object> m=Json.object(Json.parse(readText(from.resolve("restore.json"),8192)));Path to=relative(p.resolve("game"),Json.text(m,"relative",""));checked(root,from.resolve("content"));if(Json.number(m,"category",-1)==0){String project=Json.text(m,"projectId","");Map<String,Object>records=w.observedMods(p);if(records.containsKey(project)||Files.exists(to,LinkOption.NOFOLLOW_LINKS))throw new IOException("Mod is already installed; existing version preserved");try(LauncherServicesWorker.ModsTransaction tx=w.new ModsTransaction(p)){Path target=relative(tx.stage,to.getFileName().toString());copyVerified(from.resolve("content"),target);records.put(project,Json.object(m.get("record")));w.validateGraph(records);atomic(tx.stage.resolve(".orbiscraft-installed.json"),Json.encode(records));tx.commit();}Files.delete(from.resolve("content"));}else moveNew(from.resolve("content"),to);Files.delete(from.resolve("restore.json"));Files.delete(from);}
+  return trash(q,instances);
+ }
+ Object imports(Map<String,Object> q,boolean apply)throws Exception{
+  Path p=w.instance(q);int c=category(q);if(c!=1&&c!=2&&c!=3)throw new IOException("Local content import supports data/resource/shader ZIPs; use mod browser or instance import for other content");
+  String chosenWorld=Json.text(q,"world","");if(c==1&&chosenWorld.isEmpty()){List<Object> worlds=files(p,4);for(Object row:worlds)Json.object(row).put("ps4Compatibility","Choose world");return Json.map("rows",worlds,"message","Select the world that will receive this data pack");}
+  if(!apply){List<Object> rows=new ArrayList<>();for(Path base:Arrays.asList(root.resolve("imports/content"),Paths.get("/mnt/usb0"),Paths.get("/mnt/usb1"))){if(!Files.isDirectory(base,LinkOption.NOFOLLOW_LINKS)||Files.isSymbolicLink(base))continue;try(DirectoryStream<Path> d=Files.newDirectoryStream(base)){for(Path f:d)if(rows.size()<256&&f.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".zip")&&Files.isRegularFile(f,LinkOption.NOFOLLOW_LINKS)&&!Files.isSymbolicLink(f))rows.add(Json.map("id",f.toString(),"title",f.getFileName().toString(),"description","Import into selected instance / no existing file overwritten"));}}return Json.map("rows",rows,"message","Choose ZIP from USB root or imports/content");}
+  Path source=Paths.get(Json.text(q,"contentId","")).toAbsolutePath().normalize();boolean allowed=false;for(Path base:Arrays.asList(root.resolve("imports/content"),Paths.get("/mnt/usb0"),Paths.get("/mnt/usb1")))if(source.getParent().equals(base.toAbsolutePath().normalize()))allowed=true;if(!allowed)throw new IOException("Choose a file from the content picker");validatedZip(source,20000,1024L*1024*1024);List<Path> dirs=directories(p,c);Path dir;if(c==1){Path world=relative(p.resolve("game"),chosenWorld);if(!world.getParent().equals(p.resolve("game/saves"))||!Files.isDirectory(world,LinkOption.NOFOLLOW_LINKS))throw new IOException("Select a world belonging to this instance");dir=checked(root,world.resolve("datapacks"));}else dir=dirs.get(0);w.mkdir(dir);copyVerified(source,relative(dir,source.getFileName().toString()));return list(q);
+ }
+ Object handle(Map<String,Object>q,String action)throws Exception{
+  if(action.equals("content.importList"))return imports(q,false);
+  if(action.equals("content.import"))return imports(q,true);
+  if(action.equals("content.trashList")||action.equals("instance.trashList"))return trash(q,action.startsWith("instance."));
+  if(action.equals("content.restore")||action.equals("instance.restore"))return restore(q,action.startsWith("instance."));
+  if(action.equals("content.list"))return list(q);
+  if(action.equals("content.toggle")||action.equals("content.remove"))return change(q,action);
+  if(action.equals("content.preview"))return preview(q);
+  if(action.equals("appearance.list"))return covers(q);
+  if(action.equals("appearance.set"))return appearance(q);
+  if(action.equals("content.updates")||action.equals("content.updateAll"))return updates(q,action.endsWith("All"));
+  throw new IOException("Unsupported content operation");
+ }
+}
