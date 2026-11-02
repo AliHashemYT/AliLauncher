@@ -1,5 +1,10 @@
 # AliLauncher
 
+Private console development continues separately from public-alpha readiness.
+`dev/private-2.32` uses the verified local2.31 build/package archives for an
+incremental PS4 candidate; see [Dev2.32](docs/alilauncher-dev-2.32.md).
+It is not an independently reproducible, redistributable or fresh-tester release.
+
 **AliLauncher — created and maintained by AliHashemYT.**
 
 Native Minecraft Java launcher and runtime integration for a jailbroken base

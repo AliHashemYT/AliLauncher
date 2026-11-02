@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "track": "private-native-PS4-development",
+  "version": "2.32",
+  "nativeSourceCommit": "2d355b7ade7c218b0c30f709f0907787d35a6221",
+  "packagingSourceCommit": "f80f9e80065e61758dbfeba185194aa44fa0fe56",
+  "buildId": "alilauncher-dev232-a544eade79d74cb4",
+  "pkgFilename": "AliLauncher-Dev-2.32.pkg",
+  "package": {
+    "bytes": 975110144,
+    "sha256": "914679f6eaa363da088b95b905c44e918f773013da0ad64e7e513245ab9d049d"
+  },
+  "titleId": "PSJV00004",
+  "installKind": "upgrade-with-preserved-verified-rollback",
+  "rollback": {
+    "remote": "/data/pkg/AliLauncher-2.31.pkg",
+    "bytes": 972292096,
+    "sha256": "5bb5c01c0549053e2f21b6c754c2475f8dc956b4fff23ec8bb22c07897965446",
+    "existingRemoteFileModified": false
+  },
+  "preflightInputs": [
+    {
+      "target": "/app0/runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$NullInputStream.class",
+      "bytes": 573,
+      "sha256": "3ee71107709aaa93aa3657a5de2b412b1fdee202e849477bdc8df5f8a8e235ea"
+    },
+    {
+      "target": "/app0/runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$NullOutputStream.class",
+      "bytes": 636,
+      "sha256": "89950b187ed0b26370306975145d04f42ed137320f818a93888effa61057994f"
+    },
+    {
+      "target": "/app0/runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$1.class",
+      "bytes": 680,
+      "sha256": "17c621e118805b76398746b4677673968e90e5979539b4f1b74261682016f528"
+    },
+    {
+      "target": "/app0/runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$2.class",
+      "bytes": 683,
+      "sha256": "b001a4e3ef59cb475ed525240c32c39c129211f9bf6bd7a126c962ac92b29f79"
+    },
+    {
+      "target": "/app0/runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$3.class",
+      "bytes": 843,
+      "sha256": "6823aa54f4af9d83b9fb572afc86ebe606340173673183219ac7d2e4a5878e32"
+    },
+    {
+      "target": "/app0/runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$4.class",
+      "bytes": 1096,
+      "sha256": "a7f2eb2039d08b240bacf49ef1f91eee6e7b9e4f182e8394cac0f76590a244dc"
+    },
+    {
+      "target": "/app0/runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$5.class",
+      "bytes": 1140,
+      "sha256": "286d3ba1cff5e0cf14e0e659d1a14cfe3530154849714e68d96adbfb21b8e5ca"
+    },
+    {
+      "target": "/app0/runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$6.class",
+      "bytes": 1148,
+      "sha256": "42e619ee52ea628832fe6d1378c5554412bd889f69b750e265be66df9a49294b"
+    },
+    {
+      "target": "/app0/runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$Type.class",
+      "bytes": 1319,
+      "sha256": "b5ae90ea49d9df0f0d23c558783dc34b2b8b45d9fb6287a29c88df610ae7d6cc"
+    },
+    {
+      "target": "/app0/runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect.class",
+      "bytes": 2435,
+      "sha256": "2a1486cf06e4a80c545d1103d407eee5950d976c7b9b6d7d4bffb1645f5209c1"
+    },
+    {
+      "target": "/app0/runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$RedirectPipeImpl.class",
+      "bytes": 859,
+      "sha256": "b8999c7b576ece9e06f8c3a7263d92895e1d782616e9acb3934f735e89d0000d"
+    },
+    {
+      "target": "/app0/runtime/ps4-process-compat-classes/java/lang/ProcessBuilder.class",
+      "bytes": 9979,
+      "sha256": "83cf2a0d5052932783613a201dcdd09cda26aec96da45ccf8c558810c57211a8"
+    },
+    {
+      "target": "/app0/runtime/ps4-gameplay-compat.jar",
+      "bytes": 3946,
+      "sha256": "633ecfea94f6a4adfca35b21aa5fa8c782a9008dabd4dcb969ebd679ec5f95ca"
+    },
+    {
+      "target": "/app0/runtime/ps4-real-minecraft-launch.jar",
+      "bytes": 721196,
+      "sha256": "428c78d005ca9d993a417afa82a41503b3e4dccb499f0abecff0121723f0d660"
+    },
+    {
+      "target": "/app0/runtime/minecraft/game-log4j2.xml",
+      "bytes": 282,
+      "sha256": "6d5b441afded279bb69a22b2ab4308c328f254cd3145d50565dda648cd2dadd5"
+    }
+  ],
+  "configurationHashesMatchBuild": true,
+  "structureChecks": {
+    "lifecycle": "passed",
+    "tls": "passed",
+    "oelf": true,
+    "self": true,
+    "pkgCrypto": true,
+    "extractedPayloads": 3575
+  },
+  "pcResults": {
+    "serviceChecks": 74,
+    "installerRecoveryChecks": 15,
+    "offlineAuthAssertions": 165,
+    "alphaSourceSteps": 8
+  },
+  "runtimeProviders": {
+    "directObjects": 147,
+    "staticArchives": 31,
+    "matchedFrozen231Audit": true
+  },
+  "ownClientId": "00000000-0000-0000-0000-000000000000",
+  "minecraftServicesApprovalVerified": false,
+  "prismEnabled": false,
+  "accountPathsChanged": false,
+  "worldsMigrated": false,
+  "originalWorldsTouched": false,
+  "dnsPolicyChanged": false,
+  "inheritedDependencies": true,
+  "independentlyReproducible": false,
+  "publicReleaseReady": false,
+  "physicalPs4Tested": false,
+  "delivery": {
+    "status": "uploaded_and_complete_sha256_readback_verified",
+    "remote": "/data/pkg/AliLauncher-Dev-2.32.pkg",
+    "bytes": 975110144,
+    "sha256": "914679f6eaa363da088b95b905c44e918f773013da0ad64e7e513245ab9d049d",
+    "utc": "2026-11-02T10:49:44.479756+00:00",
+    "fullFinalFileReadbackVerified": true,
+    "installOrLaunchPerformed": false
+  }
+}

@@ -39,15 +39,17 @@ original creator icon/covers/font without any private workstation image path.
 Keep Barlow's OFL and project/upstream attribution. Icon.png is AliHashemYT's
 supplied artwork; CurseForge assets are not used.
 
-For the creator-requested **local private test only**:
+For the creator's own **development registration** (Minecraft Services approval
+still unverified):
 
 ```powershell
-python scripts/prepare-alpha-config.py --config config/account-prism-private-test.example.ini --private-test --output build/alpha-account-defaults
+python scripts/prepare-alpha-config.py --config config/account-alilauncher-development.ini --output build/alpha-account-defaults
 ```
 
-That produces nonsecret package defaults identifying Prism Launcher and records
-`distributionAuthorized=false`. It does not sign in, grant rights to the
-registration, enable a release, read installed accounts, or bypass ownership.
+That produces nonsecret package defaults identifying AliLauncher and records
+`distributionAuthorized=false` until the separate review gates pass. It does not
+sign in, enable a release, read installed accounts, or bypass ownership. Prism's
+old private-test exception is disabled; permission has not been verified.
 For a distributable alpha use a reviewed authorized registration and complete
 the registration gate. Do not edit installed testers' credentials manually.
 
