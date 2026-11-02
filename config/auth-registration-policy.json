@@ -10,6 +10,9 @@
     "ownershipEvidence": "Creator supplied ID and personal-account/device-code configuration in this conversation",
     "deviceCodeConfigurationReported": true,
     "minecraftServicesApprovalVerified": false,
+    "minecraftReviewStatus": "submitted_pending_approval_creator_report",
+    "physicalMicrosoftXboxXstsVerified": true,
+    "physicalEvidence": "release/dev232-physical-auth.json",
     "physicalPs4SignInVerified": false
   },
   "authorizedOwnClientIds": [],

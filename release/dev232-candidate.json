@@ -126,7 +126,7 @@
   "inheritedDependencies": true,
   "independentlyReproducible": false,
   "publicReleaseReady": false,
-  "physicalPs4Tested": false,
+  "physicalPs4Tested": true,
   "delivery": {
     "status": "uploaded_and_complete_sha256_readback_verified",
     "remote": "/data/pkg/AliLauncher-Dev-2.32.pkg",
@@ -135,5 +135,15 @@
     "utc": "2026-11-02T10:49:44.479756+00:00",
     "fullFinalFileReadbackVerified": true,
     "installOrLaunchPerformed": false
+  },
+  "physicalResult": {
+    "evidence": "release/dev232-physical-auth.json",
+    "passed": [
+      "Microsoft",
+      "Xbox Live",
+      "XSTS"
+    ],
+    "failed": "Minecraft Services authentication HTTP403 before ownership",
+    "gameplayVerifiedInThisCandidate": false
   }
 }

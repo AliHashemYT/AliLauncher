@@ -41,7 +41,7 @@ public final class AccountSession {
     static final Set<String> HOSTS=Collections.unmodifiableSet(new HashSet<>(Arrays.asList("login.microsoftonline.com","user.auth.xboxlive.com","xsts.auth.xboxlive.com","api.minecraftservices.com")));
     public enum Failure {
         REGISTRATION_REQUIRED,REGISTRATION_REJECTED,CANCELLED,DEVICE_EXPIRED,DECLINED,
-        NETWORK_OR_TLS,INVALID_RESPONSE,XBOX_ACCOUNT_REQUIRED,XBOX_AUTHORIZATION,
+        NETWORK_OR_TLS,INVALID_RESPONSE,XBOX_ACCOUNT_REQUIRED,XBOX_AUTHORIZATION,MINECRAFT_SERVICE_FORBIDDEN,REFRESH_REVOKED,
         IDENTITY_MISMATCH,NO_JAVA_ENTITLEMENT,PROFILE_REQUIRED,TOKEN_EXPIRED,AUTHORIZATION_FAILED,VAULT_LOCKED,VAULT_UNAVAILABLE
     }
     public static final class AuthException extends IOException {
@@ -55,6 +55,8 @@ public final class AccountSession {
         switch(f){
         case REGISTRATION_REQUIRED:return "Configure a Microsoft public-client registration in Account. Licensed play also requires Minecraft API access.";
         case REGISTRATION_REJECTED:return "The Microsoft application registration or Minecraft API access was rejected. No ownership has been verified.";
+        case MINECRAFT_SERVICE_FORBIDDEN:return "Microsoft and Xbox sign-in succeeded. Minecraft Services denied this request (403). AppID approval may be pending, or another server policy rejected it. Ownership was not checked. Saved credentials are preserved.";
+        case REFRESH_REVOKED:return "Microsoft rejected the saved refresh grant. Sign in again; no game was started.";
         case CANCELLED:return "Sign-in cancelled. No licensed game was started.";
         case DEVICE_EXPIRED:return "The sign-in code expired. Start sign-in again.";
         case DECLINED:return "Microsoft sign-in was declined.";
@@ -69,6 +71,13 @@ public final class AccountSession {
         case VAULT_UNAVAILABLE:return "Encrypted account storage is unavailable. Select memory-only sign-in explicitly.";
         default:return "The account service returned an invalid or unsuccessful response.";
         }
+    }
+    interface SavedCredential {void forget()throws IOException;}
+    static void forgetOnlyRevokedRefresh(AuthException rejected,SavedCredential saved)throws IOException {
+        // Minecraft approval/server-policy failures do not revoke the Microsoft
+        // refresh credential. Only an explicit invalid_grant can discard it.
+        if(rejected.failure!=Failure.REFRESH_REVOKED)throw rejected;
+        saved.forget();
     }
     public interface Ui {
         /** Safe values only; user code is intended for local display, never file logging. */
@@ -219,9 +228,8 @@ public final class AccountSession {
                     if(saved!=null){
                         try{return refresh(settings,ui,new Https(),SYSTEM,saved,next->{try{retainRefresh(settings,next);savePlatform(settings,next,ui);}finally{Arrays.fill(next,'\0');}});}
                         catch(AuthException rejected){
-                            // A temporary transport failure does not revoke the saved credential.
-                            if(rejected.failure==Failure.NETWORK_OR_TLS)throw rejected;
-                            PlatformSession.forget();ui.stage("Saved account authorization expired or was revoked. Sign in again.");
+                            forgetOnlyRevokedRefresh(rejected,()->PlatformSession.forget());
+                            ui.stage("Microsoft rejected the saved refresh grant. Sign in again.");
                         }
                     }
                     return authorize(settings,ui,new Https(),SYSTEM,next->{try{retainRefresh(settings,next);savePlatform(settings,next,ui);}finally{Arrays.fill(next,'\0');}});
@@ -279,7 +287,12 @@ public final class AccountSession {
             if(r.status==403&&endpoint.equals(MINECRAFT)){
                 boolean invalidRegistration=false;
                 try{Map<String,Object> error=Json.object(Json.parse(new String(r.body,StandardCharsets.UTF_8)));for(String field:Arrays.asList("errorMessage","message","error"))if(Json.text(error,field,"").equalsIgnoreCase("Invalid app registration"))invalidRegistration=true;}catch(IOException malformed){}
-                throw new AuthException(invalidRegistration?Failure.REGISTRATION_REJECTED:Failure.AUTHORIZATION_FAILED,URI.create(endpoint).getHost(),403,invalidRegistration?"Invalid app registration; ownership was not checked":"minecraft_authorization_forbidden; ownership was not checked");
+                throw new AuthException(invalidRegistration?Failure.REGISTRATION_REJECTED:Failure.MINECRAFT_SERVICE_FORBIDDEN,URI.create(endpoint).getHost(),403,invalidRegistration?"Invalid app registration; ownership was not checked":"minecraft_authorization_forbidden; ownership was not checked");
+            }
+            if(endpoint.equals(TOKEN)&&(r.status==400||r.status==401)){
+                try{Map<String,Object> error=Json.object(Json.parse(new String(r.body,StandardCharsets.UTF_8)));
+                    if(Json.text(error,"error","").equals("invalid_grant"))throw new AuthException(Failure.REFRESH_REVOKED,URI.create(endpoint).getHost(),r.status,"invalid_grant");
+                }catch(IOException malformed){if(malformed instanceof AuthException)throw(AuthException)malformed;}
             }
             if(r.status<200||r.status>=300)throw new AuthException(denied,URI.create(endpoint).getHost(),r.status,"endpoint_rejected_request");
             try{return Json.object(Json.parse(new String(r.body,StandardCharsets.UTF_8)));}
