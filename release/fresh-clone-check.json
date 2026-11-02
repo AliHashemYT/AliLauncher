@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "sourceCommit": "0f004ba30f208ec8b34e5a04565c16b660f858d8",
+  "scope": "fresh-source-checkout-component-preparation-only",
+  "priorArtifactsAbsent": true,
+  "priorDependenciesAbsent": true,
+  "historicalBuilderMissingReceiptConfirmed": true,
+  "steps": [
+    {
+      "step": "historical-build-blocker",
+      "exitCode": 1,
+      "expectedResultObserved": true,
+      "logSha256": "b96f09304a0e9d179af043433d70bccfde3de7b7dfd377a2efa345b259906904"
+    },
+    {
+      "step": "fresh-auth_policy_tests.py",
+      "exitCode": 0,
+      "expectedResultObserved": true,
+      "logSha256": "d1a3bdcaa925bbf92cc120237c5ab1078f911832e5f3bbdd16fd82aab85d59fa"
+    },
+    {
+      "step": "fresh-alpha_release_tests.py",
+      "exitCode": 0,
+      "expectedResultObserved": true,
+      "logSha256": "68ed390d20911ea0d419170d91b1adbf760260146a95671bc5f8ce59a6d4c004"
+    },
+    {
+      "step": "fresh-repository_audit_tests.py",
+      "exitCode": 0,
+      "expectedResultObserved": true,
+      "logSha256": "6273232de4d3ef7acd4ecafa5c86beeeb974f56586b21089a2990b3f72facbe6"
+    },
+    {
+      "step": "pinned-public-inputs",
+      "exitCode": 0,
+      "expectedResultObserved": true,
+      "logSha256": "d7759ba505d5cff8a29237de0f314d0e9c074181971b6e8656b71fddb0806461"
+    },
+    {
+      "step": "public-trust-store",
+      "exitCode": 0,
+      "expectedResultObserved": true,
+      "logSha256": "a447a3c59d7464d376a1d36475887614be7c3f5803549865b87c174a90dc02ae"
+    },
+    {
+      "step": "isolated-python-environment",
+      "exitCode": 0,
+      "expectedResultObserved": true,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "step": "hash-locked-python-dependencies",
+      "exitCode": 0,
+      "expectedResultObserved": true,
+      "logSha256": "29b7fd180d91514de42cd34aff6a00267d9eb6f847387ca69a81b5ce68afb1e9"
+    },
+    {
+      "step": "portable-branding",
+      "exitCode": 0,
+      "expectedResultObserved": true,
+      "logSha256": "3f4d3dbf74847db29ff1279df9b2c138da42dc2ae4d7af629fb08d078dc51db8"
+    },
+    {
+      "step": "private-registration-defaults",
+      "exitCode": 0,
+      "expectedResultObserved": true,
+      "logSha256": "2a158e1faf94c3647dd9cfb38d5a66f5d4f885d3836f537bf41675a9a1651883"
+    },
+    {
+      "step": "release-gate-blocks-unverified-candidate",
+      "exitCode": 2,
+      "expectedResultObserved": true,
+      "logSha256": "0f7366d0101e1fb4f6078b94696ae6593786ba76af956c13a0645edf4a3951f3"
+    }
+  ],
+  "fullRuntimeBuilt": false,
+  "pkgBuilt": false,
+  "freshPs4Tested": false,
+  "installAndPlayReady": false,
+  "sourceCheckoutClean": true,
+  "brandingOutputsByteIdentical": 11,
+  "trustStoreByteIdentical": true,
+  "baselinePushDryRunBlocked": true
+}

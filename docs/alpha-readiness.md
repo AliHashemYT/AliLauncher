@@ -75,6 +75,14 @@ trusting a newly downloaded file's self-written receipt.
   `7b9c36bf5aac025102472bbab02fe0a00443cbf9c89fa25861632ab3f488b4b1`.
 - Authentication policy and release-boundary tests pass. A synthetic evidence
   fixture tests the validator only; it is never physical acceptance evidence.
+- A fresh local Git clone of `0f004ba` had no prior `.deps` or `artifacts`.
+  Its18 policy/audit tests, verified public downloads, locked Python/branding,
+  trust-store build and explicit private config preparation passed. The full
+  historical builder failed at its missing2.30 receipt, confirming the build
+  blocker. This is not another clean PC or fresh PS4 acceptance. See
+  `release/fresh-clone-check.json` for exact commit and step evidence.
+- The local pre-push baseline guard rejected an actual `--dry-run` update to
+  main. GitHub main/stable refs remain unchanged; no server protection is claimed.
 
 ## Release rule
 
