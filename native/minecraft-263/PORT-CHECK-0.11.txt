@@ -1,0 +1,45 @@
+AliLauncher by AliHashemYT
+https://www.youtube.com/@AliHashemYT
+
+Port Check 0.11: native SDL mutex-attribute ABI repair candidate.
+NOT Minecraft26.3. Physical SDL initialization/presentation still unverified.
+
+All four collected 0.10 runs deliberately exited with code5/EIO at the first
+SDL environment sync. Native libc and SDL unsafe getters returned the correct
+resolution; the SDL cached getter did not. The saved error was exactly:
+    Parameter 'table' is invalid
+No SDL_Init/window/Vulkan frame, and no native fatal signal was recorded.
+Every run and original build/package receipt is archived separately.
+
+Compiled-code audit found SDL_CreateMutex reserving a FOUR-byte SDK musl
+pthread_mutexattr_t at RBP-20. Native Orbis attributes are EIGHT-byte pointer
+handles, as established by earlier physical ABI probes and used by the stable
+Mesa adapter. That write overlaps four bytes of saved RBX at RBP-16. This is a
+concrete stack-corruption defect; 0.10 did not directly sample the saved register.
+
+0.11 replaces only SDL_CreateMutex construction with native pointer-sized
+attribute storage between two canaries. Every init/settype/destroy error is
+checked. The remaining genuine SDL mutex operations, recursive behavior and
+condition/RWLock implementation are retained. No global pthread interposer or
+changes to Java/Mesa/GLFW. A direct recursive-mutex preflight records a result
+before environment initialization. Environment/hash/TLS checks remain strict.
+
+PC verification executes the repaired SDL constructor with a typed 8-byte
+attribute provider over real host pthreads, actual SDL environment/hash/TLS
+code, and actual generic RWLock/condition/atomics. The fixture deliberately
+injects init/settype/mutex/destroy failures and canary corruption; it is NOT
+physical kernel evidence. The normal path passes environment regressions and
+4-reader/2-writer,30000-operation contention with10000 protected writes.
+
+The real SDL window, AMD direct Vulkan swapchain, GPU fences, VideoOut flip
+acknowledgments and cleanup are unchanged. A home return alone is not success.
+
+Install over the separate Port Check app and launch once. If successful, changing
+backgrounds and emerald blocks appear for about12seconds, then home. Report
+colors+home, home without colors, a PS4 error, or black beyond90seconds. No input
+exercise or world loading/reset needed. Keep FTP enabled for log collection.
+
+Only ALIP26301 updated. Working AliLauncher2.31, Java17/C1,1.8.9/1.20.1, rescue,
+accounts and worlds remain unchanged. Java25/C1 selected physical0.06 evidence
+is preserved. No proprietary Minecraft files bundled, no26.3 title/gameplay/FPS
+claim. See build/source/package receipts for precise limits and upstream credit.

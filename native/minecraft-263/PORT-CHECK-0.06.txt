@@ -1,0 +1,43 @@
+AliLauncher by AliHashemYT
+https://www.youtube.com/@AliHashemYT
+
+Port Check0.06: Java25 filesystem JNI repair candidate. NOT Minecraft26.3.
+
+Real0.05 run2067527315 passed JNI_CreateJavaVM and DestroyJavaVM, invoked
+major69 Native25Smoke and returned home normally. The full probe did NOT pass:
+the first exception was UnsatisfiedLinkError for int UnixNativeDispatcher.access0
+(long,int). C1 was not started. No unhandled native fault or timeout was recorded.
+VM creation returned at1.664717s; the summary was written at1.701960s. These are
+standalone diagnostic timings, NOT Minecraft startup or performance measurements.
+
+0.06 recompiles the existing checked Orbis filesystem backend and kernel seams
+with actual25 headers. Its JNI access0 returns int errno rather than Java17's
+void/throw ABI. read/write/readdir become read0/write0/readdir0 as genuine25
+requires. open/close/directory token ownership and error propagation are preserved.
+Obsolete17-only stat1/exists0 are omitted. No permission success, empty directory
+or file contents are fabricated. The adapter retains bounded interruption
+retries, directory-record validation, stale-token rejection and handle cleanup.
+
+The major69 Java probe now checks actual NIO read permission and enumerates the
+runtime lib directory in addition to image attributes and missing-file checks.
+The same ScopedValue/SequencedCollection, checksum, platform-thread, exception,
+live-data GC and real compiled-nmethod tests remain. The interpreter and C1
+still run in fresh separate native processes. Only complete interpreter success,
+DestroyJavaVM and worker join allow the new C1 process. No JVM reinitialization.
+
+PC tests execute production JNI methods in a desktop25 VM with source-built
+UnixException. Kernel calls are injected. Tests include permissions/errors,
+invalid directory records, bounded retries,800 concurrent directory lifecycles,
+stale handles, exhaustion/cleanup and byte-for-byte reads of actual host fixtures.
+Native links and SELF/OELF/TLS/lifecycle/extracted payloads are checked separately.
+These checks do NOT prove PS4 filesystem, interpreter, C1 or Minecraft success.
+
+Launch once and allow up to6min black screen total (3min per process). Report
+return home, PS4 error or black longer. Keep FTP enabled for exact results.
+Home return alone is not success. Every run writes unique trace/summary/Java
+output/VM/fault logs under /data/ps4java/port263. Original0.05 logs are archived.
+
+Updates ONLY separate ALIP26301. Working AliLauncher2.31/rescue, Java17,
+accounts, worlds and existing Minecraft installations are untouched. No26.3
+proprietary content included. NIO remains partial. Java25/C1/gameplay not yet
+fully verified on PS4. OpenJDK notices/licenses retained. Source native/minecraft-263.

@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "verifiedOn": "physical base PS4 firmware11.00",
+  "verificationDateUtc": "2026-11-02",
+  "buildId": "alilauncher-java25-lwjgl-fa4a03f7457e452d",
+  "appVersion": "0.12",
+  "runId": "3027715842",
+  "sdlRunId": "7425321923",
+  "packageSha256": "115648c6141e22fbc4a860b8bb2f3ce5f5f42d17c5f49df166e37f8ad5508f5e",
+  "java": {
+    "executionMode": "c1",
+    "schema": 1,
+    "buildId": "alilauncher-java25-lwjgl-fa4a03f7457e452d",
+    "runId": "3027715842",
+    "appVersion": "0.12",
+    "code": 0,
+    "vmCode": 0,
+    "destroyCode": 0,
+    "timeout": false,
+    "javaInvoked": true,
+    "javaPassed": true,
+    "vmCreated": true,
+    "vmDestroyed": true,
+    "javaPhase": 105,
+    "compiledStatus": 31,
+    "checksum": 620003808096,
+    "stackBytes": 8388608,
+    "elapsedUs": 15896861,
+    "imageSha256": "83986a57a5152550cf0c6954e0f80e53fdfdd259bd3aa94e8ee4204c75ff3d1a",
+    "jarSha256": "969ee8e8e3f8fad979e9421baab90c61566d26a2020f483d1b8526f7a5b36e42",
+    "gate": {
+      "stage": 10,
+      "configuration": 0,
+      "limits": 0,
+      "properties": 0,
+      "mapping": 0,
+      "image": 0,
+      "signals": 0,
+      "jump": 0,
+      "posixSignals": 0,
+      "minimumStack": 0
+    },
+    "canonicalizer": {
+      "resolveCode": 2,
+      "moduleId": -1,
+      "adapterCode": 2,
+      "nativeCalls": 0,
+      "nativeReturned": 0,
+      "nativeSucceeded": 0,
+      "nativeErrnoAvailable": false
+    },
+    "minecraftExecuted": false,
+    "lwjglInvoked": true,
+    "lwjglPassed": true,
+    "lwjglPhase": 307,
+    "sdlInitializationPassed": true
+  },
+  "sdl": {
+    "schema": 1,
+    "appVersion": "0.12",
+    "buildId": "alilauncher-java25-lwjgl-fa4a03f7457e452d",
+    "runId": "7425321923",
+    "parentRunId": "3027715842",
+    "code": 0,
+    "stage": 5,
+    "width": 1280,
+    "height": 720,
+    "vendor": 4098,
+    "presented": 717,
+    "nativeGraphicsCleanup": 1,
+    "elapsedUs": 13129233,
+    "video": {
+      "opened": 1,
+      "closed": 1,
+      "submitted": 717,
+      "acknowledged": 717,
+      "pending": 0,
+      "errors": 0,
+      "width": 1280,
+      "height": 720,
+      "pitch": 1280,
+      "buffers": 4,
+      "registered": 1,
+      "registrationFailures": 0,
+      "lastCode": 0,
+      "lastSubmitted": 717,
+      "lastAcknowledged": 717
+    },
+    "java25Executed": true,
+    "minecraftExecuted": false,
+    "drawOwner": "native-helper-on-LWJGL-created-window"
+  },
+  "managedSignalObservations": 2,
+  "criticalFaults": 0,
+  "rawLogs": [
+    {
+      "name": "j25-3027715842-fault.jsonl",
+      "bytes": 668,
+      "sha256": "d8701668654acdc6b014b9853ac2d8ac04385d74869803d0de3269683215452b"
+    },
+    {
+      "name": "j25-3027715842-java.log",
+      "bytes": 152,
+      "sha256": "ea9394595d73bdff81bbf3f681ec49ae566a7182f00ded3eb2e6c5132be1a87a"
+    },
+    {
+      "name": "j25-3027715842-startup.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "j25-3027715842-summary.json",
+      "bytes": 918,
+      "sha256": "76f80387eb628960af2982e156ab2501dac6fe2de0777c50f48a460b43236618"
+    },
+    {
+      "name": "j25-3027715842-trace.jsonl",
+      "bytes": 12055,
+      "sha256": "65c16b84b1dd5c970fd3b45e35bb8a15d0090793d6674d22b1650ef93d8c13a0"
+    },
+    {
+      "name": "j25-3027715842-vm.log",
+      "bytes": 169107,
+      "sha256": "545026c1a9781e1af28a5a151f19b98fd6119fa2e44946f6ca28f20b42eb617e"
+    },
+    {
+      "name": "sdl-7425321923-driver.log",
+      "bytes": 12543,
+      "sha256": "3707d1003f2bb894c6fdf3f77f56f00b729c524cfffca89126106b05cad33344"
+    },
+    {
+      "name": "sdl-7425321923-summary.json",
+      "bytes": 594,
+      "sha256": "b4866a5b81d78e8eccf9319932c83e5987a384a41eefba17602469c05b422f32"
+    },
+    {
+      "name": "sdl-7425321923-trace.jsonl",
+      "bytes": 70855,
+      "sha256": "89216c86162acd2c4682d7893953b6e0a557da804a3a14a8828e2145b8b7e3b9"
+    }
+  ],
+  "userConfirmedColorsAndHome": true,
+  "rawAccountStorageRead": false,
+  "limitation": "Selected interoperability test; native drawing helper. Not a Java Vulkan draw loop, full class library, interactive SDL input/audio, or Minecraft26.3 gameplay."
+}

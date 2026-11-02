@@ -1,0 +1,44 @@
+AliLauncher by AliHashemYT
+https://www.youtube.com/@AliHashemYT
+
+Port Check0.09: SDL reader/writer-lock backend repair candidate.
+NOT Minecraft26.3. Physical repair/presentation remains unverified.
+
+0.08 actual run2447496785 retained a useful caller stack. The native SIGSEGV
+occurs from SDL_FindInHashTable at SDL_hashtable.c:348, its call to
+SDL_LockRWLockForReading(table->lock), reached through SDL_GetEnvironmentVariable,
+SDL_getenv, SDL_GetHint and SDL_InitLog. The exact ELF confirms the SDL lock
+function tail-calls native pthread_rwlock_rdlock. This is before any window,
+Vulkan surface/swapchain or GPU frame. It is not a Java/shader/OOM diagnosis.
+Whether the native internal failure is an ABI/handle issue is not yet proved.
+Exact old logs, package/build hashes and symbolication are archived separately.
+
+0.09 replaces ONLY SDL's pthread RWLock source with its genuine upstream generic
+reader/writer implementation over actual recursive mutexes and conditions.
+Locking is NOT removed or faked. Readers share locks; writers exclude readers
+and other writers. The established Mesa/Java/GLFW lock paths are unchanged.
+Existing SDL generic semaphores remain. The build checks the real0.09 object is
+linked; no old SDL pthread_rwlock object is retained.
+
+PC reference executes actual upstream generic RWLock, pthread mutex/condition
+and atomic sources using real host pthreads:4 readers,2 writers,30000 operations,
+10000 writes. Active critical-section counters verify exclusion; null locks,
+shared reads, write rejection while reading and recursive writing are checked.
+These are NOT physical PS4 lock/presentation passes.
+
+Native checks add calloc zero-validation and a direct environment read through
+the previously failing path, preserving real environment contents/errors.
+The automatic lock test checks shared read and exclusive write behavior. The
+same SDL thread/event/window/direct-Vulkan/VideoOut test and bounded caller
+observer remain. No successful result is fabricated and no error is swallowed.
+
+Install over separate PortCheck app, launch once. If successful, colors/emerald
+blocks show for12seconds, then home. Report colors+home, home without colors,
+PS4 error or black>90seconds. No repeated input exercise/world loading/reset.
+Keep FTP enabled for /data/ps4java/port263/sdl-<run> logs. Exit alone is not pass.
+
+Java25/C1 selected smoke remains physically verified from0.06 and preserved.
+Only ALIP26301 updated; working AliLauncher2.31/Java17/rescue/accounts/worlds
+remain unchanged. No proprietary26.3 game content bundled. Full SDL,Java25,
+Minecraft26.3 title/gameplay and FPS remain unverified. Existing SDL limits and
+upstream licensing/credit remain; no public-release/reproducibility claim.

@@ -1,0 +1,45 @@
+AliLauncher by AliHashemYT
+https://www.youtube.com/@AliHashemYT
+
+Port Check 0.05: Java25 NIO boot-layer repair candidate. NOT Minecraft.
+
+Physical0.04 failed in interpreter mode inside System.initPhase2/ModuleBootstrap.
+The observer recorded _exit(1), last startup stage60 at1.344291s, and the class
+log showed UnixNativeDispatcher followed by UnsatisfiedLinkError. C1 did not run.
+The exact Java exception text was not captured. The static JNI registry lacked
+JNI_OnLoad_nio and the NIO native methods; this omission is confirmed in0.04.
+
+0.05 links genuine25 nio_util.c and registers its actual static OnLoad hook.
+The validated Orbis metadata backend is recompiled against the real25 headers.
+Java25 stat0 returns int errno, unlike the old17 void/throw ABI. The25 adapter
+retains errors, metadata validation and canaries; no file/image success is faked.
+No openat/xattr/birthtime capability is advertised. NIO is NOT a complete port.
+The SDK getcwd stub is not replaced with a fabricated directory. The genuine
+sun.nio.fs.chdirAllowed=true path resolves relative files against absolute
+user.dir, as specified by the upstream UnixFileSystem implementation.
+
+The same actual25 interpreter and separate C1 tests remain. This version adds
+NIO attribute/size/missing-file checks to the major69 probe. The existing image
+and probe hashes are checked before VM entry. Only a complete interpreter pass,
+DestroyJavaVM and worker join permit a fresh C1 process via native LoadExec.
+No second JVM is initialized in one process. Active nmethod flags, not options,
+establish whether the arithmetic method actually ran with C1.
+
+Java PrintStream output is now captured through the genuine libjava handleWrite
+helper to a bounded1MiB per-process java.log. Original IO calls, results and errno
+are preserved. Other Java file writes are excluded. Signal/exit observation is
+unchanged; it never suppresses native faults or alters saved signal context.
+
+Expected display: black while the standalone test runs. Up to3min per process,
+6min total. Report return home, PS4 error or black longer. Exit alone is NOT a
+pass. FTP logs under /data/ps4java/port263 are unique per execution counter;
+trace/summary/java.log/vm.log/fault/startup/fatal records identify exact progress.
+
+PC tests verify actual JNI field writes using source-built25 Unix attribute
+classes with an injected kernel-stat fixture, strict Orbis executable links,
+bounded capture semantics and package structure. These are NOT physical PS4
+successes. Java25/C1 remains unverified on PS4 until both hardware logs pass.
+
+Updates only separate ALIP26301. Working AliLauncher2.31/rescue, Java17 runtime,
+accounts and all worlds are untouched. No proprietary Minecraft files included.
+Upstream OpenJDK notices and licenses retained. Sources: native/minecraft-263.

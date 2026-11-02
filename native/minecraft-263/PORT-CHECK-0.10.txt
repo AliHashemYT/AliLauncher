@@ -1,0 +1,44 @@
+AliLauncher by AliHashemYT
+https://www.youtube.com/@AliHashemYT
+
+Port Check 0.10: SDL environment synchronization candidate.
+This is NOT Minecraft 26.3. Physical presentation is still unverified.
+
+Actual 0.09 sessions 2363862751 and 3009055170 returned home deliberately with
+code 92 (EPROTO), before SDL_Init/window creation. Neither recorded a fatal
+native signal, stack fault, or GPU frame. Both stopped at the strict resolution
+environment preflight, at 85.046/90.152ms. This was not a presentation pass.
+
+SDL_GetEnvironment maintains a snapshot. Plain libc setenv cannot promise to
+update that snapshot. 0.09's check assumed that it would. The logs did not tell
+whether the SDL value was missing or different, nor whether native getenv had
+the correct value. Do not claim a more precise historical root cause.
+Reference: https://wiki.libsdl.org/SDL3/SDL_GetEnvironment
+
+0.10 records the native/unsafe/cached lookup comparison as a numeric mask,
+checks the actual C runtime value, explicitly copies the five probe-owned
+environment settings through SDL_SetEnvironmentVariable, and verifies both
+real getters. No fake values, disabled locks or swallowed failures. Window
+creation uses the same adapter so the Mesa WSI extent and SDL snapshot agree.
+Only named probe configuration is accessed; no account/environment dump.
+
+The PC reference executes actual upstream portable environment/hash-table,
+persistent-string/TLS, atomic and mutex/condition/RWLock source with real host
+pthreads. It reproduces a stale snapshot and verifies synchronization, 1000
+updates, invalid names, absent variables and isolated environment behavior.
+Host CRT shims and selected dependency functions are documented in the receipt.
+PC behavior is not physical PS4 verification.
+
+The real SDL_Init/thread/event/window/direct-RADV/GPU fence/VideoOut flip-ACK
+tests are preserved, as are the previous generic RWLock repair and bounded
+fatal observer. All build/source/package hashes are recorded separately.
+
+Install over the separate Port Check app and launch once. If successful,
+changing backgrounds and emerald blocks appear for about 12 seconds, then home.
+Report colors+home, home without colors, a PS4 error, or black beyond 90 seconds.
+No input exercise, world loading or reset needed. Keep FTP enabled.
+
+Only ALIP26301 is updated. Working AliLauncher 2.31, Java17, rescue, accounts and
+worlds are unchanged. The physical Java25/C1 selected smoke pass from 0.06 is
+preserved. No proprietary Minecraft game files bundled. Complete Java25/SDL,
+Minecraft26.3 title/gameplay and performance remain unverified.

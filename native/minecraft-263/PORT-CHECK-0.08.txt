@@ -1,0 +1,44 @@
+AliLauncher by AliHashemYT
+https://www.youtube.com/@AliHashemYT
+
+Port Check0.08: SDL3 initialization diagnosis and dedicated logging candidate.
+NOT Minecraft26.3. This is NOT a claimed confirmed crash fix.
+
+Real0.07 run2304573974 crashed with SIGSEGV after "before-SDL-Init" at75.168ms.
+The native observer recorded PC0x80000af7c,SP0x7eede70d0,FP0x7eede7150 and
+fault address0x100000189a7. No window/surface/swapchain had been created; no
+Vulkan frame was presented. The failing native caller/root cause was not yet
+recorded. Do not classify this as a Java, shader or GPU memory failure.
+Original logs, sources/build/package/delivery receipts are archived separately.
+
+0.08 routes real SDL logging to a checked per-run file instead of inherited
+stderr, with a real SDL log callback check. It observes original TLS/environment/
+timer/filesystem/metadata/event setup before and after each operation. No init
+call is skipped or reported successful by instrumentation. All selected SDL
+sources compile with frame pointers. The unchanged fatal-signal observer now
+also records at most16 return addresses strictly inside the registered current
+worker stack. Invalid/nonmonotonic/out-of-range frames are rejected. It never
+modifies saved signal context, suppresses faults or attempts recovery.
+
+The same real SDL thread/mutex/semaphore/event checks and direct-Vulkan window,
+RADV render-pass clears, GPU fences and VideoOut flip acknowledgments remain.
+If successful, expect changing colors/emerald blocks for12seconds then home.
+Do not perform another input exercise yet; this run is for startup/presentation.
+Report colors/home, immediate home without colors, PS4 error, or black over90s.
+Keep FTP enabled. No world loading/reset needed. Worker test budget60seconds.
+
+PC checks: strict native link of all selected SDL objects, bounded stack walker
+with supplied frames, no stack writes/errno mutation, presentation observer
+error/canary/stale-ACK tests, evidence rejection and extracted package integrity.
+These do NOT prove SDL presentation or a crash repair on physical PS4.
+
+Logs /data/ps4java/port263/sdl-<run>-*:trace,driver,error,summary,fault,stack.
+An exit alone cannot pass. VideoOut dimensions and real acknowledgments plus
+cleanup and no fatal errors are required. Java25/C1 tested-subset physical pass
+from0.06 remains preserved independently;0.08 does not change/retest that runtime.
+
+Updates only separate ALIP26301. Working AliLauncher2.31/rescue,1.8.9/1.20.1,
+Java17,accounts and all worlds unchanged. No proprietary26.3 game data bundled.
+SDL audio/SDL_GPU backend/fullcursor/resize/gyro/filesystem convenience and
+desktop process/shared-library features remain unported. Upstream licenses and
+credit retained. Not a claim of complete SDL/Java25/Minecraft26.3 compatibility.

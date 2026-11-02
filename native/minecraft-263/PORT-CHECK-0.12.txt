@@ -1,0 +1,26 @@
+AliLauncher by AliHashemYT - isolated 26.3 Port Check 0.12
+
+NOT MINECRAFT. Does not replace AliLauncher 2.31 or touch accounts or worlds.
+
+This combines the actual source-built Java25 C1 runtime and LWJGL3.4.3 JNI:
+- repeats the earlier checksum, live-data GC, threads and C1 level1 checks;
+- exercises memory, a real libffi callback and libffi3.8 call-plan execution;
+- creates a 1280x720 SDL3 window through Java LWJGL;
+- creates a Vulkan instance and enumerates the AMD Liverpool device from Java;
+- runs the earlier native Vulkan clear/rectangle loop on that borrowed window.
+
+The draw loop remains native. This does NOT prove a Java Vulkan draw loop,
+Minecraft startup, SDL audio, interactive controls, resize or full Java25.
+LWJGL uses its genuine JNI/libffi path; FFM downcalls are not implemented here.
+
+Install only /data/pkg/AliLauncher-26.3-Port-Check-0.12.pkg over the separate
+AliLauncher 26.3 Port Check app. Launch once. Expect startup black followed by
+about12 seconds of changing backgrounds/emerald rectangles, then PS4 Home.
+Allow up to3 minutes total; no input exercise or world loading is required.
+Report colors/home, home without colors, PS4 error or black beyond3 minutes.
+Leave FTP enabled. Do not open an older Port Check on failure.
+
+Per-run logs are confined to /data/ps4java/port263/j25-* and sdl-*.
+Full success requires matching build IDs, all genuine C1/JNI checks, phase307,
+acknowledged VideoOut frames and normal JVM destruction/worker join/shell exit.
+An unhandled fault, missing output, timeout or exception is not success.

@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "status": "official_LWJGL343_source_and_open_source_java_artifacts_pinned",
+  "repository": "https://github.com/LWJGL/lwjgl3",
+  "tag": "3.4.3",
+  "commit": "30fac9b95f99cda97312232be25ba55297bf9951",
+  "tagEvidence": [
+    {
+      "ref": "refs/tags/3.4.3",
+      "node_id": "MDM6UmVmNzI5NjI0NDpyZWZzL3RhZ3MvMy40LjM=",
+      "url": "https://api.github.com/repos/LWJGL/lwjgl3/git/refs/tags/3.4.3",
+      "object": {
+        "sha": "e33a7d99bf6e4cdc2c6e893fab6d18d16b0e5b8c",
+        "type": "tag",
+        "url": "https://api.github.com/repos/LWJGL/lwjgl3/git/tags/e33a7d99bf6e4cdc2c6e893fab6d18d16b0e5b8c"
+      }
+    },
+    {
+      "node_id": "TA_kwDOAG9U9NoAKGUzM2E3ZDk5YmY2ZTRjZGMyYzZlODkzZmFiNmQxOGQxNmIwZTViOGM",
+      "sha": "e33a7d99bf6e4cdc2c6e893fab6d18d16b0e5b8c",
+      "url": "https://api.github.com/repos/LWJGL/lwjgl3/git/tags/e33a7d99bf6e4cdc2c6e893fab6d18d16b0e5b8c",
+      "tagger": {
+        "name": "Ioannis Tsakpinis",
+        "email": "iotsakp@gmail.com",
+        "date": "2026-08-23T21:05:03Z"
+      },
+      "object": {
+        "sha": "30fac9b95f99cda97312232be25ba55297bf9951",
+        "type": "commit",
+        "url": "https://api.github.com/repos/LWJGL/lwjgl3/git/commits/30fac9b95f99cda97312232be25ba55297bf9951"
+      },
+      "tag": "3.4.3",
+      "message": "Release\n-----BEGIN PGP SIGNATURE-----\n\niQIzBAABCAAdFiEEWiBggo2IMLIWD/rfcusNHJsfsPwFAmqLYH8ACgkQcusNHJsf\nsPzKXxAAp/zyLH04Cuazp1rLF3ZUgW03bx2U6P4WJOUAAVeDCC+KDjtuuUOczRUH\nMW1r6qXWTrHYs8PdzxyoT6OO6XWDUNd4pu9kh7AN25UgaInlqpdrQmAYMM/finWK\n/Xr9WPVhz1QYh2lCDB9070nq/PuUU/Gg9eeKN+/xMV0o+WyAFMiBYiw1d2UITs18\nC0e1iY/2lw1aKAjfF9Pb++4Spef9FvCTk7Ce7BNrcUr5Wyr1GJO+h6e59hktWwN/\nNhvqHvd5lNkO8Za6HbP8ZSl2pKNpS1OIMFhKXgBJCwTcH3s113Nt24P/yoFfs14G\nQmuv5bzKLoFB2d6cUMgYWCA1ECtOZTrFl5OYh1raXFX/kIsdjlA7WKZqBh047dVX\nJw4DhG8VIOw1iWZdrVtKcR3v7QUFg37IxqOT4zk3MSA9dqxOYrzkxxlAtQo6LSxR\nkIGhQXHj2dgvC9a+0yNDXw/c66oQM7dvPirVXZeZ6wFCd5xmI5AWdkGMdwlL3hTf\nTBbQmF0TZsuXTQxz6wFzx3psSOGyMVTrBz4ntWoN/yOatmZS3kipCAVCHfv9YC1M\nW7nb4tSSU1jnGSI4AsdxcBRIV12tox48CBPIvWA/L2Tzd0QRlzuodAiSOqVmKSiB\nuy74NeSwXS4QkvS9k07IC2FMVhMNtYPDKqxZMbMofaWIe4A9838=\n=wVEE\n-----END PGP SIGNATURE-----\n",
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niQIzBAABCAAdFiEEWiBggo2IMLIWD/rfcusNHJsfsPwFAmqLYH8ACgkQcusNHJsf\nsPzKXxAAp/zyLH04Cuazp1rLF3ZUgW03bx2U6P4WJOUAAVeDCC+KDjtuuUOczRUH\nMW1r6qXWTrHYs8PdzxyoT6OO6XWDUNd4pu9kh7AN25UgaInlqpdrQmAYMM/finWK\n/Xr9WPVhz1QYh2lCDB9070nq/PuUU/Gg9eeKN+/xMV0o+WyAFMiBYiw1d2UITs18\nC0e1iY/2lw1aKAjfF9Pb++4Spef9FvCTk7Ce7BNrcUr5Wyr1GJO+h6e59hktWwN/\nNhvqHvd5lNkO8Za6HbP8ZSl2pKNpS1OIMFhKXgBJCwTcH3s113Nt24P/yoFfs14G\nQmuv5bzKLoFB2d6cUMgYWCA1ECtOZTrFl5OYh1raXFX/kIsdjlA7WKZqBh047dVX\nJw4DhG8VIOw1iWZdrVtKcR3v7QUFg37IxqOT4zk3MSA9dqxOYrzkxxlAtQo6LSxR\nkIGhQXHj2dgvC9a+0yNDXw/c66oQM7dvPirVXZeZ6wFCd5xmI5AWdkGMdwlL3hTf\nTBbQmF0TZsuXTQxz6wFzx3psSOGyMVTrBz4ntWoN/yOatmZS3kipCAVCHfv9YC1M\nW7nb4tSSU1jnGSI4AsdxcBRIV12tox48CBPIvWA/L2Tzd0QRlzuodAiSOqVmKSiB\nuy74NeSwXS4QkvS9k07IC2FMVhMNtYPDKqxZMbMofaWIe4A9838=\n=wVEE\n-----END PGP SIGNATURE-----\n",
+        "payload": "object 30fac9b95f99cda97312232be25ba55297bf9951\ntype commit\ntag 3.4.3\ntagger Ioannis Tsakpinis <iotsakp@gmail.com> 1787519103 +0300\n\nRelease\n",
+        "verified_at": "2026-08-23T21:06:16Z"
+      }
+    }
+  ],
+  "archiveUrl": "https://codeload.github.com/LWJGL/lwjgl3/tar.gz/30fac9b95f99cda97312232be25ba55297bf9951",
+  "archive": {
+    "path": "H:\\JAVA PS4\\.deps\\lwjgl3-3.4.3-src.tar.gz",
+    "bytes": 10451297,
+    "sha256": "db97020d78fb6f6086121fba9c99ac07a50c4188a7658b06d488a2eae021de40"
+  },
+  "sourceDirectory": "G:\\OrbisCraft-Builds\\sources\\lwjgl3-3.4.3",
+  "license": {
+    "path": "G:\\OrbisCraft-Builds\\sources\\lwjgl3-3.4.3\\LICENSE.md",
+    "bytes": 1518,
+    "sha256": "4c2f770897d0cfda4d9a65bb4d6d6983dccfd57d4c7eb74ea5ded0762cbc0e75"
+  },
+  "javaArtifacts": [
+    {
+      "coordinate": "org.lwjgl:lwjgl-freetype:3.4.3",
+      "officialArtifact": {
+        "path": "org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3.jar",
+        "sha1": "d2b12961d44f92860fb1ab501f9c69b7a2975236",
+        "size": 468438,
+        "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3/lwjgl-freetype-3.4.3.jar"
+      },
+      "local": {
+        "path": "H:\\JAVA PS4\\.deps\\lwjgl3-3.4.3-java\\lwjgl-freetype-3.4.3.jar",
+        "bytes": 468438,
+        "sha256": "b331b9d2a29c1b330c3887d33c14dab9d7eed3f763bb8f5ca559eec02d73f075"
+      }
+    },
+    {
+      "coordinate": "org.lwjgl:lwjgl-jemalloc:3.4.3",
+      "officialArtifact": {
+        "path": "org/lwjgl/lwjgl-jemalloc/3.4.3/lwjgl-jemalloc-3.4.3.jar",
+        "sha1": "350f317eaf5295b1e53f6664ef5fdeeaaa7dcbf0",
+        "size": 48061,
+        "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3/lwjgl-jemalloc-3.4.3.jar"
+      },
+      "local": {
+        "path": "H:\\JAVA PS4\\.deps\\lwjgl3-3.4.3-java\\lwjgl-jemalloc-3.4.3.jar",
+        "bytes": 48061,
+        "sha256": "f34062b6489454f7e2c3bf5979e37667e62c7c85cd00f73760f441557cb1978a"
+      }
+    },
+    {
+      "coordinate": "org.lwjgl:lwjgl-openal:3.4.3",
+      "officialArtifact": {
+        "path": "org/lwjgl/lwjgl-openal/3.4.3/lwjgl-openal-3.4.3.jar",
+        "sha1": "32b52cda5af6937a4e4bd321bdb83082025cb332",
+        "size": 154573,
+        "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3/lwjgl-openal-3.4.3.jar"
+      },
+      "local": {
+        "path": "H:\\JAVA PS4\\.deps\\lwjgl3-3.4.3-java\\lwjgl-openal-3.4.3.jar",
+        "bytes": 154573,
+        "sha256": "4a0049c8554d6890718fee76507572f2f9f8f3f6144d25d7d2ea76bccc2d9605"
+      }
+    },
+    {
+      "coordinate": "org.lwjgl:lwjgl-opengl:3.4.3",
+      "officialArtifact": {
+        "path": "org/lwjgl/lwjgl-opengl/3.4.3/lwjgl-opengl-3.4.3.jar",
+        "sha1": "b81769ee48050f8c71e70839505f350bf9219d90",
+        "size": 953649,
+        "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3/lwjgl-opengl-3.4.3.jar"
+      },
+      "local": {
+        "path": "H:\\JAVA PS4\\.deps\\lwjgl3-3.4.3-java\\lwjgl-opengl-3.4.3.jar",
+        "bytes": 953649,
+        "sha256": "a92cf30f25b6fb6066f3508511f83c5c4fe2a0cff14fc2e7373bc1f6c726374f"
+      }
+    },
+    {
+      "coordinate": "org.lwjgl:lwjgl-sdl:3.4.3",
+      "officialArtifact": {
+        "path": "org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3.jar",
+        "sha1": "c02146735d6ff70d070c73532b435e5c893a346b",
+        "size": 989769,
+        "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3/lwjgl-sdl-3.4.3.jar"
+      },
+      "local": {
+        "path": "H:\\JAVA PS4\\.deps\\lwjgl3-3.4.3-java\\lwjgl-sdl-3.4.3.jar",
+        "bytes": 989769,
+        "sha256": "dcb33abcbd946553176bb668be80d7adc60cb9d919ab5c71fb01fc51cacc4c8f"
+      }
+    },
+    {
+      "coordinate": "org.lwjgl:lwjgl-shaderc:3.4.3",
+      "officialArtifact": {
+        "path": "org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3.jar",
+        "sha1": "ba9fbc8fc4d50b3e4b436cc958ddb4abdb05867c",
+        "size": 153441,
+        "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3/lwjgl-shaderc-3.4.3.jar"
+      },
+      "local": {
+        "path": "H:\\JAVA PS4\\.deps\\lwjgl3-3.4.3-java\\lwjgl-shaderc-3.4.3.jar",
+        "bytes": 153441,
+        "sha256": "82c7b5270d2c78458f5720c639459710c8f086ca050eea9ab0c44256fee7a626"
+      }
+    },
+    {
+      "coordinate": "org.lwjgl:lwjgl-spvc:3.4.3",
+      "officialArtifact": {
+        "path": "org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3.jar",
+        "sha1": "98e5b5ef5159100b26a169a9aed6c24e820e3eaa",
+        "size": 150189,
+        "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3/lwjgl-spvc-3.4.3.jar"
+      },
+      "local": {
+        "path": "H:\\JAVA PS4\\.deps\\lwjgl3-3.4.3-java\\lwjgl-spvc-3.4.3.jar",
+        "bytes": 150189,
+        "sha256": "d737eba8512caa2f53db7a8dbea4c08d9c3d94493bb0a244e6d64af95541f742"
+      }
+    },
+    {
+      "coordinate": "org.lwjgl:lwjgl-stb:3.4.3",
+      "officialArtifact": {
+        "path": "org/lwjgl/lwjgl-stb/3.4.3/lwjgl-stb-3.4.3.jar",
+        "sha1": "cdce54785bd3758e44a81f345d6260774d921c78",
+        "size": 143041,
+        "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3/lwjgl-stb-3.4.3.jar"
+      },
+      "local": {
+        "path": "H:\\JAVA PS4\\.deps\\lwjgl3-3.4.3-java\\lwjgl-stb-3.4.3.jar",
+        "bytes": 143041,
+        "sha256": "544753f5e49c53580949b9f1fc341f0e434991303c93d5a428fbaafaacc2cd69"
+      }
+    },
+    {
+      "coordinate": "org.lwjgl:lwjgl-vma:3.4.3",
+      "officialArtifact": {
+        "path": "org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3.jar",
+        "sha1": "816a6ac87f1e447e5346ca0e7a1078353f51fbd6",
+        "size": 110265,
+        "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3/lwjgl-vma-3.4.3.jar"
+      },
+      "local": {
+        "path": "H:\\JAVA PS4\\.deps\\lwjgl3-3.4.3-java\\lwjgl-vma-3.4.3.jar",
+        "bytes": 110265,
+        "sha256": "254162ef94bd213663a417368902ea916d51e0e0fa3054d07ea0ce9a8b7ac9e6"
+      }
+    },
+    {
+      "coordinate": "org.lwjgl:lwjgl-vulkan:3.4.3",
+      "officialArtifact": {
+        "path": "org/lwjgl/lwjgl-vulkan/3.4.3/lwjgl-vulkan-3.4.3.jar",
+        "sha1": "ffdaf1898192059f059d66f9fa37e3debcac10e0",
+        "size": 8866042,
+        "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3/lwjgl-vulkan-3.4.3.jar"
+      },
+      "local": {
+        "path": "H:\\JAVA PS4\\.deps\\lwjgl3-3.4.3-java\\lwjgl-vulkan-3.4.3.jar",
+        "bytes": 8866042,
+        "sha256": "acdb40767775ed1223dc3b2a8c9d3ce740c9e3c4af074444ce2dfe2ea9ba62e0"
+      }
+    },
+    {
+      "coordinate": "org.lwjgl:lwjgl:3.4.3",
+      "officialArtifact": {
+        "path": "org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3.jar",
+        "sha1": "7ab5265a73d8a959ed62332d546536ae6be2f0d5",
+        "size": 1255440,
+        "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3.jar"
+      },
+      "local": {
+        "path": "H:\\JAVA PS4\\.deps\\lwjgl3-3.4.3-java\\lwjgl-3.4.3.jar",
+        "bytes": 1255440,
+        "sha256": "46eeca5471833c3cf5da3c1da015b41e3bb3eb16dd3da03f366886da10096751"
+      }
+    }
+  ],
+  "officialMetadata": {
+    "path": "H:\\JAVA PS4\\artifacts\\minecraft263-target-v1.json",
+    "bytes": 33064,
+    "sha256": "e94d85e57f6f7129b84084be14416f5c6239d9b2a9e19ae374f3890f1cd0d4c0"
+  },
+  "transfers": [],
+  "minecraftGameDownloaded": false,
+  "desktopNativeArtifactsDownloaded": false,
+  "ps4OperationVerified": false
+}

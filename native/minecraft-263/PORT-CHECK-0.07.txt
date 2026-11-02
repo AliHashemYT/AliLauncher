@@ -1,0 +1,52 @@
+AliLauncher by AliHashemYT
+https://www.youtube.com/@AliHashemYT
+
+Port Check0.07: actual SDL3 core, Orbis input and direct Vulkan/VideoOut test.
+This is NOT Minecraft26.3. It does not link Java, EGL or Zink.
+
+Major physical milestone preserved:0.06 passed actualJava25 major69 execution
+in interpreter and a fresh C1 process, JNI startup/shutdown, installed active
+level1 C1 arithmetic nmethod/checksum, ScopedValue, SequencedCollection, platform
+thread,16MiB live-data GC and selected NIO checks. This is a tested subset, not
+complete Java25 compatibility. Those exact logs/receipts are frozen separately.
+
+0.07 compiles the selected real SDL3.4.14 sources and new Orbis video/input/timer
+adapters; all selected archive objects strict-link to the existing native RADV
+driver. It checks recursive mutexes, SDL threads/semaphore, the SDL event queue,
+an actual Vulkan SDL window, AMD Liverpool selection, swapchain creation, GPU
+clear/render-pass work and real VideoOut flip acknowledgments. No desktop window,
+software renderer or invented present success is substituted.
+
+Expected: a short black initialization, then changing backgrounds/emerald blocks
+for about12seconds, then automatic home return. A white8x8 marker follows the
+USB mouse if events arrive. This marker belongs to this probe, not a completed
+SDL desktop-cursor implementation. Optionally move a stick/press Cross, move or
+click the mouse, and type a few ordinary letters while colors show. Input logs
+contain counts only, not typed characters. No world loading or reset is needed.
+Report whether colors appeared and whether it returned home or showed an error.
+Allow up to90seconds; the diagnostic worker budget is60seconds. Leave FTP on.
+
+The SDL path reuses the existing checked USB HID reader and Input model, without
+changing the working GLFW/game path. Native pad polling is limited to8ms; device
+discovery is not repeated each frame. The DS4 virtual compatibility descriptor
+uses Sony054c/09cc and SDL's real PS4 gamepad classification; these are adapter
+identifiers, not a measured USB product ID. Touchpad button is SDL button20, not
+GLFW button16. Relative mouse uses actual raw deltas. Keyboard text is separate
+from hardware key events. New-runtime physical input is still UNVERIFIED.
+
+Limits:720p only for this test; live swapchain resize, full software cursor,
+SDL audio devices, SDL_GPU renderer, gyro/touchpad coordinates, desktop shared
+libraries, dialogs and external process/URL launch are not implemented here.
+SDL Vulkan windowing is separate from SDL_GPU. Minecraft audio will retain its
+own OpenAL/native integration. No claim of26.3 title/gameplay, sound or FPS.
+
+Logs under /data/ps4java/port263/sdl-<run>-*:trace,summary,driver,fault,error.
+Home return alone is NOT a pass. A pass requires code0, actual threads/events,
+correct surface/scanout dimensions, matching submitted/acknowledged flips and
+cleanup. A fault, allocation error or stale/malformed output cannot pass.
+
+Updates only separate ALIP26301. Working AliLauncher2.31, Java17,1.8.9/1.20.1,
+Fabric/Controlify, accounts, worlds and rescue are untouched. No proprietary
+Minecraft files included. OpenOrbis/Mesa/orbis-compat/SDL retain upstream credit
+and licenses. Historical driver reproducibility/provenance limitations remain;
+not a public-release claim. Sources native/minecraft-263; source pins retained.

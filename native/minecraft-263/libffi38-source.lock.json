@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/libffi/libffi",
+  "tag": "v3.8.0",
+  "commit": "12ffd1f9dc56fcea79d2f742f424301ae668d663",
+  "tagEvidence": [
+    {
+      "ref": "refs/tags/v3.8.0",
+      "node_id": "MDM6UmVmMzIxMTU0OnJlZnMvdGFncy92My44LjA=",
+      "url": "https://api.github.com/repos/libffi/libffi/git/refs/tags/v3.8.0",
+      "object": {
+        "sha": "c5da24920ba07a30a9e45e9dba27d7917cafb57a",
+        "type": "tag",
+        "url": "https://api.github.com/repos/libffi/libffi/git/tags/c5da24920ba07a30a9e45e9dba27d7917cafb57a"
+      }
+    },
+    {
+      "node_id": "TA_kwDOAATmgtoAKGM1ZGEyNDkyMGJhMDdhMzBhOWU0NWU5ZGJhMjdkNzkxN2NhZmI1N2E",
+      "sha": "c5da24920ba07a30a9e45e9dba27d7917cafb57a",
+      "url": "https://api.github.com/repos/libffi/libffi/git/tags/c5da24920ba07a30a9e45e9dba27d7917cafb57a",
+      "tagger": {
+        "name": "Anthony Green",
+        "email": "green@moxielogic.com",
+        "date": "2026-08-08T22:08:56Z"
+      },
+      "object": {
+        "sha": "12ffd1f9dc56fcea79d2f742f424301ae668d663",
+        "type": "commit",
+        "url": "https://api.github.com/repos/libffi/libffi/git/commits/12ffd1f9dc56fcea79d2f742f424301ae668d663"
+      },
+      "tag": "v3.8.0",
+      "message": "libffi 3.8.0\n",
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  ],
+  "archiveUrl": "https://codeload.github.com/libffi/libffi/tar.gz/12ffd1f9dc56fcea79d2f742f424301ae668d663",
+  "archive": {
+    "path": "H:\\JAVA PS4\\.deps\\libffi-3.8.0-src.tar.gz",
+    "bytes": 662916,
+    "sha256": "d85f2289e43838c44114bb00a5adc7fd4b524028e78384861f542769bb41b000"
+  },
+  "sourceDirectory": "G:\\OrbisCraft-Builds\\sources\\libffi-3.8.0",
+  "license": {
+    "path": "G:\\OrbisCraft-Builds\\sources\\libffi-3.8.0\\LICENSE",
+    "bytes": 1132,
+    "sha256": "17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c"
+  },
+  "transfers": [
+    {
+      "command": [
+        "curl.exe",
+        "--fail",
+        "--location",
+        "--silent",
+        "--show-error",
+        "--proto",
+        "=https",
+        "--proto-redir",
+        "=https",
+        "--max-time",
+        "45",
+        "--max-filesize",
+        "16384",
+        "--user-agent",
+        "AliLauncher-native-port/0.1",
+        "--output",
+        "G:\\OrbisCraft-Builds\\libffi38-source\\run-20261101T220253914327Z\\download-0",
+        "https://api.github.com/repos/libffi/libffi/git/ref/tags/v3.8.0"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\libffi38-source\\run-20261101T220253914327Z\\https-0.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "curl.exe",
+        "--fail",
+        "--location",
+        "--silent",
+        "--show-error",
+        "--proto",
+        "=https",
+        "--proto-redir",
+        "=https",
+        "--max-time",
+        "45",
+        "--max-filesize",
+        "32768",
+        "--user-agent",
+        "AliLauncher-native-port/0.1",
+        "--output",
+        "G:\\OrbisCraft-Builds\\libffi38-source\\run-20261101T220253914327Z\\download-1",
+        "https://api.github.com/repos/libffi/libffi/git/tags/c5da24920ba07a30a9e45e9dba27d7917cafb57a"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\libffi38-source\\run-20261101T220253914327Z\\https-1.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "curl.exe",
+        "--fail",
+        "--location",
+        "--silent",
+        "--show-error",
+        "--proto",
+        "=https",
+        "--proto-redir",
+        "=https",
+        "--max-time",
+        "45",
+        "--max-filesize",
+        "16777216",
+        "--user-agent",
+        "AliLauncher-native-port/0.1",
+        "--output",
+        "G:\\OrbisCraft-Builds\\libffi38-source\\run-20261101T220253914327Z\\download-2",
+        "https://codeload.github.com/libffi/libffi/tar.gz/12ffd1f9dc56fcea79d2f742f424301ae668d663"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\libffi38-source\\run-20261101T220253914327Z\\https-2.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "stableLibffiChanged": false
+}
