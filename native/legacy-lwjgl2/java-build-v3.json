@@ -1,0 +1,424 @@
+{
+  "schema": 1,
+  "status": "parent_child_API_compiled_and_actual_host_fixed_function_readback_passed",
+  "outputDirectory": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z",
+  "parentBackend": {
+    "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\orbiscraft-lwjgl2-platform-backend.jar",
+    "bytes": 18977,
+    "sha256": "985b23867e0361fc370ea68c7f13cc48c3ec180a33143a08e94fe45464653ea3"
+  },
+  "childFacade": {
+    "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\orbiscraft-lwjgl2-platform-facade.jar",
+    "bytes": 51332,
+    "sha256": "41445e12e603548a43598b0d9f18f72a5bfa7e03b5cc25905d1b917003452893"
+  },
+  "upstreamLWJGL2": {
+    "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar",
+    "bytes": 1047168,
+    "sha256": "833e721817f70d1445eec13d8ce5a86e12af70efac5014356302e2bbc68b3fe2"
+  },
+  "upstreamModernLibraries": {
+    "lwjgl": {
+      "path": "H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\ae58664f88e18a9bb2c77b063833ca7aaec484cb\\lwjgl-3.3.1.jar",
+      "bytes": 724243,
+      "sha256": "cf83f90e32fb973ff5edfca4ef35f55ca51bb70a579b6a1f290744f552e8e484"
+    },
+    "lwjgl-glfw": {
+      "path": "H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-glfw\\3.3.1\\cbac1b8d30cb4795149c1ef540f912671a8616d0\\lwjgl-glfw-3.3.1.jar",
+      "bytes": 128801,
+      "sha256": "08bbc34eb752f863e37f83ab1c7b0c22f7cb26d0f8fb0a4a4a8c6028ac45b385"
+    },
+    "lwjgl-opengl": {
+      "path": "H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-opengl\\3.3.1\\831a5533a21a5f4f81bbc51bb13e9899319b5411\\lwjgl-opengl-3.3.1.jar",
+      "bytes": 921563,
+      "sha256": "e436d2144f3a36fff772fd64233316809b795f390defd4d55660fc686e7c2834"
+    }
+  },
+  "unmodifiedLWJGL2Classes": [
+    {
+      "name": "org/lwjgl/LWJGLException.class",
+      "sha256": "93f5d49e82c746d3bc0509ba9546c35180f2c7d0ac6527ae45866c5f014e1c74"
+    },
+    {
+      "name": "org/lwjgl/opengl/DisplayMode.class",
+      "sha256": "645cd109a0623ee17fbedd4bd4fd598c27ebc57371a4105c7b53d667d5d09e78"
+    },
+    {
+      "name": "org/lwjgl/opengl/PixelFormat.class",
+      "sha256": "0592d6f58f4b689b4f57e6f779fd124715c62f7d87f081c35755872bb41980fd"
+    },
+    {
+      "name": "org/lwjgl/opengl/PixelFormatLWJGL.class",
+      "sha256": "f1044709a41e5561e79f8a0ec470d920db66bb3a03c3f72fb701d64cd212fe1a"
+    },
+    {
+      "name": "org/lwjgl/opengl/ContextAttribs.class",
+      "sha256": "4a26afc0f12a39d6749eed67230f5250f6c653228694e8af2cfe74beb7159af1"
+    },
+    {
+      "name": "org/lwjgl/opengl/Drawable.class",
+      "sha256": "6cbe1f2cff9bac732e563b0f0db99c56f4cbd1d57cde1a00c0a2cb39a710e789"
+    },
+    {
+      "name": "org/lwjgl/opengles/ContextAttribs.class",
+      "sha256": "07d141d38ec444cb6f40faf161d15515bc6b41999caf25223ce0eaa841780584"
+    }
+  ],
+  "publicAPI": {
+    "org.lwjgl.opengl.Display": {
+      "originalPublicMembers": 51,
+      "allOriginalDescriptorsPresent": true
+    },
+    "org.lwjgl.input.Keyboard": {
+      "originalPublicMembers": 153,
+      "allOriginalDescriptorsPresent": true
+    },
+    "org.lwjgl.input.Mouse": {
+      "originalPublicMembers": 33,
+      "allOriginalDescriptorsPresent": true
+    },
+    "org.lwjgl.input.Cursor": {
+      "originalPublicMembers": 8,
+      "allOriginalDescriptorsPresent": true
+    },
+    "org.lwjgl.Sys": {
+      "originalPublicMembers": 8,
+      "allOriginalDescriptorsPresent": true
+    },
+    "org.lwjgl.LWJGLUtil": {
+      "originalPublicMembers": 24,
+      "allOriginalDescriptorsPresent": true
+    }
+  },
+  "hostFixedFunctionOutput": "ORBIS_LEGACY_DISPLAY context=4.6.0 NVIDIA 617.14 renderer=NVIDIA GeForce RTX 2070 SUPER/PCIe/SSE2 framebuffer=1280x720\nORBIS_LEGACY_FIXED_FUNCTION_PASS matrix=true alpha=true texture=true displayList=true vboClientArray=true pixelSamples=5 elapsedMs=422\n",
+  "hostChildInputOutput": "ORBIS_LEGACY_DISPLAY context=4.6.0 NVIDIA 617.14 renderer=NVIDIA GeForce RTX 2070 SUPER/PCIe/SSE2 framebuffer=1280x720\nORBIS_LEGACY_PLATFORM_REFERENCE_PASS checks=25 actualHostGLFW=true childFacade=true parentNative=true physicalUSB=false\n",
+  "commands": [
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\ae58664f88e18a9bb2c77b063833ca7aaec484cb\\lwjgl-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-glfw\\3.3.1\\cbac1b8d30cb4795149c1ef540f912671a8616d0\\lwjgl-glfw-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-opengl\\3.3.1\\831a5533a21a5f4f81bbc51bb13e9899319b5411\\lwjgl-opengl-3.3.1.jar",
+        "-d",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\backend-classes",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\backend\\org\\ps4java\\legacy\\LegacyCompatibilityProbe.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\backend\\org\\ps4java\\legacy\\LegacyPlatform.java"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\compile-parent-backend.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar;G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\backend-classes",
+        "-d",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\facade-classes",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\facade\\org\\lwjgl\\input\\Cursor.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\facade\\org\\lwjgl\\input\\Keyboard.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\facade\\org\\lwjgl\\input\\Mouse.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\facade\\org\\lwjgl\\LWJGLUtil.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\facade\\org\\lwjgl\\opengl\\Display.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\facade\\org\\lwjgl\\Sys.java"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\compile-child-facade.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-public",
+        "-s",
+        "-classpath",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar",
+        "org.lwjgl.opengl.Display"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\api-original-org_lwjgl_opengl_Display.log",
+        "bytes": 5386,
+        "sha256": "58a4b441f8abb1508dc1cd4629c7b0f789051b909e0384bd06704c0b1fb2bde4"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-public",
+        "-s",
+        "-classpath",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\orbiscraft-lwjgl2-platform-facade.jar",
+        "org.lwjgl.opengl.Display"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\api-facade-org_lwjgl_opengl_Display.log",
+        "bytes": 5226,
+        "sha256": "fc5004159c4ae6273f3595dfc349723a44e29b065ee483b74ecb1f2dfa8e512f"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-public",
+        "-s",
+        "-classpath",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar",
+        "org.lwjgl.input.Keyboard"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\api-original-org_lwjgl_input_Keyboard.log",
+        "bytes": 8912,
+        "sha256": "8647a6a7c79f56c8ffb02edcbdf1bd7c7af26a0e43af5916114e1e1905606e47"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-public",
+        "-s",
+        "-classpath",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\orbiscraft-lwjgl2-platform-facade.jar",
+        "org.lwjgl.input.Keyboard"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\api-facade-org_lwjgl_input_Keyboard.log",
+        "bytes": 8892,
+        "sha256": "fe94f9b63a9c1803ab2e2eecbaf99bc4f12ab3370067a83d566ffbfd7dff82ea"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-public",
+        "-s",
+        "-classpath",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar",
+        "org.lwjgl.input.Mouse"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\api-original-org_lwjgl_input_Mouse.log",
+        "bytes": 2368,
+        "sha256": "26ae86bc83c9ecd7b178d34357a47a37c60e0a79d6a58fb5bea2a3f33c3f89a3"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-public",
+        "-s",
+        "-classpath",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\orbiscraft-lwjgl2-platform-facade.jar",
+        "org.lwjgl.input.Mouse"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\api-facade-org_lwjgl_input_Mouse.log",
+        "bytes": 2374,
+        "sha256": "e02c898d5fd6fa581f86e28ae54f95661b405222d2864c003e8978084cc5c1e3"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-public",
+        "-s",
+        "-classpath",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar",
+        "org.lwjgl.input.Cursor"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\api-original-org_lwjgl_input_Cursor.log",
+        "bytes": 713,
+        "sha256": "b87458e0ef99987c9d8bb59d2ff4327a9acef7e4e18bbe67d2254ac5ef1c5897"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-public",
+        "-s",
+        "-classpath",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\orbiscraft-lwjgl2-platform-facade.jar",
+        "org.lwjgl.input.Cursor"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\api-facade-org_lwjgl_input_Cursor.log",
+        "bytes": 719,
+        "sha256": "86e5753fe4d99d1e0bc7270a435d62e106b963fe37f7fd93f6bf1021fbdfb2ad"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-public",
+        "-s",
+        "-classpath",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar",
+        "org.lwjgl.Sys"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\api-original-org_lwjgl_Sys.log",
+        "bytes": 699,
+        "sha256": "ba9dbece6ef5564a3bd84f2804612cb337366a4ee7ba5ff642508f6b1d71367d"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-public",
+        "-s",
+        "-classpath",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\orbiscraft-lwjgl2-platform-facade.jar",
+        "org.lwjgl.Sys"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\api-facade-org_lwjgl_Sys.log",
+        "bytes": 699,
+        "sha256": "ba9dbece6ef5564a3bd84f2804612cb337366a4ee7ba5ff642508f6b1d71367d"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-public",
+        "-s",
+        "-classpath",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar",
+        "org.lwjgl.LWJGLUtil"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\api-original-org_lwjgl_LWJGLUtil.log",
+        "bytes": 2886,
+        "sha256": "cfe6fc32dc321ff6db64fd8f46a87e617de0b7fdab6467843a7ae76fb03936c9"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-public",
+        "-s",
+        "-classpath",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\orbiscraft-lwjgl2-platform-facade.jar",
+        "org.lwjgl.LWJGLUtil"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\api-facade-org_lwjgl_LWJGLUtil.log",
+        "bytes": 3051,
+        "sha256": "4384a68841a23f5b92e83880c5c362d0058f874045819288351172d17864792d"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\java.exe",
+        "-Dps4java.legacy.hidden=true",
+        "-cp",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\orbiscraft-lwjgl2-platform-backend.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\ae58664f88e18a9bb2c77b063833ca7aaec484cb\\lwjgl-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-glfw\\3.3.1\\cbac1b8d30cb4795149c1ef540f912671a8616d0\\lwjgl-glfw-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-opengl\\3.3.1\\831a5533a21a5f4f81bbc51bb13e9899319b5411\\lwjgl-opengl-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\36c37f16ab611b3aa11f3bcf80b1d509b4ce6b\\lwjgl-3.3.1-natives-windows.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-glfw\\3.3.1\\ed892f945cf7e79c8756796f32d00fa4ceaf573b\\lwjgl-glfw-3.3.1-natives-windows.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-opengl\\3.3.1\\c1807e9bd571402787d7e37e3029776ae2513bb8\\lwjgl-opengl-3.3.1-natives-windows.jar",
+        "org.ps4java.legacy.LegacyCompatibilityProbe"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\execute-hidden-host-fixed-function.log",
+        "bytes": 256,
+        "sha256": "c01f791822f71fbb43a0d979000666a2468890a861737d4165c3183ae05abae8"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javac.exe",
+        "-cp",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\backend-classes;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\ae58664f88e18a9bb2c77b063833ca7aaec484cb\\lwjgl-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-glfw\\3.3.1\\cbac1b8d30cb4795149c1ef540f912671a8616d0\\lwjgl-glfw-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-opengl\\3.3.1\\831a5533a21a5f4f81bbc51bb13e9899319b5411\\lwjgl-opengl-3.3.1.jar",
+        "-d",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\backend-classes",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\reference\\LegacyPlatformReference.java"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\compile-child-facade-input-reference.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\java.exe",
+        "-Dps4java.legacy.hidden=true",
+        "-cp",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\backend-classes;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\ae58664f88e18a9bb2c77b063833ca7aaec484cb\\lwjgl-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-glfw\\3.3.1\\cbac1b8d30cb4795149c1ef540f912671a8616d0\\lwjgl-glfw-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-opengl\\3.3.1\\831a5533a21a5f4f81bbc51bb13e9899319b5411\\lwjgl-opengl-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\36c37f16ab611b3aa11f3bcf80b1d509b4ce6b\\lwjgl-3.3.1-natives-windows.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-glfw\\3.3.1\\ed892f945cf7e79c8756796f32d00fa4ceaf573b\\lwjgl-glfw-3.3.1-natives-windows.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-opengl\\3.3.1\\c1807e9bd571402787d7e37e3029776ae2513bb8\\lwjgl-opengl-3.3.1-natives-windows.jar",
+        "org.ps4java.legacy.LegacyPlatformReference",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\orbiscraft-lwjgl2-platform-facade.jar",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\java-20261025T064447877724Z\\execute-child-facade-input-reference.log",
+        "bytes": 241,
+        "sha256": "ece1aa5d1eb3afd5caca3b326aeacd6db12a7e062939d883a04fc30c10e17023"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\backend\\org\\ps4java\\legacy\\LegacyCompatibilityProbe.java",
+      "bytes": 3829,
+      "sha256": "7bc2b6b41e007f718dabe9a34f198a34b020256878fbdd329550184c52ecaf04"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\backend\\org\\ps4java\\legacy\\LegacyPlatform.java",
+      "bytes": 11272,
+      "sha256": "6a659eb6aa091b71d2b27ae92e64655bdc17dc9885cdd25317b8ccce6e600911"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\facade\\org\\lwjgl\\input\\Cursor.java",
+      "bytes": 654,
+      "sha256": "db698fec00b9be8d0fe6969201a6ed524592bbe088e046edda4b95b305c5adef"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\facade\\org\\lwjgl\\input\\Keyboard.java",
+      "bytes": 7624,
+      "sha256": "2b254affc51118795da836cbe7147819cbbea69e3ae1405de715fff1163cee67"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\facade\\org\\lwjgl\\input\\Mouse.java",
+      "bytes": 2781,
+      "sha256": "2ce0620e5f05e1a6f64774de76b295318c66bce31a5530241dc961d986edde7c"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\facade\\org\\lwjgl\\LWJGLUtil.java",
+      "bytes": 2600,
+      "sha256": "1f7f8502821f9e98f2fc563e8ffb9908e3ed6aaef2cc033dd6dff4a6f581a798"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\facade\\org\\lwjgl\\opengl\\Display.java",
+      "bytes": 7221,
+      "sha256": "6bb4bcd31dc3a61e244c84dc9c1c938a70265fd28e3ce386ef9e40abb2307679"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\facade\\org\\lwjgl\\Sys.java",
+      "bytes": 701,
+      "sha256": "d495f804d20db0446c90e955e9ee439c957eea40f12ad48d1cf695921b9dc94a"
+    }
+  ],
+  "consoleTested": false,
+  "physicalPS4InputVerified": false,
+  "physicalPS4CompatibilityGLVerified": false
+}

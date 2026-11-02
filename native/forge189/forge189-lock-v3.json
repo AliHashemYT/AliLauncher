@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "minecraft": "1.8.9",
+  "forge": "11.15.1.2318",
+  "coordinate": "net.minecraftforge:forge:1.8.9-11.15.1.2318-1.8.9",
+  "source": "https://files.minecraftforge.net/net/minecraftforge/forge/index_1.8.9.html",
+  "installer": {
+    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.8.9-11.15.1.2318-1.8.9/forge-1.8.9-11.15.1.2318-1.8.9-installer.jar",
+    "bytes": 4485999,
+    "sha1": "ec0293ff0776b8831f2ed90511bab76e635dda0c",
+    "sha256": "f9fdf4945ca02d73ec6cc46300942f4e199e4add068877d517157b3677563656"
+  },
+  "libraries": [
+    {
+      "coordinate": "net.minecraftforge:forge:1.8.9-11.15.1.2318-1.8.9",
+      "path": "net/minecraftforge/forge/1.8.9-11.15.1.2318-1.8.9/forge-1.8.9-11.15.1.2318-1.8.9-universal.jar",
+      "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.8.9-11.15.1.2318-1.8.9/forge-1.8.9-11.15.1.2318-1.8.9-universal.jar",
+      "bytes": 3805686,
+      "sha1": "beda619c465af293e63952dd573c137c17c0a4cd",
+      "sha256": "596512ad5f12f95d8a3170321543d4455d23b8fe649c68580c5f828fe74f6668",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "net.minecraft:launchwrapper:1.12",
+      "path": "net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar",
+      "url": "https://libraries.minecraft.net/net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar",
+      "bytes": 32999,
+      "sha1": "111e7bea9c968cdb3d06ef4632bf7ff0824d0f36",
+      "sha256": "57f402b626d16cc2705bf2a37add7adbb074f0ca3b3102fa6e23aa303dae682f",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "org.ow2.asm:asm-all:5.0.3",
+      "path": "org/ow2/asm/asm-all/5.0.3/asm-all-5.0.3.jar",
+      "url": "https://libraries.minecraft.net/org/ow2/asm/asm-all/5.0.3/asm-all-5.0.3.jar",
+      "bytes": 241639,
+      "sha1": "4333508b8dd8ee72aa4e39afa713b3a74579b773",
+      "sha256": "09d44e6adddaab9fd89ea3164c439f71c755769fa8d3a940352ab3d2003b98ff",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "jline:jline:2.13",
+      "path": "jline/jline/2.13/jline-2.13.jar",
+      "url": "https://maven.minecraftforge.net/jline/jline/2.13/jline-2.13.jar",
+      "bytes": 248566,
+      "sha1": "2d9530d0a25daffaffda7c35037b046b627bb171",
+      "sha256": "a6d2c9c0ddff7702662073b69c6dc4ec83011d22e4eb2dada28aa2d66ee47f97",
+      "clientRequired": false
+    },
+    {
+      "coordinate": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+      "path": "com/typesafe/akka/akka-actor_2.11/2.3.3/akka-actor_2.11-2.3.3.jar",
+      "url": "https://maven.minecraftforge.net/com/typesafe/akka/akka-actor_2.11/2.3.3/akka-actor_2.11-2.3.3.jar",
+      "bytes": 2514991,
+      "sha1": "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+      "sha256": "4ccbc821a417f0174c9734fc721f078177cacef94ded09c3775ebf40c6a7bdfd",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "com.typesafe:config:1.2.1",
+      "path": "com/typesafe/config/1.2.1/config-1.2.1.jar",
+      "url": "https://maven.minecraftforge.net/com/typesafe/config/1.2.1/config-1.2.1.jar",
+      "bytes": 219554,
+      "sha1": "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+      "sha256": "c160fbd78f51a0c2375a794e435ce2112524a6871f64d0331895e9e26ee8b9ee",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+      "path": "org/scala-lang/scala-actors-migration_2.11/1.1.0/scala-actors-migration_2.11-1.1.0.jar",
+      "url": "https://maven.minecraftforge.net/org/scala-lang/scala-actors-migration_2.11/1.1.0/scala-actors-migration_2.11-1.1.0.jar",
+      "bytes": 58018,
+      "sha1": "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+      "sha256": "b89d0beb76df20c7b2c2bee59ba53b802cc48566bc3e89ac96ce6361c5c2ee38",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "org.scala-lang:scala-compiler:2.11.1",
+      "path": "org/scala-lang/scala-compiler/2.11.1/scala-compiler-2.11.1.jar",
+      "url": "https://maven.minecraftforge.net/org/scala-lang/scala-compiler/2.11.1/scala-compiler-2.11.1.jar",
+      "bytes": 13449765,
+      "sha1": "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+      "sha256": "3aa616f5c56d2052fc5e3231f3e8cf1736f876caff0142a66096fc5b4dc87ae5",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2",
+      "path": "org/scala-lang/plugins/scala-continuations-library_2.11/1.0.2/scala-continuations-library_2.11-1.0.2.jar",
+      "url": "https://maven.minecraftforge.net/org/scala-lang/plugins/scala-continuations-library_2.11/1.0.2/scala-continuations-library_2.11-1.0.2.jar",
+      "bytes": 25365,
+      "sha1": "0e517c53a7e9acd6b1668c5a35eccbaa3bab9aac",
+      "sha256": "8dd0a4941f4564117cc991734ca36aa53dff6bb0be329f39eab46d8819f60d1a",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2",
+      "path": "org/scala-lang/plugins/scala-continuations-plugin_2.11.1/1.0.2/scala-continuations-plugin_2.11.1-1.0.2.jar",
+      "url": "https://maven.minecraftforge.net/org/scala-lang/plugins/scala-continuations-plugin_2.11.1/1.0.2/scala-continuations-plugin_2.11.1-1.0.2.jar",
+      "bytes": 206575,
+      "sha1": "f361a3283452c57fa30c1ee69448995de23c60f7",
+      "sha256": "79329971a31ede7b6823f21a6ab765506b4093d9276debdc9dbe17b996884f2b",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "org.scala-lang:scala-library:2.11.1",
+      "path": "org/scala-lang/scala-library/2.11.1/scala-library-2.11.1.jar",
+      "url": "https://maven.minecraftforge.net/org/scala-lang/scala-library/2.11.1/scala-library-2.11.1.jar",
+      "bytes": 5538130,
+      "sha1": "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+      "sha256": "088bcb80f71b6e6a2a31d2fe7288c1fd64f19663ce281b924cdfab3fb105f4f3",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+      "path": "org/scala-lang/scala-parser-combinators_2.11/1.0.1/scala-parser-combinators_2.11-1.0.1.jar",
+      "url": "https://maven.minecraftforge.net/org/scala-lang/scala-parser-combinators_2.11/1.0.1/scala-parser-combinators_2.11-1.0.1.jar",
+      "bytes": 419701,
+      "sha1": "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+      "sha256": "19495ce701fd9ba3c499c137e3ad5364acee8f87a01ef99e912f995a23fd4cb1",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "org.scala-lang:scala-reflect:2.11.1",
+      "path": "org/scala-lang/scala-reflect/2.11.1/scala-reflect-2.11.1.jar",
+      "url": "https://maven.minecraftforge.net/org/scala-lang/scala-reflect/2.11.1/scala-reflect-2.11.1.jar",
+      "bytes": 4372892,
+      "sha1": "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+      "sha256": "41938d1e89670979dd783102777a8b879999f4fb00a5b811b51c105b02a9d4f8",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "org.scala-lang:scala-swing_2.11:1.0.1",
+      "path": "org/scala-lang/scala-swing_2.11/1.0.1/scala-swing_2.11-1.0.1.jar",
+      "url": "https://maven.minecraftforge.net/org/scala-lang/scala-swing_2.11/1.0.1/scala-swing_2.11-1.0.1.jar",
+      "bytes": 726500,
+      "sha1": "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+      "sha256": "4a7c757d4d87dd37382bd777ad611b5875748aef148277cf25bb39eebb496d07",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "org.scala-lang:scala-xml_2.11:1.0.2",
+      "path": "org/scala-lang/scala-xml_2.11/1.0.2/scala-xml_2.11-1.0.2.jar",
+      "url": "https://maven.minecraftforge.net/org/scala-lang/scala-xml_2.11/1.0.2/scala-xml_2.11-1.0.2.jar",
+      "bytes": 648679,
+      "sha1": "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+      "sha256": "6c3338a4062c13dc2ce61630d9854d361a81656a4050e5080302f500dd4a8832",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "lzma:lzma:0.0.1",
+      "path": "lzma/lzma/0.0.1/lzma-0.0.1.jar",
+      "url": "https://libraries.minecraft.net/lzma/lzma/0.0.1/lzma-0.0.1.jar",
+      "bytes": 5762,
+      "sha1": "521616dc7487b42bef0e803bd2fa3faf668101d7",
+      "sha256": "0c3085cb93c3ef95d731c274b6f2dd195aa0405fe9328d69cab7f5e899d5e124",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "net.sf.jopt-simple:jopt-simple:4.6",
+      "path": "net/sf/jopt-simple/jopt-simple/4.6/jopt-simple-4.6.jar",
+      "url": "https://libraries.minecraft.net/net/sf/jopt-simple/jopt-simple/4.6/jopt-simple-4.6.jar",
+      "bytes": 62477,
+      "sha1": "306816fb57cf94f108a43c95731b08934dcae15c",
+      "sha256": "3fcfbe3203c2ea521bf7640484fd35d6303186ea2e08e72f032d640ca067ffda",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "java3d:vecmath:1.5.2",
+      "path": "java3d/vecmath/1.5.2/vecmath-1.5.2.jar",
+      "url": "https://libraries.minecraft.net/java3d/vecmath/1.5.2/vecmath-1.5.2.jar",
+      "bytes": 318956,
+      "sha1": "79846ba34cbd89e2422d74d53752f993dcc2ccaf",
+      "sha256": "09adf7955baa6bddf57a4bdbf9a91cf690261314969b59a18085ece1e05eccf9",
+      "clientRequired": true
+    },
+    {
+      "coordinate": "net.sf.trove4j:trove4j:3.0.3",
+      "path": "net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar",
+      "url": "https://libraries.minecraft.net/net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar",
+      "bytes": 2523218,
+      "sha1": "42ccaf4761f0dfdfa805c9e340d99a755907e2dd",
+      "sha256": "3c8616203d61a12a7e3487e8b34f3c198c2b5ba9e90da0c7ea32d99cd4958012",
+      "clientRequired": true
+    }
+  ],
+  "physicalPS4Verified": false,
+  "optifineIncluded": false,
+  "java17SupportLibraries": [
+    {
+      "coordinate": "org.apache.commons:commons-compress:1.28.0",
+      "path": "org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar",
+      "url": "https://maven.minecraftforge.net/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar",
+      "bytes": 1117221,
+      "sha1": "e482f2c7a88dac3c497e96aa420b6a769f59c8d7",
+      "sha256": "e1522945218456f3649a39bc4afd70ce4bd466221519dba7d378f2141a4642ca",
+      "scope": "Only standalone Forge Pack200 decoding; not general archive extraction"
+    },
+    {
+      "coordinate": "commons-io:commons-io:2.20.0",
+      "path": "commons-io/commons-io/2.20.0/commons-io-2.20.0.jar",
+      "url": "https://maven.minecraftforge.net/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar",
+      "bytes": 563971,
+      "sha1": "36f3474daec2849c149e877614e7f979b2082cd2",
+      "sha256": "df90bba0fe3cb586b7f164e78fe8f8f4da3f2dd5c27fa645f888100ccc25dd72",
+      "scope": "Only standalone Forge Pack200 decoding; not general archive extraction"
+    },
+    {
+      "coordinate": "org.apache.commons:commons-lang3:3.18.0",
+      "path": "org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar",
+      "url": "https://maven.minecraftforge.net/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar",
+      "bytes": 702952,
+      "sha1": "fb14946f0e39748a6571de0635acbe44e7885491",
+      "sha256": "4eeeae8d20c078abb64b015ec158add383ac581571cddc45c68f0c9ae0230720",
+      "scope": "Only standalone Forge Pack200 decoding; not general archive extraction"
+    }
+  ],
+  "java17Adaptation": {
+    "filename": "forge17-adaptation.jar",
+    "bytes": 25892,
+    "sha1": "20c94566ba89de44c06beb2ead551aaaaf78e3fc",
+    "sha256": "0c86dd45bcc83d486fc35bc85c2a12484570e8cdd353b6dfb95bb85950640f97",
+    "minecraftIncluded": false,
+    "constantPoolEntriesChanged": 3,
+    "schema": 3,
+    "metadataInstructionsChanged": 4,
+    "allOtherMethodAttributesByteIdentical": true,
+    "classVersionsUnchanged": true
+  }
+}

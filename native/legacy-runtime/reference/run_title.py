@@ -1,0 +1,54 @@
+"""Bounded host-driver smoke test of genuine 1.8.9 Main. Never packaged into OrbisCraft."""
+from pathlib import Path
+import argparse,datetime,hashlib,json,os,re,subprocess
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[2]
+def bind(path):
+    p=Path(path);b=p.read_bytes();return {'path':str(p.resolve()),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+def load(path):return json.loads(Path(path).read_text(encoding='utf8'))
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--content-root',type=Path,required=True);parser.add_argument('--asm',type=Path,required=True);parser.add_argument('--asm-commons',type=Path,required=True);parser.add_argument('--forge',action='store_true');parser.add_argument('--native-tweaker',type=Path);parser.add_argument('--trace-headers',action='store_true');args=parser.parse_args()
+    out=Path('G:/OrbisCraft-Builds/legacy189-host-title')/('run-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'));out.mkdir(parents=True)
+    receipts=[ROOT/'native/legacy-lwjgl2/java-build-v4.json',ROOT/'native/legacy-lwjgl2/supplement-build-v2.json',ROOT/'native/legacy-runtime/interfaces-build.json'];platform,supplement,interfaces=[load(p) for p in receipts]
+    parent=[Path(d['parentBackend']['path']) for d in [platform,supplement,interfaces]]+[args.asm,args.asm_commons]
+    for d in [platform,supplement]:
+        for command in d['commands']:
+            if not command['command'][0].endswith('java.exe'):continue
+            cp=command['command'][command['command'].index('-cp')+1]
+            for item in cp.split(';'):
+                p=Path(item)
+                if p.suffix=='.jar' and 'org.lwjgl' in item and p not in parent:parent.append(p)
+    classes=out/'classes';classes.mkdir();parent.insert(0,classes)
+    sources=[ROOT/'native/legacy-runtime/LegacyLoader.java',ROOT/'native/legacy-runtime/LegacyClassMapping.java',ROOT/'native/forge189/LegacyClassHeader.java',ROOT/'native/launcher-v215/services/Json.java',HERE/'LegacyTitleSmoke.java'];jdk=ROOT/'.deps/jdk-17.0.16+8/bin'
+    env=os.environ.copy()
+    for k in ['_JAVA_OPTIONS','JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS']:env.pop(k,None)
+    env['ALSOFT_DRIVERS']='null';env['ALSOFT_LOGLEVEL']='1'
+    compile=subprocess.run([str(jdk/'javac.exe'),'-encoding','UTF-8','-cp',os.pathsep.join(map(str,parent)),'-d',str(classes),*map(str,sources)],capture_output=True,text=True,encoding='utf8',errors='replace',env=env,timeout=60);(out/'compile.log').write_text(compile.stdout+compile.stderr,encoding='utf8')
+    if compile.returncode:raise RuntimeError(str(out/'compile.log'))
+    child=[platform['childFacade']['path'],interfaces['childFacade']['path'],supplement['childFacade']['path']]
+    if args.forge:
+        if not args.native_tweaker:
+            tweakerClasses=out/'tweaker-classes';tweakerClasses.mkdir();tweakerSources=[ROOT/'native/legacy-runtime/NativeTweaker.java',ROOT/'native/legacy-runtime/NativeTransformer.java'];sources+=tweakerSources
+            launchwrapper=args.content_root/'shared/libraries/net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar'
+            compiled=subprocess.run([str(jdk/'javac.exe'),'-encoding','UTF-8','-cp',str(classes)+os.pathsep+str(launchwrapper),'-d',str(tweakerClasses),*map(str,tweakerSources)],capture_output=True,text=True,encoding='utf8',errors='replace',env=env,timeout=60);(out/'compile-tweaker.log').write_text(compiled.stdout+compiled.stderr,encoding='utf8')
+            if compiled.returncode:raise RuntimeError(str(out/'compile-tweaker.log'))
+            args.native_tweaker=out/'forge-native-tweaker.jar';subprocess.run([str(jdk/'jar.exe'),'--create','--file',str(args.native_tweaker),'-C',str(tweakerClasses),'.'],check=True,env=env,timeout=30)
+        child.append(str(args.native_tweaker))
+        if args.trace_headers:
+            traceSource=HERE/'TraceForgeHeaders.java';sources.append(traceSource);subprocess.run([str(jdk/'javac.exe'),'-cp',str(args.asm),'-d',str(classes),str(traceSource)],check=True,env=env,timeout=30)
+            universal=args.content_root/'shared/libraries/net/minecraftforge/forge/1.8.9-11.15.1.2318-1.8.9/forge-1.8.9-11.15.1.2318-1.8.9-universal.jar';overlay=out/'reference-only-header-diagnostic.jar';subprocess.run([str(jdk/'java.exe'),'-cp',str(classes)+os.pathsep+str(args.asm),'org.ps4java.legacy.reference.TraceForgeHeaders',str(universal),str(overlay)],check=True,env=env,timeout=30);child.insert(0,str(overlay))
+    plan=args.content_root/('shared/1.8.9/forge-11.15.1.2318/launch-plan.json' if args.forge else 'shared/1.8.9/launch-plan.json')
+    command=[str(jdk/'java.exe'),'-Xms128m','-Xmx1536m','-Dps4java.legacy.hidden=true','-Djava.awt.headless=true','-Dorg.lwjgl.util.NoChecks=false','-cp',os.pathsep.join(map(str,parent)),'org.ps4java.legacy.reference.LegacyTitleSmoke',str(args.content_root),str(out/'isolated-demo-game'),str(plan),*child]
+    log=out/'actual-minecraft-main.log'
+    try:
+        result=subprocess.run(command,stdout=log.open('w',encoding='utf8'),stderr=subprocess.STDOUT,env=env,timeout=180);code=result.returncode;timeout=False
+    except subprocess.TimeoutExpired:code=None;timeout=True
+    text=log.read_text(encoding='utf8',errors='replace');stable=re.search(r'FIXTURE_NORMAL_QUIT actualMenuStableFrames=(\d+)',text);menu=re.search(r'REAL_GUI_MAIN_MENU class=(\S+) swaps=(\d+) elapsedMs=(\d+)',text)
+    # Original Minecraft's normal shutdown calls System.exit(0); a post-main fixture
+    # print cannot run. Require the real screen, many actual swaps, explicit normal
+    # Quit Game request, the game's own Stopping marker, and successful OS exit.
+    passed=code==0 and menu is not None and stable is not None and int(stable[1])>=30 and 'Stopping!' in text and 'SoundSystem shutting down' in text and not timeout
+    receipt={'schema':1,'mode':'forge' if args.forge else 'vanilla','sources':[bind(p) for p in sources+[HERE/'run_title.py']],'bridgeReceipts':[bind(p) for p in receipts],'classpath':[bind(p) for p in parent if p.is_file()],'childFacades':[bind(p) for p in child],'plan':bind(plan),'gameDirectory':str(out/'isolated-demo-game'),'actualOriginalMainCalled':True,'officialDemoArgument':True,'fullGameOwnershipClaim':False,'physicalPS4Verified':False,'worldTested':False,'hostOpenALDriver':'null','actualMenuStableAndNormalQuit':passed,'observedMainMenuClass':menu[1] if menu else None,'millisecondsToObservedMenu':int(menu[3]) if menu else None,'observedMenuSwaps':int(stable[1]) if stable else None,'exitCode':code,'timedOut':timeout,'log':bind(log),'outputDirectory':str(out)}
+    (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf8');print(json.dumps({'receipt':str(out/'receipt.json'),'passed':passed,'exitCode':code,'timedOut':timeout}));print(text[-18000:])
+if __name__=='__main__':main()

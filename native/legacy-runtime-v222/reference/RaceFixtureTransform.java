@@ -1,0 +1,8 @@
+package org.ps4java.legacy.reference;
+import java.lang.reflect.*;
+import org.objectweb.asm.*;
+public final class RaceFixtureTransform {
+ public static volatile boolean armed;
+ public static byte[] transform(byte[] b){ClassReader r=new ClassReader(b);if(!r.getClassName().equals("net/minecraft/server/MinecraftServer"))return b;ClassWriter w=new ClassWriter(ClassWriter.COMPUTE_MAXS);r.accept(new ClassVisitor(Opcodes.ASM9,w){public MethodVisitor visitMethod(int a,String n,String d,String s,String[] e){MethodVisitor v=super.visitMethod(a,n,d,s,e);if(!n.equals("a")||!d.startsWith("(Ljava/util/concurrent/Callable;)"))return v;return new MethodVisitor(Opcodes.ASM9,v){public void visitMethodInsn(int op,String own,String name,String desc,boolean i){if(own.equals("com/google/common/util/concurrent/ListenableFutureTask")&&name.equals("create")){super.visitVarInsn(Opcodes.ALOAD,0);super.visitMethodInsn(Opcodes.INVOKESTATIC,"org/ps4java/legacy/reference/RaceFixtureTransform","beforeEnqueue","(Ljava/lang/Object;)V",false);}super.visitMethodInsn(op,own,name,desc,i);}};}},0);return w.toByteArray();}
+ public static void beforeEnqueue(Object server){if(!armed)return;armed=false;try{Class<?> c=Class.forName("net.minecraft.server.MinecraftServer",false,server.getClass().getClassLoader());Field running=c.getDeclaredField("w"),thread=c.getDeclaredField("aa");running.setAccessible(true);thread.setAccessible(true);running.setBoolean(server,false);Thread owner=(Thread)thread.get(server);owner.join(20000);if(owner.isAlive())throw new AssertionError("Real server did not complete normal shutdown");System.out.println("WORLD_RACE SERVER_SAVED_AND_STOPPED_BEFORE_ENQUEUE");}catch(Exception e){throw new RuntimeException(e);}}
+}

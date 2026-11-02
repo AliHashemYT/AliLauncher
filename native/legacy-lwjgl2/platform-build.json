@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "status": "compiled_native_and_actual_GLFW_host_profile_routing_passed",
+  "source": {
+    "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\native\\platform_legacy.c",
+    "bytes": 14649,
+    "sha256": "2abae88801d14df638491c7ed710da9c60d20fcc71c97551d6a74d33264f6a62"
+  },
+  "sourceBaseline": {
+    "path": "H:\\JAVA PS4\\native\\minecraft-c1-v176\\platform_v4.c",
+    "bytes": 14531,
+    "sha256": "7c453adefd2784dfef7e7f5aeb2d307f0a82b0da266fd54e5f1d9eadbb12179a"
+  },
+  "linkedBuild": {
+    "path": "H:\\JAVA PS4\\artifacts\\native-launcher-build-2.15-v1.json",
+    "bytes": 435590,
+    "sha256": "0843311829a64014a6aabecd87ef64ac30016274368a7a8d6a5e0b717b4232ac"
+  },
+  "baselineArchive": {
+    "path": "D:\\PS4-Java-Builds\\display-native-1.76\\run-20261022T141840552501Z\\libglfw_orbis_gpu_input.a",
+    "bytes": 832808,
+    "sha256": "f99731707725dea207ece0f1865e4f4c124dedf95651e67be910b366062eb27d"
+  },
+  "archive": {
+    "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\libglfw_orbis_gpu_input_legacy.a",
+    "bytes": 832792,
+    "sha256": "f5c2e6040063d21fb1ba33aa25dad08e2105147c590df581300a2d25695842f1"
+  },
+  "changedArchiveMembers": [
+    "orbis-15-platform.o"
+  ],
+  "commands": [
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\llvm-mingw-20250709-ucrt-x86_64\\bin\\clang.exe",
+        "-I",
+        "H:\\JAVA PS4\\native\\gpu\\window-v117",
+        "--target=x86_64-pc-freebsd12-elf",
+        "-fPIC",
+        "-fno-stack-protector",
+        "-D__ORBIS__=1",
+        "-D_GNU_SOURCE=1",
+        "-isysroot",
+        "H:\\JAVA PS4\\.deps\\openorbis-0.5.4",
+        "-isystem",
+        "H:\\JAVA PS4\\.deps\\openorbis-0.5.4\\include",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DEGL_STATIC_LIBRARY",
+        "-I",
+        "D:\\PS4-Java-Builds\\glfw34-orbis\\run-20261012T202607349959Z\\source\\src",
+        "-I",
+        "D:\\PS4-Java-Builds\\glfw34-orbis\\run-20261012T202607349959Z\\source\\include",
+        "-I",
+        "H:\\JAVA PS4\\native\\lwjgl\\glfw\\devices",
+        "-I",
+        "H:\\JAVA PS4\\native\\gpu\\input-v124",
+        "-I",
+        "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\include",
+        "-H",
+        "-c",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\native\\platform_legacy.c",
+        "-o",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\orbis-15-platform.o"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\compile-target.log",
+        "bytes": 3050,
+        "sha256": "3f556e999b815fcd4715150651374c5a901831503254ce84658b3bed62124d71"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\llvm-mingw-20250709-ucrt-x86_64\\bin\\clang.exe",
+        "-I",
+        "H:\\JAVA PS4\\native\\gpu\\window-v117",
+        "-DPS4JAVA_DISPLAY_REFERENCE=1",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DEGL_STATIC_LIBRARY",
+        "-I",
+        "D:\\PS4-Java-Builds\\glfw34-orbis\\run-20261012T202607349959Z\\source\\src",
+        "-I",
+        "D:\\PS4-Java-Builds\\glfw34-orbis\\run-20261012T202607349959Z\\source\\include",
+        "-I",
+        "H:\\JAVA PS4\\native\\lwjgl\\glfw\\devices",
+        "-I",
+        "H:\\JAVA PS4\\native\\gpu\\input-v124",
+        "-I",
+        "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\include",
+        "-H",
+        "-c",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\native\\platform_legacy.c",
+        "-o",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\host-platform.o"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\compile-host.log",
+        "bytes": 55594,
+        "sha256": "ac386fa8b0a0e3d57cd3900a7b85e35b3182123245891cab79eaae1631564fce"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\llvm-mingw-20250709-ucrt-x86_64\\bin\\llvm-ar.exe",
+        "r",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\libglfw_orbis_gpu_input_legacy.a",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\orbis-15-platform.o"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\replace-one-platform-member.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\llvm-mingw-20250709-ucrt-x86_64\\bin\\llvm-ar.exe",
+        "t",
+        "D:\\PS4-Java-Builds\\display-native-1.76\\run-20261022T141840552501Z\\libglfw_orbis_gpu_input.a"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\before-members.log",
+        "bytes": 434,
+        "sha256": "567d5ae59ebbb4f50640ae2e52a9898d275fc13a7cc38b95c2f8b461226386cc"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\llvm-mingw-20250709-ucrt-x86_64\\bin\\llvm-ar.exe",
+        "t",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\libglfw_orbis_gpu_input_legacy.a"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\after-members.log",
+        "bytes": 434,
+        "sha256": "567d5ae59ebbb4f50640ae2e52a9898d275fc13a7cc38b95c2f8b461226386cc"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\llvm-mingw-20250709-ucrt-x86_64\\bin\\clang.exe",
+        "-I",
+        "H:\\JAVA PS4\\native\\gpu\\window-v117",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DEGL_STATIC_LIBRARY",
+        "-I",
+        "D:\\PS4-Java-Builds\\glfw34-orbis\\run-20261012T202607349959Z\\source\\src",
+        "-I",
+        "D:\\PS4-Java-Builds\\glfw34-orbis\\run-20261012T202607349959Z\\source\\include",
+        "-I",
+        "H:\\JAVA PS4\\native\\lwjgl\\glfw\\devices",
+        "-I",
+        "H:\\JAVA PS4\\native\\gpu\\input-v124",
+        "-I",
+        "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\include",
+        "-Dmain=gpu_reference_main",
+        "-H",
+        "-c",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\display_reference.c",
+        "-o",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\display_reference.o"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\compile-real-GLFW-reference.log",
+        "bytes": 50775,
+        "sha256": "c7727f03fa6a7da964305081b18025987f7767a51dbc601634b173f786b0de49"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\llvm-mingw-20250709-ucrt-x86_64\\bin\\clang.exe",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-0-context.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-1-init.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-2-input.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-3-monitor.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-4-platform.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-5-vulkan.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-6-window.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-7-egl_context.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-8-osmesa_context.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-9-null_init.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-10-null_monitor.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-11-null_window.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-12-null_joystick.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-13-win32_thread.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-14-win32_time.o",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\host-platform.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-16-static_egl.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-17-gamepad.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-18-hid_hooks.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-19-input_lifecycle.o",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\display_reference.o",
+        "D:\\PS4-Java-Builds\\gpu-input-1.24\\run-20261016T150740828327Z\\host-21-reference.o",
+        "-static",
+        "-Wl,--wrap=_glfwConnectNull",
+        "-Wl,--wrap=glfwInit",
+        "-Wl,--wrap=glfwTerminate",
+        "-o",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\display-reference.exe"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\link-real-GLFW-reference.log",
+        "bytes": 4164,
+        "sha256": "f69bb5a7cfba373e56a524f41c4cf7acabcbd20b501303e85e10932eb7e53a2f"
+      }
+    },
+    {
+      "command": [
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\display-reference.exe"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\execute-preserved-core.log",
+        "bytes": 316,
+        "sha256": "e022921a5e6e619f4277a297bc80d0016088a723d6b47c456196a84714a128d8"
+      }
+    },
+    {
+      "command": [
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\display-reference.exe",
+        "--compat"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\execute-compatibility-profile.log",
+        "bytes": 316,
+        "sha256": "e022921a5e6e619f4277a297bc80d0016088a723d6b47c456196a84714a128d8"
+      }
+    },
+    {
+      "command": [
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\display-reference.exe",
+        "--close-failure"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\platform-20261025T063854660608Z\\execute-cleanup-failure.log",
+        "bytes": 56,
+        "sha256": "7edcf4e521473366ae8634a9e880b06a6754c080ac820faac983fb48126203e0"
+      }
+    }
+  ],
+  "results": {
+    "preserved-core": "{\"status\":\"passed_actual_glfw_native_egl_routing_reference\",\"checks\":259,\"errors\":8,\"swaps\":8,\"realGlfwExecuted\":true,\"suppliedEglEndpoints\":true,\"consoleTested\":false,\"hardwarePresentationVerified\":false}\n{\"status\":\"passed_actual_glfw_gpu_input_lifecycle\",\"checks\":82,\"starts\":5,\"closed\":5,\"consoleTested\":false}\n",
+    "compatibility-profile": "{\"status\":\"passed_actual_glfw_native_egl_routing_reference\",\"checks\":259,\"errors\":8,\"swaps\":8,\"realGlfwExecuted\":true,\"suppliedEglEndpoints\":true,\"consoleTested\":false,\"hardwarePresentationVerified\":false}\n{\"status\":\"passed_actual_glfw_gpu_input_lifecycle\",\"checks\":82,\"starts\":5,\"closed\":5,\"consoleTested\":false}\n",
+    "cleanup-failure": "{\"status\":\"passed_gpu_input_close_failure_quarantine\"}\n"
+  },
+  "consoleTested": false,
+  "realGPUReadbackVerified": false,
+  "notes": "EGL endpoints in C reference are supplied. Java fixed-function proof must execute on actual console before claiming native support."
+}

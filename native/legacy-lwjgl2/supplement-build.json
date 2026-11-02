@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "status": "legacy_OpenAL_lifecycle_and_headless_images_host_native_passed",
+  "parentBackend": {
+    "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\orbiscraft-legacy-audio-images-backend.jar",
+    "bytes": 20453,
+    "sha256": "90f9b89f1c1ad76d93ba9993a2e3ab24c414efa177939474bda02cb4e80072a8"
+  },
+  "childFacade": {
+    "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\orbiscraft-lwjgl2-audio-facade.jar",
+    "bytes": 14082,
+    "sha256": "8b5cbd870b0e4ab0b00b74e4f5c0ee534ef4dcb446d6434dc5edd2f6c247dd47"
+  },
+  "sources": [
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\backend\\org\\ps4java\\legacy\\LegacyAudio.java",
+      "bytes": 2179,
+      "sha256": "f53b7ef6db36569b2e5631cbedbf70cd58199b90822cdf3aaf1fb5c59c5718c7"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\backend\\org\\ps4java\\legacy\\ImageCodec.java",
+      "bytes": 2573,
+      "sha256": "a888925c34e83ff9ff52b00b430d92b4f6403d014e39b0dad649cdf2884b07ce"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\BufferedImage.java",
+      "bytes": 2354,
+      "sha256": "c2f26e90315984439b941ee9889ed760faca5cf7c06eeeb3929eefcf032c45c1"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\DataBuffer.java",
+      "bytes": 100,
+      "sha256": "e246b9ef23d26cd588d607124e4c27c923d45f24ea5c94386d18404cf27f5d7d"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\DataBufferInt.java",
+      "bytes": 222,
+      "sha256": "c97b135fc972c1a24489bea8755e42d1d9636da7253e950343b0aa788f67c79a"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\Graphics.java",
+      "bytes": 1865,
+      "sha256": "80c40a62dded2167fa3a2eb59f3b8748c8b91eca9b6eb2f45f97ba26217d165a"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\Image.java",
+      "bytes": 323,
+      "sha256": "1d4644070c6ce36a1761c8d06344c63e212ddb5a095b59899681cd38f0cce9be"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\ImageIO.java",
+      "bytes": 1952,
+      "sha256": "da4addcf5d3bd3e0d26a6cc02a543a0f2664a6623d372f3dcdfa6feb49cea3d1"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\ImageObserver.java",
+      "bytes": 232,
+      "sha256": "5b7b63cc524c63fa7c6e963a33cca1c68b6e41669bf16c4d81e196216a59de2b"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\RenderedImage.java",
+      "bytes": 99,
+      "sha256": "1bd26ea6ddb32b6106474eacf0689a46402e7ed649d325c952c295f5e532bd26"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\WritableRaster.java",
+      "bytes": 202,
+      "sha256": "e33fb9ccc0fee7f6966b04a6072157451e1d14c7ada7a7fa5279989aa8668322"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\facade\\org\\lwjgl\\openal\\AL.java",
+      "bytes": 1981,
+      "sha256": "49e7ac37abadd3e2fdec3207b62fcd6a6315cae9a1a47bc269aa3cf899199ce5"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\facade\\org\\lwjgl\\openal\\ALC10.java",
+      "bytes": 2840,
+      "sha256": "81bfa600f2ffcc2f47a62538db602f076083268d28671c3b0b4143367855dafd"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\facade\\org\\lwjgl\\openal\\ALC11.java",
+      "bytes": 1068,
+      "sha256": "acc6a90ee9927e326a12509a9e501fa5a5b4883faaf668061b5d09f3042ec2e6"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\facade\\org\\lwjgl\\openal\\ALCcontext.java",
+      "bytes": 678,
+      "sha256": "63abb88c9fa3dc7a66833700840889df18d6ca887251630065358c98ba041c24"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\facade\\org\\lwjgl\\openal\\ALCdevice.java",
+      "bytes": 375,
+      "sha256": "3ef59f2bad9410acfde02b08795f10ede69b53047743d2bce24b0fbe464dc88d"
+    }
+  ],
+  "legacyPublicAPI": {
+    "AL": {
+      "publicOriginalMembers": 7,
+      "allOriginalDescriptorsPresent": true
+    },
+    "ALC10": {
+      "publicOriginalMembers": 34,
+      "allOriginalDescriptorsPresent": true
+    },
+    "ALC11": {
+      "publicOriginalMembers": 13,
+      "allOriginalDescriptorsPresent": true
+    },
+    "ALCdevice": {
+      "publicOriginalMembers": 2,
+      "allOriginalDescriptorsPresent": true
+    },
+    "ALCcontext": {
+      "publicOriginalMembers": 2,
+      "allOriginalDescriptorsPresent": true
+    }
+  },
+  "requiredImageClassRemaps": {
+    "java/awt/Image": "org/ps4java/legacy/image/Image",
+    "java/awt/Graphics": "org/ps4java/legacy/image/Graphics",
+    "java/awt/image/BufferedImage": "org/ps4java/legacy/image/BufferedImage",
+    "java/awt/image/RenderedImage": "org/ps4java/legacy/image/RenderedImage",
+    "java/awt/image/WritableRaster": "org/ps4java/legacy/image/WritableRaster",
+    "java/awt/image/DataBuffer": "org/ps4java/legacy/image/DataBuffer",
+    "java/awt/image/DataBufferInt": "org/ps4java/legacy/image/DataBufferInt",
+    "java/awt/image/ImageObserver": "org/ps4java/legacy/image/ImageObserver",
+    "javax/imageio/ImageIO": "org/ps4java/legacy/image/ImageIO"
+  },
+  "results": {
+    "images": "ORBIS_LEGACY_IMAGES_REFERENCE_PASS checks=13 actualNativeSTB=true awtNativeUsed=false physicalPS4=false\n",
+    "audio": "ORBIS_LEGACY_AUDIO_REFERENCE_PASS actualOpenAL=true childLifecycle=true sourcePlaybackState=true physicalPS4Audio=false audibleNotClaimed=true\n"
+  },
+  "commands": [
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\ae58664f88e18a9bb2c77b063833ca7aaec484cb\\lwjgl-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-openal\\3.3.1\\2623a6b8ae1dfcd880738656a9f0243d2e6840bd\\lwjgl-openal-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-stb\\3.3.1\\b119297cf8ed01f247abe8685857f8e7fcf5980f\\lwjgl-stb-3.3.1.jar",
+        "-d",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\parent-classes",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\backend\\org\\ps4java\\legacy\\LegacyAudio.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\backend\\org\\ps4java\\legacy\\ImageCodec.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\BufferedImage.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\DataBuffer.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\DataBufferInt.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\Graphics.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\Image.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\ImageIO.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\ImageObserver.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\RenderedImage.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\java\\org\\ps4java\\legacy\\image\\WritableRaster.java"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\compile-parent-audio-and-images.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar;G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\parent-classes",
+        "-d",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\child-classes",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\facade\\org\\lwjgl\\openal\\AL.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\facade\\org\\lwjgl\\openal\\ALC10.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\facade\\org\\lwjgl\\openal\\ALC11.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\facade\\org\\lwjgl\\openal\\ALCcontext.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\facade\\org\\lwjgl\\openal\\ALCdevice.java"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\compile-legacy-audio-lifecycle.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-s",
+        "-public",
+        "-classpath",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar",
+        "org.lwjgl.openal.AL"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\api-original-AL.log",
+        "bytes": 785,
+        "sha256": "5cfe6809c4242b3444a36a5efa969365d40611463055fd80e6ac442f8e1fd7bd"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-s",
+        "-public",
+        "-classpath",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\orbiscraft-lwjgl2-audio-facade.jar",
+        "org.lwjgl.openal.AL"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\api-facade-AL.log",
+        "bytes": 824,
+        "sha256": "385317f0b8a776d802618e5d1b93d703e2f611ffab4ce9188d93fa3e0079ed75"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-s",
+        "-public",
+        "-classpath",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar",
+        "org.lwjgl.openal.ALC10"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\api-original-ALC10.log",
+        "bytes": 3338,
+        "sha256": "d625d72a9769298b319220897d8d6afbef2dd8a223eebf7f99cfb9d96be22978"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-s",
+        "-public",
+        "-classpath",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\orbiscraft-lwjgl2-audio-facade.jar",
+        "org.lwjgl.openal.ALC10"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\api-facade-ALC10.log",
+        "bytes": 3416,
+        "sha256": "ac199e2f10a0e8ff12388ef6c5eb5f1389a35e3bb0a60c5e7c69502b163c7f4a"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-s",
+        "-public",
+        "-classpath",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar",
+        "org.lwjgl.openal.ALC11"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\api-original-ALC11.log",
+        "bytes": 1344,
+        "sha256": "86e17051b61f7f7ac00787eda4512988c59914f8d702a291de26357c98605f2c"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-s",
+        "-public",
+        "-classpath",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\orbiscraft-lwjgl2-audio-facade.jar",
+        "org.lwjgl.openal.ALC11"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\api-facade-ALC11.log",
+        "bytes": 1344,
+        "sha256": "86e17051b61f7f7ac00787eda4512988c59914f8d702a291de26357c98605f2c"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-s",
+        "-public",
+        "-classpath",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar",
+        "org.lwjgl.openal.ALCdevice"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\api-original-ALCdevice.log",
+        "bytes": 219,
+        "sha256": "5a63a7784e1f9cec8dec5ce6b12a88ec3b43c0bdab13589dec752e3684e8e311"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-s",
+        "-public",
+        "-classpath",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\orbiscraft-lwjgl2-audio-facade.jar",
+        "org.lwjgl.openal.ALCdevice"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\api-facade-ALCdevice.log",
+        "bytes": 268,
+        "sha256": "826554a0d56bb8dcfd3ed787a65cde0add28a67bb734abf5c59fbc3db46e7828"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-s",
+        "-public",
+        "-classpath",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar",
+        "org.lwjgl.openal.ALCcontext"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\api-original-ALCcontext.log",
+        "bytes": 221,
+        "sha256": "9a15c295ea498acb51be632d070c048fc91e2d240e014a69e144c9533aeeeae9"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javap.exe",
+        "-s",
+        "-public",
+        "-classpath",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\orbiscraft-lwjgl2-audio-facade.jar",
+        "org.lwjgl.openal.ALCcontext"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\api-facade-ALCcontext.log",
+        "bytes": 270,
+        "sha256": "7cd250ab5c6466f5f8dbbf1825135b9924ea8424280eb234cf3e16c55de77c54"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\javac.exe",
+        "-cp",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\parent-classes;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\ae58664f88e18a9bb2c77b063833ca7aaec484cb\\lwjgl-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-openal\\3.3.1\\2623a6b8ae1dfcd880738656a9f0243d2e6840bd\\lwjgl-openal-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-stb\\3.3.1\\b119297cf8ed01f247abe8685857f8e7fcf5980f\\lwjgl-stb-3.3.1.jar",
+        "-d",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\reference-classes",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\audio\\reference\\LegacyAudioReference.java",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\headless-images\\reference\\LegacyImagesReference.java"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\compile-references.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\java.exe",
+        "-cp",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\reference-classes;G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\orbiscraft-legacy-audio-images-backend.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\ae58664f88e18a9bb2c77b063833ca7aaec484cb\\lwjgl-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-openal\\3.3.1\\2623a6b8ae1dfcd880738656a9f0243d2e6840bd\\lwjgl-openal-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-stb\\3.3.1\\b119297cf8ed01f247abe8685857f8e7fcf5980f\\lwjgl-stb-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\36c37f16ab611b3aa11f3bcf80b1d509b4ce6b\\lwjgl-3.3.1-natives-windows.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-openal\\3.3.1\\30a474d0e57193d7bc128849a3ab66bc9316fdb1\\lwjgl-openal-3.3.1-natives-windows.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-stb\\3.3.1\\86315914ac119efdb02dc9e8e978ade84f1702af\\lwjgl-stb-3.3.1-natives-windows.jar",
+        "org.ps4java.legacy.LegacyImagesReference"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\execute-real-STB-roundtrip-alpha-scale.log",
+        "bytes": 105,
+        "sha256": "ceb6e61682b0e941952f0b8f44574c495927f243713afc28f2899ac643563a24"
+      }
+    },
+    {
+      "command": [
+        "H:\\JAVA PS4\\.deps\\jdk-17.0.16+8\\bin\\java.exe",
+        "-cp",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\reference-classes;G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\orbiscraft-legacy-audio-images-backend.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\ae58664f88e18a9bb2c77b063833ca7aaec484cb\\lwjgl-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-openal\\3.3.1\\2623a6b8ae1dfcd880738656a9f0243d2e6840bd\\lwjgl-openal-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-stb\\3.3.1\\b119297cf8ed01f247abe8685857f8e7fcf5980f\\lwjgl-stb-3.3.1.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl\\3.3.1\\36c37f16ab611b3aa11f3bcf80b1d509b4ce6b\\lwjgl-3.3.1-natives-windows.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-openal\\3.3.1\\30a474d0e57193d7bc128849a3ab66bc9316fdb1\\lwjgl-openal-3.3.1-natives-windows.jar;H:\\JAVA PS4\\.deps\\gradle-cache\\caches\\modules-2\\files-2.1\\org.lwjgl\\lwjgl-stb\\3.3.1\\86315914ac119efdb02dc9e8e978ade84f1702af\\lwjgl-stb-3.3.1-natives-windows.jar",
+        "org.ps4java.legacy.LegacyAudioReference",
+        "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\orbiscraft-lwjgl2-audio-facade.jar",
+        "H:\\JAVA PS4\\native\\legacy-lwjgl2\\upstream\\lwjgl-2.9.4-nightly-20150209.jar"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "G:\\OrbisCraft-Builds\\legacy-lwjgl2\\supplement-20261025T064441976437Z\\execute-real-OpenAL-lifecycle-and-playback-state.log",
+        "bytes": 144,
+        "sha256": "a9e4c6cd85ec2203944cbd7675c103a3a69c91bbb05e44d6bfae265ae04505cd"
+      }
+    }
+  ],
+  "consoleTested": false,
+  "physicalAudioVerified": false,
+  "physicalTextureLoadingVerified": false,
+  "hostAudioDriver": "OpenAL Soft null backend, source playback state verified; audible playback not claimed"
+}
