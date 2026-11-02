@@ -70,3 +70,20 @@ explicitly testing it; it should require QR again for this provider only.
 
 Physical2.34 persistence/gameplay is pending. This private incremental package
 inherits recorded local providers; it is not a fresh-clone/public-alpha claim.
+
+## Verified delivery
+
+`/data/pkg/AliLauncher-Dev-2.34.pkg` — 976355328 bytes. Complete remote
+readback matched SHA-256
+`66d686f8fe6a8cadcfc6e6e88f7e92892e8bfe06ee03cfce876c67cd061324a7`.
+
+Source `dc99e370a71d6a35478b93a60b05c3aec8b9434b` on `dev/private-2.34`; build
+`alilauncher-dev234-f091180abd1046c8`. All3,594 extracted payload hashes and15 native
+preflight inputs matched; account keystone and game paths were preserved.
+PC session tests passed61 assertions, capsule parser rejected40 malformed
+configurations, existing165 auth/41 failure assertions passed, and native
+transactions/sign-out isolation tests passed with injected OS/storage providers.
+Physical persistence, cold restart and2.34 gameplay remain pending.
+
+[Sanitized candidate receipt](../release/dev234-candidate.json). Raw logs,
+account data, generated PKGs and local build trees remain outside Git.
