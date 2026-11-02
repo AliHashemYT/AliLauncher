@@ -38,6 +38,11 @@ def main():
     for value in link:
         if value.endswith(('.o','.a')):
             providers.append(bind(value))
+    audit=json.loads((ROOT/'release/baseline-2.31-audit.json').read_text(encoding='utf8'))
+    direct=[Path(s)for s in link if s.endswith('.o')]
+    archives=sorted(set(s for command in base['commands']for s in command['command']if s.endswith('.a')))
+    for path,row in [*zip(direct,audit['directLinkedObjects']),*zip(map(Path,archives),audit['staticArchives'])]:
+        assert all(bind(path)[k]==row[k]for k in ['bytes','sha256']),'Retained2.31 provider changed: '+path.name
     for command in base['commands']:
         c=list(command['command'])
         if '-c'not in c:continue
@@ -62,7 +67,7 @@ def main():
         inputs.append({'path':row['path'],'bytes':actual['bytes'],'sha256':actual['sha256']})
     spec=importlib.util.spec_from_file_location('contract',ROOT/'scripts/alpha-input-contract.py');contract=importlib.util.module_from_spec(spec);spec.loader.exec_module(contract)
     (out/'minecraft_inputs.h').write_text(contract.render(inputs),encoding='utf8',newline='\n')
-    c=list(next(c['command']for c in base['commands']if '-c'in c['command'] and c['command'][c['command'].index('-c')+1].endswith('session.cpp')))
+    c=list(next(c['command']for c in base['commands']if '-c'in c['command'] and Path(c['command'][c['command'].index('-c')+1]).name=='session.cpp'))
     c[1:1]=['-I',str(out)];old=base['objects']['session']['path'];c[c.index('-c')+1]=str(out/'session.cpp');c[c.index('-o')+1]=str(out/'session.o');run(c,'compile-current-preflight');replacements[old]=str(out/'session.o');objects['session']=bind(out/'session.o')
     for old,new in replacements.items():assert link.count(old)==1;link[link.index(old)]=new
     elf=out/'alilauncher-dev232.elf';link[link.index('-o')+1]=str(elf);link=[s for s in link if not s.startswith('--Map=')];link+=['--Map='+str(out/'link.map')];run(link,'link-dev232')
