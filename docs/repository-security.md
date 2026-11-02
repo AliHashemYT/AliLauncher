@@ -39,6 +39,8 @@ or redistribution audit. No staged file is pushed until the checks pass.
 `git config core.hooksPath .githooks`; this workspace is configured already.
 Other machines must install the reviewed scanner or set `GITLEAKS_BIN` to a
 reviewed executable. Absence/failure blocks the push rather than skipping it.
+On Windows, `python scripts/bootstrap-source-audit.py` fetches the pinned archive
+with validated HTTPS and the reviewed digest before extracting/executing it.
 
 ## Exclusions retained locally
 
