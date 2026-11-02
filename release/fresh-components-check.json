@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "observedUtc": "2026-11-02T10:27:56.777304+00:00",
+  "sourceCommit": "dd5c148985851fc2aa5eee5051e88af7832e49b8",
+  "scope": "fresh_git_checkout_component_builds_not_a_full_native_release",
+  "historicalReceiptDirectoryAbsent": true,
+  "retainedBridgeUsed": false,
+  "priorNativeObjectsUsed": false,
+  "hostToolsFreshlyDownloadedAndBootstrapChecksumsVerified": true,
+  "tools": {
+    "javac": "17.0.16",
+    "llvmMingw": "20250709",
+    "openOrbis": "0.5.4 LLVM18"
+  },
+  "javaBridge": {
+    "sourceFiles": 97,
+    "classFiles": 179,
+    "jar": {
+      "bytes": 719695,
+      "sha256": "ce8e0ce05fb70d8ce7c19c921e48f59dd340e0aafb56b856862f3fe518fab10d"
+    },
+    "byteIdenticalAcrossCheckoutPaths": true
+  },
+  "nativeFrontend": {
+    "objects": 26,
+    "transitiveInputs": 197,
+    "archive": {
+      "bytes": 7442220,
+      "sha256": "b6847cb8e92dbd1e1971092eb0196d984b1911689e9c1bd800ded6a5ff8cec84"
+    },
+    "byteIdenticalAcrossCheckoutPaths": true,
+    "elf64TargetVerified": true
+  },
+  "checks": [
+    {
+      "step": "services",
+      "summary": "{\"checks\":74,\"status\":\"passed\",\"physicalPS4Tested\":false,\"actualWorkerUsed\":true,\"terrainWorldFilesModified\":false,\"strictJson\":true,\"hashVerification\":true,\"dependencyRollback\":true,\"packIsolation\":true,\"zipLinkTraversalRejection\":true,\"resumeRange\":true}",
+      "sha256": "9c96ba9a33efabfc9566fa3209086aa67aeee28252e4597794d03654cb443b96"
+    },
+    {
+      "step": "recovery",
+      "summary": "ALPHA_INSTALL_PC_PASS checks=15 assetRepairDetection=true resume=true corruptCacheRecovery=true completePartialRecovery=true savesPreserved=true ownershipGate=true physicalPs4=false",
+      "sha256": "0e075cf7fa323d4d785ea4f6c6ddb7a2ecca31b92218940f052a777948d3fdd2"
+    },
+    {
+      "step": "defaults",
+      "summary": "ALPHA_FIRST_RUN_PC_PASS packagedDefaults=true userPreferencePreserved=true invalidRejected=true credentialsUsed=false physicalPs4=false",
+      "sha256": "09d5c1e8e6984ea8eeb9fcf4e72f8ee5902685fa71b106fe44cbdc63d43f0977"
+    }
+  ],
+  "sourceCheckSteps": [
+    {
+      "step": "compile-alpha-java",
+      "exitCode": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "existing-service-regressions",
+      "exitCode": 0,
+      "log": {
+        "bytes": 258,
+        "sha256": "9c96ba9a33efabfc9566fa3209086aa67aeee28252e4597794d03654cb443b96"
+      }
+    },
+    {
+      "step": "download-asset-recovery",
+      "exitCode": 0,
+      "log": {
+        "bytes": 183,
+        "sha256": "0e075cf7fa323d4d785ea4f6c6ddb7a2ecca31b92218940f052a777948d3fdd2"
+      }
+    },
+    {
+      "step": "first-run-public-defaults",
+      "exitCode": 0,
+      "log": {
+        "bytes": 137,
+        "sha256": "09d5c1e8e6984ea8eeb9fcf4e72f8ee5902685fa71b106fe44cbdc63d43f0977"
+      }
+    },
+    {
+      "step": "compile-dns-host",
+      "exitCode": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "dns-policy-boundaries",
+      "exitCode": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "compile-orbis-dns_config",
+      "exitCode": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "step": "compile-orbis-dns_wrap",
+      "exitCode": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "remaining": [
+    "Remaining C1, Mesa/RADV, Java runtime image and native provider build closure",
+    "Full executable link and redistributable package staging",
+    "Registration authorization and complete licenses/source obligations",
+    "Physical fresh-install and upgrade acceptance"
+  ],
+  "wholeRuntimeCleanBuild": false,
+  "pkgBuilt": false,
+  "freshPhysicalPs4Verified": false,
+  "alphaReady": false
+}

@@ -111,6 +111,15 @@ trusting a newly downloaded file's self-written receipt.
 
 No component result above is a physical PS4 test or an alpha PKG/release.
 
+The separate Git checkout at `dd5c148985851fc2aa5eee5051e88af7832e49b8`
+then fetched its own OpenOrbis, compiler/JDK and bridge/header dependencies.
+With no historical `artifacts` directory, its179-class alpha bridge and26-object
+native frontend archive matched the original checkout byte-for-byte. The74
+service and15 recovery checks passed using that new bridge. This closes the
+old retained-bridge dependency for these component tests; it does not establish
+a complete native runtime clean build or a fresh physical console pass.
+Exact summaries/checksums are in `release/fresh-components-check.json`.
+
 ## Release rule
 
 Use `scripts/alpha-gate.py` against a completed candidate record, the actual PKG

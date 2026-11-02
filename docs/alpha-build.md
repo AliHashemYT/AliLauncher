@@ -81,6 +81,9 @@ The native frontend builder compiles26 Orbis units into an archive using public
 OpenOrbis/orbis-compat/JNI headers, records197 transitive compile inputs, checks
 the64-bit JNI ABI/ELF target, and maps debug paths to canonical prefixes. Repeated
 builds match byte-for-byte. It does not link the game engine/JVM/GPU providers.
+Both component builds also passed in the separate checkout with freshly fetched
+tools/dependencies and no historical receipts, producing the same hashes across
+checkout paths; see `release/fresh-components-check.json`.
 The archive must replace the corresponding old frontend units, never be appended
 alongside duplicate definitions. Its DNS wrapper still requires the stated link
 option and native per-user settings/recovery UI work before physical verification.
