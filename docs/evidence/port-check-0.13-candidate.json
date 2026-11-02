@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "project": "AliLauncher",
+  "creator": "AliHashemYT",
+  "version": "0.13",
+  "track": "isolated_private_Java25_experiment",
+  "sourceCommit": "ffddebd1b0eab1dc522b183149c5ebc9cb091525",
+  "sourceBranch": "experimental/java25",
+  "buildId": "alilauncher-java25-vulkan013-a59b29a05752404a",
+  "titleId": "ALIP26301",
+  "packageFilename": "AliLauncher-26.3-Port-Check-0.13.pkg",
+  "remotePath": "/data/pkg/AliLauncher-26.3-Port-Check-0.13.pkg",
+  "packageBytes": 81264640,
+  "packageSha256": "2c19f6256417d621607e35ab65b6760c376b961a9cd21240bc68cf879c8e1b23",
+  "completeRemoteReadbackVerified": true,
+  "extractedPayloadHashesVerified": 165,
+  "sourceTreeCleanAtBuild": true,
+  "javaClassMajor": 69,
+  "nativeDrawingHelperLinked": false,
+  "javaVulkanDrawLoop": true,
+  "shaderPipeline": true,
+  "pc": {
+    "actualJava25WindowsVulkanDraws": 2013,
+    "actualJava25WindowsVulkanPresents": 2013,
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "cleanup": true,
+    "failureInjectionCases": [
+      "init",
+      "acquire",
+      "fence",
+      "ack"
+    ],
+    "firstFailurePreserved": true,
+    "parserSyntheticPositive": 1,
+    "parserRejectedCases": 39,
+    "physicalPs4Proof": false
+  },
+  "physicalPs4": {
+    "status": "pending",
+    "minecraftExecuted": false,
+    "gameplayVerified": false
+  },
+  "authentication": {
+    "executed": false,
+    "accountsAccessed": false,
+    "ownRegistrationReview": "submitted_awaiting_approval",
+    "prismOverrideEnabled": false
+  },
+  "worldsTouched": false,
+  "currentLauncherReplaced": false,
+  "knownLimitations": [
+    "physical_0.13_pending",
+    "not_Minecraft",
+    "inherits_private_local_build_inputs",
+    "ShaderC_SPVC_VMA_not_ported",
+    "full_Java25_module_closure_not_proven"
+  ]
+}

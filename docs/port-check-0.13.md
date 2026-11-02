@@ -4,8 +4,8 @@ AliLauncher — created and maintained by AliHashemYT.
 
 **Physical PS4 result: pending. This is not Minecraft and is not a gameplay or
 PS4 performance result.** Native compilation and strict linking have passed;
-packaging, final fault checks and FTP delivery are being finalized. A successful
-delivery must be recorded separately before asking the user to install it.
+the final package passed extraction/hash checks and complete FTP readback.
+PC fault checks passed. Physical execution remains pending.
 
 ## What changed from 0.12
 
@@ -41,7 +41,7 @@ to PS4 or prove runtime GLSL compilation.**
 | Native Java 25/C1/LWJGL/SDL/RADV integration build | Orbis compilation and strict link passed | Native execution not yet tested for 0.13 |
 | Real Java-owned Vulkan draw/present loop | Windows Java 25, NVIDIA GeForce RTX 2070 SUPER: 2,013 draws and frames, cleanup completed | Host SDL/Vulkan drivers; no PS4 VideoOut acknowledgment test |
 | Failure preservation | PC injected init, acquire, fence and acknowledgment failures retained the first exception | Fault simulation, not a physical GPU fault |
-| Package payload/integrity and delivery | Finalization in progress | Do not treat a planned path as uploaded |
+| Package payload/integrity and delivery | SELF/TLS/lifecycle/PKG validation; all 165 extracted payloads verified; entire FTP file read back and SHA-256 matched | Physical installation/execution pending |
 | PS4 draw/present and shutdown | Not tested | Requires manual console run and matching logs |
 | Minecraft 26.3 | Not executed | No title, world, controls, saving or FPS claim |
 
@@ -53,7 +53,7 @@ native libraries are not packaged for PS4. Build, package and delivery receipts
 must bind the actual final source and payload hashes; raw local logs stay out of
 Git.
 
-## Isolation and planned manual test
+## Isolation and manual test
 
 This remains the separate **ALIP26301** Port Check application. It replaces a
 previous Port Check installation, not the working **PSJV00004** AliLauncher.
@@ -61,10 +61,10 @@ Authentication, Minecraft downloads, account stores, profiles and worlds are
 outside this test. Existing launcher, Java 17 runtime and rescue packages remain
 unchanged.
 
-Planned unique FTP destination:
+Verified FTP destination:
 `/data/pkg/AliLauncher-26.3-Port-Check-0.13.pkg`.
 
-After a successful full-file SHA-256 readback, manually install and launch once.
+Full-file SHA-256 readback passed. Manually install and launch once.
 Expected output is a colored triangle over changing backgrounds for approximately
 12 seconds followed by PS4 Home. No world loading or input exercise is needed.
 Report triangle/colors, Home/error/black screen, and leave FTP available for
@@ -92,3 +92,15 @@ do not establish all of these capabilities.
 This is a private incremental developer build using recorded local runtime and
 graphics inputs. It is not a fresh-clone/public-alpha readiness claim and does
 not remove registration approval or redistribution gates.
+
+## Delivered candidate
+
+Source commit: `ffddebd1b0eab1dc522b183149c5ebc9cb091525` on `experimental/java25`.
+Build: `alilauncher-java25-vulkan013-a59b29a05752404a`. PKG: 81264640 bytes.
+
+SHA-256: `2c19f6256417d621607e35ab65b6760c376b961a9cd21240bc68cf879c8e1b23`.
+
+[Sanitized candidate receipt](evidence/port-check-0.13-candidate.json) records
+source, package and PC checks. Immutable local build/package/delivery receipts
+remain alongside their respective outputs, with raw logs outside Git. No
+physical 0.13 pass, gameplay milestone, stable tag or alpha release is claimed.
