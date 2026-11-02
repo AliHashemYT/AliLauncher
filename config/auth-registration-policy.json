@@ -3,7 +3,15 @@
   "project": "AliLauncher",
   "creator": "AliHashemYT",
   "defaultProvider": "own",
-  "defaultClientId": "",
+  "defaultClientId": "00000000-0000-0000-0000-000000000000",
+  "ownRegistration": {
+    "clientId": "00000000-0000-0000-0000-000000000000",
+    "applicationName": "AliLauncher",
+    "ownershipEvidence": "Creator supplied ID and personal-account/device-code configuration in this conversation",
+    "deviceCodeConfigurationReported": true,
+    "minecraftServicesApprovalVerified": false,
+    "physicalPs4SignInVerified": false
+  },
   "authorizedOwnClientIds": [],
   "privateOverrideEnabledByDefault": false,
   "thirdPartyRegistrations": [

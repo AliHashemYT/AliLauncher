@@ -102,6 +102,25 @@ public final class AccountSession {
         static String name(String value)throws IOException{if(value.length()>96||!value.matches("[ -~]*")||!value.equals(value.trim()))throw new IOException("Invalid registered application name");return value;}
         /** Strict nonsecret schema. No passwords, tokens or device identifiers are accepted. */
         public static Settings read(Path file)throws IOException{
+            Settings selected=readFile(file);
+            Path policy=Path.of(System.getProperty("alilauncher.registrationPolicy","/app0/launcher/registration-policy.json"));
+            boolean blocked=selected.thirdParty();
+            if(Files.exists(policy,LinkOption.NOFOLLOW_LINKS)){
+                if(Files.isSymbolicLink(policy)||!Files.isRegularFile(policy,LinkOption.NOFOLLOW_LINKS)||Files.size(policy)>16384)throw new IOException("Unsafe registration policy");
+                Map<String,Object> rules=Json.object(Json.parse(Files.readString(policy,StandardCharsets.UTF_8)));
+                for(Object entry:Json.array(rules.get("thirdPartyRegistrations"))){Map<String,Object> row=Json.object(entry);
+                    if(selected.selectedClientId().equalsIgnoreCase(Json.text(row,"clientId","")))blocked=!Json.flag(row,"enabled",false)||!Json.flag(row,"aliLauncherPermissionVerified",false);
+                }
+            }
+            if(!blocked)return selected;
+            Path defaults=Path.of(System.getProperty("alilauncher.accountDefaults","/app0/launcher/account-default.ini"));
+            if(Files.isRegularFile(defaults,LinkOption.NOFOLLOW_LINKS)){
+                Settings own=readFile(defaults);
+                if(!own.thirdParty()&&!own.selectedClientId().isEmpty())return own;
+            }
+            throw new IOException("Third-party Microsoft registration disabled; configure the AliLauncher registration. Existing account storage is preserved.");
+        }
+        private static Settings readFile(Path file)throws IOException{
             if(!Files.exists(file,LinkOption.NOFOLLOW_LINKS)){
                 // Immutable, explicitly selected package defaults. Existing user
                 // configuration always wins; no account file or vault is replaced.
