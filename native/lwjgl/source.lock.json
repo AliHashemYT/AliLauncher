@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/LWJGL/lwjgl3.git",
+  "version": "3.3.1",
+  "tagObject": "65b1730a0cfff48110fb2d5ec3d9850442986174",
+  "commit": "ad602750ad87939276d1889b28a757061e90715b",
+  "tree": "dc05ff0dc4b07272d324a7601a106fbf11f6135b",
+  "files": [
+    {
+      "path": "LICENSE.md",
+      "checkoutSha256": "4c2f770897d0cfda4d9a65bb4d6d6983dccfd57d4c7eb74ea5ded0762cbc0e75",
+      "gitBlobSha256": "4c2f770897d0cfda4d9a65bb4d6d6983dccfd57d4c7eb74ea5ded0762cbc0e75"
+    },
+    {
+      "path": "modules/lwjgl/core/src/main/c/common_tools.h",
+      "checkoutSha256": "9d2b1e29ccda33b7243afddc8b806af608e7aee9f3544f10aa33da0457f0d5dc",
+      "gitBlobSha256": "9d2b1e29ccda33b7243afddc8b806af608e7aee9f3544f10aa33da0457f0d5dc"
+    },
+    {
+      "path": "modules/lwjgl/core/src/main/java/org/lwjgl/system/Platform.java",
+      "checkoutSha256": "11f736fbf1fbeb41baa3002184cd2d365c04096ddb0bb15195464efed232a5d2",
+      "gitBlobSha256": "11f736fbf1fbeb41baa3002184cd2d365c04096ddb0bb15195464efed232a5d2"
+    },
+    {
+      "path": "modules/lwjgl/core/src/main/java/org/lwjgl/system/Library.java",
+      "checkoutSha256": "b6c4478a618b58033f1716ae21c600afbb7d20438e23038b614a938afe7c604f",
+      "gitBlobSha256": "b6c4478a618b58033f1716ae21c600afbb7d20438e23038b614a938afe7c604f"
+    },
+    {
+      "path": "modules/lwjgl/core/src/main/java/org/lwjgl/system/APIUtil.java",
+      "checkoutSha256": "43fd1a6a298a921afd868f072427c057cc45cbfe5cfdbc4419c417477a7a527a",
+      "gitBlobSha256": "43fd1a6a298a921afd868f072427c057cc45cbfe5cfdbc4419c417477a7a527a"
+    },
+    {
+      "path": "modules/lwjgl/core/src/main/java/org/lwjgl/system/SharedLibraryUtil.java",
+      "checkoutSha256": "d0e56c09738bd594ebff40668a92d23c36a8f011941501ca8035d307f9a813d7",
+      "gitBlobSha256": "d0e56c09738bd594ebff40668a92d23c36a8f011941501ca8035d307f9a813d7"
+    },
+    {
+      "path": "modules/lwjgl/core/src/main/c/common_tools.c",
+      "checkoutSha256": "6e01f59456abd94f786eaaa1eaf0d94283c35da03919bb8c6802afbf0284c35a",
+      "gitBlobSha256": "6e01f59456abd94f786eaaa1eaf0d94283c35da03919bb8c6802afbf0284c35a"
+    },
+    {
+      "path": "modules/lwjgl/core/src/main/c/org_lwjgl_system_MemoryUtil.c",
+      "checkoutSha256": "68e25f93f277fc2f40f1e7c0c93e94e9f2a854cad64a9f00facc9358532b456b",
+      "gitBlobSha256": "68e25f93f277fc2f40f1e7c0c93e94e9f2a854cad64a9f00facc9358532b456b"
+    },
+    {
+      "path": "modules/lwjgl/core/src/main/c/org_lwjgl_system_ThreadLocalUtil.c",
+      "checkoutSha256": "5a1cba921fd85558c387f2cb2058b4db04bcc9445201d86c894aec36b0619678",
+      "gitBlobSha256": "5a1cba921fd85558c387f2cb2058b4db04bcc9445201d86c894aec36b0619678"
+    },
+    {
+      "path": "modules/lwjgl/core/src/main/c/org_lwjgl_system_Callback.c",
+      "checkoutSha256": "5e2debb180d9a2086830330ac67212080ca134cfbe13ddb5385bca06c04b5f45",
+      "gitBlobSha256": "5e2debb180d9a2086830330ac67212080ca134cfbe13ddb5385bca06c04b5f45"
+    },
+    {
+      "path": "modules/lwjgl/core/src/generated/c/org_lwjgl_system_MemoryAccessJNI.c",
+      "checkoutSha256": "a7624adf0e6fd229e79d2a4d16faa8ca4bd3c9ef3047504064dcdc4aad8c70ef",
+      "gitBlobSha256": "a7624adf0e6fd229e79d2a4d16faa8ca4bd3c9ef3047504064dcdc4aad8c70ef"
+    },
+    {
+      "path": "modules/lwjgl/core/src/generated/c/org_lwjgl_system_JNI.c",
+      "checkoutSha256": "4ad2a5f48afc7a42f62b0be393988d8bd6d050b869900f0fafc7b60ea0c90a96",
+      "gitBlobSha256": "4ad2a5f48afc7a42f62b0be393988d8bd6d050b869900f0fafc7b60ea0c90a96"
+    },
+    {
+      "path": "modules/lwjgl/core/src/generated/c/org_lwjgl_system_jni_JNINativeInterface.c",
+      "checkoutSha256": "991156a827cc2f36201a060882c87a170cd6347131d15fb5ec4bf8bd7ed3e3d0",
+      "gitBlobSha256": "991156a827cc2f36201a060882c87a170cd6347131d15fb5ec4bf8bd7ed3e3d0"
+    },
+    {
+      "path": "modules/lwjgl/core/src/generated/c/org_lwjgl_system_libc_LibCString.c",
+      "checkoutSha256": "028538ff09f118434d74bb48a1f69956bbe2688fea9d29b8a52dd7076fa2e2dd",
+      "gitBlobSha256": "028538ff09f118434d74bb48a1f69956bbe2688fea9d29b8a52dd7076fa2e2dd"
+    },
+    {
+      "path": "modules/lwjgl/core/src/generated/c/org_lwjgl_system_libc_LibCStdlib.c",
+      "checkoutSha256": "7f5488716b2aa5833cb90e2b1174c5db1a3fc67cce14fc69c7cd99e88256ffc3",
+      "gitBlobSha256": "7f5488716b2aa5833cb90e2b1174c5db1a3fc67cce14fc69c7cd99e88256ffc3"
+    },
+    {
+      "path": "modules/lwjgl/core/src/generated/c/org_lwjgl_system_libc_LibCStdio.c",
+      "checkoutSha256": "eaf8b0c7041b671b056f7b14cfadc43be807c963ae827a52b8bc347660f0982d",
+      "gitBlobSha256": "eaf8b0c7041b671b056f7b14cfadc43be807c963ae827a52b8bc347660f0982d"
+    },
+    {
+      "path": "modules/lwjgl/core/src/generated/c/org_lwjgl_system_libc_LibCLocale.c",
+      "checkoutSha256": "f47b9eb7439e409ebb1c1a1f17344fa4aef2456e42727cfd5aa915e26d60367f",
+      "gitBlobSha256": "f47b9eb7439e409ebb1c1a1f17344fa4aef2456e42727cfd5aa915e26d60367f"
+    },
+    {
+      "path": "modules/lwjgl/core/src/generated/c/org_lwjgl_system_libc_LibCErrno.c",
+      "checkoutSha256": "703d42bf970006583c9fe6c6a1ba3d9fe6dc783eb367e7dea1c7388d5bb0f112",
+      "gitBlobSha256": "703d42bf970006583c9fe6c6a1ba3d9fe6dc783eb367e7dea1c7388d5bb0f112"
+    },
+    {
+      "path": "modules/lwjgl/core/src/generated/c/org_lwjgl_system_libffi_LibFFI.c",
+      "checkoutSha256": "0651e3e927e65f153afd38253937b956a20f8be9d3414ff8d0c4256d13c5b939",
+      "gitBlobSha256": "0651e3e927e65f153afd38253937b956a20f8be9d3414ff8d0c4256d13c5b939"
+    },
+    {
+      "path": "modules/lwjgl/core/src/generated/c/org_lwjgl_system_libffi_FFICIF.c",
+      "checkoutSha256": "f0caebccfb9e9f77df7a5234439826edae47b138bd4c669bd8d9eee195e364ca",
+      "gitBlobSha256": "f0caebccfb9e9f77df7a5234439826edae47b138bd4c669bd8d9eee195e364ca"
+    },
+    {
+      "path": "modules/lwjgl/core/src/generated/c/org_lwjgl_system_libffi_FFIClosure.c",
+      "checkoutSha256": "979f5af1edadd03cfef2ad9139ad1a40419c4c0ef1552b240d913418f0dc5853",
+      "gitBlobSha256": "979f5af1edadd03cfef2ad9139ad1a40419c4c0ef1552b240d913418f0dc5853"
+    }
+  ]
+}

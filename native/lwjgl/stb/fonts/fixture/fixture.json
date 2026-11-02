@@ -1,0 +1,1389 @@
+{
+  "schema": 1,
+  "font": "Abel Regular",
+  "sourceRepository": "https://github.com/google/fonts",
+  "sourceCommit": "3b99d83d2625944fc0b8bd328d793fa819b92381",
+  "license": "SIL Open Font License 1.1",
+  "modified": false,
+  "reservedFontName": "Abel",
+  "licenseIncludedInProbeJar": true,
+  "files": [
+    {
+      "path": "H:\\JAVA PS4\\native\\lwjgl\\stb\\fonts\\fixture\\Abel-Regular.ttf",
+      "file": "Abel-Regular.ttf",
+      "sha256": "8809dcad25318225052f88333e208c5aad4adcb7b2c934c135735ec19aa410b4",
+      "bytes": 35220,
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/3b99d83d2625944fc0b8bd328d793fa819b92381/ofl/abel/Abel-Regular.ttf"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\lwjgl\\stb\\fonts\\fixture\\OFL.txt",
+      "file": "OFL.txt",
+      "sha256": "4f4bc3806a1e55789c6ef75ca5fc628297b05292f74966474dc0d40324abc609",
+      "bytes": 4418,
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/3b99d83d2625944fc0b8bd328d793fa819b92381/ofl/abel/OFL.txt"
+    }
+  ],
+  "independentSfntMetadata": {
+    "tables": {
+      "FFTM": {
+        "offset": 236,
+        "bytes": 28,
+        "checksum": 1580842630
+      },
+      "OS/2": {
+        "offset": 264,
+        "bytes": 96,
+        "checksum": 1817272856
+      },
+      "cmap": {
+        "offset": 360,
+        "bytes": 538,
+        "checksum": 3942516862
+      },
+      "gasp": {
+        "offset": 900,
+        "bytes": 8,
+        "checksum": 16
+      },
+      "glyf": {
+        "offset": 908,
+        "bytes": 25636,
+        "checksum": 2973673743
+      },
+      "head": {
+        "offset": 26544,
+        "bytes": 54,
+        "checksum": 186841282
+      },
+      "hhea": {
+        "offset": 26600,
+        "bytes": 36,
+        "checksum": 252511820
+      },
+      "hmtx": {
+        "offset": 26636,
+        "bytes": 1036,
+        "checksum": 2870964532
+      },
+      "kern": {
+        "offset": 27672,
+        "bytes": 4506,
+        "checksum": 2992683541
+      },
+      "loca": {
+        "offset": 32180,
+        "bytes": 520,
+        "checksum": 3003304974
+      },
+      "maxp": {
+        "offset": 32700,
+        "bytes": 32,
+        "checksum": 21627018
+      },
+      "name": {
+        "offset": 32732,
+        "bytes": 1638,
+        "checksum": 3290001812
+      },
+      "post": {
+        "offset": 34372,
+        "bytes": 840,
+        "checksum": 3155125423
+      },
+      "prep": {
+        "offset": 35212,
+        "bytes": 7,
+        "checksum": 1745259653
+      }
+    },
+    "numGlyphs": 259,
+    "unitsPerEm": 2048,
+    "ascent": 2006,
+    "descent": -604,
+    "lineGap": 0,
+    "fontBox": [
+      -102,
+      -604,
+      1946,
+      2005
+    ],
+    "cmapFormat": 4,
+    "glyphs": [
+      {
+        "codepoint": 32,
+        "glyph": 3,
+        "advance": 471,
+        "bearing": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "empty": true
+      },
+      {
+        "codepoint": 33,
+        "glyph": 4,
+        "advance": 428,
+        "bearing": 123,
+        "box": [
+          123,
+          0,
+          305,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 34,
+        "glyph": 5,
+        "advance": 645,
+        "bearing": 123,
+        "box": [
+          123,
+          993,
+          522,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 35,
+        "glyph": 6,
+        "advance": 1311,
+        "bearing": 123,
+        "box": [
+          123,
+          0,
+          1188,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 36,
+        "glyph": 7,
+        "advance": 1063,
+        "bearing": 143,
+        "box": [
+          143,
+          -246,
+          950,
+          1638
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 37,
+        "glyph": 8,
+        "advance": 1382,
+        "bearing": 143,
+        "box": [
+          143,
+          -8,
+          1239,
+          1442
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 38,
+        "glyph": 9,
+        "advance": 1272,
+        "bearing": 143,
+        "box": [
+          143,
+          -20,
+          1128,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 39,
+        "glyph": 10,
+        "advance": 399,
+        "bearing": 143,
+        "box": [
+          143,
+          993,
+          297,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 40,
+        "glyph": 11,
+        "advance": 684,
+        "bearing": 123,
+        "box": [
+          123,
+          -410,
+          623,
+          1606
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 41,
+        "glyph": 12,
+        "advance": 684,
+        "bearing": 61,
+        "box": [
+          61,
+          -410,
+          561,
+          1606
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 42,
+        "glyph": 13,
+        "advance": 993,
+        "bearing": 102,
+        "box": [
+          102,
+          686,
+          891,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 43,
+        "glyph": 14,
+        "advance": 1188,
+        "bearing": 82,
+        "box": [
+          82,
+          205,
+          1106,
+          1229
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 44,
+        "glyph": 15,
+        "advance": 440,
+        "bearing": 143,
+        "box": [
+          143,
+          -287,
+          297,
+          154
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 45,
+        "glyph": 16,
+        "advance": 588,
+        "bearing": 102,
+        "box": [
+          102,
+          627,
+          485,
+          743
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 46,
+        "glyph": 17,
+        "advance": 440,
+        "bearing": 143,
+        "box": [
+          143,
+          0,
+          297,
+          154
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 47,
+        "glyph": 18,
+        "advance": 782,
+        "bearing": 41,
+        "box": [
+          41,
+          -123,
+          741,
+          1556
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 48,
+        "glyph": 19,
+        "advance": 1053,
+        "bearing": 143,
+        "box": [
+          143,
+          -20,
+          909,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 49,
+        "glyph": 20,
+        "advance": 1059,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          977,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 50,
+        "glyph": 21,
+        "advance": 1012,
+        "bearing": 82,
+        "box": [
+          82,
+          0,
+          889,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 51,
+        "glyph": 22,
+        "advance": 1053,
+        "bearing": 143,
+        "box": [
+          143,
+          -20,
+          909,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 52,
+        "glyph": 23,
+        "advance": 1032,
+        "bearing": 61,
+        "box": [
+          61,
+          0,
+          889,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 53,
+        "glyph": 24,
+        "advance": 1053,
+        "bearing": 143,
+        "box": [
+          143,
+          -20,
+          909,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 54,
+        "glyph": 25,
+        "advance": 1053,
+        "bearing": 164,
+        "box": [
+          164,
+          -20,
+          930,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 55,
+        "glyph": 26,
+        "advance": 1053,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          950,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 56,
+        "glyph": 27,
+        "advance": 1053,
+        "bearing": 143,
+        "box": [
+          143,
+          -20,
+          909,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 57,
+        "glyph": 28,
+        "advance": 1053,
+        "bearing": 164,
+        "box": [
+          164,
+          -20,
+          930,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 58,
+        "glyph": 29,
+        "advance": 440,
+        "bearing": 143,
+        "box": [
+          143,
+          0,
+          297,
+          1024
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 59,
+        "glyph": 30,
+        "advance": 440,
+        "bearing": 143,
+        "box": [
+          143,
+          -287,
+          297,
+          1024
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 60,
+        "glyph": 31,
+        "advance": 1249,
+        "bearing": 102,
+        "box": [
+          102,
+          188,
+          1126,
+          1247
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 61,
+        "glyph": 32,
+        "advance": 1352,
+        "bearing": 164,
+        "box": [
+          164,
+          463,
+          1188,
+          973
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 62,
+        "glyph": 33,
+        "advance": 1249,
+        "bearing": 123,
+        "box": [
+          123,
+          188,
+          1147,
+          1247
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 63,
+        "glyph": 34,
+        "advance": 950,
+        "bearing": 102,
+        "box": [
+          102,
+          0,
+          848,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 64,
+        "glyph": 35,
+        "advance": 2046,
+        "bearing": 143,
+        "box": [
+          143,
+          -430,
+          1903,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 65,
+        "glyph": 36,
+        "advance": 950,
+        "bearing": 20,
+        "box": [
+          20,
+          0,
+          930,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 66,
+        "glyph": 37,
+        "advance": 1053,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          971,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 67,
+        "glyph": 38,
+        "advance": 1073,
+        "bearing": 143,
+        "box": [
+          143,
+          -20,
+          950,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 68,
+        "glyph": 39,
+        "advance": 1114,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          971,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 69,
+        "glyph": 40,
+        "advance": 1053,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          971,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 70,
+        "glyph": 41,
+        "advance": 1012,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          971,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 71,
+        "glyph": 42,
+        "advance": 1094,
+        "bearing": 143,
+        "box": [
+          143,
+          -20,
+          950,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 72,
+        "glyph": 43,
+        "advance": 1135,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          971,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 73,
+        "glyph": 44,
+        "advance": 457,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          293,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 74,
+        "glyph": 45,
+        "advance": 930,
+        "bearing": 61,
+        "box": [
+          61,
+          -20,
+          807,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 75,
+        "glyph": 46,
+        "advance": 1065,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          1024,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 76,
+        "glyph": 47,
+        "advance": 862,
+        "bearing": 143,
+        "box": [
+          143,
+          0,
+          821,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 77,
+        "glyph": 48,
+        "advance": 1339,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          1176,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 78,
+        "glyph": 49,
+        "advance": 1135,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          971,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 79,
+        "glyph": 50,
+        "advance": 1094,
+        "bearing": 143,
+        "box": [
+          143,
+          -20,
+          950,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 80,
+        "glyph": 51,
+        "advance": 1053,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          971,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 81,
+        "glyph": 52,
+        "advance": 1094,
+        "bearing": 143,
+        "box": [
+          143,
+          -315,
+          950,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 82,
+        "glyph": 53,
+        "advance": 1069,
+        "bearing": 143,
+        "box": [
+          143,
+          0,
+          987,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 83,
+        "glyph": 54,
+        "advance": 1063,
+        "bearing": 123,
+        "box": [
+          123,
+          -20,
+          950,
+          1454
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 84,
+        "glyph": 55,
+        "advance": 895,
+        "bearing": 41,
+        "box": [
+          41,
+          0,
+          854,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 85,
+        "glyph": 56,
+        "advance": 1094,
+        "bearing": 143,
+        "box": [
+          143,
+          -20,
+          950,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 86,
+        "glyph": 57,
+        "advance": 950,
+        "bearing": 20,
+        "box": [
+          20,
+          0,
+          930,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 87,
+        "glyph": 58,
+        "advance": 1542,
+        "bearing": 41,
+        "box": [
+          41,
+          0,
+          1501,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 88,
+        "glyph": 59,
+        "advance": 991,
+        "bearing": 61,
+        "box": [
+          61,
+          0,
+          930,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 89,
+        "glyph": 60,
+        "advance": 950,
+        "bearing": 41,
+        "box": [
+          41,
+          0,
+          909,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 90,
+        "glyph": 61,
+        "advance": 971,
+        "bearing": 82,
+        "box": [
+          82,
+          0,
+          889,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 91,
+        "glyph": 62,
+        "advance": 633,
+        "bearing": 164,
+        "box": [
+          164,
+          -410,
+          530,
+          1606
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 92,
+        "glyph": 63,
+        "advance": 782,
+        "bearing": 41,
+        "box": [
+          41,
+          -123,
+          741,
+          1556
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 93,
+        "glyph": 64,
+        "advance": 633,
+        "bearing": 102,
+        "box": [
+          102,
+          -410,
+          469,
+          1606
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 94,
+        "glyph": 65,
+        "advance": 1104,
+        "bearing": 123,
+        "box": [
+          123,
+          776,
+          981,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 95,
+        "glyph": 66,
+        "advance": 1122,
+        "bearing": -2,
+        "box": [
+          -2,
+          -410,
+          1124,
+          -293
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 96,
+        "glyph": 67,
+        "advance": 778,
+        "bearing": 205,
+        "box": [
+          205,
+          1188,
+          573,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 97,
+        "glyph": 68,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          -20,
+          807,
+          1044
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 98,
+        "glyph": 69,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          -20,
+          807,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 99,
+        "glyph": 70,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          -20,
+          807,
+          1044
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 100,
+        "glyph": 71,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          -20,
+          807,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 101,
+        "glyph": 72,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          -20,
+          807,
+          1044
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 102,
+        "glyph": 73,
+        "advance": 588,
+        "bearing": 20,
+        "box": [
+          20,
+          0,
+          588,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 103,
+        "glyph": 74,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          -410,
+          827,
+          1044
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 104,
+        "glyph": 75,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          0,
+          807,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 105,
+        "glyph": 76,
+        "advance": 451,
+        "bearing": 154,
+        "box": [
+          154,
+          0,
+          297,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 106,
+        "glyph": 77,
+        "advance": 451,
+        "bearing": -14,
+        "box": [
+          -14,
+          -410,
+          297,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 107,
+        "glyph": 78,
+        "advance": 930,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          889,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 108,
+        "glyph": 79,
+        "advance": 451,
+        "bearing": 164,
+        "box": [
+          164,
+          0,
+          287,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 109,
+        "glyph": 80,
+        "advance": 1450,
+        "bearing": 123,
+        "box": [
+          123,
+          0,
+          1327,
+          1044
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 110,
+        "glyph": 81,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          0,
+          807,
+          1044
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 111,
+        "glyph": 82,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          -20,
+          807,
+          1044
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 112,
+        "glyph": 83,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          -410,
+          807,
+          1044
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 113,
+        "glyph": 84,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          -410,
+          807,
+          1044
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 114,
+        "glyph": 85,
+        "advance": 588,
+        "bearing": 123,
+        "box": [
+          123,
+          0,
+          547,
+          1044
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 115,
+        "glyph": 86,
+        "advance": 940,
+        "bearing": 123,
+        "box": [
+          123,
+          -20,
+          827,
+          1044
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 116,
+        "glyph": 87,
+        "advance": 711,
+        "bearing": 41,
+        "box": [
+          41,
+          0,
+          608,
+          1290
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 117,
+        "glyph": 88,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          -20,
+          807,
+          1024
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 118,
+        "glyph": 89,
+        "advance": 827,
+        "bearing": 20,
+        "box": [
+          20,
+          0,
+          807,
+          1024
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 119,
+        "glyph": 90,
+        "advance": 1348,
+        "bearing": 20,
+        "box": [
+          20,
+          0,
+          1327,
+          1024
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 120,
+        "glyph": 91,
+        "advance": 868,
+        "bearing": 82,
+        "box": [
+          82,
+          0,
+          786,
+          1024
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 121,
+        "glyph": 92,
+        "advance": 807,
+        "bearing": 20,
+        "box": [
+          20,
+          -410,
+          807,
+          1024
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 122,
+        "glyph": 93,
+        "advance": 848,
+        "bearing": 82,
+        "box": [
+          82,
+          0,
+          766,
+          1024
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 123,
+        "glyph": 94,
+        "advance": 778,
+        "bearing": 82,
+        "box": [
+          82,
+          -410,
+          696,
+          1606
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 124,
+        "glyph": 95,
+        "advance": 457,
+        "bearing": 164,
+        "box": [
+          164,
+          -410,
+          293,
+          1606
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 125,
+        "glyph": 96,
+        "advance": 778,
+        "bearing": 82,
+        "box": [
+          82,
+          -410,
+          696,
+          1606
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 126,
+        "glyph": 97,
+        "advance": 985,
+        "bearing": 102,
+        "box": [
+          102,
+          492,
+          883,
+          752
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 233,
+        "glyph": 170,
+        "advance": 930,
+        "bearing": 123,
+        "box": [
+          123,
+          -20,
+          807,
+          1434
+        ],
+        "empty": false
+      },
+      {
+        "codepoint": 937,
+        "glyph": 0,
+        "advance": 2048,
+        "bearing": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "empty": true
+      },
+      {
+        "codepoint": 1114111,
+        "glyph": 0,
+        "advance": 2048,
+        "bearing": 0,
+        "box": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "empty": true
+      }
+    ]
+  },
+  "safety": "Full font parsing and rasterization use exact SHA-256 approved bytes; synthetic native header tests use source-audited bounded read paths."
+}
