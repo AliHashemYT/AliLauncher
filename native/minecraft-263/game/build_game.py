@@ -17,6 +17,7 @@ def main():
         return r
     def once(t,a,b):assert t.count(a)==1,a;return t.replace(a,b,1)
     old=read('java25-lwjgl343-build-v014.json');image=read('java25-game-modules-v2.json');native=read('minecraft263-native-modules-v1.json');management=read('java25-game-management-v1.json');providers=read('minecraft263-providers-v1.json');java=read('minecraft263-java-bindings-v1.json');content=read('minecraft263-content-v1.json')
+    channels=read('java25-game-channels-v1.json')
     assert content['assetsFetched'] and image['hostClassesCopied'] is False
     # Actual original bootstrap only, never a copied game class in our JAR.
     classes=out/'classes';javaSources=[HERE/'game/java/LauncherAccount.java',HERE/'game/java/Game263.java',ROOT/'native/launcher-v231/auth/AuthLogGuard.java',ROOT/'native/launcher-v231/services/Json.java']
@@ -103,12 +104,12 @@ def main():
     for p in [ROOT/'native/launcher-v231/auth/handoff.cpp',ROOT/'native/launcher-v231/auth/shared_capability.cpp',ROOT/'native/launcher-v231/core/store.cpp']:compile_cpp(p,p.stem)
     registryOriginal=Path(old['privateRegistryArchive']['path']).parent/'orbis_zero_builtin_java.cpp'
     registry=registryOriginal.read_text(encoding='utf8');needle=' && strcmp(name, "JNI_OnUnload_lwjgl")';assert registry.count(needle)==1
-    registry=registry.replace(needle,needle+''.join(' && strcmp(name, "'+n+'")' for n in ['JNI_OnLoad_management','JNI_OnLoad_lwjgl_stb','JNI_OnLoad_lwjgl_vma']))
+    registry=registry.replace(needle,needle+''.join(' && strcmp(name, "'+n+'")' for n in ['JNI_OnLoad_management','JNI_OnLoad_lwjgl_stb','JNI_OnLoad_lwjgl_vma','JNI_OnLoad_net']))
     registrySource=out/'orbis_zero_builtin_java.cpp';registrySource.write_text(registry,encoding='utf8');registryObj=compile_cpp(registrySource,'orbis_zero_builtin_java')
     registryArchive=out/'libjava25-game-bootstrap.a';shutil.copyfile(old['privateRegistryArchive']['path'],registryArchive);checked([LLVM/'llvm-ar.exe','r',registryArchive,registryObj],'extend-exact-built-in-registry')
     symbols={s for s in old['builtinSymbols'] if not s.startswith('Java_Native25Lwjgl_')}
     for row in native['modules']:symbols.update(row['symbols'])
-    symbols.update(management['symbols']);assert len(symbols)<4096
+    symbols.update(management['symbols']);symbols.update(channels['symbols']);assert len(symbols)<4096
     table=out/'builtin-table.cpp';symbols=sorted(symbols)
     table.write_text('#include "orbis_builtin_java.h"\n'+''.join('extern "C" void f'+str(i)+'() __asm__("'+s+'");\n' for i,s in enumerate(symbols))+'static const Ps4jvmBuiltinSymbol symbols[]={\n'+''.join('{"'+s+'",&f'+str(i)+'},\n' for i,s in enumerate(symbols))+'};\nextern "C" int ps4jvm_register_compiled_java(){return ps4jvm_register_builtin_java(symbols,sizeof(symbols)/sizeof(symbols[0]));}\n',encoding='utf8')
     tableObj=compile_cpp(table,'builtin-table')
@@ -157,7 +158,7 @@ void ali263_game_telemetry(void){
     # These registry/table replacements already appear above; avoid duplicate objects.
     extraObjects=[r['path'] for r in objects if Path(r['path']).name not in ['game-main.o','builtin-table.o','orbis_zero_builtin_java.o','game-fault.o','java25_smoke_policy.o']]
     extraObjects += [r['path'] for r in providers['objects'] if Path(r['path']).name!='static-modules-game.o']
-    extraArchives=[r['archive']['path'] for r in native['modules']]+[management['archive']['path']]+[r['path'] for r in providers['libraries']]
+    extraArchives=[r['archive']['path'] for r in native['modules']]+[management['archive']['path'],channels['archive']['path']]+[r['path'] for r in providers['libraries']]
     stable=json.loads(Path('G:/OrbisCraft-Builds/dev234/build-001/build.json').read_text(encoding='utf8'))
     stableLink=next(c['command'] for c in stable['commands'] if '-pie' in c['command']);audio=next(s for s in stableLink if s.endswith('libopenal-cwd.a'));extraArchives.append(audio)
     link[link.index('--no-whole-archive'):link.index('--no-whole-archive')]=extraObjects+extraArchives

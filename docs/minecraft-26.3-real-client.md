@@ -40,6 +40,11 @@ That is not Minecraft title-screen or gameplay evidence.
   OpenAL AudioOut backend. Static scopes expose actual linked symbols only.
   Native Vulkan uses the existing Orbis RADV/VideoOut path; Zink is not inserted
   into this26.3 path. The stable OpenGL/Zink path remains unchanged.
+* Adds matching Java25 `IOUtil`, `UnixFileDispatcherImpl`, `NativeThread` and
+  real net-library initialization. The Java17 file-dispatch JNI names are not
+  substituted. Private generated-header suffixes and Orbis SIGIO/FIONREAD
+  constants are adapted explicitly. Complete Java25 sockets/TLS remain
+  physically unverified; working Java17 networking is unchanged.
 * Replaces only the private Java25 archive's old64MiB probe policy with a
   **1536MiB experimental maximum**. This is not proof of a safe2GiB Java25 heap.
   The physically tested Java17 2GiB configuration is preserved separately.
