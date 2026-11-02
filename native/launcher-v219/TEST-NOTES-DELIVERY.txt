@@ -1,0 +1,8 @@
+OrbisCraft Launcher 2.19 — native PS4 FW11.00
+Experimental genuine OptiFine M5 for the separate Minecraft1.8.9Optimized instance.
+Legacy initial resolution1080p; F8 requests720p recovery using original Minecraft resize.
+Official OptiFine original and derived game are downloaded/created separately; not in PKG.
+Preserves218Vanilla, modern1.20.1, FO49/Controlify, C1, audio/LAN, accounts and worlds.
+Host title/world/save/reopen checks passed; physical219/OptiFine is NOT yet verified.
+Never open/copy modern saves in1.8.9. Keep rescue/current saves intact.
+See docs/native-launcher-2.19.md and exact artifact receipts for evidence and test steps.

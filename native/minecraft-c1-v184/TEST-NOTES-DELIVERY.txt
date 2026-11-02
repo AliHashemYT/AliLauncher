@@ -1,0 +1,21 @@
+OrbisCraft Minecraft JIT1.84 -- focused chunk-mesh candidate.
+Base PS4 firmware11.00. Private development package.
+Install /data/pkg/PS4-Java-Minecraft-JIT-1.84.pkg manually.
+
+mode=tile adds worker-owned light/AO L1 above unchanged vanilla miss methods.
+Exact results and signed class verification pass on PC.
+Physical PS4 speedup is pending, not inferred from PC timings.
+
+Preserved: heap2048MiB / initial1024MiB, processors4, C1, Mesa/Zink/RADV,
+audio, LAN, screenshots, F7 and F8. Legacy suites remain disabled.
+Options unchanged: Fancy, renderDistance10, simulation5, native1080fullscreen.
+Startup safety defaults720p.
+
+Separate world /data/ps4java/chunk-streaming/v184/game; original/progressed saves
+untouched. Explore3–5min, check stalls/F7/lighting, audio/PC LAN join, Save and
+Quit/reopen/Quit Game. Keep FTP on; leave freeze/error for collection.
+
+Later same-PKG control: /data/ps4java/orbiscraft-1.84-mesh.ini mode=vanilla
+selects independently prepared vanilla-game on next launch. No automatic reset.
+Bounded telemetry; first draw is not pixel proof.
+See docs/native-orbiscraft-1.84.md for measurements, proof scope and limitations.

@@ -1,0 +1,6 @@
+2.00 controller-startup repair candidate. Check matching package/delivery receipts first.
+Install ONLY /data/pkg/OrbisCraft-Launcher-2.00.pkg manually.
+Select Fabulously Optimized and Play. Safe Mode is removed. Individual Content-page mod toggles remain.
+Report genuine controller discovery/calibration, D-pad/buttons and both sticks at title. If usable, briefly open a test world, check movement/look/audio, Save and Quit and Quit Game.
+No reset or moving original worlds. Leave errors visible and FTP enabled. No remote PS4 control.
+PC configuration/native UI/Knot checks are not a physical controller pass.

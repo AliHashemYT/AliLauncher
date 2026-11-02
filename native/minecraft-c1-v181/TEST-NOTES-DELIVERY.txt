@@ -1,0 +1,7 @@
+OrbisCraft1.81 focused gameplay candidate. Manual installation only.
+Confirmed1.80 unexpected exit: Fabulous1080p transparency-target OOM; world saved then fatal Java exit-1. This build offers Fast/Fancy and rejects Fabulous through the original option validation. Native1080 remains available.
+A bounded2048-entry immutable BlockState decode cache was verified against real saved NBT palettes and matched Windows saved-world sessions. Physical PS4 improvement remains unmeasured.
+Exploration generation, loading, meshes and uploads are measured in gameplay, with native screen-setter/frame/VideoOut flip-ack timing. Reports are aggregated; no per-frame disk log.
+Xms1024MiB/Xmx1536MiB/4 reported processors unchanged; six-core affinity untouched. Audio, LAN, C1 archive, native GPU/display and process/screenshot patches retained.
+Use existing world without reset, explore previously unseen terrain briefly, Save and Quit and reopen, check audio/LAN and normal Quit Game. F7 optional FPS, F8 safe720 fallback. Keep FTP enabled. No automatic gameplay timeout.
+Private development package contains legitimate local game files; public redistribution is not prepared. Current build recipe build_v5.py; reports bind exact source and output. Prior copied recipes are historical.

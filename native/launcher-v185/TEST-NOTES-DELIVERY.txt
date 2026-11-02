@@ -1,0 +1,24 @@
+OrbisCraft Launcher1.85 -- native Phase1 candidate, base PS4/11.00.
+New title PSJV00004. Standalone1.83/1.84 PSJV00003 remains the rescue path.
+Manual PKG /data/pkg/OrbisCraft-Launcher-1.85-final.pkg.
+
+L1/R1 pages; D-pad/stick selects; Cross select/play; Circle back;
+Square clone; Options exit. Naming: Cross type, Square erase, Triangle done.
+Create/clone/rename/trash/RAM and Play are native implementations.
+Mods/modpacks/Fabric are explicitly locked pending native integration.
+The game remains the official1.20.1 demo. Authentication bypass is not included.
+
+Prepared instance i-rescue-183 is a separate copy of archived1.83 saves.
+Originals remain untouched. New instances default1536MiB; experimental2048MiB
+retained for the prepared instance. No larger heap or new performance changes.
+Physical engine baseline1.83, not the unverified1.84 mesh-cache candidate.
+
+Test controller frontend, create/name, clone the prepared world and Play.
+If Minecraft starts, check movement/audio/save and Quit Game.
+Does the launcher return? Can Play start a second game through a fresh process?
+Self LoadExec is not yet verified on this physical console. Leave any returned
+error/freeze for FTP logs; no remote controller actions are required.
+Current gameplay input baseline is keyboard/mouse; controller gameplay/Fabric
+and Controlify remain later physical validation gates.
+
+See docs/native-launcher-1.85.md and exact build/reference/delivery receipts.

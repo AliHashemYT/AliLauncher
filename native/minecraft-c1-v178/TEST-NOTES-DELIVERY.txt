@@ -1,0 +1,17 @@
+OrbisCraft Minecraft JIT 1.78 - manual console test
+
+Preserves the working 1.77 C1, AMD GPU, audio, LAN and saves.
+Fix candidate: screenshot-link unsupported external viewer now returns checked IO.
+F2 screenshot capture stays enabled and the saved file remains in game/screenshots.
+Initial heap 768 MiB, maximum 1536 MiB; CPU4/one C1 compiler unchanged.
+Starts 720p. F7 overlay retains averages/1% lows; resets after resolution changes.
+F8 recovers 720p. Legacy probes disabled; no gameplay timer or automatic stop.
+
+Enter existing world without resetting. Take F2 screenshot, click its chat link,
+verify game remains usable; check audio and LAN, Save and Quit, reopen and Quit Game.
+Optional matched-resolution comparison: same spot/view/settings, 30 seconds each
+at 720p/900p/1080p, F7 rather than F3. Do not enlarge heap during this comparison.
+Keep FTP enabled for separate per-run logs. If a freeze occurs leave the app open.
+
+No console speedup, 2 GiB safety or forced-close guarantee claimed before testing.
+Full notes: sources/c1-development/1.78-notes.md.

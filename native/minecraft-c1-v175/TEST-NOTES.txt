@@ -1,0 +1,51 @@
+OrbisCraft Minecraft JIT 1.75 — focused improvement candidate
+
+Working physical-console baseline:1.74 actual Minecraft1.20.1 gameplay, C1 JIT,
+AMD Zink/RADV rendering, Fancy graphics and audible audio. Four separate1.74
+sessions plus current saves/crash reports/options are preserved on the PC.
+
+1.75 corrects the missing NativeSocketAddress/UDP/multicast JNI closure involved
+in Open to LAN. TCP listening succeeded before the old LAN-advertising exception.
+This candidate's LAN publishing and peer connections still need PS4 verification.
+
+Normal gameplay startup remains the default. Legacy probe suites remain disabled;
+there is no gameplay timer. Existing worlds and options are used without resetting.
+Java heap stays guarded Xmx1536m/Xms128m, CPU4, one background C1 compiler,2MiB
+Java stacks. All568 JVM archive members and the working OpenAL archive are unchanged.
+
+F7 cycles the small overlay: off -> current FPS -> current/average/1% low -> off.
+It starts off. Statistics use up to600 actual present intervals and update once
+per second; they are not GPU utilization or a Minecraft tick-rate measurement.
+
+Fullscreen is handled as a console framebuffer state, not a desktop display-mode
+switch. Video Settings exposes1280x720,1600x900,1920x1080 at60Hz. Higher internal
+sizes have an admission check. EGL surface recreation retains the GL context,
+updates input coordinates and attempts rollback if a new surface fails.720p stays
+the default. High resolutions/rollback are PC-verified, not yet console-proven.
+The existing VideoOut output resolution is queried without changing PS4 settings;
+1080p output/scaling and performance must be verified from its real result.
+
+Optional /data/ps4java/orbiscraft-1.75.ini uses strict key=value lines:
+mode=gameplay
+heapMiB=1536
+processors=4
+width=1280
+height=720
+fpsOverlay=0
+
+Do not change system DNS, firmware or accounts. No config is uploaded by delivery.
+Save durability/fsync stays enabled. Sparse telemetry adds classified region/save/
+runtime file-I/O calls, class counts, frame statistics and current output size.
+No faster world-entry claim is made before comparable actual PS4 timing.
+
+The candidate exports a bounded256MiB application libc native-heap request to
+address observed native malloc/GL object allocation failures. This is separate
+from Java's1.5GiB heap. The actual libc limit and whole-process safety remain
+unverified on PS4; this is not a4GiB Java heap experiment.
+
+Manual test: enter the existing demo world without resetting it; open to LAN,
+check sound and several minutes of movement, Save and Quit, reopen, then Quit
+Game. F7 is optional. Test resolution/fullscreen after saving, starting at720p.
+If a freeze occurs, leave the app open and FTP enabled for live evidence. Do not
+force Close Application solely as a test of save safety. Catchable SIGTERM still
+requests the original game shutdown; forced OS termination cannot guarantee cleanup.

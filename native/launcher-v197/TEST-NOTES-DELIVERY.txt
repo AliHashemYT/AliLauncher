@@ -1,0 +1,8 @@
+OrbisCraft Launcher1.97: repairs the confirmed1.96 VM startup guard mismatch.
+Install ONLY /data/pkg/OrbisCraft-Launcher-1.97.pkg manually.
+Fabulously Optimized5.2.8 for1.20.1 is the selected default. Content contains49 upstream mods, including genuine Controlify1.6.0+1.20. No substitute controller mod.
+Set Safe Mode OFF, then Play FO. Report the first error or furthest title/controller/world stage. If it opens a disposable world, check controls/audio, Save and Quit, then Quit Game. Do not reset/move original saves.
+Keep FTP enabled and leave failures visible for per-session collection. Never send credentials, tokens or device codes.
+The startup rejection was before Java: old VM guard allowed16/128MiB only but Fabric requested64/192MiB. One VM archive member now accepts exactly those two pairs;567 other VM members and existing engine/image remain unchanged.2GiB heap and conservative memory admission retained.
+PC exact-guard/negative cases, class-space stress, Fabric resource/class checks and native regressions pass. Full FO/Controlify compatibility still needs real PS4 testing. No measured performance improvement is claimed.
+Evidence: sources/c1-development/1.97-notes.md.

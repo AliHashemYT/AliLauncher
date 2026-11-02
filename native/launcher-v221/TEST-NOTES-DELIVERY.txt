@@ -1,0 +1,9 @@
+OrbisCraft Launcher2.21 — native PS4 FW11.00
+Confirmed220 OptiFine failure: Dimension initializes absent java.awt.Toolkit; original JVM exit -1.
+221 uses a scoped headless Dimension value type for genuine OptiFine only.
+Actual host failure reproduced; fixed genuine title/world/save/reload/quit pass with Toolkit unavailable.
+Physical221 OptiFine startup/gameplay remains UNVERIFIED. No performance claim.
+Working Vanilla/1080p and modern1.20.1/C1/GPU/FO49/Controlify/audio/LAN/worlds retained.
+Install221only/selectMinecraft1.8.9Optimized/Playonce/reporttitleorerror/leaveFTPfailurevisible.
+No Vanilla retest or world reset. Never open1.20.1 saves in1.8.9.
+See docs/native-launcher-2.21.md and exact build/package/delivery receipts.

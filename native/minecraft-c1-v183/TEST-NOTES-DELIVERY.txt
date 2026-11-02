@@ -1,0 +1,9 @@
+OrbisCraft 1.83 repairs the confirmed 1.82 profile path/hash mismatch.
+Current build: build_fix_v2.py. Verification: verify_fix.py. Package: run_package.py.
+Exact -Xmx2048m, -Xms1024m, four reported processors; no silent downgrade or GPU cap.
+Java, C1, GPU, audio and LAN payloads remain unchanged. One shared definition binds the actual caller, allowed profile and configuration hash.
+Uses /data/ps4java/heap-experiments/heap2048-v182/game, the isolated experimental save clone. Original saves stay unchanged.
+The 1664 MiB live-set check still runs before Minecraft opens the world. No gameplay timer.
+Install and launch manually. Play/explore the copied world for five minutes, check sound and LAN, Save and Quit, reopen once, then Quit Game.
+Keep FTP enabled. If it exits early, freezes or crashes, leave that state without starting another build.
+This private development package does not yet establish 2 GiB gameplay safety.

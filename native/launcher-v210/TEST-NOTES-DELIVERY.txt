@@ -1,0 +1,5 @@
+OrbisCraft Launcher2.10, native basePS4 FW11.00, private development candidate.
+
+Reduces only the requested ImmediatelyFast temporary persistent upload ring256MiB ->64MiB; preserves genuineFO49/Controlify,controllerFPS repair,C1,2GiB,driver,resolution/audio/LAN/saves. PCchecks do not establish hardware210stability or physicalRAM reduction.
+
+After verifieddelivery, manually install ONLY /data/pkg/OrbisCraft-Launcher-2.10-final.pkg. ExistingBench204FabricSmooth world,unchangedresolution/distance. LeaveIris shadersOFF for the ordinary-play stabilitycomparison; no configchangedremotely. Explore3-5minutes,checkgeometry/controller/audio,SaveQuit/reopen ifstable,thenQuitGame. Noreset,newworld,F9 orresolutionexercise. LeavefailurevisiblewithFTPenabled. Rescueapp/worldsretained. Shaderphysical-memorylimitunresolved.

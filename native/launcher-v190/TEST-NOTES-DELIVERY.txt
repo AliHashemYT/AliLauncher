@@ -1,0 +1,21 @@
+OrbisCraft Launcher1.90 -- native base PS4 FW11.00
+
+First acceptance: the QR/account screen must appear. Install only
+/data/pkg/OrbisCraft-Launcher-1.90.pkg and open OrbisCraft Launcher manually.
+Report the furthest screen or exact safe error code. Do not send device codes,
+passwords or tokens. Keep FTP enabled. No world reset or input exercise is needed.
+
+Root cause:1.89 passed package SHA checks but its active compiled JVM adapter
+still required the old 35736145-byte image, rejecting the new37080716-byte image
+with EPROTO92 before JNI_CreateJavaVM or any Microsoft request. This build
+updates exactly that constant in one archive member. Other members remain exact.
+
+A second source defect is also fixed: the account UI registered8 of9 declared
+native methods, leaving abortToLauncher unbound. Counts now derive from arrays;
+actual compiled Java signatures and C++ registered tables are cross-checked.
+
+The source-built Java modules, native GPU/audio/network fixes,2GiB adapter,
+worlds and standalone rescue are preserved. SaveData persistence is still
+unverified on PS4 because1.89 never reached it. No plaintext fallback or TLS
+weakening. If sign-in succeeds, quit/reopen to test saved-login restore.
+Fabric and server joining remain physical acceptance gates after QR recovery.

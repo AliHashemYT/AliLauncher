@@ -1,0 +1,41 @@
+OrbisCraft Minecraft JIT 1.76 — focused display recovery and profiling candidate
+
+Install PS4-Java-Minecraft-JIT-1.76.pkg manually. Keep the 1.75 FINAL fallback.
+No save reset. No controller automation. No firmware/account/system DNS change.
+
+Real 1.75 FINAL baseline: native Minecraft1.20.1 gameplay, LAN hosting joined from
+Windows, working audio/F7/input/hardware Mesa Zink RADV/C1 JIT. These implementations
+and original game/assets are preserved. Heap1536MiB, CPU4, six allowed affinity
+cores; no automatic heap increase. Legacy probe suites remain disabled.
+
+The new build retires a retained old VideoOut lease before a replacement opens,
+retains old Vulkan image lifetimes, verifies higher-resolution flip acknowledgments
+and attempts720p recovery after5seconds of the rendering/event loop. F8 requests
+720p manually. An interrupted unconfirmed high-mode startup leaves a recovery
+marker so the next launch starts720p. Actual HDMI pixels must still be checked.
+1080p physical output with720p scanout already worked in the1.75 logs.
+
+It also restores a missing terminationSignal JNI observer binding, and adds sparse
+timestamped display events, bounded native allocation accounting and WSI GPU
+completion timing. It does not claim a measured new speedup, reliable GPU busy
+percentage, safe2GiB heap or solved forced OS termination.
+
+Test the existing world,720p/900p/1080p transitions after saving, F11, F7, audio,
+normal Save and Quit/reload and LAN. If a mode goes black, wait about10seconds;
+F8 is the manual fallback. If it fails before rendering begins, relaunch once to
+exercise the persistent720p recovery marker. Preserve FTP logs on failure.
+
+Strict optional /data/ps4java/orbiscraft-1.76.ini:
+mode=gameplay
+heapMiB=1536
+processors=4
+width=1280
+height=720
+fpsOverlay=0
+
+For a controlled direct-1080p launch test use width1920,height1080. An explicit
+heapMiB2048 remains experimental and is not part of the initial display test.
+Do not raise heap to3/4GiB. Current measured headroom does not certify that safe.
+
+See docs/native-orbiscraft-1.75-baseline-and-1.76.md and the exact build, component,
+package, FTP readback, evidence and handoff receipts for reproducibility/scope.

@@ -1,0 +1,7 @@
+OrbisCraft Launcher1.98: native loading screen and FO/YOSBR file-copy repair.
+Install ONLY /data/pkg/OrbisCraft-Launcher-1.98.pkg manually.
+Select FO, Safe Mode OFF, then Play. Report loading-screen visibility, last stage and elapsed time, then furthest Mojang/title/controller/world stage or exact error. On failure keep it visible with FTP enabled.
+1.97 VM creation passed. Its prelaunch exception was NIO target creation rejecting stat file-type bits. The adapter now preserves permissions and all flags, and the exact missing UnixCopyFile transfer native streams with cancellation and native error handling.
+Loading shows real reported stages and time with an activity animation, not a completion percentage. Its native scanout must close before Minecraft owns video. Pre-video failures show the native error prompt until return/close.
+If a disposable existing test world opens, check controls/audio and Save and Quit normally. Do not reset/move original worlds. FO49 with authentic Controlify,2GiB heap and working engine/rescue are retained.
+PC checks pass; physical1.98 display, full FO startup/controller/gameplay remain pending. Never send credentials or device codes.

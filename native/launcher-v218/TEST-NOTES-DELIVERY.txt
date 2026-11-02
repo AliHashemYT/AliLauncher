@@ -1,0 +1,6 @@
+Install only OrbisCraft-Launcher-2.18.pkg after full package and FTP verification.
+This is a Minecraft1.8.9 Vanilla repair candidate: retained class archives, original server-stop-task race guard, original VBO chunk renderer with options backup, and sparse frame/mesh/thread telemetry.
+The guard and actual original Minecraft world/save/reopen/quit pass on PC. Physical2.18 geometry, speed and SaveQuit results are unverified.
+Select the same Minecraft1.8.9Vanilla instance and its existing1.8.9 testworld. Check terrain holes and transitions; move briefly, Save and Quit to Title, reopen once, then QuitGame. Keyboard/mouse connected, FTP enabled. No newworld/reset/resolutionexercise is required.
+Never open/copy a1.20.1 world in1.8.9. Original worlds,1.20.1FO49,Controlify,C1,GPU,audio,Lan and rescue are retained.
+If it freezes, leave it open so the new sparse thread evidence can identify the wait. Do not launch another build before collection.

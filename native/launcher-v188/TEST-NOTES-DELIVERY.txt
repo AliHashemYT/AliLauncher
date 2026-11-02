@@ -1,0 +1,9 @@
+ORBISCRAFT LAUNCHER 1.88 - NATIVE REPAIR CANDIDATE
+
+Install ONLY /data/pkg/OrbisCraft-Launcher-1.88.pkg. Open OrbisCraft Launcher. Fresh setup should show the QR page without extra confirmation/session-choice screens. It identifies the configured Microsoft app; verify the name on Microsoft's page and cancel on a mismatch. Use your own device for Microsoft sign-in. Never send passwords, tokens or device codes in chat.
+
+Default credentials are in memory only. Secure automatic cold-start unlocking is not available yet. An existing encrypted vault needs its local password. Settings offers optional encrypted remembering for the next sign-in and Sign Out. Do not mistake a storage preference for an already-saved token.
+
+After account/official-file setup, select the genuine Minecraft 1.20.1 Fabric preset, Safe Mode OFF, and Play. Report the furthest stage and any visible error code. If a world opens, save and Quit Game normally; check whether the launcher returns without another Microsoft browser login. No new world/reset or resolution/input exercise is requested.
+
+Keep FTP enabled. On freeze leave that state; on an error preserve it for log collection. Original worlds and standalone rescue remain intact. New shared-memory handoff, Fabric initialization and Controlify input still need physical evidence.

@@ -1,0 +1,11 @@
+ORBISCRAFT LAUNCHER 1.87 - REPAIR CANDIDATE, NOT A COMPLETED RELEASE
+
+Install only the final 1.87 package. The first physical gate is native startup authentication, not gameplay.
+
+Open OrbisCraft Launcher. It should display Microsoft account setup before instances. Confirm only the private-development warning naming the expected Prism Launcher registration, then choose Memory-only sign-in for this test. Open the QR/verification URL on your own device. Enter the visible user code only on Microsoft's page. STOP before approving consent: report the exact application name. Cancel if it differs. Never send a password, access/refresh token or device code in chat.
+
+If startup or HTTPS fails, leave FTP enabled. Account settings includes public HTTPS diagnostics; these use GET only and do not request credentials/device codes. Logs identify hosts/statuses and sanitized failure categories. No account approval or console controls are automated.
+
+After the application identity has been checked and the human has approved sign-in, further tests must validate ownership, official installation, real Fabric/Controlify, native mouse/keyboard, Modrinth, selected-instance launch and returning sessions. PC tests and package hashes do not establish those physical passes.
+
+The rescue app and original worlds remain available. The new optimized preset is separate. No proprietary Minecraft client/assets or private account configuration is embedded in this package.

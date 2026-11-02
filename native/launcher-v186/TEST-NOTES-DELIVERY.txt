@@ -1,0 +1,1 @@
+OrbisCraft1.86 native integration candidate. Read docs/native-launcher-1.86.md and acceptance matrix. Not a complete release. Preserve rescue app and existing worlds. Private Microsoft client override is not distributed. Never share tokens or account vault passphrases.

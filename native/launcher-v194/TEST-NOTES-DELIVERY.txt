@@ -1,0 +1,6 @@
+OrbisCraft Launcher1.94: native PS4 Fabric/resource and easier mod-install candidate.
+Install only /data/pkg/OrbisCraft-Launcher-1.94.pkg manually.
+Check saved-login restoration across reopening, use search-row Install (controller Square), then try Fabric with Safe Mode OFF.
+Repairs version IDs and selected-instance cwd; checks FD soft capacity within unchanged hard limit; adds bounded dedicated account SaveData first-create retry and API-specific errors.
+Saved login and Fabric gameplay are NOT yet physical passes. Keep FTP enabled; report exact error/stage. No world reset or credentials/device codes.
+Full notes: sources/c1-development/1.94-notes.md. Existing worlds/rescue/engine remain preserved.

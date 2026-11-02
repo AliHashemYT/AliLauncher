@@ -1,0 +1,8 @@
+OrbisCraft Launcher2.22 - native PS4 FW11.00
+221 genuine OptiFine title/world entry verified. Terminal settings failure: Rectangle loads absent Toolkit.
+222 adds pinned headless standard Dimension/Rectangle/Insets math APIs for legacy game only.
+Actual old tooltip error reproduced; genuine six settings pages/101controls and world distance10/16/12/8/save/reopen pass on PC with Toolkit unavailable.
+Physical222 settings and high-distance memory safety UNVERIFIED. No FPS gain claimed.
+Install222only/open existing1.8.9Optimized test world/hoverRenderDistance/change gradually12then16/revisit settings/SaveQuit/reopen if stable.
+No reset/new world/Vanilla retest. Never open1.20.1 saves in1.8.9. Keep FTP and failure visible.
+Native archives/modernFO49/Controlify/C1/GPU/audio/LAN/login/worlds/rescue preserved.

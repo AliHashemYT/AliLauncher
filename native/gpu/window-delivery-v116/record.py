@@ -1,0 +1,325 @@
+"""Read exact Java/GPU1.16 records; never upload or control the console."""
+import argparse
+from datetime import datetime, timezone
+from ftplib import FTP
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import re
+import time
+
+ROOT = Path(__file__).resolve().parents[3]
+HERE = Path(__file__).parent
+spec = importlib.util.spec_from_file_location('frozen_gpu_egl109_reader', ROOT/'native/gpu/egl-delivery-v109/record.py')
+native = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(native)
+base, require, binding, strict_json = native.base, native.require, native.binding, native.strict_json
+MAX_BYTES = native.MAX_BYTES
+REMOTE = native.REMOTE
+PROBE = 'native-java-gpu-window-v116'
+IDENTITY_KEYS = native.IDENTITY_KEYS
+JAVA_BOOLS = {'vmCreateReturned', 'vmPresent', 'envPresent', 'javaExecuted', 'destroyAttempted', 'destroyReturned',
+              'glInputVerified', 'glFixturesVerified', 'glCallAttempted', 'glCallReturned',
+              'glLocalFramePushed', 'glLocalFramePopped'}
+JAVA_INTS = {'code', 'vmCreateCode', 'destroyCode', 'glCode', 'glStage', 'glExceptionStage', 'glResult'}
+OPS = native.OPS | {'fault-capture-restored-before-jvm','window-egl-surface-created','window-before-make-current','window-after-make-current','window-current-size-validated','window-before-api-resolve','window-after-api-resolve','window-before-renderer-query','window-before-shaders','native-fault-capture-installed-before-jvm','window-egl-display','window-egl-create-surface','window-before-frame-fence','window-after-frame-readback','window-before-swap','window-after-swap-acknowledged','window-probe-returned','window-video-open','window-video-close','window-video-register','window-video-submit','window-video-acknowledged'}
+WINDOW_BOOLS={'attempted','contextCreated','surfaceCreated','nativeRenderer','shadersLinked','guards','cleanupComplete'}
+WINDOW_INTS={'code','stage','width','height','eglError','glError','framesDrawn','framesPresented','videoOpened','videoClosed',
+             'videoRegistered','videoRegistrationFailures','videoErrors','videoHandle','videoWidth','videoHeight','videoPitch',
+             'videoBuffers','videoFormat','videoTiling','submitted','acknowledged','lastSubmitted','lastAcknowledged','lastPending'}
+COLORS=[[255,0,0,255],[0,255,0,255],[0,0,255,255],[255,255,0,255]]
+WINDOW_PATTERNS=[[COLORS[(i+frame)%4] for i in range(4)] for frame in range(4)]
+
+
+DISPATCH_NAMES=('driBindContext','CreateHeadlessSurfaceEXT','SurfaceSupportKHR','SurfacePresentModesKHR',
+                'SurfaceCapabilitiesKHR','CreateSwapchainKHR','GetSwapchainImagesKHR','wsi_swapchain_init','wsi_create_image')
+OPS=OPS|{'dispatch-'+phase+'-'+name for phase in ('before','after') for name in DISPATCH_NAMES}
+GUARD_NAMES=('create-info','device-physical','physical-wsi','headless-policy','surface-platform','interface',
+             'create-swapchain-callback','allocation-callback','CreateImage','GetImageMemoryRequirements',
+             'GetImageSubresourceLayout','AllocateMemory','BindImageMemory','MapMemory','UnmapMemory','complete')
+DEVICE_NAMES=('CreateImage','GetImageMemoryRequirements','GetImageSubresourceLayout','AllocateMemory','BindImageMemory',
+              'MapMemory','UnmapMemory','GetImageMemoryRequirements2','GetImageSubresourceLayout2','BindImageMemory2','MapMemory2','UnmapMemory2')
+OPS=OPS|{'wsi-guard-'+name for name in GUARD_NAMES}|{'wsi-device-'+name for name in DEVICE_NAMES}|{'dispatch-wsi-preflight-rejected'}
+OPS=OPS|{'window-video-before-open','window-video-before-register'}
+OPS=OPS|{'videoout-module-before-init','videoout-module-init','window-video-open-returned'}
+
+def window(value):
+    require(type(value) is dict and set(value)==WINDOW_BOOLS|WINDOW_INTS|{'pixels'}, 'Window fields')
+    for key in WINDOW_BOOLS:require(type(value[key]) is bool, 'Window boolean type: '+key)
+    for key in WINDOW_INTS:require(native.number(value[key],-2**63,2**63-1) if key in ('lastSubmitted','lastAcknowledged') else native.number(value[key]), 'Window integer type: '+key)
+    pixels=value['pixels']
+    require(type(pixels) is list and len(pixels)==4 and all(type(scene) is list and len(scene)==4 and
+            all(type(pixel) is list and len(pixel)==4 and all(native.number(c,0,255) for c in pixel) for pixel in scene) for scene in pixels),
+            'Window sample geometry/type')
+
+
+def window_verified(w):
+    return (all(w[k] is True for k in WINDOW_BOOLS) and w['code']==w['glError']==w['videoErrors']==w['lastPending']==0 and
+            w['stage']==6 and w['width']==w['videoWidth']==1280 and w['height']==w['videoHeight']==720 and w['eglError']==0x3000 and
+            w['framesDrawn']==w['framesPresented']==w['submitted']==w['acknowledged']==w['lastSubmitted']==w['lastAcknowledged']==4 and
+            w['videoRegistered']>=1 and w['videoPitch']>=1280 and 2<=w['videoBuffers']<=16 and w['videoFormat']==-2147474944 and
+            w['videoTiling']==1 and 0<=w['videoRegistrationFailures']<=1 and w['videoOpened']==w['videoClosed']==1+w['videoRegistrationFailures'] and
+            w['videoHandle']==-1 and w['pixels']==WINDOW_PATTERNS)
+
+
+def expected_identity(delivery, run):
+    expected = native.expected_identity(delivery, run)
+    expected.update(appVersion='1.16', probe=PROBE, faultRecordAppVersion='1.16')
+    return expected
+
+
+identity = native.identity
+
+
+def trace(data, expected):
+    require(type(data) is bytes and 0 < len(data) <= MAX_BYTES, 'Trace size')
+    lines = data.splitlines()
+    require(2 <= len(lines) <= 16384, 'Trace line count')
+    header = strict_json(lines[0])
+    require(set(header) == IDENTITY_KEYS, 'Trace header fields')
+    identity(header, expected)
+    operations = []
+    for line in lines[1:]:
+        row = strict_json(line)
+        if set(row) == {'javaStage'}:
+            value = row['javaStage']
+            require(type(value) is str and 0 < len(value) <= 256 and all(32 <= ord(c) < 127 for c in value),
+                    'Java stage text type/bounds')
+        else:
+            require(set(row) == {'operation', 'stage', 'code'} and type(row['operation']) is str and row['operation'] in OPS,
+                    'Unknown trace operation/fields')
+            require(native.number(row['stage'], 0, 6) and native.number(row['code']), 'Trace stage/code type or bounds')
+        operations.append(row)
+    require(operations[0].get('operation') == 'system-service-init', 'Missing first service-init marker')
+    return operations
+
+
+def java_verified(row):
+    return (row['code'] == row['vmCreateCode'] == row['destroyCode'] == row['glCode'] == row['glExceptionStage'] == 0 and
+            row['glResult'] == 511 and row['glStage'] == 6 and all(row[k] is True for k in JAVA_BOOLS))
+
+
+def summary(data, expected):
+    row = strict_json(data)
+    identity(row, expected)
+    require(type(row.get('workerJoined')) is bool and type(row.get('javaIntegrated')) is bool, 'Joined/integrated type')
+    if row['workerJoined']:
+        require('javaGpu' in row and type(row['javaGpu']) is dict, 'Missing Java GPU result')
+        java = row['javaGpu']
+        require(set(java) == JAVA_BOOLS | JAVA_INTS, 'Java GPU fields')
+        for key in JAVA_BOOLS:
+            require(type(java[key]) is bool, 'Java boolean type: ' + key)
+        for key in JAVA_INTS:
+            require(native.number(java[key]), 'Java integer type: ' + key)
+        require(row['javaIntegrated'] == java_verified(java), 'Java integrated claim disagrees with actual result')
+    else:
+        require('javaGpu' not in row and row['javaIntegrated'] is False, 'Unjoined Java scope claim')
+    require(type(row.get('videoOutPresented')) is bool, 'Presentation type')
+    if row['workerJoined']:
+        require('window' in row, 'Missing window result')
+        window(row['window'])
+        require(row['videoOutPresented']==window_verified(row['window']), 'Presentation claim disagrees with actual result')
+    else:
+        require('window' not in row and row['videoOutPresented'] is False, 'Unjoined presentation claim')
+    # Reuse the frozen native scene parser, preserving its exact narrow scope.
+    old = dict(row)
+    old.pop('javaGpu', None)
+    old.pop('window', None)
+    old['videoOutPresented'] = False
+    old['javaIntegrated'] = False
+    native.summary(json.dumps(old).encode('ascii'), expected)
+    return row
+
+
+def validate_success(row, operations):
+    old = dict(row)
+    old.pop('javaGpu', None)
+    old.pop('window', None)
+    old['videoOutPresented'] = False
+    old['javaIntegrated'] = False
+    native.validate_success(old, [r for r in operations if 'operation' in r])
+    service_before=[i for i,x in enumerate(operations) if x.get('operation')=='videoout-module-before-init']
+    service_after=[i for i,x in enumerate(operations) if x.get('operation')=='videoout-module-init']
+    require(len(service_before)==len(service_after)==1 and service_before[0]==1 and service_after[0]==2 and
+            operations[service_before[0]]['code']==operations[service_after[0]]['code']==0,
+            'Missing/failed/reordered VideoOut service initialization')
+    require(row['javaIntegrated'] is True and java_verified(row['javaGpu']), 'Java/JNI GPU session did not finish cleanly')
+    deferred = [i for i, r in enumerate(operations) if r.get('operation') == 'native-fault-capture-installed-before-jvm']
+    require(len(deferred) == 1 and operations[deferred[0]]['code'] == 0, 'Missing/failed native fault capture marker')
+    stages = ['Native GPU Java bootstrap begin', 'Zero JNI_CreateJavaVM begin', 'Zero JNI_CreateJavaVM returned',
+              'GL actual Java render calls begin', 'Zero DestroyJavaVM begin', 'Zero DestroyJavaVM returned',
+              'Native GPU Java bootstrap returned']
+    positions = []
+    for name in stages:
+        matches = [i for i, r in enumerate(operations) if r.get('javaStage') == name]
+        require(len(matches) == 1, 'Missing/repeated Java stage: ' + name)
+        positions.append(matches[0])
+    require(positions == sorted(positions) and len(set(positions)) == len(positions), 'Java stage order')
+    native_done = next(i for i, r in enumerate(operations) if r.get('operation') == 'after-egl-scene-2-readback')
+    joined = next(i for i, r in enumerate(operations) if r.get('operation') == 'worker-joined')
+    require(deferred[0] < native_done < positions[0] < positions[-1] < joined, 'Native/Java worker lifecycle order')
+    region = operations[positions[3]:positions[4]]
+    for name in ('sceGnmFlushGarlic', 'sceGnmSubmitCommandBuffers'):
+        before = [i for i, r in enumerate(region) if r.get('operation') == 'before-' + name]
+        after = [i for i, r in enumerate(region) if r.get('operation') == 'after-' + name and r.get('code') == 0]
+        require(before and after and any(a < b for a in before for b in after), 'No actual Java GL native forwarding: ' + name)
+
+    value=row['window']
+    require(row['videoOutPresented'] is True and window_verified(value), 'Native window presentation did not complete')
+    begin=[i for i,x in enumerate(operations) if x.get('operation')=='window-egl-display']
+    end=[i for i,x in enumerate(operations) if x.get('operation')=='window-probe-returned']
+    require(len(begin)==len(end)==1 and native_done<begin[0]<end[0]<positions[0] and
+            operations[begin[0]]['code']==operations[end[0]]['code']==0, 'Window lifecycle order/return')
+    restored=[i for i,x in enumerate(operations) if x.get('operation')=='fault-capture-restored-before-jvm']
+    require(len(restored)==1 and end[0]<restored[0]<positions[0] and operations[restored[0]]['code']==0, 'Native fault ownership not restored before JVM')
+    region=operations[begin[0]:end[0]+1]
+    open_events=[x for x in region if x.get('operation') in
+                 ('window-video-before-open','window-video-open-returned','window-video-open')]
+    expected_open_order=['window-video-before-open','window-video-open-returned','window-video-open']
+    require(len(open_events)==3*value['videoOpened'] and all(
+            [x['operation'] for x in open_events[i:i+3]]==expected_open_order and
+            open_events[i+1]['code']==open_events[i+2]['code'] and open_events[i+1]['code']>=0
+            for i in range(0,len(open_events),3)), 'VideoOut raw return/observer sequence mismatch')
+    require(any(x.get('operation')=='wsi-guard-complete' and x.get('code')==0 for x in region), 'Missing successful WSI preflight')
+    for name in DISPATCH_NAMES:
+        before=[i for i,x in enumerate(region) if x.get('operation')=='dispatch-before-'+name]
+        after=[i for i,x in enumerate(region) if x.get('operation')=='dispatch-after-'+name and x.get('code')==0]
+        require(before and after and any(a<b for a in before for b in after), 'Missing actual window dispatch: '+name)
+    for frame in range(4):
+        names=['window-before-frame-fence','window-after-frame-readback','window-before-swap','window-after-swap-acknowledged']
+        points=[]
+        for name in names:
+            found=[i for i,x in enumerate(region) if x.get('operation')==name and x.get('code')==frame]
+            require(len(found)==1, 'Missing/repeated window frame marker: '+name)
+            points.append(found[0])
+        require(points==sorted(points), 'Window frame order')
+        for name in ('after-sceGnmFlushGarlic','after-sceGnmSubmitCommandBuffers'):
+            require(any(x.get('operation')==name and x.get('code')==0 for x in region[points[0]:points[1]]), 'Window draw lacks real native forwarding')
+        for name in ('window-video-submit','window-video-acknowledged'):
+            require(any(x.get('operation')==name and x.get('code')==0 for x in region[points[2]:points[3]]), 'Swap lacks actual video submission/acknowledgment')
+    opened=sum(x.get('operation')=='window-video-open' and x.get('code',-1)>=0 for x in region)
+    closed=sum(x.get('operation')=='window-video-close' and x.get('code')==0 for x in region)
+    registered=sum(x.get('operation')=='window-video-register' and x.get('code')==0 for x in region)
+    rejected=sum(x.get('operation')=='window-video-register' and x.get('code',0)<0 for x in region)
+    require(opened==value['videoOpened'] and closed==value['videoClosed'] and registered==value['videoRegistered'] and
+            rejected==value['videoRegistrationFailures'], 'VideoOut observation/trace count mismatch')
+
+
+def delivery(path):
+    d = base.read(path)
+    require(d.get('appVersion') == '1.16' and d.get('probe') == PROBE and d.get('transferVerified') is True and
+            d.get('remotePackage') == '/data/pkg/PS4-Java-GPU-Probe-1.16.pkg' and d.get('jvmOwnsSignalSetup') is True and d.get('nativeFaultCaptureBeforeJvm') is True and d.get('faultRecordAppVersion')=='1.16',
+            'Unverified/wrong Java GPU delivery')
+    for key in ('package', 'packageReport', 'preservationIndex', 'preservedPackage', 'packageReadback', 'schemaReference'):
+        base.verify_binding(d[key])
+    p = d['package']
+    for key in ('preservedPackage', 'packageReadback'):
+        require(d[key]['bytes'] == p['bytes'] and d[key]['sha256'] == p['sha256'], 'Delivery/readback hash mismatch')
+    index = base.read(d['preservationIndex']['path'])
+    require(index['packageSha256'] == p['sha256'] and index['packageReportSha256'] == d['packageReport']['sha256'], 'Preservation identity')
+    copies = {}
+    for row in index['files']:
+        base.verify_binding({'path': row['preservedPath'], 'bytes': row['bytes'], 'sha256': row['sha256']})
+        require(row['originalPath'] not in copies, 'Duplicate preserved original')
+        copies[row['originalPath']] = row
+    report = base.read(d['packageReport']['path'])
+    require(report['status'] == 'native_java_gpu_experimental_package_structurally_validated' and report['appVersion'] == '1.16' and
+            report['buildId'] == d['buildId'] and report['driverArchive'] == d['driverArchive'] and
+            report['eglArchives'] == d['eglArchives'] and report['eglArchiveSetSha256'] == d['eglArchiveSetSha256'] and report['package'] == p,
+            'Package/delivery archive binding mismatch')
+    require(re.fullmatch('[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', d['buildId']), 'Build UUID format')
+    require(len(d['eglArchives']) == 4 and hashlib.sha256(''.join(r['sha256'] for r in d['eglArchives']).encode('ascii')).hexdigest() == d['eglArchiveSetSha256'],
+            'EGL archive aggregate mismatch')
+    for row in report['inputs']:
+        preserved = copies.get(row['path'])
+        require(preserved is not None and preserved['bytes'] == row['bytes'] and preserved['sha256'] == row['sha256'], 'Missing frozen input')
+    gate = base.read(d['schemaReference']['path'])
+    require(gate['status'] == 'passed_negative_only_java_gpu_window_receipt_schema' and gate['validator'] == binding(__file__) and
+            gate['hardwarePositiveAccepted'] is False and gate['realFtpUsed'] is False, 'Changed receiver/schema gate')
+    return d
+
+
+def collect(args):
+    d = delivery(args.delivery)
+    expected = expected_identity(d, args.run)
+    names = [f'v116-{args.run}-{suffix}' for suffix in ('trace.jsonl', 'summary.json', 'fault.json', 'driver.log')]
+    prior_names = {r['name'] for key in ('beforeInventory', 'afterUploadInventory') for r in d[key]['files']}
+    require(not set(names) & prior_names, 'Selected run predates upload')
+    contents = {}
+    with FTP(timeout=15) as ftp:
+        ftp.connect(args.host, args.port)
+        ftp.login()
+        ftp.cwd(REMOTE)
+        ftp.voidcmd('TYPE I')
+        seen = {Path(n).name for n in ftp.nlst()}
+        require(names[0] in seen, 'Exact trace absent')
+        for name in names:
+            if name not in seen:
+                continue
+            captures = []
+            for attempt in range(2):
+                data = bytearray()
+                deadline = time.monotonic() + 30
+                def append(part):
+                    require(len(data) + len(part) <= MAX_BYTES and time.monotonic() < deadline, 'Retrieval exceeds bounds/deadline')
+                    data.extend(part)
+                ftp.retrbinary('RETR ' + REMOTE + '/' + name, append, blocksize=4096)
+                captures.append(bytes(data))
+            require(captures[0] == captures[1], 'Record changed while reading')
+            contents[name] = captures[0]
+    out = Path('D:/PS4-Java-Builds/gpu-window-console-1.16')/datetime.now(timezone.utc).strftime('run-%Y%m%dT%H%M%S%fZ')
+    out.mkdir(parents=True)
+    files = []
+    for name, data in contents.items():
+        p = out/name
+        p.write_bytes(data)
+        files.append(binding(p))
+    # Raw evidence is retained even when parsing or lifecycle checks reject it.
+    passed, result, operations = False, None, []
+    captured_fault=None
+    reason = 'Worker did not produce a complete result; durable markers retained.'
+    try:
+        if contents.get(names[2]):
+            original=strict_json(contents[names[2]]);require(original.get('appVersion')=='1.16', 'Fault format identity');compat=dict(original);compat['appVersion']='1.07';native.fault(json.dumps(compat).encode('ascii'),expected);captured_fault=original
+        operations = trace(contents[names[0]], expected)
+        result = summary(contents[names[1]], expected) if names[1] in contents else None
+        if names[3] in contents:
+            header = strict_json(contents[names[3]].splitlines()[0])
+            require(set(header) == IDENTITY_KEYS, 'Driver identity fields')
+            identity(header, expected)
+        if result:
+            require(names[3] in contents and names[2] in contents and contents[names[2]] == b'', 'Missing driver log/empty success fault file')
+            validate_success(result, operations)
+            passed = True
+            reason = 'Native scenes, actual Java/LWJGL GPU GL511 and four native WSI/VideoOut patterns passed, with acknowledged flips, teardown and shell-exit request.'
+    except (ValueError, KeyError, TypeError, IndexError) as error:
+        reason = str(error)
+    receipt = {'schema': 1, 'status': 'passed_java_gpu_window_correctness' if passed else 'java_gpu_window_result_incomplete_or_rejected',
+               'appVersion': '1.16', 'buildId': d['buildId'], 'runId': args.run, 'packageSha256': d['package']['sha256'],
+               'delivery': binding(args.delivery), 'files': files, 'summary': result, 'lastTraceRecord': operations[-1] if operations else None,
+               'reason': reason, 'fault': captured_fault, 'consoleObservationRetrieved': True, 'javaGpuIntegrationVerified': passed,
+               'hardwareOpenGLScenesVerified': passed, 'openGLConformanceEstablished': False,
+               'videoOutPresented': passed, 'nativePlay': False, 'cleanExitUserConfirmed': args.normal_exit_confirmed,
+               'userReportedCrash': args.crash_confirmed,
+               'scope': 'Source/package-associated native and real Java GL operations. No full conformance, Java GLFW/window handoff, game/world, performance or firmware attestation.'}
+    target = out/'console-receipt.json'
+    target.write_text(json.dumps(receipt, indent=2) + '\n')
+    print(json.dumps({'status': receipt['status'], 'report': str(target), 'lastTraceRecord': receipt['lastTraceRecord'], 'reason': reason}))
+    return 0 if passed else 2
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--delivery', type=Path, default=ROOT/'artifacts/gpu-window-delivery-1.16.json')
+    parser.add_argument('--host', required=True)
+    parser.add_argument('--port', type=int, default=2121)
+    parser.add_argument('--run', required=True)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--normal-exit-confirmed', action='store_true')
+    group.add_argument('--crash-confirmed', action='store_true')
+    return collect(parser.parse_args())
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

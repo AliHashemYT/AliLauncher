@@ -1,0 +1,53 @@
+"""Check final target instructions, launch gates and immutable external inputs."""
+from pathlib import Path
+from datetime import datetime,timezone
+import hashlib,json,re,subprocess
+ROOT=Path(__file__).resolve().parents[2]
+def binding(p):
+    p=Path(p).resolve()
+    with p.open('rb') as f:h=hashlib.file_digest(f,'sha256').hexdigest()
+    return dict(path=str(p),bytes=p.stat().st_size,sha256=h)
+def main():
+    target=ROOT/'artifacts/minecraft-linked-session-1.56.json';assert not target.exists()
+    source=ROOT/'artifacts/gpu-java-window-build-1.56.json';session=json.loads(source.read_text())
+    assert binding(session['executable']['path'])==session['executable']
+    vm=json.loads(Path(session['heapVmBuild']['path']).read_text());assert binding(session['heapVmBuild']['path'])==session['heapVmBuild']
+    bootstrap=Path(session['bootstrapSource']['path']);assert binding(bootstrap)==session['bootstrapSource'];text=bootstrap.read_text()
+    flags={name:int(re.findall(pattern,text)[0]) for name,pattern in [('heap',r'"-Xmx([0-9]+)m"'),('ram',r'"-XX:MaxRAM=([0-9]+)m"'),('classSpace',r'"-XX:CompressedClassSpaceSize=([0-9]+)m"'),('metaspace',r'"-XX:MaxMetaspaceSize=([0-9]+)m"')]}
+    assert flags==dict(heap=1024,ram=2048,classSpace=16,metaspace=128)
+    unit=next(u for u in vm['units'] if u['member']=='zero-hotspot-primitives.o');production=Path(unit['source']['path']).read_text();assert binding(unit['source']['path'])==unit['source']
+    names={'heap':'probe_heap_bytes','ram':'max_ram_policy_bytes','classSpace':'class_space_policy_bytes','metaspace':'max_metaspace_policy_bytes'}
+    for name,symbol in names.items():assert re.search(r'const uint64_t '+symbol+r' = '+str(flags[name])+r'ULL \* 1024ULL \* 1024ULL;',production)
+    assert text.count('{const_cast<char*>("exit"),reinterpret_cast<void*>(&ps4java_mc_jvm_exit)}')==1
+    assert text.index('ps4java_gpu_java_tls(env,stage)')<text.index('ps4java_mc_java(env,stage,')<text.index('vm->DestroyJavaVM()')
+    assert '/app0/runtime/ps4-real-minecraft-launch.jar' in text
+    link=next(r['command'] for r in session['commands'] if '-pie' in r['command'])
+    assert link.count(vm['hotspotArchive']['path'])==1 and link.count(session['minecraftLaunchObject']['path'])==1
+    assert '--no-undefined' in link and '--allow-multiple-definition' not in link
+    content=json.loads(Path(session['minecraftContentManifest']['path']).read_text());assert binding(session['minecraftContentManifest']['path'])==session['minecraftContentManifest']
+    paths=[row['path'] for row in session['minecraftPreflightFiles']]
+    assert len(paths)==len(set(paths))==session['minecraftExpectedPreflightFiles']==48
+    assert not any(path.endswith('/options.txt') for path in paths)
+    for row in session['minecraftPreflightFiles']:assert binding(row['local']['path'])==row['local']
+    assert content['clientTarget'] in paths and content['nativeConfig'] in paths
+    image=session['runtimeImage'];header=Path(session['outputDirectory'])/'zero_probe_inputs.h';head=header.read_text();assert str(image['bytes'])+'ULL' in head and image['sha256'] in head
+    tool=ROOT/'.deps/llvm-mingw-20250709-ucrt-x86_64/bin/llvm-objdump.exe';out=Path('D:/PS4-Java-Builds/minecraft-linked-session-1.56')/datetime.now(timezone.utc).strftime('run-%Y%m%dT%H%M%S%fZ');out.mkdir(parents=True)
+    c=[str(tool),'--disassemble-symbols=_ZN2os6init_2Ev,ps4jvm_audit_bounded_mapping,ps4java_mc_jvm_exit,ps4java_gpu_finish_from_vm,ps4java_game_heap_stage,ps4java_game_reserve,ps4java_game_protect,ps4java_game_uncommit,ps4java_game_release,_ZN2os17pd_reserve_memoryEmbmb,_ZN2os16pd_commit_memoryEPcmb,_ZN2os18pd_uncommit_memoryEPcmb,_ZN2os17pd_release_memoryEPcm,_ZN2os14protect_memoryEPcmNS_9ProtTypeEb,_ZN2os28pd_attempt_reserve_memory_atEPcmb',session['executable']['path']]
+    p=subprocess.run(c,capture_output=True,text=True,timeout=60);assert p.returncode==0;log=out/'actual-final-code.txt';log.write_text(p.stdout+p.stderr)
+    t=p.stdout
+    for n in ('_ZN2os6init_2Ev','ps4jvm_audit_bounded_mapping','ps4java_mc_jvm_exit','ps4java_gpu_finish_from_vm'):assert t.count('<'+n+'>:')==1
+    assert 'movl\t$0x80000000, %eax' in t and 'cmpq\t$0x40000000,' in t and 'cmpq\t$0x8000000,' in t
+    assert 'movl\t$0x40000000, %edi' in t and 'cmpq\t$-0x8000000,' in t
+    assert re.search(r'callq[^\n]+<ps4java_gpu_finish_from_vm>',t)
+    for symbol in ('ps4java_game_heap_audit','ps4java_game_heap_stage','ps4java_game_reserve','ps4java_game_protect','ps4java_game_uncommit','ps4java_game_release'):
+        assert re.search(r'(?:callq|jmp)[^\n]+<'+symbol+r'>',t),symbol
+    assert re.search(r'callq[^\n]+<ps4java_gpu_java_stage>',t)
+    for row in session['gameDirectBackendObjects']:assert link.count(row['object']['path'])==1 and binding(row['object']['path'])==row['object']
+    assert vm['preservedTargetMembers']==509 and vm['changedMembers']==['zero-hotspot-primitives.o']
+    main=(Path(session['outputDirectory'])/'main.c').read_text();assert main.count('ps4java_game_heap_json(out);')==2
+    result=dict(schema=1,status='strict_target_game_session_and_launch_contract_checked',session=binding(source),sourceExecutable=session['executable'],vmBuild=session['heapVmBuild'],
+        flagsMiB=flags,launchInputs=48,mutableOptionsExcluded=True,actualGameAfterAllPriorProbes=True,originalGameExitHookLinked=True,gameDirectCallRoutesVerified=True,strongDurableHeapTraceOverrideVerified=True,directHeapIncludedInJoinedAndExitJson=True,preservedVmMembers=509,changedVmMembers=1,
+        targetDisassembly=binding(log),imageHeader=binding(header),contentManifest=session['minecraftContentManifest'],source=binding(__file__),
+        gameJarPackaged=False,consoleTested=False,nativeTitleVerified=False,nativePlay=False)
+    target.write_text(json.dumps(result,indent=2)+'\n');(out/'report.json').write_bytes(target.read_bytes());print(json.dumps(dict(report=str(target),status=result['status'])))
+if __name__=='__main__':main()

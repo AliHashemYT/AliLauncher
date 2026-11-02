@@ -1,0 +1,8 @@
+OrbisCraft Launcher2.20 — native PS4 FW11.00
+OptiFine-only first-initialization-error capture and checked no-context GL crash-report query.
+Confirmed219 JNI abort repaired on host. Primary PS4 initialization exception remains UNKNOWN.
+This is not a claim that OptiFine now boots on the PS4.
+Working219Vanilla/1080p, modern1.20.1, C1/GPU/audio/LAN/FO49/Controlify and saves preserved.
+Install220only/selectMinecraft1.8.9Optimized/Playonce/reporttitleorerror/leaveFTPfailurevisible.
+No Vanilla retest or world reset needed. Never open1.20.1 saves in1.8.9.
+See docs/native-launcher-2.20.md and exact build/package/delivery receipts.

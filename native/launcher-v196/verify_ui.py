@@ -1,0 +1,22 @@
+from common import ROOT,HERE,LLVM,bind
+from pathlib import Path
+from datetime import datetime,timezone
+import json,subprocess
+target=ROOT/'artifacts/launcher-core-actions-reference-1.96-v3.json';assert not target.exists()
+out=Path('H:/PS4-Java-Builds/launcher-core-reference-1.96')/datetime.now(timezone.utc).strftime('run-%Y%m%dT%H%M%S%fZ');out.mkdir(parents=True)
+pack=json.loads((ROOT/'artifacts/fabulously-optimized-seed-1.96-v1.json').read_text());fo=(Path(pack['packageRoot'])/'runtime/fabric/fabulously-optimized-5.2.8').as_posix()
+original=(HERE/'core/store.cpp').read_text();assert original.count('/app0/runtime/fabric/fabulously-optimized-5.2.8')==1
+host=out/'store.cpp';host.write_text(original.replace('/app0/runtime/fabric/fabulously-optimized-5.2.8',fo))
+stub=out/'platform.cpp';stub.write_text('extern "C" { static bool enabled=true; bool orbiscraft_platform_session_enabled(){return enabled;} int orbiscraft_platform_session_preference(bool v){enabled=v;return 0;} int orbiscraft_platform_session_forget(){return 0;} }')
+commands=[]
+def run(c,label):
+ c=list(map(str,c));p=subprocess.run(c,cwd=out,capture_output=True,text=True,errors='replace',timeout=180);log=out/(label+'.log');log.write_text(p.stdout+p.stderr);commands.append(dict(command=c,exitCode=p.returncode,log=bind(log)));assert not p.returncode,str(log);print(label+' passed',flush=True)
+core=HERE/'core';files=[host,core/'ui.cpp',core/'ui_layout.cpp',core/'catalog_ui.cpp',core/'account.cpp',core/'r4_bridge.cpp',HERE/'input/model.cpp',HERE/'reference_ui.cpp',stub]
+run([LLVM/'clang++.exe','-std=c++17','-O2','-static','-I',core,'-I',HERE/'input','-I',HERE/'auth','-I',ROOT/'native/lwjgl/glfw/devices','-include','errno.h','-include',core/'host_posix.h',*files,'-o',out/'reference.exe'],'compile-actual-native-layout-input-ui-store')
+run([out/'reference.exe',(out/'state').as_posix(),ROOT/'native/launcher-v185/assets/font.bin'],'execute-native-profile-content-input-and-save-isolation')
+from PIL import Image
+images=[]
+for name in ['library','profile','browse','content']:
+ p=out/(name+'.png');Image.open(out/(name+'.ppm')).save(p);images.append(bind(p))
+bp=ROOT/'artifacts/native-launcher-build-1.96-v3.json'
+target.write_text(json.dumps(dict(schema=1,status='PC_actual_current_native_render_layout_input_store_actions_executed',build=bind(bp),outputDirectory=str(out),commands=commands,images=images,sources=[bind(p)for p in files if p!=stub],fixtureOnlyPathMapping=fo,worldSentinelPreserved=True,defaultPackActualJarCount=49,physicalPs4Verified=False),indent=2)+'\n');print(target)

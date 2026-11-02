@@ -1,0 +1,168 @@
+"""Private Minecraft C1 integration package; strict conversion, crypto and extraction."""
+from pathlib import Path
+from datetime import datetime,timezone
+import hashlib,importlib.util,json,re,shutil,subprocess,sys,os,xml.etree.ElementTree as ET
+ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).parent;SDK=ROOT/'.deps/openorbis-0.5.4'
+def bind(p):
+ p=Path(p).resolve()
+ with p.open('rb') as f:h=hashlib.file_digest(f,'sha256').hexdigest()
+ return dict(path=str(p),bytes=p.stat().st_size,sha256=h)
+def checked(row):
+ assert bind(row['path'])==row,'Changed input '+row['path'];return Path(row['path'])
+def main():
+ target=ROOT/'artifacts/native-launcher-package-1.89-v2.json';assert not target.exists()
+ sourceReport=ROOT/'artifacts/native-launcher-build-1.89-v4.json';session=json.loads(sourceReport.read_text(encoding='utf-8'))
+ baselineReport=ROOT/'artifacts/gpu-java-package-1.64.json';baseline=json.loads(baselineReport.read_text(encoding='utf-8'))
+ for name in ['c1-policy-reference-1.66-v1.json','c1-codecache-reference-v1.json','c1-jni-error-reference-v8.json','hotspot-c1-validation-v8.json','hotspot-c1-orbis-fpe-v9.json']:
+  assert (ROOT/'artifacts'/name).exists()
+ out=Path('H:/PS4-Java-Builds/native-launcher-package-1.89')/datetime.now(timezone.utc).strftime('run-%Y%m%dT%H%M%S%fZ');out.mkdir(parents=True);stage=out/'package';commands=[];env=dict(os.environ);env['OO_PS4_TOOLCHAIN']=str(SDK);env['DOTNET_ROLL_FORWARD']='Major'
+ def run(c,label,cwd=None,timeout=240):
+  c=list(map(str,c));r=subprocess.run(c,cwd=cwd,env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=timeout);log=out/(label+'.log');log.write_text(r.stdout+r.stderr,encoding='utf-8');commands.append(dict(command=c,exitCode=r.returncode,log=bind(log)));assert not r.returncode,str(log);print(label+' passed',flush=True);return r.stdout+r.stderr
+ # The prior staged files were validated byte-for-byte against its package.
+ # Copy to a fresh output, then check every inherited payload against that
+ # preserved extraction receipt. Never mutate the original stage or package.
+ oldstage=Path(baseline['outputDirectory'])/'package'
+ skipped={'eboot.bin','gpu-probe.gp4','gpu-probe-metadata.json','gpu-probe-build-manifest.json'}
+ shutil.copytree(oldstage,stage,ignore=lambda directory,names:[n for n in names if Path(directory)==oldstage and n in skipped])
+ for row in baseline['packageValidation']['files']:
+  relative=row['target']
+  if relative in skipped or relative=='sce_sys/param.sfo':continue
+  assert bind(stage/relative)['sha256']==row['staged']['sha256'],'Inherited payload changed '+relative
+ 
+ for relative,row in session['minecraftLaunchPayloads'].items():
+  origin=checked(row);(stage/relative).parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(origin,stage/relative)
+ # Carry corresponding public source for the newly added OpenJDK API modules and resolver patch.
+ moduleSources=stage/'sources/c1-development/added-openjdk-modules-1.89';moduleSources.mkdir(parents=True)
+ for revision in ['v1','v2','v3']:
+  receipt=ROOT/('artifacts/launcher-modules-1.89-'+revision+'.json');report=json.loads(receipt.read_text())
+  shutil.copytree(Path(report['outputDirectory'])/'source',moduleSources/revision)
+  shutil.copyfile(receipt,moduleSources/(revision+'-receipt.json'))
+ for name in ['LICENSE','ASSEMBLY_EXCEPTION','ADDITIONAL_LICENSE_INFO']:shutil.copyfile(ROOT/'.deps/openjdk17-bsd'/name,moduleSources/name)
+ # Remove proprietary payload inherited from the private staging baseline.
+ for relative in ['runtime/fabric/minecraft-1.20.1-orbis-official.jar','runtime/minecraft-libs/authlib-4.0.43.jar']:
+  item=stage/relative
+  if item.exists():item.unlink()
+ review=json.loads((ROOT/'artifacts/native-launcher-review-1.89-v3.json').read_text())
+ assert review['oneJvmPerProcess']is True and review['build']==bind(sourceReport),'Review must bind this exact final native build'
+ shared=json.loads((ROOT/'artifacts/native-account-shared-reference-1.89-v1.json').read_text())
+ for row in shared['source']:checked(row)
+ (stage/'sources/c1-development').mkdir(parents=True,exist_ok=True)
+ shutil.copyfile(ROOT/'artifacts/native-launcher-1.88-outcome-v1.json',stage/'sources/c1-development/native-launcher-1.88-outcome-v1.json')
+ assert 'if(Boolean.getBoolean("ps4java.developer"))HeapExperiment.run();' in (Path(session['outputDirectory'])/'java-source/RealMinecraftStart.java').read_text()
+ shutil.copytree(ROOT/'native/network-interface-v1',stage/'sources/c1-development/network-interface-v1')
+ shutil.copyfile(ROOT/'artifacts/minecraft-c1-1.71-outcome-v1.json',stage/'sources/c1-development/minecraft-c1-1.71-outcome-v1.json')
+ generated=Path(session['outputDirectory'])
+ consumed=stage/'sources/c1-development/actual-game-v189';consumed.mkdir(parents=True)
+ for row in session['sources']+session['javaSources']:
+  origin=checked(row);shutil.copyfile(origin,consumed/origin.name)
+
+ openal=json.loads(checked(session['openalCwdBuild']).read_text())
+ for name in ['COPYING','LICENSE-pffft']:
+  shutil.copyfile(Path(openal['outputDirectory'])/name,consumed/('OPENAL-'+name))
+
+ failed=stage/'sources/c1-development/minecraft-c1-v176';failed.mkdir(parents=True);shutil.copyfile(ROOT/'native/minecraft-c1-v176/native_alloc.c',failed/'native_alloc.c')
+ for folder in sorted((ROOT/'native').glob('hotspot-c1-*'))+[HERE]:
+  if folder.is_dir():shutil.copytree(folder,stage/'sources/c1-development'/folder.name,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+ process=json.loads((ROOT/'artifacts/process-compat-1.79-v1.json').read_text(encoding='utf-8'))
+ process_dir=stage/'sources/c1-development/process-compat-1.79';process_dir.mkdir(parents=True)
+ shutil.copyfile(checked(process['source']),process_dir/'ProcessBuilder.java')
+ shutil.copytree(Path(process['outputDirectory'])/'legal',process_dir/'legal')
+ for evidence in ['process-compat-1.79-v1.json','minecraft-c1-1.77-outcome-v1.json','minecraft-c1-1.77-preserved-v1.json','minecraft-heap-host-1.78-v1.json','minecraft-c1-1.78-outcome-v1.json','bootstrap-directory-reference-1.79-v1.json']:
+  shutil.copyfile(ROOT/'artifacts'/evidence,stage/'sources/c1-development'/evidence)
+ shutil.copytree(ROOT/'native/world-loading-v180',stage/'sources/c1-development/world-loading-v180',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+ shutil.copyfile(ROOT/'artifacts/minecraft-c1-1.79-outcome-v2.json',stage/'sources/c1-development/minecraft-c1-1.79-outcome-v2.json')
+ shutil.copyfile(ROOT/'artifacts/game-performance-reference-1.81-v1.json',stage/'sources/c1-development/game-performance-reference-1.81-v1.json')
+ shutil.copytree(ROOT/'native/performance-v181',stage/'sources/c1-development/performance-v185',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+ for name in ['minecraft-c1-1.80-outcome-v1.json','minecraft-c1-1.80-preserved-v1.json']:shutil.copyfile(ROOT/'artifacts'/name,stage/'sources/c1-development'/name)
+ for evidence in sorted((ROOT/'artifacts').glob('chunk-profile-*.json')):
+  shutil.copyfile(evidence,stage/'sources/c1-development'/evidence.name)
+ for name in ['minecraft-c1-1.82-outcome-v1.json','native-launcher-reference-1.85-v3.json','heap2048-reference-1.82-v2.json','heap2048-cardtable-reuse-1.82-v1.json','heap2048-profile-1.82-v1.json','heap2048-final-equivalence-1.82-v1.json','pc-reference-log-isolation-correction-1.82-v1.json','game-exact-target-reference-1.82-v1.json','minecraft-c1-1.81-outcome-v1.json','minecraft-c1-1.81-preserved-v1.json']:shutil.copyfile(ROOT/'artifacts'/name,stage/'sources/c1-development'/name)
+ for name in ['native-launcher-candidates-1.85-v1.json', 'minecraft-c1-1.83-outcome-v1.json', 'minecraft-c1-1.83-preserved-v1.json']:shutil.copyfile(ROOT/'artifacts'/name,stage/'sources/c1-development'/name)
+ shutil.copytree(ROOT/'native/launcher-v185/assets',stage/'launcher')
+ shutil.copyfile(ROOT/'native/launcher-v185/assets/icon0.png',stage/'sce_sys/icon0.png')
+ (stage/'launcher/catalog').mkdir();shutil.copyfile(HERE/'services/catalog-bootstrap/mojang-manifest-v2.json',stage/'launcher/catalog/mojang-manifest-v2.json')
+ shutil.copyfile(sourceReport,stage/'sources/c1-development/linked-session.json')
+ for evidence in sorted((ROOT/'artifacts').glob('*1.89*.json')):
+  shutil.copyfile(evidence,stage/'sources/c1-development'/evidence.name)
+ # Public certificate-source attribution accompanies the deterministic CA store.
+ trust=json.loads((ROOT/'artifacts/launcher-trust-1.87-v1.json').read_text())
+ shutil.copyfile(ROOT/'artifacts/launcher-trust-1.87-v1.json',stage/'sources/c1-development/launcher-trust-1.87-v1.json')
+ (stage/'runtime/lib/security/CA-SOURCE.txt').write_text('Public Mozilla CA export via https://curl.se/ca/cacert-2026-10-20.pem\nSHA256 '+trust['sourceSha256']+'\nLicense: MPL-2.0; https://www.mozilla.org/MPL/2.0/\nNo host/user certificates or private keys. Java PKIX and HTTPS hostname validation remain enabled.\n')
+ # The unchanged VM archive and output-hook object are consumed from 1.66.
+ # Preserve their exact generated sources alongside the new harness sources.
+ oldSessionPath=ROOT/'artifacts/c1-standalone-build-1.66-v1.json'
+ oldSession=json.loads(oldSessionPath.read_text(encoding='utf-8'))
+ carried=stage/'sources/c1-development/consumed-c1-v166';carried.mkdir(parents=True)
+ for row in [oldSession['primitivesSource']]+[r for r in oldSession['sources'] if Path(r['path']).name=='vm_output.cpp']:
+  path=checked(row);shutil.copyfile(path,carried/path.name)
+ shutil.copyfile(oldSessionPath,carried/'linked-source-receipt.json')
+
+ # Carry the exact consumed native fix sources and public reference with its
+ # original copyright/license, rather than only machine-specific path refs.
+ fixPath=ROOT/'artifacts/hotspot-c1-orbis-fpe-v9.json';fix=json.loads(fixPath.read_text(encoding='utf-8'))
+ fixed=stage/'sources/c1-development/consumed-native-fpe-v9';fixed.mkdir(parents=True)
+ for key in ['header','publicReference','osSource','diagnosticSource']:
+  origin=checked(fix[key]);shutil.copyfile(origin,fixed/origin.name)
+ (fixed/'PUBLIC-REFERENCE.txt').write_text(fix['publicReferenceUrl']+'\nThe retained reference contains its original copyright and redistribution terms.\n',encoding='utf-8')
+
+ for name in ['minecraft-c1-1.73-outcome-v1.json','openal-cwd-build-1.74-v1.json','openal-cwd-reference-1.74-v1.json','minecraft-c1-1.72-outcome-v1.json','c1-console-1.68-success-v1.json','native-launcher-reference-1.85-v3.json','minecraft-c1-1.69-crash-v1.json','hotspot-c1-orbis-core-v5.json','hotspot-c1-orbis-link-v7.json','hotspot-c1-validation-v8.json','c1-policy-reference-1.66-v1.json','c1-codecache-reference-v1.json','c1-jni-error-reference-v8.json','hotspot-c1-orbis-fpe-v9.json']:
+  shutil.copyfile(ROOT/'artifacts'/name,stage/'sources/c1-development'/name)
+ for name in ['minecraft-c1-1.74-outcome-v1.json','minecraft-c1-1.74-preserved-v1.json','lan-native-build-1.75-v3.json','lan-native-reference-1.75-v2.json','display-native-1.76-v3.json','fps-gl-reference-1.75-v1.json','minecraft-c1-evidence-reference-1.75-v1.json','video-generation-reference-1.75-v2.json','minecraft-c1-1.75-outcome-v1.json','minecraft-c1-1.75-preserved-v1.json','wsi-native-1.76-v2.json','minecraft-c1-1.76-outcome-v1.json']:
+  shutil.copyfile(ROOT/'artifacts'/name,stage/'sources/c1-development'/name)
+ shutil.copyfile(ROOT/'docs/native-launcher-1.89.md',stage/'sources/c1-development/1.89-notes.md')
+ checked(baseline['privateValidator']);validator=HERE/'verify_package_structure.py';spec=importlib.util.spec_from_file_location('preserved_structure_validator',validator);v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+ elf=checked(session['executable']);auth=(ROOT/'native/ps4/self-authinfo.hex').read_text(encoding='utf-8').strip();assert re.fullmatch('[a-fA-F0-9]{272}',auth)
+ oelf=out/'c1.oelf';eboot=stage/'eboot.bin'
+ run([SDK/'bin/windows/create-fself.exe','-in',elf,'-out',oelf,'--eboot',eboot,'--paid','0x3800000000000011','--authinfo',auth],'convert-c1-self')
+ lifecycle=v.validate_lifecycle(elf);tls=v.validate_tls_layout(elf,oelf);converted=v.validate_oelf(oelf);self_result=v.validate_self(eboot,oelf,True,bytes.fromhex(auth))
+ content='IV0000-PSJV00004_00-ORBISCRAFT000000';tool=SDK/'bin/windows/PkgTool.Core.exe';sfo=stage/'sce_sys/param.sfo'
+ run([tool,'sfo_setentry',sfo,'TITLE_ID','--type','Utf8','--maxsize','12','--value','PSJV00004'],'sfo-launcher-title-id')
+ run([tool,'sfo_setentry',sfo,'CONTENT_ID','--type','Utf8','--maxsize','48','--value',content],'sfo-launcher-content-id')
+ # This is the new output copy; the prior SFO stays immutable.
+ run([tool,'sfo_setentry',sfo,'APP_VER','--type','Utf8','--maxsize','8','--value','1.89'],'sfo-app-version')
+ run([tool,'sfo_setentry',sfo,'VERSION','--type','Utf8','--maxsize','8','--value','1.89'],'sfo-version')
+ run([tool,'sfo_setentry',sfo,'TITLE','--type','Utf8','--maxsize','128','--value','OrbisCraft Launcher'],'sfo-title')
+ sfo_values=v.parse_sfo(sfo.read_bytes());assert sfo_values['APP_VER']=='1.89' and sfo_values['TITLE_ID']=='PSJV00004'
+ metadata=dict(schema=1,appVersion='1.89',buildId=session['buildId'],purpose='1.88 repair candidate: source-built SQL/JNDI/DNS/compiler APIs; app-scoped PS4 SaveData account persistence with visible failure; caught-worker return to launcher. Upstream Controlify retained. Physical saved-login restore, outbound server joining and Fabric gameplay pending. Worlds/rescue and current native engine preserved; private registration config remains external.',sourceSession=bind(sourceReport),sourceElf=session['executable'],validationJar=session['probeJar'],deadlineSeconds=None,codecachePolicyGate='64MiB actual code-cache mapping/protection gates retained',nativeSignalFix=bind(ROOT/'artifacts/hotspot-c1-orbis-fpe-v9.json'),expandedSuiteReference=bind(ROOT/'artifacts/hotspot-c1-validation-v8.json'),requiredNativeMethodStatus=31,javaHeapExecutable=False,gameplayVerified=False,priorC1ConsoleExecutionVerified=True,candidateC1ConsoleExecutionVerified=False,originalMinecraftPackagePreserved=bind(baselineReport),workingGameFilesModified=False,runtimeClassTimingWrappersEnabled=True,terrainMethodBodiesUnchanged=True,sourceProvenanceStatus='partial_historical_builder_divergence_inherited; new source/object receipts retained; not claimed whole-binary reproducible',privateDevelopmentPackage=True,publicRedistributionReady=False)
+ (stage/'c1-test-metadata.json').write_text(json.dumps(metadata,indent=2)+'\n',encoding='utf-8')
+ (stage/'C1-TEST-README.txt').write_text((HERE/'TEST-NOTES-DELIVERY.txt').read_text(encoding='utf-8'),encoding='utf-8')
+ # Audit actual staged JAR contents, not only names.
+ import zipfile
+ auditedJars=[]
+ for item in stage.rglob('*.jar'):
+  with zipfile.ZipFile(item) as archive:
+   names=set(archive.namelist());assert 'net/minecraft/client/main/Main.class' not in names,'Proprietary game client in package';assert 'com/mojang/authlib/GameProfile.class' not in names,'Authlib belongs in official downloader'
+  assert item.name!='orbiscraft-native-controller-0.1.0.jar','Unwanted substitute controller mod'
+  auditedJars.append(item.relative_to(stage).as_posix())
+ assert not any('/assets/objects/' in p.as_posix() for p in stage.rglob('*'))
+ metadata['proprietaryMinecraftClientInPackage']=False;metadata['proprietaryGameAssetsInPackage']=False;metadata['newCustomControllerModIncluded']=False;metadata['auditedJars']=auditedJars
+ (stage/'c1-test-metadata.json').write_text(json.dumps(metadata,indent=2)+'\n',encoding='utf-8')
+ payload={p.relative_to(stage).as_posix():bind(p) for p in sorted(stage.rglob('*')) if p.is_file()}
+ (stage/'c1-payload-manifest.json').write_text(json.dumps(dict(schema=1,buildId=session['buildId'],payloads=payload,manifestHashOutsidePackage=True),indent=2)+'\n',encoding='utf-8')
+ targets=sorted(p.relative_to(stage).as_posix() for p in stage.rglob('*') if p.is_file());assert all(' ' not in n and '..' not in n.split('/') for n in targets)
+ gp4=stage/'c1-test.gp4';run([SDK/'bin/windows/create-gp4.exe','-out',gp4.name,'--content-id='+content,'--files','sce_sys/param.sfo'],'create-gp4-template',cwd=stage)
+ tree=ET.parse(gp4);filesnode=tree.getroot().find('files');assert filesnode is not None;template_file=filesnode.find('file');assert template_file is not None;attributes=dict(template_file.attrib);filesnode.clear();filesnode.set("img_no","0")
+ for relative in targets:
+  attrs=dict(attributes);attrs.update(targ_path=relative,orig_path=relative);ET.SubElement(filesnode,'file',attrs)
+ rootdir=tree.getroot().find('rootdir');assert rootdir is not None;rootdir.clear();directories={'':rootdir}
+ for name in targets:
+  parts=name.split('/')[:-1]
+  for i in range(1,len(parts)+1):
+   relative='/'.join(parts[:i])
+   if relative not in directories:directories[relative]=ET.SubElement(directories['/'.join(parts[:i-1])],'dir',{'targ_name':parts[i-1]})
+ tree.write(gp4,encoding='utf-8',xml_declaration=True)
+ run([tool,'pkg_build',gp4.name,out],'build-package',cwd=stage);package=out/(content+'.pkg');text=run([tool,'pkg_validate',package],'validate-crypto');assert not re.search(r'\[(FAIL|ERROR|BAD)\]',text)
+ extract=out/'extracted';run([tool,'pkg_extract',package,extract],'extract-package')
+ raw,entries=v.package_metadata(package,content,sfo_values,(stage/'sce_sys/icon0.png').read_bytes())
+ verified=[]
+ for name in targets:
+  expected=(stage/name).read_bytes();path=extract/'uroot'/name
+  if path.is_file():actual=path.read_bytes();source='extracted PFS'
+  else:
+   entry={'sce_sys/param.sfo':0x1000,'sce_sys/icon0.png':0x1200}.get(name);assert entry is not None,'Missing payload '+name;actual=entries[entry];source='package system entry'
+  if name=='sce_sys/param.sfo':assert all(v.parse_sfo(actual).get(k)==value for k,value in sfo_values.items())
+  else:assert actual==expected,'Extracted bytes differ '+name
+  verified.append(dict(target=name,staged=bind(stage/name),actualSha256=hashlib.sha256(actual).hexdigest(),actualBytes=len(actual),extractedSource=source))
+ result=dict(schema=1,status='private_c1_test_package_structurally_cryptographically_and_payload_validated',appVersion='1.89',title='OrbisCraft Launcher',buildId=session['buildId'],sourceSession=bind(sourceReport),baseline=bind(baselineReport),package=bind(package),oelf=bind(oelf),eboot=bind(eboot),lifecycle=lifecycle,tls=tls,oelfStructure=converted,selfStructure=self_result,outputDirectory=str(out),sfo=sfo_values,payloads=verified,metadata=metadata,builder=bind(__file__),validator=bind(validator),commands=commands,consoleTested=False,uploaded=False,sourceProvenanceStatus=metadata['sourceProvenanceStatus'],publicRedistributionReady=False)
+ target.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps(dict(report=str(target),package=str(package),sha256=result['package']['sha256'],files=len(verified))))
+if __name__=='__main__':main()

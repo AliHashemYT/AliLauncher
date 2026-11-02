@@ -1,0 +1,9 @@
+OrbisCraft Launcher 1.95: repair for Controlify setup's missing java.net.http.HttpClient.
+Install only /data/pkg/OrbisCraft-Launcher-1.95.pkg manually.
+Use your existing Fabric instance with Safe Mode OFF and keyboard/mouse connected.
+Complete normal Controlify setup. Optional controller-information submission may be declined.
+Report whether Minecraft reaches its title. If an existing/test world is available, open it briefly, check controls/audio, Save and Quit, then Quit Game.
+No world reset/new-world generation is needed. Keep FTP enabled and preserve failures for separate log collection. Never send tokens, passwords or device codes.
+Real OpenJDK HTTP module added; authentic upstream Controlify, working VM/image, native GPU/audio/network engine, 2GiB policy and resource pool retained.
+PC API/HTTP/TLS/Fabric checks pass; physical1.95 setup/gameplay compatibility remains unverified.
+Full notes: sources/c1-development/1.95-notes.md. Existing worlds/rescue remain intact.

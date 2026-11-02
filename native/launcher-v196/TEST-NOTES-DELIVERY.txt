@@ -1,0 +1,9 @@
+OrbisCraft Launcher1.96 candidate: Fabric class-space repair, native UI overhaul and real Fabulously Optimized5.2.8/1.20.1 isolated profile.
+Install only /data/pkg/OrbisCraft-Launcher-1.96.pkg manually.
+My Modpacks: select a card to open its profile. Play, Content, Add Content and Settings are visible actions. L1 selects sidebar; R1 selects actions. Options opens Settings. Mouse/keyboard use the same native layout.
+First check the previously tested Fabric instance/world without resetting it, Safe Mode OFF. Report whether it passes the former100%/class-space failure and saves/quits normally.
+Then select the new Fabulously Optimized5.2.8 profile. Its49 upstream mods and2GiB heap are real; compatibility on PS4 is still experimental. Test title and a disposable world if it opens. Existing worlds are not automatically copied into it.
+Report furthest stage, exact error, controller/audio results and native UI problems. Keep FTP enabled and preserve failures for separate per-session collection. Never send tokens, passwords or device codes.
+The actual1.95 failure was Compressed class space, not exhausted2GiB Java heap. Fabric now requests64MiB class space /192MiB metaspace with a conservative extra112MiB admission requirement. Original native engine/VM and worlds/rescue retained.
+PC real importer/hash/rollback, UI action/save isolation, metadata stress, Fabric/Knot/Mixin/resource/class checks passed. These do not establish full-pack PS4 gameplay or FPS.
+Full notes: sources/c1-development/1.96-notes.md.

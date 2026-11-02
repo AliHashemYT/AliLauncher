@@ -1,0 +1,59 @@
+"""Reject incomplete Java/OpenAL evidence, retaining the frozen GPU schema proof."""
+import copy,importlib.util,json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).parent
+s=importlib.util.spec_from_file_location('receiver119',HERE/'record.py');r=importlib.util.module_from_spec(s);s.loader.exec_module(r)
+checks=0
+def reject(call,prefix=None):
+    global checks
+    try:call()
+    except (ValueError,KeyError,TypeError,IndexError) as e:
+        if prefix:assert str(e).startswith(prefix),str(e)
+        checks+=1;return
+    raise AssertionError('Malformed audio evidence accepted')
+def main():
+    global checks
+    prior=ROOT/'artifacts/gpu-window-schema-reference-1.18.json';old=json.loads(prior.read_text());assert old['checks']==100
+    for row in [old['validator'],*old['inputs']]:assert r.binding(row['path'])==row
+    a={**{k:True for k in r.JA_BOOLS},'code':0}
+    p={k:0 for k in r.PCM_FIELDS};p.update(opens=1,closed=1,handle=-1,writes=3,nonzeroBlocks=2,energy=12345,peak=1024,submittedBlocks=4,submittedFrames=1024,drainCalls=4,selectedUserId=255)
+    row=dict(workerJoined=True,javaAudio=a,audioPcm=p)
+    for k in r.JA_BOOLS:
+        reject(lambda k=k:r.java_audio_summary({**row,'javaAudio':{**a,k:1}}),'Java audio boolean')
+        assert not r.java_audio_verified({**a,k:False},p);checks+=1
+    for bad in (False,'0',None,2**31):reject(lambda bad=bad:r.java_audio_summary({**row,'javaAudio':{**a,'code':bad}}),'Java audio code')
+    for k in r.PCM_FIELDS:
+        for bad in (False,'0',None):reject(lambda k=k,bad=bad:r.java_audio_summary({**row,'audioPcm':{**p,k:bad}}),'PCM integer')
+    for key,bad in [('opens',2),('closed',0),('openCode',5),('closeCode',5),('writeErrors',1),('ownershipErrors',1),('handle',0),('pending',1),('writes',0),('nonzeroBlocks',0),('nonzeroBlocks',4),('energy',0),('peak',0),('peak',32769),('submittedBlocks',2),('submittedFrames',1023),('drainCalls',3),('moduleCode',1),('initCode',1),('selectedUserId',0),('outputErrors',1)]:
+        assert not r.java_audio_verified(a,{**p,key:bad});checks+=1
+    for field in ['javaAudio','audioPcm']:
+        for bad in [None,[],{},dict(row[field],extra=0)]:reject(lambda field=field,bad=bad:r.java_audio_summary({**row,field:bad}))
+    reject(lambda:r.java_audio_summary({**row,'workerJoined':False}),'Unjoined Java audio')
+    op=lambda name:dict(operation=name,stage=0,code=0)
+    operations=[op('java-glfw-window-returned'),op('java-audio-invoke'),op('java-audio-before-pcm-open'),op('java-audio-pcm-open'),*[op('java-audio-pcm-write') for _ in range(3)],op('java-audio-pcm-close'),op('java-audio-returned'),{'javaStage':'Zero DestroyJavaVM begin'}]
+    for name in ['java-audio-invoke','java-audio-returned','java-audio-before-pcm-open','java-audio-pcm-open','java-audio-pcm-write','java-audio-pcm-close']:
+        changed=[x for x in operations if x.get('operation')!=name];reject(lambda changed=changed:r.validate_java_audio_success(row,changed))
+        changed=[{**x,'code':5} if x.get('operation')==name else x for x in operations];reject(lambda changed=changed:r.validate_java_audio_success(row,changed))
+    changed=operations[1:]+operations[:1];reject(lambda:r.validate_java_audio_success(row,changed),'Java audio ownership')
+    changed=copy.deepcopy(operations);changed[4],changed[7]=changed[7],changed[4];reject(lambda:r.validate_java_audio_success(row,changed),'PCM ownership')
+    names=('alcOpenDevice', 'alcCreateContext', 'alcMakeContextCurrent', 'alcGetCurrentContext', 'alcDestroyContext', 'alcCloseDevice', 'alGenBuffers', 'alBufferData', 'alGenSources', 'alSourcei', 'alSourcePlay', 'alSourcePause', 'alSourceStop', 'alDeleteSources', 'alDeleteBuffers', 'alIsSource', 'alIsBuffer', 'alGetSourcei', 'alGetError')
+    for name in names:
+        reject(lambda name=name:r.validate_audio_calls([dict(operation='java-audio-call-'+name,stage=0,code=0)]),'Missing audio call')
+        reject(lambda name=name:r.validate_audio_calls([dict(operation='java-audio-call-'+name,stage=1,code=0)]),'Audio call return')
+        for stage,code in [(2,0),(0,5),(1,5)]:
+            reject(lambda name=name,stage=stage,code=code:r.validate_audio_calls([dict(operation='java-audio-call-'+name,stage=stage,code=code)]),'Audio call marker')
+    reject(lambda:r.validate_audio_calls([]),'Missing audio call')
+    reject(lambda:r.validate_audio_calls([dict(operation='java-audio-call-unknown',stage=0,code=0)]),'Audio call marker')
+    for name in ('openal-deinit','openal-deinit-waitmix','openal-deinit-events','openal-deinit-backend','openal-event-thread','openal-event-stop','openal-event-kill-enqueue','openal-event-stop-post','openal-event-join','openal-sem-init','openal-sem-destroy'):
+        reject(lambda name=name:r.validate_openal_shutdown([dict(operation=name,stage=0,code=0)]),'Missing OpenAL pair')
+    reject(lambda:r.validate_openal_shutdown([]),'Missing OpenAL pair')
+    raw=Path('D:/PS4-Java-Builds/gpu-window-console-1.18/run-20261015T191159945922Z/v118-1790280-summary.json');v=json.loads(raw.read_text());v.update(appVersion='1.21',probe=r.PROBE,faultRecordAppVersion='1.21')
+    reject(lambda:r.summary(json.dumps(v).encode(),{k:v[k] for k in r.IDENTITY_KEYS}),'Java audio fields')
+    target_errno=ROOT/'.deps/openorbis-0.5.4/include/bits/errno.h'
+    import re
+    constants=dict(re.findall(r'#define\s+(EINTR|EAGAIN)\s+(\d+)',target_errno.read_text()))
+    assert constants=={'EINTR':'4','EAGAIN':'35'}
+    inputs=[r.binding(p) for p in [__file__,HERE/'record.py',prior,raw,target_errno]]+[old['validator'],*old['inputs']]
+    report=dict(schema=1,status='passed_negative_only_java_gpu_window_receipt_schema',checks=checks,priorNativeSchemaChecks=100,validator=r.binding(HERE/'record.py'),inputs=inputs,consoleTested=False,hardwarePositiveAccepted=False,realFtpUsed=False,scope='Real Java/OpenAL receiver extension rejects silent/missing/failed output, unclosed ports, ownership faults, wrong types and lifecycle order. Prior100 GPU extension checks and original332 native checks remain separately hash-bound. No full synthetic hardware success accepted.')
+    out=ROOT/'artifacts/gpu-window-schema-reference-1.21.json';out.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(dict(status=report['status'],checks=checks,report=str(out))))
+if __name__=='__main__':main()

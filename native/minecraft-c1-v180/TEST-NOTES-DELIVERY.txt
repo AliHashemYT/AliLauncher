@@ -1,0 +1,17 @@
+OrbisCraft1.80 private loading/GC candidate. Manual installation only.
+Use PS4-Java-Minecraft-JIT-1.80.pkg; older local 1.80 build receipts are superseded.
+Physical1.79 startup, world save/reload, F2 checked-failure and normal exit preserved.
+20 coarse loading hooks; actual method bodies, original signed JAR file and worldgen rules retained.
+Xms1024 MiB / Xmx1536 MiB / processors4 / one C1 compiler / SerialGC.
+Adds genuine DatagramPacket.init for the missing LAN advertisement dependency.
+GPU/WSI/display, working audio, native VM archive and process-directory patch retained.
+CPU thread-clock unsupported/malformed output returns -1; never fake CPU time.
+No timed gameplay stop. Legacy diagnostic suites disabled.
+Open existing save WITHOUT resetting; Save and Quit/reopen, check LAN/audio, Quit Game.
+Leave FTP enabled on a freeze/crash. F7 FPS / F8 working720 recovery retained.
+1.80 physical performance, native clock support and LAN advertisement repair are unverified until console logs.
+PC tests include saved/repeat/fresh worlds, wrapper exceptions/returns/monitors/futures,
+real signed custom-loader verification, native failures/canaries and retained lifecycle/render/config checks.
+Fresh saved-world data after independent ticks is not strictly identical; mismatch reports retained.
+No terrain algorithm optimization or console speedup is claimed from PC controls.
+See docs/native-orbiscraft-1.80.md and artifacts/chunk-profile-*.json for scope and evidence.

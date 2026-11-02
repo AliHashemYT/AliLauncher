@@ -1,0 +1,19 @@
+OrbisCraft Minecraft JIT 1.79 - repairs the 1.78 startup regression
+
+1.78 failed while native HotSpot bootstrap tried to load unavailable libzip.so
+for the new java.base patch JAR. Minecraft and world files were not opened.
+1.79 deploys the same12 compatibility classes as individual verified files.
+Directory type and every class hash are checked before VM creation. No new ZIP
+loader, fake viewer, JIT/GPU rewrite or maximum-heap increase.
+
+Retains C1/AMD GPU/audio/LAN/saves, the F2 checked-error repair, initial heap768MiB
+and max1536MiB, sparse GC/resolution telemetry, FPS reset after resize,720p/F8.
+No automatic menu/gameplay shutdown or legacy test suites in normal mode.
+
+Install1.79 manually. Open existing world without resetting. F2 then click its
+saved-image chat link: game should remain usable, external desktop viewer absent.
+Check audio, Save and Quit, reload, then Quit Game. Keep FTP enabled; leave any
+freeze open for live logs. No new input exercise required.
+
+Physical1.79 startup/F2/performance and2GiB safety remain pending.
+Full evidence and continuation: sources/c1-development/1.79-notes.md.

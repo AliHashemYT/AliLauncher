@@ -1,0 +1,17 @@
+OrbisCraft Launcher 2.24 - private native PS4 controller candidate
+
+Select Minecraft 1.8.9 Controller for the separate Forge + genuine OptiFine M5 + Joypad profile.
+The usable standalone Minecraft 1.8.9 Optimized and modern 1.20.1 profiles remain available.
+No existing world is copied, reset or downgraded. Never open a 1.20.1 world in 1.8.9.
+
+Joypad and OptiFine originals download/install separately, with exact hashes; they are not bundled here.
+Joypad reports mod ID JoypadSplitscreenMod version 1.8.9-0.21.
+Controller defaults select Orbis DualShock 4. If needed, select it in Joypad's Options / Controls screen.
+Keyboard/mouse remain available. Rumble and gyro are not advertised.
+
+PC verified: genuine combined title, world creation, save/reload/normal quit, virtual input integration,
+controller API mapping/cached polling/release/reconnect fixture, secure personal installation and preservation.
+Physical PS4 controller operation, Forge gameplay and stability still require the manual test.
+No performance claim is inferred from PC results. C1/GPU/audio/LAN/modern Controlify archives are retained.
+
+See sources/c1-development/2.24-notes.md and the exact build/integration receipts.

@@ -1,0 +1,17 @@
+{
+  "scope": "Public BSD ABI references only; original copyright and license retained. Console export availability is not established by these headers.",
+  "files": [
+    {
+      "path": "ifaddrs.h",
+      "url": "https://raw.githubusercontent.com/freebsd/freebsd-src/releng/9.0/include/ifaddrs.h",
+      "sha256": "dc451775948f0b9e8f022d28813993b9300b16c09ad973aa6d4f710b8eff0db1",
+      "bytes": 2086
+    },
+    {
+      "path": "if_dl.h",
+      "url": "https://raw.githubusercontent.com/freebsd/freebsd-src/releng/9.0/sys/net/if_dl.h",
+      "sha256": "db79d2143c0f3e391731514540787f628284ac14d58b9bddf0206ffb5870755e",
+      "bytes": 3321
+    }
+  ]
+}

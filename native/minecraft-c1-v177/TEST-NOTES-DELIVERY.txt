@@ -1,0 +1,20 @@
+OrbisCraft1.77 — repair for the confirmed1.76 pre-JVM startup deadlock.
+
+Install PS4-Java-Minecraft-JIT-1.77.pkg manually. Do not launch1.76 again.
+First launch requests720p, heap1536MiB, CPU4, F7 overlay1. No save reset.
+
+The global memory-allocation hooks are removed. The actual linked allocator
+call graph matches working1.75. Native allocation telemetry explicitly reports
+unavailable; passive Java/pool/Vulkan/WSI measurements remain. Existing C1 JIT,
+audio, LAN, game/assets/saves and the missing-JNI/display repairs are retained.
+
+Allow up to3minutes for the Minecraft menu. If still black, leave the app open
+with FTP enabled so the new environment/JVM startup markers can be read.
+If the menu appears, enter your existing world, check movement/audio, Save and
+Quit, then Quit Game. No extra keyboard or mouse exercise is needed.
+Only after startup is working, live900p/1080p can be tried in this same package.
+F8 requests720p; a pending high-mode marker protects the next launch.
+
+The first1.76 black screen never reached Java, input or graphics. It did not
+establish failure of the1080p rendering path and did not open a world. No2GiB
+heap safety, new FPS gain or physical higher-resolution result is claimed.

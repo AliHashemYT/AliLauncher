@@ -1,0 +1,9 @@
+OrbisCraft1.82 CONTROLLED2GiB HEAP EXPERIMENT. Current build recipe: build_memory_final_v6.py.
+Exact-Xmx2048m or explicit admission failure; no silent1536MiB downgrade. Xms1024MiB, CPU4, C1SerialGC unchanged.2560MiB remains disabled until2GiB physical results pass.
+A targeted1664MiB live-set capacity check runs before Minecraft opens the experimental save. It releases its arrays and performs GC before normal interactive startup. No gameplay timer.
+Uses an isolated copy of the preserved1.81 world: /data/ps4java/heap-experiments/heap2048-v182/game. Original world/options stay untouched. Experimental progress is not copied back automatically.
+Adds guarded non-atomic direct free-span census, kernel direct-allocation/map tracking, VideoOut backing and raw error codes. Not all system-module allocations can be attributed to GPU; logical Vulkan totals are not added to physical backing. No GPU cap, no malloc/free hooks.
+Java heap adapter supports padded2GiB reservations and avoids zeroing a failed virtual-address hint. Java pages remain non-executable.
+Play/explore the cloned world for about5minutes, check audio and LAN/PC joining, Save and Quit, reopen once, then Quit Game. F7 optional; the copied profile retains Fancy/native1080 settings. F8 safe720 recovery remains.
+If it crashes/freezes/returns home unexpectedly, leave FTP enabled and preserve that state before other builds.1.81 package remains the known working fallback.
+This package is a private development build, not approved for public redistribution.

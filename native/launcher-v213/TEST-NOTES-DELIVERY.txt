@@ -1,0 +1,1 @@
+Install only 2.13 after package and full FTP SHA256 verification. No new world/reset or shader test first. See native-launcher-2.13.md. CPU fixtures are not physical GPU proof.

@@ -1,0 +1,27 @@
+"""Derive delivery scope from the actual validated/readback-verified1.42 package."""
+from pathlib import Path
+from datetime import datetime,timezone
+import hashlib,json
+ROOT=Path(__file__).resolve().parents[2]
+def binding(p):
+ p=Path(p).resolve()
+ with p.open('rb') as f:h=hashlib.file_digest(f,'sha256').hexdigest()
+ return dict(path=str(p),bytes=p.stat().st_size,sha256=h)
+def main():
+ target=ROOT/'artifacts/launcher-progress-zipfs-1.42-delivered.json';assert not target.exists()
+ path=ROOT/'artifacts/gpu-window-delivery-1.42.json';d=json.loads(path.read_text())
+ assert d['status']=='uploaded_native_java_gpu_probe_frozen_and_readback_verified' and d['appVersion']=='1.42' and d['transferVerified']
+ for key in ('package','packageReport','preservedPackage','packageReadback','preservationIndex','schemaReference'):assert binding(d[key]['path'])=={k:d[key][k] for k in ('path','bytes','sha256')}
+ assert all(d[k]['sha256']==d['package']['sha256'] and d[k]['bytes']==d['package']['bytes'] for k in ('preservedPackage','packageReadback'))
+ p=json.loads(Path(d['packageReport']['path']).read_text());assert p['buildId']==d['buildId'] and p['package']==d['package']
+ assert p['appVersion']=='1.42' and len(p['runtimePayloads'])==57
+ s=json.loads(Path(p['sessionReport']['path']).read_text());assert binding(p['sessionReport']['path'])==p['sessionReport'] and s['buildId']==d['buildId']
+ image=json.loads(Path(s['zipfsImageBuild']['path']).read_text());assert binding(s['zipfsImageBuild']['path'])==s['zipfsImageBuild']
+ assert image['runtimeImage']==s['runtimeImage'] and image['platformModules']==['jdk.zipfs'] and image['probeChecks']==32
+ assert image['imageAudit']==dict(status='passed',preservedResources=9357,changedLoaderClasses=1,jlinkMetadataClasses=2,addedZipfsResources=37,actualMappingChecks=9)
+ proof=d['stageValidation'];assert proof['validator']==binding(ROOT/'native/gpu/window-delivery-v142/stage-zipfs-v1.py')
+ schema=json.loads(Path(d['schemaReference']['path']).read_text());assert schema['checks']==1137 and schema['zipfsNegativeChecks']==50 and schema['validator']==binding(ROOT/'native/gpu/window-delivery-v142/record.py') and not schema['hardwarePositiveAccepted']
+ prior=ROOT/'artifacts/gpu-window-console-1.41-success.json';a=json.loads(prior.read_text());assert a['runId']=='2087140' and a['audioFormatMetadataVerifiedOnPs4']
+ value=dict(schema=1,status='zipfs_source_candidate_uploaded_console_test_pending',recordedAtUtc=datetime.now(timezone.utc).isoformat(),appVersion='1.42',buildId=d['buildId'],delivery=binding(path),packageSha256=d['package']['sha256'],packageBytes=d['package']['bytes'],remotePackage=d['remotePackage'],previousAcceptedConsole=binding(prior),sessionBuild=p['sessionReport'],imageBuild=s['zipfsImageBuild'],vmBuild=s['zipfsVmBuild'],expectedZipfsChecks=32,priorSelectedJavaAssertions=272,managementChecks=19,runtimePayloadFiles=57,consoleTested=False,zipfsVerifiedOnPs4=False,nativePlay=False,jitEnabled=False,gamePerformanceMeasured=False,publicBinaryRedistributionReady=False,sourceProvenanceStatus=p['sourceProvenanceStatus'],inputs=[binding(__file__),binding(ROOT/'docs/native-gpu-stb-1.42.md')],scope='Full package/source-closure/freeze/readback checks completed. ZIP-provider execution remains unverified until matching target records pass every old gate plus32 ZIP assertions and the user confirms normal exit. No physical input exercise or remote control required.')
+ target.write_text(json.dumps(value,indent=2)+'\n');print(json.dumps(dict(status=value['status'],report=str(target))))
+if __name__=='__main__':main()

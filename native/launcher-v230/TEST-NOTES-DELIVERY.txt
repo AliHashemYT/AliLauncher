@@ -1,0 +1,16 @@
+OrbisCraft Launcher 2.27 - legacy DS4 input and calibration repair
+
+Select Minecraft 1.8.9 Controller and its existing 1.8.9 test world; never open 1.20.1 saves there.
+Released L2/R2 now return neutral in the legacy Joypad-facing adapter. A pinned platform transformation
+selects split R2 axis5 for genuine Joypad's default attack; its original user-settings load still follows.
+The original mod JAR is unchanged. L2 and R2 remain independent. Modern Controlify is unchanged.
+
+The actual calibration UI may produce finite dead zones >1 or <0. The adapter now matches LWJGL's
+storage contract instead of crashing on those ordinary menu actions. Nonfinite values remain rejected.
+
+PC tests cover the actual calibration menu, all six axes, auto/clear/decrement/increment/save/close,
+real Joypad attack/use press and release, dual triggers, unplug/reconnect, world save/reopen/normal quit.
+A synthetic controller boundary is used on PC; physical DS4 results remain pending.
+Existing worlds, original configs, modern FO49, C1/GPU/audio/LAN/login and rescue remain preserved.
+The 2.24 JNDI world-entry repair is retained; no GPU/JVM optimization rewrite.
+See sources/c1-development/native-launcher-2.27.md and exact receipts for evidence and limits.

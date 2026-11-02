@@ -1,0 +1,6 @@
+OrbisCraft Launcher 1.91: native PS4 startup recovery candidate.
+Install only /data/pkg/OrbisCraft-Launcher-1.91.pkg manually. Test QR/sign-in startup first; no world reset or gameplay exercise.
+Restores exact working 1.88 boot VM/image; added SQL/JNDI/DNS/compiler APIs remain external source-built modules. Adds frontend fault capture.
+PC tests do not establish physical PS4 startup, saved login, outgoing joins or Fabric gameplay.
+Keep FTP enabled. Report exact visible stage/error; do not send credentials/device codes.
+See sources/c1-development/1.91-notes.md and the local package/delivery receipts for exact evidence.

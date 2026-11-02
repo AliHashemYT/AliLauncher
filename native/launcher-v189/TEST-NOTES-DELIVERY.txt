@@ -1,0 +1,41 @@
+OrbisCraft Launcher 1.89 -- private native PS4 candidate, firmware 11.00
+
+Preserves the physical 1.83 engine / working 1.88 Vanilla path, C1 JIT,
+Mesa/Zink/RADV, OpenAL, controls, save directories and the rescue app.
+No world is moved, overwritten or reset. No proprietary Minecraft client,
+Authlib or asset objects are included. Official installation stays ownership-gated,
+TLS stays validated, and no custom controller mod is included.
+
+Confirmed 1.88 errors:
+- Fabric worker returned code92: NoClassDefFoundError java/sql/Time.
+- Server Connector failed initialization: javax/naming/directory/DirContext.
+  This occurred before outgoing TCP, not a proven socket timeout.
+- Caught worker errors exited Home because only the VM exit hook returned to launcher.
+
+1.89 adds source-built SQL, XA, SASL, naming, DNS and compiler API modules.
+The restricted-module PC test additionally found missing annotation-processing APIs
+required by Controlify's MixinExtras. The app-only DNS provider uses router
+192.168.1.1 with bounded requests. System DNS/nanoDNS remains unchanged.
+
+Automatic login:
+Uses a dedicated app/user PS4 SaveData ORBISACCOUNT1, mounted briefly for each
+operation. A nonsecret write/remount round trip must pass before saving credentials.
+No account token or decryption key is saved in /data, argv or the package.
+Failure is reported and retains memory-only sign-in or an explicit legacy vault.
+SaveData availability and cold-start refresh require a physical PS4 test.
+This is OS encryption at rest, not protection from a privileged jailbreak attacker.
+Sign Out removes this app's credential file, never worlds or another app's saves.
+
+Manual acceptance, one package:
+1. Sign in if needed. Quit and reopen the launcher; does it skip QR? Report any
+   storage error. Verify the registration name Microsoft displays before consent.
+2. Vanilla: connect to a PC-hosted 1.20.1 LAN world by direct IP:port, then a
+   compatible public Java server. Report ping versus connection/login stages.
+3. Fabric: first use Settings Safe Mode ON (empty user-mod directory).
+   If title works, Quit Game. Use installed-mod enable/disable controls to test
+   real mods individually, then together. Keep Fabric API/YACL dependencies for
+   Controlify. No replacement mod or new package install is needed per mod.
+4. Save normally, Quit Game, and check return to launcher. Keep FTP enabled.
+
+PC tests do not establish physical Fabric gameplay, controller operation,
+server joining or cold-start login. Those acceptance gates remain open.

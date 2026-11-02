@@ -1,0 +1,113 @@
+"""Private Minecraft C1 integration package; strict conversion, crypto and extraction."""
+from pathlib import Path
+from datetime import datetime,timezone
+import hashlib,importlib.util,json,re,shutil,subprocess,sys,xml.etree.ElementTree as ET
+ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).parent;SDK=ROOT/'.deps/openorbis-0.5.4'
+def bind(p):
+ p=Path(p).resolve()
+ with p.open('rb') as f:h=hashlib.file_digest(f,'sha256').hexdigest()
+ return dict(path=str(p),bytes=p.stat().st_size,sha256=h)
+def checked(row):
+ assert bind(row['path'])==row,'Changed input '+row['path'];return Path(row['path'])
+def main():
+ target=ROOT/'artifacts/minecraft-c1-package-1.75-v3.json';assert not target.exists()
+ sourceReport=ROOT/'artifacts/minecraft-c1-build-1.75-v3.json';session=json.loads(sourceReport.read_text(encoding='utf-8'))
+ baselineReport=ROOT/'artifacts/gpu-java-package-1.64.json';baseline=json.loads(baselineReport.read_text(encoding='utf-8'))
+ for name in ['c1-policy-reference-1.66-v1.json','c1-codecache-reference-v1.json','c1-jni-error-reference-v8.json','hotspot-c1-validation-v8.json','hotspot-c1-orbis-fpe-v9.json']:
+  assert (ROOT/'artifacts'/name).exists()
+ out=Path('D:/PS4-Java-Builds/minecraft-c1-package-1.75')/datetime.now(timezone.utc).strftime('run-%Y%m%dT%H%M%S%fZ');out.mkdir(parents=True);stage=out/'package';commands=[]
+ def run(c,label,cwd=None,timeout=240):
+  c=list(map(str,c));r=subprocess.run(c,cwd=cwd,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=timeout);log=out/(label+'.log');log.write_text(r.stdout+r.stderr,encoding='utf-8');commands.append(dict(command=c,exitCode=r.returncode,log=bind(log)));assert not r.returncode,str(log);print(label+' passed',flush=True);return r.stdout+r.stderr
+ # The prior staged files were validated byte-for-byte against its package.
+ # Copy to a fresh output, then check every inherited payload against that
+ # preserved extraction receipt. Never mutate the original stage or package.
+ oldstage=Path(baseline['outputDirectory'])/'package'
+ skipped={'eboot.bin','gpu-probe.gp4','gpu-probe-metadata.json','gpu-probe-build-manifest.json'}
+ shutil.copytree(oldstage,stage,ignore=lambda directory,names:[n for n in names if Path(directory)==oldstage and n in skipped])
+ for row in baseline['packageValidation']['files']:
+  relative=row['target']
+  if relative in skipped or relative=='sce_sys/param.sfo':continue
+  assert bind(stage/relative)['sha256']==row['staged']['sha256'],'Inherited payload changed '+relative
+ 
+ for relative,row in session['minecraftLaunchPayloads'].items():
+  origin=checked(row);shutil.copyfile(origin,stage/relative)
+ assert json.loads((ROOT/'artifacts/minecraft-c1-reference-1.75-v2.json').read_text())['legacySuitesDefaultDisabled']is True
+ shutil.copytree(ROOT/'native/network-interface-v1',stage/'sources/c1-development/network-interface-v1')
+ shutil.copyfile(ROOT/'artifacts/minecraft-c1-1.71-outcome-v1.json',stage/'sources/c1-development/minecraft-c1-1.71-outcome-v1.json')
+ generated=Path(session['outputDirectory'])
+ consumed=stage/'sources/c1-development/actual-game-v175';consumed.mkdir(parents=True)
+ for row in session['sources']+session['javaSources']:
+  origin=checked(row);shutil.copyfile(origin,consumed/origin.name)
+
+ openal=json.loads(checked(session['openalCwdBuild']).read_text())
+ for name in ['COPYING','LICENSE-pffft']:
+  shutil.copyfile(Path(openal['outputDirectory'])/name,consumed/('OPENAL-'+name))
+
+ for folder in sorted((ROOT/'native').glob('hotspot-c1-*'))+[HERE]:
+  if folder.is_dir():shutil.copytree(folder,stage/'sources/c1-development'/folder.name,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+ shutil.copyfile(sourceReport,stage/'sources/c1-development/linked-session.json')
+ # The unchanged VM archive and output-hook object are consumed from 1.66.
+ # Preserve their exact generated sources alongside the new harness sources.
+ oldSessionPath=ROOT/'artifacts/c1-standalone-build-1.66-v1.json'
+ oldSession=json.loads(oldSessionPath.read_text(encoding='utf-8'))
+ carried=stage/'sources/c1-development/consumed-c1-v166';carried.mkdir(parents=True)
+ for row in [oldSession['primitivesSource']]+[r for r in oldSession['sources'] if Path(r['path']).name=='vm_output.cpp']:
+  path=checked(row);shutil.copyfile(path,carried/path.name)
+ shutil.copyfile(oldSessionPath,carried/'linked-source-receipt.json')
+
+ # Carry the exact consumed native fix sources and public reference with its
+ # original copyright/license, rather than only machine-specific path refs.
+ fixPath=ROOT/'artifacts/hotspot-c1-orbis-fpe-v9.json';fix=json.loads(fixPath.read_text(encoding='utf-8'))
+ fixed=stage/'sources/c1-development/consumed-native-fpe-v9';fixed.mkdir(parents=True)
+ for key in ['header','publicReference','osSource','diagnosticSource']:
+  origin=checked(fix[key]);shutil.copyfile(origin,fixed/origin.name)
+ (fixed/'PUBLIC-REFERENCE.txt').write_text(fix['publicReferenceUrl']+'\nThe retained reference contains its original copyright and redistribution terms.\n',encoding='utf-8')
+
+ for name in ['minecraft-c1-1.73-outcome-v1.json','openal-cwd-build-1.74-v1.json','openal-cwd-reference-1.74-v1.json','minecraft-c1-1.72-outcome-v1.json','c1-console-1.68-success-v1.json','minecraft-c1-reference-1.75-v2.json','minecraft-c1-1.69-crash-v1.json','hotspot-c1-orbis-core-v5.json','hotspot-c1-orbis-link-v7.json','hotspot-c1-validation-v8.json','c1-policy-reference-1.66-v1.json','c1-codecache-reference-v1.json','c1-jni-error-reference-v8.json','hotspot-c1-orbis-fpe-v9.json']:
+  shutil.copyfile(ROOT/'artifacts'/name,stage/'sources/c1-development'/name)
+ for name in ['minecraft-c1-1.74-outcome-v1.json','minecraft-c1-1.74-preserved-v1.json','lan-native-build-1.75-v3.json','lan-native-reference-1.75-v2.json','display-native-1.75-v3.json','fps-gl-reference-1.75-v1.json','minecraft-c1-evidence-reference-1.75-v1.json','video-generation-reference-1.75-v2.json']:
+  shutil.copyfile(ROOT/'artifacts'/name,stage/'sources/c1-development'/name)
+ shutil.copyfile(ROOT/'docs/native-orbiscraft-1.74-baseline-and-1.75.md',stage/'sources/c1-development/1.75-notes.md')
+ validator=checked(baseline['privateValidator']);spec=importlib.util.spec_from_file_location('preserved_structure_validator',validator);v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+ elf=checked(session['executable']);auth=(ROOT/'native/ps4/self-authinfo.hex').read_text(encoding='utf-8').strip();assert re.fullmatch('[a-fA-F0-9]{272}',auth)
+ oelf=out/'c1.oelf';eboot=stage/'eboot.bin'
+ run([SDK/'bin/windows/create-fself.exe','-in',elf,'-out',oelf,'--eboot',eboot,'--paid','0x3800000000000011','--authinfo',auth],'convert-c1-self')
+ lifecycle=v.validate_lifecycle(elf);tls=v.validate_tls_layout(elf,oelf);converted=v.validate_oelf(oelf);self_result=v.validate_self(eboot,oelf,True,bytes.fromhex(auth))
+ content='IV0000-PSJV00003_00-PS4JAVAGPU000000';tool=SDK/'bin/windows/PkgTool.Core.exe';sfo=stage/'sce_sys/param.sfo'
+ # This is the new output copy; the prior SFO stays immutable.
+ run([tool,'sfo_setentry',sfo,'APP_VER','--type','Utf8','--maxsize','8','--value','1.75'],'sfo-app-version')
+ run([tool,'sfo_setentry',sfo,'VERSION','--type','Utf8','--maxsize','8','--value','1.75'],'sfo-version')
+ run([tool,'sfo_setentry',sfo,'TITLE','--type','Utf8','--maxsize','128','--value','OrbisCraft Minecraft JIT'],'sfo-title')
+ sfo_values=v.parse_sfo(sfo.read_bytes());assert sfo_values['APP_VER']=='1.75' and sfo_values['TITLE_ID']=='PSJV00003'
+ metadata=dict(schema=1,appVersion='1.75',buildId=session['buildId'],purpose='Focused improvement candidate on physically verified1.74 gameplay/audio: closes missing UDP/multicast JNI used by Open to LAN, explicit console resolution/fullscreen with rollback and memory admission, optional F7 FPS overlay, bounded256MiB native libc heap request with visible exports, passive per-phase region/runtime IO and class-loading telemetry; preserves all568 C1 VM members, audio library and original game/assets/saves.',sourceSession=bind(sourceReport),sourceElf=session['executable'],validationJar=session['probeJar'],deadlineSeconds=None,codecachePolicyGate='64MiB actual code-cache mapping/protection gates retained',nativeSignalFix=bind(ROOT/'artifacts/hotspot-c1-orbis-fpe-v9.json'),expandedSuiteReference=bind(ROOT/'artifacts/hotspot-c1-validation-v8.json'),requiredNativeMethodStatus=31,javaHeapExecutable=False,gameplayVerified=False,priorC1ConsoleExecutionVerified=True,candidateC1ConsoleExecutionVerified=False,originalMinecraftPackagePreserved=bind(baselineReport),workingGameFilesModified=False,sourceProvenanceStatus='partial_historical_builder_divergence_inherited; new source/object receipts retained; not claimed whole-binary reproducible',privateDevelopmentPackage=True,publicRedistributionReady=False)
+ (stage/'c1-test-metadata.json').write_text(json.dumps(metadata,indent=2)+'\n',encoding='utf-8')
+ (stage/'C1-TEST-README.txt').write_text((HERE/'TEST-NOTES-FINAL.txt').read_text(),encoding='utf-8')
+ payload={p.relative_to(stage).as_posix():bind(p) for p in sorted(stage.rglob('*')) if p.is_file()}
+ (stage/'c1-payload-manifest.json').write_text(json.dumps(dict(schema=1,buildId=session['buildId'],payloads=payload,manifestHashOutsidePackage=True),indent=2)+'\n',encoding='utf-8')
+ targets=sorted(p.relative_to(stage).as_posix() for p in stage.rglob('*') if p.is_file());assert all(' ' not in n and '..' not in n.split('/') for n in targets)
+ gp4=stage/'c1-test.gp4';run([SDK/'bin/windows/create-gp4.exe','-out',gp4.name,'--content-id='+content,'--files','sce_sys/param.sfo'],'create-gp4-template',cwd=stage)
+ tree=ET.parse(gp4);filesnode=tree.getroot().find('files');assert filesnode is not None;template_file=filesnode.find('file');assert template_file is not None;attributes=dict(template_file.attrib);filesnode.clear();filesnode.set("img_no","0")
+ for relative in targets:
+  attrs=dict(attributes);attrs.update(targ_path=relative,orig_path=relative);ET.SubElement(filesnode,'file',attrs)
+ rootdir=tree.getroot().find('rootdir');assert rootdir is not None;rootdir.clear();directories={'':rootdir}
+ for name in targets:
+  parts=name.split('/')[:-1]
+  for i in range(1,len(parts)+1):
+   relative='/'.join(parts[:i])
+   if relative not in directories:directories[relative]=ET.SubElement(directories['/'.join(parts[:i-1])],'dir',{'targ_name':parts[i-1]})
+ tree.write(gp4,encoding='utf-8',xml_declaration=True)
+ run([tool,'pkg_build',gp4.name,out],'build-package',cwd=stage);package=out/(content+'.pkg');text=run([tool,'pkg_validate',package],'validate-crypto');assert not re.search(r'\[(FAIL|ERROR|BAD)\]',text)
+ extract=out/'extracted';run([tool,'pkg_extract',package,extract],'extract-package')
+ raw,entries=v.package_metadata(package,content,sfo_values,(stage/'sce_sys/icon0.png').read_bytes())
+ verified=[]
+ for name in targets:
+  expected=(stage/name).read_bytes();path=extract/'uroot'/name
+  if path.is_file():actual=path.read_bytes();source='extracted PFS'
+  else:
+   entry={'sce_sys/param.sfo':0x1000,'sce_sys/icon0.png':0x1200}.get(name);assert entry is not None,'Missing payload '+name;actual=entries[entry];source='package system entry'
+  if name=='sce_sys/param.sfo':assert all(v.parse_sfo(actual).get(k)==value for k,value in sfo_values.items())
+  else:assert actual==expected,'Extracted bytes differ '+name
+  verified.append(dict(target=name,staged=bind(stage/name),actualSha256=hashlib.sha256(actual).hexdigest(),actualBytes=len(actual),extractedSource=source))
+ result=dict(schema=1,status='private_c1_test_package_structurally_cryptographically_and_payload_validated',appVersion='1.75',title='OrbisCraft Minecraft JIT',buildId=session['buildId'],sourceSession=bind(sourceReport),baseline=bind(baselineReport),package=bind(package),oelf=bind(oelf),eboot=bind(eboot),lifecycle=lifecycle,tls=tls,oelfStructure=converted,selfStructure=self_result,outputDirectory=str(out),sfo=sfo_values,payloads=verified,metadata=metadata,builder=bind(__file__),validator=bind(validator),commands=commands,consoleTested=False,uploaded=False,sourceProvenanceStatus=metadata['sourceProvenanceStatus'],publicRedistributionReady=False)
+ target.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps(dict(report=str(target),package=str(package),sha256=result['package']['sha256'],files=len(verified))))
+if __name__=='__main__':main()

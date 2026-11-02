@@ -1,0 +1,4 @@
+Install ONLY /data/pkg/OrbisCraft-Launcher-2.02.pkg after full delivery receipt is confirmed.
+Select Fabulously Optimized and Play. Check the same Controlify Settings pages and hover/focus checkbox controls. Switch pages and return to title repeatedly; report controller/menu operation or the first error.
+Optional brief existing test-world/audio/save check only after menus work. Do not reset worlds or redo controller setup. Safe Mode remains removed.
+Leave failures visible with FTP enabled. No console remote control or automatic installation.
