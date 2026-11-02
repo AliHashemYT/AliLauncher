@@ -2,8 +2,10 @@
 
 AliLauncher â€” created and maintained by AliHashemYT.
 
-Physical 0.14 execution is pending. This is an isolated Java25/LWJGL/Vulkan
-diagnostic, not Minecraft26.3 or a gameplay/performance result.
+Physical0.14 selected integration checks PASSED. The creator observed a triangle
+and Home; matching run3046428550 independently verifies716 Java-owned Vulkan
+draws/presents with716 actual VideoOut acknowledgments and clean shutdown.
+This is not Minecraft26.3 or a gameplay/performance result.
 
 ## Confirmed 0.13 failure
 
@@ -85,4 +87,25 @@ Source: `da789ffaa726a5d6f2816117f2cc77e8da1e23dc`, branch `experimental/java25`
 Build: `alilauncher-java25-vulkan014-f4fe895dbcb24fab`. All 176 extracted payload hashes matched.
 
 [Sanitized candidate receipt](evidence/port-check-0.14-candidate.json).
-Physical operation is pending; the successful host run is not a PS4 pass.
+Physical selected-check results are recorded separately below; the host run
+remains a PC result.
+
+## Physical selected-check result
+
+Java run3046428550 / SDL child7253503584, build
+`alilauncher-java25-vulkan014-f4fe895dbcb24fab`. The strict validator passed
+with zero collection errors. Java25/C1 flags31 and checksum620003808096,
+real LWJGL JNI/libffi callbacks, Java-created SDL window and direct RADV shader
+pipeline all completed.716 draws/presents matched716 acknowledged VideoOut
+flips at1280x720, pitch1280,4buffers; pending/errors/registration failures were0.
+Java graphics cleanup1, DestroyJavaVM0, worker join0, shell exit0 at16.152187s.
+Two managed JVM signals and0 fatal/abort/explicit-exit observations were recorded.
+
+Raw capabilities confirm UINT32_MAX/UINT32_MAX, min1x1,max16384x16384.
+The selected extent was1280x720. Thus the previously missing variable-extent
+case is physically confirmed, not inferred from the Windows test.
+
+[Sanitized physical evidence](evidence/port-check-0.14-physical.json) includes
+per-run input/log hashes. The native canonicalizer fallback remains in use; its
+resolver is not claimed fixed. ShaderC, SPIRV-Cross, VMA, full Java25 library
+closure and actual Minecraft26.3 title/world/input/audio/saving remain gates.
