@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "project": "AliLauncher",
+  "creator": "AliHashemYT",
+  "defaultProvider": "own",
+  "defaultClientId": "",
+  "privateOverrideEnabledByDefault": false,
+  "thirdPartyRegistrations": [
+    {
+      "clientId": "c36a9fb6-4f2a-41ff-90bd-ae7cc92031eb",
+      "registeredApplicationName": "Prism Launcher",
+      "aliLauncherPermissionVerified": false,
+      "enabled": false,
+      "reason": "Upstream asks rebranded projects to change registration; no AliLauncher-specific permission is recorded.",
+      "upstreamPolicy": "https://github.com/PrismLauncher/PrismLauncher/blob/develop/CMakeLists.txt",
+      "reviewDate": "2026-11-02"
+    }
+  ],
+  "publicReleaseRequiresAuthorizedRegistration": true,
+  "clientSecretUsed": false
+}

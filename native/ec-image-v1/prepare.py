@@ -1,0 +1,36 @@
+"""Create a separate eight-module image recipe; never alter the active image."""
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).parent;OLD=ROOT/'native/zipfs-image-v1'
+
+def once(text,a,b):assert text.count(a)==1,(a,text.count(a));return text.replace(a,b)
+def put(name,text):
+    path=HERE/name;assert not path.exists();path.write_text(text)
+
+text=(OLD/'build-v2.py').read_text()
+text=text.replace('java-zipfs-image-v2','java-ec-image-v1').replace("old=read('java-audio-format-image-v2.json');zipfs=read('java-zipfs-source-v1.json')","old=read('java-zipfs-image-v2.json');zipfs=read('java-ec-source-v1.json')")
+text=once(text,"assert zipfs['previousImageBuild']==bind(ROOT/'artifacts/java-audio-format-image-v2.json') and zipfs['newNativeBindings']==0 and zipfs['probeChecks']==32", "assert zipfs['targetBaseImageBuild']==bind(ROOT/'artifacts/java-zipfs-image-v2.json') and zipfs['newNativeBindings']==0 and zipfs['referenceChecks']==23")
+text=once(text,"for row in [zipfs['moduleArchive'],zipfs['probeJar'],*zipfs['inputs']]", "for row in [zipfs['moduleArchive'],*zipfs['inputs']]")
+text=once(text,"boot=old['bootstrapModules'];platform=['jdk.zipfs'];modules=[*boot,*platform]", "boot=old['bootstrapModules'];platform=['jdk.zipfs','jdk.crypto.ec'];modules=[*boot,*platform]")
+text=once(text,"assert old['platformModules']==[]", "assert old['platformModules']==['jdk.zipfs']")
+text=once(text,"'jdk.zipfs':zipfs['moduleArchive']", "'jdk.crypto.ec':zipfs['moduleArchive']")
+text=once(text,"assert 'jdk.zipfs' in configuration.split('PLATFORM_MODULES=',1)[1].split('PLATFORM_MODULES_windows',1)[0]", "assert all(name in configuration.split('PLATFORM_MODULES=',1)[1].split('PLATFORM_MODULES_windows',1)[0] for name in platform)")
+text=once(text,"'-platform','jdk.zipfs'", "'-platform',','.join(platform)")
+text=text.replace('generate-seven-module-map','generate-eight-module-map')
+text=text.replace('reject-old-empty-platform-map','reject-old-seven-module-map')
+text=once(text,"p=mutation/'jdk/nio/zipfs/ZipConstants.class'", "p=mutation/'sun/security/ec/SunEC.class'")
+text=text.replace("status='built_zipfs_image_with_platform_loader_and_exact_resource_audit'", "status='built_ec_image_with_platform_loader_and_exact_resource_audit'")
+text=once(text,"previousBuild=bind(ROOT/'artifacts/java-audio-format-image-v2.json'),sourceModuleBuild=bind(ROOT/'artifacts/java-zipfs-source-v1.json')", "previousBuild=bind(ROOT/'artifacts/java-zipfs-image-v2.json'),sourceModuleBuild=bind(ROOT/'artifacts/java-ec-source-v1.json')")
+text=once(text,"probeJar=zipfs['probeJar'],probeChecks=32,vmArchiveBuilt=False,consoleTested=False,integratedIntoGpu141=False,nativePlay=False", "sourceProviderHostReference=bind(ROOT/'artifacts/java-ec-source-v1.json'),sourceProviderHostChecks=23,vmArchiveBuilt=False,consoleTested=False,integratedIntoGpu149=False,secureEntropyVerified=False,tlsVerifiedOnPs4=False,nativePlay=False")
+text=once(text,"scope='Seven source-built module composition: old six bootstrap modules plus platform jdk.zipfs. Actual JMOD/image bytes and all old resources audited; unchanged historical report/tree closure is not wholly rehashed here. Real generated mapping function exercised on host; no target image, ZIP-provider syscall, game/JIT/performance result.'", "scope='Separate eight-module candidate: preserves the existing seven-module resources and adds pinned platform jdk.crypto.ec. Two linked images match; actual source classes, module metadata and platform-loader mapping are audited. Historical source closure is not wholly rehashed here. No VM image gate updated, GPU1.49 change, target execution, secure entropy, TLS, account/game/JIT/performance or independent cryptographic certification.'")
+text=once(text,'"""Compose seven source-built modules with the exact platform-loader ZIP mapping.', '"""Compose a separate eight-module candidate with source EC platform mapping.')
+text=text.replace('No changes to1.41','No changes to1.49')
+put('build.py',text)
+audit=(OLD/'ImageAudit.java').read_text()
+audit=once(audit,'static final Set<String> PLATFORM=Set.of("jdk.zipfs");','static final Set<String> PLATFORM=Set.of("jdk.zipfs","jdk.crypto.ec");\n    static final Set<String> PRIOR=Set.of("java.base","java.logging","java.management","java.xml","java.desktop","jdk.unsupported","jdk.zipfs");')
+audit=once(audit,'if(mapper.apply("jdk.zipfs")!=ClassLoader.getPlatformClassLoader())throw new AssertionError("wrong zipfs loader");','for(String name:PLATFORM)if(mapper.apply(name)!=ClassLoader.getPlatformClassLoader())throw new AssertionError("wrong platform loader "+name);')
+audit=once(audit,'return 9;','return 10;')
+audit=once(audit,'!Set.of(old.getModuleNames()).equals(BOOT)','!Set.of(old.getModuleNames()).equals(PRIOR)')
+audit=audit.replace('name="/jdk.zipfs/"+local','name="/jdk.crypto.ec/"+local').replace('a.name().equals("jdk.zipfs")','a.name().equals("jdk.crypto.ec")')
+audit=audit.replace('added!=37','added!=88').replace('zipfs descriptor','EC descriptor').replace('addedZipfsResources','addedEcResources')
+put('ImageAudit.java',audit)
+print(str(HERE/'build.py'))
