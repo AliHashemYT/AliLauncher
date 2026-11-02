@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "version": "2.33",
+  "buildId": "alilauncher-dev233-e2a9ff4cfe434df6",
+  "packageSha256": "9a304167f48c1964e6cef9a820123621f847dcfeacdd61d8bf5681c4d812c1b4",
+  "userObservation": "Sign-in and launcher only; no Minecraft world entered in this test",
+  "physicalSignInAndLauncherVerified": true,
+  "physicalMinecraftOwnershipAndProfileStageVerified": true,
+  "physicalGameLaunchVerified": false,
+  "physicalWorldGameplayVerified": false,
+  "controlsAudioSavingReloadAndGameReturn": "not_tested_in_this_candidate",
+  "authenticationMode": "creator_selected_personal_private_Prism_memory_only",
+  "ownAliLauncherRegistration": "permanent_Minecraft_review_pending",
+  "prismRedistributionPermissionVerified": false,
+  "distributionPermitted": false,
+  "consentDisplayNameIndependentlyConfirmed": false,
+  "timeCorrelatedAuthStages": [
+    {
+      "stage": "microsoft_authenticated",
+      "unixTime": 1793639289,
+      "utc": "2026-11-02T17:08:09+00:00"
+    },
+    {
+      "stage": "xbox_authenticated",
+      "unixTime": 1793639290,
+      "utc": "2026-11-02T17:08:10+00:00"
+    },
+    {
+      "stage": "xsts_authenticated",
+      "unixTime": 1793639290,
+      "utc": "2026-11-02T17:08:10+00:00"
+    },
+    {
+      "stage": "minecraft_authenticated",
+      "unixTime": 1793639291,
+      "utc": "2026-11-02T17:08:11+00:00"
+    },
+    {
+      "stage": "java_ownership_and_profile_verified",
+      "unixTime": 1793639292,
+      "utc": "2026-11-02T17:08:12+00:00"
+    }
+  ],
+  "frontendRunIds": [
+    "1793639167067774"
+  ],
+  "frontendLifecycle": [
+    {
+      "stage": "catalog_seed_if_absent",
+      "code": 0,
+      "unixTime": 1793639167,
+      "processTimeUs": 3067816
+    },
+    {
+      "stage": "legacy189_clean_starters_seed",
+      "code": 0,
+      "unixTime": 1793639167,
+      "processTimeUs": 3078457
+    },
+    {
+      "stage": "startup_default_profile",
+      "code": 0,
+      "unixTime": 1793639167,
+      "processTimeUs": 3090008
+    },
+    {
+      "stage": "startup_account_result",
+      "code": 0,
+      "unixTime": 1793639371,
+      "processTimeUs": 207492678
+    },
+    {
+      "stage": "frontend_video_open",
+      "code": 0,
+      "unixTime": 1793639371,
+      "processTimeUs": 207542021
+    },
+    {
+      "stage": "frontend_hid_open",
+      "code": 0,
+      "unixTime": 1793639371,
+      "processTimeUs": 207542978
+    },
+    {
+      "stage": "frontend_touchpad_information",
+      "code": 0,
+      "unixTime": 1793639371,
+      "processTimeUs": 207543627
+    },
+    {
+      "stage": "frontend_touchpad_width",
+      "code": 1920,
+      "unixTime": 1793639371,
+      "processTimeUs": 207544273
+    },
+    {
+      "stage": "frontend_touchpad_height",
+      "code": 942,
+      "unixTime": 1793639371,
+      "processTimeUs": 207545032
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "file": "lifecycle.jsonl",
+      "bytes": 269341,
+      "sha256": "06c1e6110c92be528cdd0d728efcc1b609762ae6a1b0de21f166232bc11bebbe",
+      "stable": true
+    },
+    {
+      "file": "service-bootstrap-2.27.log",
+      "bytes": 1866553,
+      "sha256": "8186640130e25d9c32f27783ddb3e9598dfa2cabbc2d36f5c924f4bda3b4b358",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-107.jsonl",
+      "bytes": 292,
+      "sha256": "222c80e1c0e3466b7137ecb6d3d6fa7609659cbe7c7998b1ca4824af731b12ce",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-67.jsonl",
+      "bytes": 584,
+      "sha256": "0567f12c7280c10c35e0301fd58b66d76baf8df7a2c0cc52fea1c5b013303609",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-73.jsonl",
+      "bytes": 328,
+      "sha256": "ececa3178c8da66d0808dd7085f81e8a81c0fefebc3df52f9ec34a1b20171cc9",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-74.jsonl",
+      "bytes": 292,
+      "sha256": "e779ac3f90a7c0b20c977f66ccd17d35cc1398a360875689a1a7ddd617a0f847",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-79.jsonl",
+      "bytes": 292,
+      "sha256": "ac1cb4bbbd462dc744febf0c3956e796f310c448c4b2ebdc705d26a57dbe2da4",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-81.jsonl",
+      "bytes": 292,
+      "sha256": "8b3817da412e2eeda8fdb6304587fad41f009c8c7e4f24f8852692ba3364b822",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-90.jsonl",
+      "bytes": 292,
+      "sha256": "2d032baf9891cfd1c018ff1ea4e3d9104c5780f57f1046a868dc3d0671aeef85",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-99.jsonl",
+      "bytes": 292,
+      "sha256": "0a1621a20976c0c2041f306f7d93a0a67045616b00599dfb6ba519953984a7e3",
+      "stable": true
+    }
+  ],
+  "collectionErrors": [],
+  "readOnlyCollection": true,
+  "accountStoresRead": false,
+  "userWorldsRead": false,
+  "rawLogsExcludedFromGit": true,
+  "scopeLimit": "Auth stages correlated by delivery timestamp and frontend build ID; historical engine stage-file labels remain2.27. No player/profile/token contents collected or published; no cold-start remembered-login pass inferred."
+}

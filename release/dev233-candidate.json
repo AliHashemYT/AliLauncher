@@ -85,8 +85,12 @@
     "installOrLaunchPerformed": false
   },
   "physicalPs4": {
-    "status": "pending",
-    "restoredPlayabilityConfirmed": false
+    "status": "sign_in_and_launcher_passed_gameplay_not_tested",
+    "restoredPlayabilityConfirmed": false,
+    "signInVerified": true,
+    "minecraftOwnershipAndProfileStageVerified": true,
+    "worldGameplayVerified": false,
+    "evidence": "release/dev233-physical-auth.json"
   },
   "preservation": {
     "worldsTouched": false,
@@ -99,7 +103,7 @@
     "Private development only; inherited native archives and package tree, not clean-clone reproducible",
     "Explicit personal Prism override only; no upstream permission or redistribution approval claimed; own Minecraft Services review pending",
     "Temporary private session is memory-only; cold start can require QR again",
-    "No new physical gameplay or download recovery pass yet",
+    "Physical sign-in/ownership and launcher startup passed; gameplay, controls, audio, save/reload, return and download recovery not yet tested for2.33",
     "DNS remains the working development-router configuration; no system setting changed"
   ]
 }

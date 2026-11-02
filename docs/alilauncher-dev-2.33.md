@@ -29,9 +29,9 @@ Install as an upgrade of titlePSJV00004. Existing data paths and account keyston
 are preserved. Do not reset, delete or migrate any world; never open a1.20.1 save
 in1.8.9 or an older world in an experimental newer game.
 
-Physical Dev2.33 sign-in/gameplay is unverified until the user manually installs,
-signs in with a legitimately entitled account and tests the matching existing
-instance. A compiled/hash-verified PKG alone is not a physical pass.
+Physical Dev2.33 sign-in and launcher startup have now passed on the creator's
+PS4. Gameplay remains untested in this candidate. A compiled/hash-verified PKG
+alone is not a physical pass.
 
 The exact private selection is `native/dev-v233/private-personal.ini`; it is
 packaged at `/app0/launcher/private-personal.ini` only after explicit
@@ -71,4 +71,20 @@ FTP readback matched SHA-256
 Source: `2a75358273554b633b5826c530e0691069aa0631` on `dev/private-2.33`. Build:
 `alilauncher-dev233-e2a9ff4cfe434df6`. All3,586 extracted payload hashes and all15
 native game-preflight inputs matched. [Candidate evidence](../release/dev233-candidate.json).
-No physical Dev2.33 sign-in/gameplay pass is claimed yet.
+Selected physical sign-in/launcher checks passed as recorded below; gameplay
+is not yet verified in this candidate.
+
+## Physical account/launcher result
+
+The creator clarified that2.33 was tested through sign-in and launcher only.
+Read-only FTP collection obtained10 stable project logs with zero errors.
+Microsoft authenticated17:08:09Z, Xbox/XSTS17:08:10Z, Minecraft17:08:11Z, and
+Java ownership/profile verification17:08:12Z on2026-11-02. Matching frontend
+build `alilauncher-dev233-e2a9ff4cfe434df6` reports account-result0, video-open0
+and HID-open0. These do not establish world entry, controls, audio, saving or
+launcher return after gameplay. No saved-account cold-start or own-AppID approval
+is inferred from this memory-only private test.
+
+[Sanitized physical account evidence](../release/dev233-physical-auth.json).
+Continue with the installed2.33 package for the first matching-world test; no
+unchanged replacement PKG or world reset is needed.

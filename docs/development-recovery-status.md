@@ -60,8 +60,9 @@ not the stable game's native preflight contract failure.
 surface bounds and retains strict720p. Numeric0.13 capability values were not
 logged, so they are not claimed as measured. New early native markers precede
 JVM initialization; detailed markers cover capabilities, swapchain, pipeline,
-first submit/draw/present, VideoOut acknowledgment and cleanup. Physical0.14
-execution remains pending.
+first submit/draw/present, VideoOut acknowledgment and cleanup. Physical0.14 selected checks have now passed:716 Java-owned draws/presents,
+716 VideoOut acknowledgments and clean shutdown. No Minecraft26.3 gameplay
+was executed.
 
 Verified isolated delivery: `/data/pkg/AliLauncher-26.3-Port-Check-0.14.pkg`,
 82051072bytes, SHA-256
@@ -93,5 +94,11 @@ evidence only. Public-alpha approval, licensing and fresh-console gates remain.
 
 This is an upgrade of AliLauncher, not the isolated Port Check app.
 [Dev2.33 candidate evidence](../release/dev233-candidate.json) records source,
-package, preflight, preservation and PC-test results. Manual physical sign-in
-and restored gameplay remain pending. No public release or stable tag was created.
+package, preflight, preservation and PC-test results. Physical sign-in, ownership/profile verification and launcher startup passed.
+The creator clarified that no Minecraft world was entered in2.33; gameplay,
+controls/audio, saving and return remain untested for this recovery candidate. No public release or stable tag was created.
+
+The exact0.14 physical report is preserved on `experimental/java25` in
+`docs/evidence/port-check-0.14-physical.json`, source-evidence commits
+`baea2da` and `641f1df`.2.33's narrow physical result is recorded in
+[release/dev233-physical-auth.json](../release/dev233-physical-auth.json).
