@@ -1,0 +1,6 @@
+# Preserve byte-bound frozen source snapshots without newline conversion.
+* -text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ttf binary

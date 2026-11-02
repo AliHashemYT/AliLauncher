@@ -1,0 +1,73 @@
+# Real PS4 gameplay milestone and the 1.72 stability candidate
+
+The user visually confirmed original Minecraft Java 1.20.1 gameplay on a base PS4, firmware 11.00. Run **1730395** independently logs player login, client world/player presence and subsequent mouse activity. This is the first recorded gameplay milestone. Sustained responsiveness, clean saves/reloads and stability are **not** certified.
+
+## Evidence preserved before changes
+
+`artifacts/minecraft-c1-1.71-preserved-v1.json` binds four separately collected runs, each double-read stable and bound to build `67b1993d-17cd-4344-adb9-90c7bdd466d2` and package SHA256 `58c5026f64144e017cfbfa8a3ff37a84b85b85cb0b2770afc05957639ba7324f`. No run overwrites another. `artifacts/minecraft-c1-1.71-outcome-v1.json` contains the extracted timelines, failures, thread states, memory, CPU and frames.
+
+A read-only FTP copy preserves **18 current save/crash-report files, 5133282 bytes**, under `D:/PS4-Java-Builds/minecraft-c1-1.71-preservation/`. Files were stable by size/MDTM during transfer. This is not a filesystem-atomic snapshot and does not prove that a previous forced closure completed every save. Earlier pregenerated-world inputs and all older working builds remain intact. No save, session lock, world file or original Minecraft jar was modified by this work.
+
+## Freeze and exit findings
+
+| Run | Observed boundary | Confirmed evidence and limits |
+| --- | --- | --- |
+| **1730395** | Real gameplay; later shutdown/save stalls | Player login at05:46:13; observer sees client world/player at100.879s. Native frames continue around26.6–30FPS for much of the world session. I/O worker7–10 creation fails with8MiB requested stacks, and I/O worker6/4 report `OutOfMemoryError: unable to create native thread`. After the original game begins stopping, render waits in `MinecraftServer` thread join; server waits in chunk-save `CompletableFuture.join`. Native thread resource failure and unfinished save work are confirmed. This does **not fully explain every moment of the user's initial perceived visual freeze**: presentation continued in much of the trace. |
+| **1752482** | 100% without entering a client world | Spawn preparation39042ms. `Netty Server IO #1/#2` cannot start; render remains in the original Netty connection promise's `syncUninterruptibly` for the remaining samples. No normal exit record. |
+| **1718456** | Fresh generation reaches100%; connection fails and shutdown stalls | Spawn preparation261827ms. `Netty Local Client IO #0` cannot start. The server begins stopping; I/O worker11/12 cannot start, an I/O worker logs native-thread OOM, render joins the server, and server waits on chunk-save futures. The observer remains alive for more than28minutes, disproving a total-process halt. |
+| **1730581** | Fresh generation reaches completion, then original Minecraft error exit | Spawn preparation185611ms. Crash report `Description: Load world` explicitly throws native-thread OOM through Netty's `SingleThreadEventExecutor`; `Netty Local Client IO #0` and `Logging-Cleaner` fail. Actual VM exit hook is **-1**. |
+
+The 1.71 warning only printed “Unknown errno,” so the exact failing raw pthread code and whether its immediate resource is an internal object pool, stack memory or another process limit cannot be recovered from those logs. Do not label it Java heap exhaustion: the exception explicitly concerns native threads, with remaining Java heap and direct-memory spans. The new candidate retains raw create/attribute/mutex/condition return codes and counts to resolve that distinction.
+
+All four native fault files are empty and no associated fatal JVM report was collected. That absence does not prove a forced OS termination was harmless. Three runs have no completed exit record; their Java stacks show shutdown/connection waits. The exact signal or PS4 error-dialog cause of **Close Application** was not recorded in 1.71 and is still unverified. No deliberate gameplay timer was enabled.
+
+## Actual CPU, RAM, GPU and I/O observations
+
+- Guarded worker affinity sees **six allowed cores**, mask0x3f; JVM reports **four** processors and Minecraft creates three main background workers. One C1 compiler thread is present. No affinity is changed. The separate native-performance helper was not initialized in1.71 after the new CPU selector was introduced, so its zero-affinity/processorCap1 fields are invalid metadata, not evidence that Minecraft ran on one core. 1.72 initializes that helper explicitly.
+- Self-process CPU samples peak at **3.40 core-equivalents** in the gameplay run. Per-thread CPU attribution remains limited: Java CPU-time support is unavailable, and the native name scan is truncated/not PID-certified.
+- The checksum-verified fixed-work experiment on PS4 measured medians **16.72ms/13.05ms/10.32ms/8.36ms** with3/4/5/6 explicit workers in run1730395. These are real PS4 synthetic timings, not Minecraft, worldgen or an ActiveProcessorCount comparison. The next default remains four, with one background C1 compiler; configuration allows3–6 for later matched runs.
+- Direct pool capacity is **4831838208 bytes =4.5GiB**. Minimum largest-free span is roughly **2.0–2.2GiB** across the four sessions. Minimum flexible availability is **162529280 bytes =155MiB**, or163MiB in the last run. These are guarded native pool queries, not a total-free-RAM or residency census.
+- Heap is configured `-Xmx1024m`; usable maximum is **1037959168 bytes =989.875MiB**. Peak sparse live samples range about734–788MiB. In the gameplay run, the last metadata sample records about **154MiB Java-thread stack reservation**, **91.2MiB metaspace used /92.6MiB committed /144MiB reserved**, and **22.9MiB committed C1 cache** out of64MiB. The direct heap adapter additionally records its actual reserved physical backing. GPU/native allocations, shared library residency and all non-Java thread stacks are not fully attributed.
+- The highest **console-tested heap** remains1GiB; the highest **stable gameplay heap** is not established. 4GiB is not enabled. It would consume nearly the entire observed4.5GiB direct pool before the GPU/native budget. A capacity value is not permission to allocate it all.
+- The gameplay run presents around26.6–30FPS across many world intervals, with severe transition/shutdown stalls; no sustained playable-FPS certification. Original logs identify **Mesa26.3 Zink → RADV ORBIS/Liverpool → native AMD/GNM**. Hardware use does not establish GPU saturation. Prior native counters measure overlapping CPU call wall time, not GPU busy percentage.
+- The 1.70 logging repair is effective: last sampled1.71 fsync totals are about **50–68ms**, compared with87.3seconds in1.70. Categories overlap, runs differ and saved file work differs; this is not an isolated benchmark or a guaranteed87-second startup saving. Correct game-save fsync remains unchanged.
+- Original online service requests still report an empty trust-anchor store. HTTPS certificate validation has not been bypassed. This separate issue is not the confirmed native-thread failure.
+
+## Normal gameplay startup and bundled changes
+
+1.72 defaults to **gameplay mode**. Native GPU/readback patterns, generated-code benchmarks, full C1/dispatch suites, Java/JNI/GC/ZIP/crypto/network/compatibility test workloads, audio test tone and synthetic CPU scaling are behind an explicit developer option. Their source and prior results remain preserved. **Skipped does not mean passed.** Essential package/runtime/game hashes, verified native entrypoints, memory admission, a small mapping/signal setup contract, C1 executable-cache protection checks, platform initialization and actual game integration remain.
+
+The standard mapping audit drops from128MiB to64KiB in normal mode; the repeated full1GiB direct-heap pattern audit is developer-only. Actual heap reservation still checks/zeros the real private mapping. New native startup milestones plus existing first-title/frame counters measure real time saved in the next console run. No host estimate is substituted for that measurement.
+
+Stability/resource changes are bundled:
+
+1. Java stack setting drops from **8MiB to2MiB**, verified against the host C1/exception/GC/worker tests and above the known shader-frame needs. Actual PS4 stack safety is pending. Native shader and worker stack protections remain.
+2. Native pthread lifecycle now checks attribute initialization/detach errors and destroys attributes on the rejected-stack path. Raw create/attribute/mutex/condition failures are recorded without altering return codes.
+3. A public MIT Orbis CRT requests a **4MiB internal pthread/synchronization-object pool** through the publicly described libc parameter at offset0x58. Static layout/relocation and exact entry-tail-jump checks pass. Its actual runtime size and whether this resolves the PS4 limit remain unverified. This is application resource configuration, not a kernel patch or a firmware/account change. Public sources: [orbis-compat CRT](https://github.com/orbis-ports/orbis-compat/blob/91732677835cbe35f6da1f35464a2fb0352996db/crt/orbis_crt1.c), [independent parameter layout](https://github.com/red-prig/fpPS4/blob/trunk/ps4_elf.pas).
+4. Default **Xmx1536m /Xms128m**, with a native admission gate leaving at least1GiB direct span and96MiB flexible capacity at the check. It falls back to1GiB if the larger request cannot meet the gate. This is a conservative startup gate, not a guarantee against later exhaustion. Explicit choices1024/1536/2048MiB; 3/4GiB are rejected. The allocator's bounded ownership/guard/reset/trim/quarantine rules remain; no Java heap becomes executable.
+5. One **background C1 compiler** replaces synchronous `-Xbatch` in normal mode to avoid blocking every hot-method compilation on the invoking Java thread. Developer mode retains Xbatch. Host arithmetic/exception/JNI/GC/worker semantics pass both settings; actual PS4 startup and worldgen gains await measurement.
+6. Release-mode phase and per-PCM-block traces are quiet; aggregate errors/counters are preserved. All actual Minecraft save calls remain intact.
+
+## Audio and shutdown
+
+1.71's game reports `OpenAL library has not been loaded`; the old audio probe destroys ALC, leaving the game with an uninitialized provider. One run also records failed device reopening. The launcher now initializes the **real Orbis OpenAL provider for the complete game lifetime**, and releases it after the original game returns. The original asynchronous OpenAL Soft mixer and typed AudioOut sink remain; no render/server-thread audio output loop was added.
+
+The host test recreates the destroyed-provider state, invokes the **actual new bridge method**, opens the default device through unchanged LWJGL generic JNI, creates a real source/context, and mixes nonzero PCM. It checks device/provider cleanup and ownership. Host AudioOut replies are injected, so this does **not** establish audible PS4 Minecraft sound. Earlier1.41/1.21 PCM/OpenAL tones were user-confirmed, but gameplay sounds remain pending. Normal startup does not play diagnostic tones; the console test should check real menu clicks, footsteps and blocks.
+
+A delivered **SIGTERM** now requests Minecraft's original cooperative stop from the existing Java observer; handlers do no JNI, GPU or audio cleanup. Normal game code owns server saving and resource teardown. **SIGKILL/forced OS termination cannot be caught**, and no completed save or crash-free PS4 Close Application is promised. Signal receipt and normal/error exit evidence are separate. Do not force-kill a world while a save is pending merely to test this behavior.
+
+## Measurements added without a renderer rewrite
+
+Sparse ten-second samples include direct/flexible pools, Java heap/GC, metaspace, stack reservations, code cache, process CPU, frame pacing, real PCM counters and raw thread failures. Driver wrappers account logical Vulkan allocation/live/peak sizes, graphics-pipeline call wall time, queue submissions and fence-wait wall time. Tracking overflow/unknown frees are explicit; these are **not complete GPU-residency or GPU-busy measurements**. Settings allow1280×720 and960×540 on subsequent manual launches for a matched comparison. No core/heap/resolution matrix has yet run in Minecraft on PS4.
+
+## Delivered candidate and next test
+
+Build: `artifacts/minecraft-c1-build-1.72-v3.json`; reference: `artifacts/minecraft-c1-reference-1.72-v1.json`. The two earlier local candidates were not uploaded. Package: `artifacts/minecraft-c1-package-1.72-v1.json`; title **OrbisCraft Minecraft JIT**; retained title ID **PSJV00003**. Package SHA256 **f1f1c9e4e428e6a88e622a24516edc87fd12a9397f0d18972fe9c0f6e0444354**. Only the delivery receipt with `transferVerified=true` confirms the complete FTP readback at `/data/pkg/PS4-Java-Minecraft-JIT-1.72.pkg`.
+
+The user manually installs/launches this **one bundled build**, opens Play Demo World, checks actual audio, moves/looks around for several minutes, then Save and Quit to Title, reopens the save, saves again and Quit Game. If frozen, leave it open and report the stage for live FTP evidence. Do not reset/overwrite the demo save. No remote PS4 control is used.
+
+Optional file `/data/ps4java/orbiscraft-1.72.ini` accepts only the documented settings in `native/minecraft-c1-v172/orbiscraft-1.72.ini`; absent file uses the defaults above. No config file is required for this first run. No validated setting is described as a stable optimized default before console comparisons.
+
+Use `python native/minecraft-c1-v172/collect.py` afterwards, against192.168.1.18:2121, one FTP connection at a time. The new reader checks run/build identity and malformed output, records legacy suites as skipped, and distinguishes actual game C1, world presence, frames, nonzero PCM, original normal exit and native faults. Neither a returned-home report nor a nonzero PCM counter alone proves normal shutdown, audibility, saves or sustained stability.
+
+PC verification passes: seven-phase C1 suite with2MiB stacks/1.5GiB host heap, background compiler semantics, original native allocation failure/canary/ownership cases, full host1.5/2GiB mapped-page write/read/reset/trim, raw pthread codes and errno, strict config rejection including3/4GiB, actual bridge/OpenAL mixer lifecycle, CRT relocation/entry, and existing responsive-game recovery policy. Strict ELF/SELF/TLS layout, cryptographic package validation and **616 extracted payload comparisons** also pass. Runtime sources and binary provenance limitations remain documented; this private package is not a public release or whole-binary reproducibility claim.

@@ -1,0 +1,5 @@
+The first, unshipped 1.63 optimized candidate was stopped during local packaging after an upstream compiler-contract audit. It was never uploaded to the PS4. Its source, archive and reports remain preserved.
+
+The final candidate uses the same pinned Zero bytecode-interpreter source at `-O3`, with `-fno-strict-aliasing`, `-fno-delete-null-pointer-checks` and `-fno-omit-frame-pointer` from OpenJDK's compiler setup. These prevent the optimization level from introducing assumptions that HotSpot explicitly excludes. No interpreter source, JVM feature define or game memory budget changed. The image-size literal is the only other changed VM member; 508 of 510 archive members remain byte-identical to the working 1.62 VM.
+
+The corrected build is recorded in `hotspot-world-o3-safe-v3.json` and `gpu-java-window-build-1.63-safe.json`. This supersedes the unshipped candidate for delivery. It establishes compilation and strict linking, not PS4 execution, a measured speedup or JIT support. The final host integration test also reloaded and saved the real demo world with the new Java bridge, partial desktop image and explicit native-AWT guard.

@@ -1,0 +1,11 @@
+# Minecraft OpenGL provider, GPU 1.60
+
+GPU 1.59 run1771331 returned home through the JVM exit hook with game exit code -1. Its independently retrieved pregame and game-exit records verify the preserved prior workload, SocketStream35 and native callback restoration. All48 game preflight files passed. The original signed client reached window construction and failed in `GL.createCapabilities` with `IllegalStateException: OpenGL library has not been loaded.` No title or successful game shutdown is claimed.
+
+The target sets LWJGL OpenGL explicit initialization. Earlier GPU Java fixtures installed `GL.create(GLFW::glfwGetProcAddress)` and destroyed their provider on completion. The actual game bridge had no corresponding installation. Revision160 supplies a scoped real GLFW function provider before the original Main; existing providers are left unchanged. Provider address queries delegate to the actual GLFW overloads. There are no synthetic function addresses, replacement game classes or certificate-validation exceptions. On normal Java return only the provider owned by this scope is destroyed.
+
+The revised bridge compiles against the existing target module image. The real signed Minecraft1.20.1 demo reaches its actual stable title screen in the PC reference with `org.lwjgl.opengl.explicitInit=true`. This is host evidence, not proof of target rendering, performance or gameplay.
+
+The new native link preserves the complete159 VM/image, static4425-entry JNI registry, callback and socket fixes, GPU libraries and all3621 external content bindings. Of64 runtime payloads,63 are unchanged and only the game bridge JAR is replaced. Build identity objects and the game preflight object change; the new bridge size/hash are updated in the native48-file preflight. The existing tests still run before Main. Firmware11.00, system DNS, accounts, authentication and trust policy stay unchanged. Production trust-store installation remains unfinished; demo startup still records catchable authentication failures.
+
+Sources and commands: `native/minecraft-gl-provider-v1/`. Delivery gates: `native/gpu/window-delivery-v160/`. Console installs and launches are manual. Public binary reproducibility and redistribution remain unestablished owing to recorded historical source/provenance limitations.

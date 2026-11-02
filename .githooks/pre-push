@@ -1,0 +1,11 @@
+#!/bin/sh
+# AliLauncher — created and maintained by AliHashemYT.
+set -eu
+repo=$(git rev-parse --show-toplevel)
+python "$repo/scripts/repository-audit.py" --history --report "$repo/artifacts/repository-pre-push-audit.json"
+scanner=${GITLEAKS_BIN:-"$repo/.deps/gitleaks-audit/gitleaks.exe"}
+if [ ! -x "$scanner" ]; then
+  echo "Push blocked: install the reviewed Gitleaks version or set GITLEAKS_BIN. See docs/repository-security.md." >&2
+  exit 1
+fi
+"$scanner" git --redact=100 --no-banner --log-opts=--all --report-path "$repo/artifacts/gitleaks-pre-push.json" "$repo"

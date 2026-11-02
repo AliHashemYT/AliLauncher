@@ -1,0 +1,14 @@
+{
+  "name": "AliLauncher",
+  "creator": "AliHashemYT",
+  "maintainer": "AliHashemYT",
+  "attribution": "AliLauncher — created and maintained by AliHashemYT.",
+  "channel": "https://www.youtube.com/@AliHashemYT",
+  "platform": "Native PS4 Orbis",
+  "testedFirmware": "11.00",
+  "preservedLauncherBaseline": "2.31",
+  "upstreamNotices": "THIRD_PARTY_NOTICES.md",
+  "credits": "CREDITS.md",
+  "publicReleaseAuthorized": false,
+  "publicRedistributionReady": false
+}
