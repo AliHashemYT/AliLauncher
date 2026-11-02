@@ -40,6 +40,8 @@ shutil.copytree(HERE,stage/'sources/alilauncher-dev232',ignore=shutil.ignore_pat
 shutil.copytree(ROOT/'native/alpha',stage/'sources/alpha-components-dev232',ignore=shutil.ignore_patterns('__pycache__'))
 shutil.copyfile(ROOT/'config/account-alilauncher-development.ini',stage/'launcher/account-default.ini')
 shutil.copyfile(ROOT/'config/auth-registration-policy.json',stage/'launcher/registration-policy.json')
+for relative,target in [('config/account-alilauncher-development.ini','launcher/account-default.ini'),('config/auth-registration-policy.json','launcher/registration-policy.json')]:
+ assert bind(stage/target)['sha256']==session['configurationInputs'][relative]['sha256'],'Staged configuration does not match build: '+target
 shutil.copyfile(ROOT/'docs/alilauncher-dev-2.32.md',stage/'ALILAUNCHER-README.md')
 (stage/'ALILAUNCHER-CREDITS.txt').write_text('AliLauncher\nNative PS4 launcher by AliHashemYT\nhttps://www.youtube.com/@AliHashemYT\n\nBrand icon supplied by AliHashemYT. Original built-in artwork details: launcher/assets/artwork-ledger.json.\nCurseForge screenshots were layout references only; no CurseForge logos, advertising or proprietary artwork are bundled.\n\nOpenOrbis, OpenJDK, Mesa, LWJGL, Fabric, Controlify and all upstream mods retain their original authorship and licenses. Existing upstream legal notices remain in this package.\nBarlow font: SIL Open Font License (launcher/assets/fonts/OFL.txt). stb_image: MIT/public-domain dual license embedded in its source.\nThis private development package retains inherited provenance limitations and is not declared ready for public redistribution.\n',encoding='utf8')
 contract={'inputs':session['preflightInputs']}
@@ -103,4 +105,8 @@ receipt['sourceCommit']=session['sourceCommit'];receipt['buildId']=session['buil
 receipt['gamePreflightInputs']=validate_package(contract,extract/'uroot')
 assert receipt['gamePreflightInputs']==preflightInputs
 receipt['nativePreflightMatchesExtractedPackage']=True
+for relative,target in [('config/account-alilauncher-development.ini','launcher/account-default.ini'),('config/auth-registration-policy.json','launcher/registration-policy.json')]:
+ assert bind(extract/'uroot'/target)['sha256']==session['configurationInputs'][relative]['sha256'],'Extracted configuration does not match build: '+target
+receipt['configurationHashesMatchBuild']=True
+receipt['packagingSourceCommit']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
 target=out/'package.json';target.write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf8');print('PACKAGE_RECEIPT',target)

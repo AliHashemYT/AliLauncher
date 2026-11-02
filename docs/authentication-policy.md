@@ -1,5 +1,12 @@
 # Microsoft authentication policy
 
+Current Dev2.32 update: AliHashemYT supplied AliLauncher's own public-client ID,
+`00000000-0000-0000-0000-000000000000`, with personal-account/device-code setup
+reported. Minecraft Services approval and physical login with that ID remain
+unverified. New development defaults use this own registration. Prism is disabled,
+including the former private-test exception, pending actual permission evidence.
+The historical review below is retained as history; it is not current permission.
+
 AliLauncher — created and maintained by AliHashemYT.
 
 ## Current implementation

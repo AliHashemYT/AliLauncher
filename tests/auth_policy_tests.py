@@ -18,15 +18,16 @@ class PolicyTests(unittest.TestCase):
         self.assertFalse(r['serverApprovalOrOwnershipProven'])
         self.assertFalse(r['distributionAuthorized'])
         with self.assertRaises(ValueError):m.validate(text,POLICY,True)
-    def test_explicit_private_prism_test_is_not_distribution_permission(self):
+    def test_private_prism_flag_cannot_override_current_disabled_policy(self):
         text=(ROOT/'config/account-prism-private-test.example.ini').read_text(encoding='utf8')
-        result=m.validate(text,POLICY,private_test=True)
-        self.assertTrue(result['privateTestOnly'])
-        self.assertFalse(result['distributionAuthorized'])
-        self.assertFalse(result['registrationOwnerPermissionVerified'])
-        self.assertFalse(result['serverApprovalOrOwnershipProven'])
+        with self.assertRaises(ValueError):m.validate(text,POLICY,private_test=True)
         with self.assertRaises(ValueError):m.validate(text,POLICY,public=True,private_test=True)
         with self.assertRaises(ValueError):m.validate(text.replace('Prism Launcher','AliLauncher'),POLICY,private_test=True)
+    def test_creator_own_registration_is_development_only_until_review(self):
+        result=m.validate((ROOT/'config/account-alilauncher-development.ini').read_text(encoding='utf8'),POLICY)
+        self.assertEqual(result['applicationName'],'AliLauncher')
+        self.assertFalse(result['serverApprovalOrOwnershipProven'])
+        self.assertFalse(result['distributionAuthorized'])
     def test_no_credential_schema(self):
         for key in ['password','refresh_token','access_token','client_secret','device_code']:
             with self.assertRaises(ValueError):m.validate(key+'=synthetic-fixture\n',POLICY)

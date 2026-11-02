@@ -24,7 +24,7 @@ def validate(text,policy,public=False,private_test=False):
     if not name or len(name)>96 or not re.fullmatch('[ -~]+',name):raise ValueError('Actual registered application name required')
     known=next((x for x in policy['thirdPartyRegistrations'] if x['clientId'].lower()==client.lower()),None)
     distribution_authorized=bool(known and known.get('enabled') and known.get('aliLauncherPermissionVerified')) or client.lower() in [x.lower() for x in policy.get('authorizedOwnClientIds',[])]
-    private_exception=bool(known and private_test and not public and provider=='override' and development=='true')
+    private_exception=bool(known and policy.get('unapprovedPrivateOverrideAllowed',False) and private_test and not public and provider=='override' and development=='true')
     if known and (not known['enabled'] or not known['aliLauncherPermissionVerified']) and not private_exception:raise ValueError('Third-party registration disabled for distribution: AliLauncher permission is not verified')
     if provider=='override':
         if development!='true':raise ValueError('Override requires explicit private development mode')
