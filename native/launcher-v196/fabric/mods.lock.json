@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "physicalPs4Verified": false,
+  "mods": [
+    {
+      "project": "fabric-api",
+      "modId": "fabric-api",
+      "version": "0.92.12+1.20.1",
+      "versionId": "rvI2dfzR",
+      "upstream": {
+        "id": "vMg9akDM",
+        "hashes": {
+          "sha1": "3e9cdd3e2f827ca9a259df9eb8e31949437b6bd4",
+          "sha512": "de9da2344043b3e9ef9fb7dbfff5f2577b06000c4f73f2a37959a80123141169084cece19133bd299b45feaaa4648bdaca2ea085684888cc8c55cc9134a477ca"
+        },
+        "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/rvI2dfzR/fabric-api-0.92.12%2B1.20.1.jar",
+        "filename": "fabric-api-0.92.12+1.20.1.jar",
+        "primary": true,
+        "size": 2137232,
+        "file_type": null
+      },
+      "dependencies": [],
+      "license": {
+        "id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "url": null
+      }
+    },
+    {
+      "project": "controlify",
+      "modId": "controlify",
+      "version": "2.1.2+1.20.1-fabric",
+      "versionId": "gYWWawgz",
+      "upstream": {
+        "id": "NAHPhanV",
+        "hashes": {
+          "sha512": "0e239c6622957479a9f59266dc2295950698403e25e01f33192b038cab5c9e2d2985bc76fa0d13351116b6a6e93d8791756996cd32221f4a01fbb6d7b7133403",
+          "sha1": "2e2f232d366583fcc0576d23d3d17127655a1df1"
+        },
+        "url": "https://cdn.modrinth.com/data/DOUdJVEm/versions/gYWWawgz/controlify-2.1.2%2B1.20.1-fabric.jar",
+        "filename": "controlify-2.1.2+1.20.1-fabric.jar",
+        "primary": true,
+        "size": 4193587,
+        "file_type": null
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "mOgUt4GM",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "1eAoo2KR",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "P7dR8mSH",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "license": {
+        "id": "LGPL-3.0-or-later",
+        "name": "GNU Lesser General Public License v3.0 or later",
+        "url": null
+      }
+    },
+    {
+      "project": "yacl",
+      "modId": "yet_another_config_lib_v3",
+      "version": "3.6.6+1.20.1-fabric",
+      "versionId": "dvS5DjUA",
+      "upstream": {
+        "id": "fZzIguPJ",
+        "hashes": {
+          "sha1": "dc5ac6c6c4d1e48e8e520b9a41b41e704e82cf55",
+          "sha512": "20f282b3cdaec7c83a96840edb756336677c5816ed943145022f1ce1eafac0c9aa7c621939e15abe6f4309626738bc56d3d1b8434f5175d22e7409108630b02b"
+        },
+        "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/dvS5DjUA/yet_another_config_lib_v3-3.6.6%2B1.20.1-fabric.jar",
+        "filename": "yet_another_config_lib_v3-3.6.6+1.20.1-fabric.jar",
+        "primary": true,
+        "size": 1294234,
+        "file_type": null
+      },
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "P7dR8mSH",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "license": {
+        "id": "LGPL-3.0-or-later",
+        "name": "GNU Lesser General Public License v3.0 or later",
+        "url": null
+      }
+    },
+    {
+      "project": "lithium",
+      "modId": "lithium",
+      "version": "0.11.4",
+      "versionId": "iEcXOkz4",
+      "upstream": {
+        "id": "7DkyaZG6",
+        "hashes": {
+          "sha512": "31938b7e849609892ffa1710e41f2e163d11876f824452540658c4b53cd13c666dbdad8d200989461932bd9952814c5943e64252530c72bdd5d8641775151500",
+          "sha1": "048227ed60a3005cf9fa55880dfe0cf20b0ba680"
+        },
+        "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/iEcXOkz4/lithium-fabric-mc1.20.1-0.11.4.jar",
+        "filename": "lithium-fabric-mc1.20.1-0.11.4.jar",
+        "primary": true,
+        "size": 691483,
+        "file_type": null
+      },
+      "dependencies": [],
+      "license": {
+        "id": "LGPL-3.0-only",
+        "name": "GNU Lesser General Public License v3.0 only",
+        "url": null
+      }
+    },
+    {
+      "project": "ferrite-core",
+      "modId": "ferritecore",
+      "version": "6.0.1",
+      "versionId": "unerR5MN",
+      "upstream": {
+        "id": "MT00Ysjy",
+        "hashes": {
+          "sha512": "9b7dc686bfa7937815d88c7bbc6908857cd6646b05e7a96ddbdcada328a385bd4ba056532cd1d7df9d2d7f4265fd48bd49ff683f217f6d4e817177b87f6bc457",
+          "sha1": "8fa3b84fc5860dbc30fdf8cced02af68dffcf3fa"
+        },
+        "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/unerR5MN/ferritecore-6.0.1-fabric.jar",
+        "filename": "ferritecore-6.0.1-fabric.jar",
+        "primary": true,
+        "size": 125197,
+        "file_type": null
+      },
+      "dependencies": [],
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      }
+    }
+  ]
+}

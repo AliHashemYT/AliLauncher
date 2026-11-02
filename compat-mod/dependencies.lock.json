@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "gradle": {"version": "8.6", "url": "https://downloads.gradle.org/distributions/gradle-8.6-bin.zip", "sha256": "9631d53cf3e74bfa726893aee1f8994fee4e060c401335946dba2156f440f24c"},
+  "loom": "1.6.12",
+  "minecraft": "1.20.1",
+  "yarn": "1.20.1+build.10",
+  "fabricLoader": "0.16.14",
+  "java": 17
+}
