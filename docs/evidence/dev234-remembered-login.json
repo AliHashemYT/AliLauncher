@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "selected_physical_remembered_login_test_passed",
+  "packageVersion": "2.34",
+  "sourceCommit": "dc99e370a71d6a35478b93a60b05c3aec8b9434b",
+  "packageSha256": "66d686f8fe6a8cadcfc6e6e88f7e92892e8bfe06ee03cfce876c67cd061324a7",
+  "console": "Base PS4, firmware11.00, native Orbis",
+  "userReport": "LOOKS FINE NOW, in response to sign-in once then quit/reopen without Sign Out",
+  "readOnlyCollection": true,
+  "separateAccountStartupChains": 3,
+  "clientScopedStorageProbeReadWriteCodes": [0, 0, 0],
+  "eachChainReachedMinecraftJavaOwnershipAndProfileVerification": true,
+  "initialSignInApproximateSeconds": 76,
+  "returningRefreshApproximateSeconds": [4, 4],
+  "applicationProcessRestartTested": true,
+  "fullPs4PowerRestartTested": false,
+  "new234GameplayTestInferred": false,
+  "storageSecurity": "PS4 SaveData encryption at rest, application/user scoped; not protection from privileged jailbreak code",
+  "personalPrismProviderDistributionAuthorized": false,
+  "credentialsAndRawAccountLogsIncluded": false
+}

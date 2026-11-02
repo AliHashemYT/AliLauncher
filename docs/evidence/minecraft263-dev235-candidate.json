@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "private_native_candidate_delivered_physical_test_pending",
+  "branch": "experimental/java25",
+  "runtimeSourceCommit": "f32b71c4f2f288fd650c0c7c57a7e9129aebe341",
+  "packagingSourceCommit": "c8776547aa437907285c13ae3133a8d9d551414e",
+  "launcherBuildId": "alilauncher-dev235-3af0018a4eed4bdc",
+  "gameBuildId": "alilauncher-minecraft263-d36fd3f1c4d34774",
+  "delivery": {
+    "remote": "/data/pkg/AliLauncher-Dev-2.35.pkg",
+    "bytesReadBack": 1085669376,
+    "fullFileSha256Matched": true,
+    "installedOrLaunchedRemotely": false,
+    "receiptSha256": "716e4406067514716646083b99e533fe45cee3f0eb6a76a030085407bbc5204f"
+  },
+  "pkg": {
+    "bytes": 1085669376,
+    "sha256": "1147f6b3189857311524a3d3e8e72124d43b11016d07d7bfb77bcdbfd828962c",
+    "titleId": "PSJV00004",
+    "version": "2.35",
+    "payloadsExtractedAndVerified": 3727,
+    "existingJava17PreflightRowsChecked": 15,
+    "bothExecutableTlsLayoutsPassed": true,
+    "accountStorageKeystonePreserved": true,
+    "proprietaryMinecraftContentBundled": false
+  },
+  "officialContent": {
+    "version": "26.3",
+    "metadataSha1": "5df1795e16eea19d75b923d66ecca9ce183353c5",
+    "clientSha1": "e877b6a07acd633fb3bb475002175cec036e7b87",
+    "javaFeature": 25,
+    "mainClass": "net.minecraft.client.main.Main",
+    "platformNeutralLibraries": 53,
+    "assetObjects": 5147,
+    "totalVerifiedFiles": 5202,
+    "totalBytes": 599987386,
+    "creatorConsoleFullFileReadbackPassed": true,
+    "launchStillRequiresRealAuthenticatedCapability": true
+  },
+  "pcChecks": {
+    "accountCapabilityAndRedaction": 21,
+    "controllerPolicy": 18,
+    "nativeTransactionRegularFileFixture": 68,
+    "allGeneratedJava25ChannelBindingsPresent": true,
+    "nativeStrictLinksPassed": true,
+    "sourceImageIndependentLinksIdentical": true,
+    "actualWindowsClientInvoked": true,
+    "windowsRunWasExplicitOfficialDemo": true,
+    "windowsVulkanResourcesAndSoundInitialized": true,
+    "windowsRunProvesLicensedAuthentication": false,
+    "windowsRunProvesPhysicalPs4Menu": false
+  },
+  "preservation": {
+    "unchangedInherited234Payloads": 3589,
+    "changedInheritedPayloads": [
+      "alilauncher-build.json",
+      "c1-payload-manifest.json",
+      "eboot.bin",
+      "runtime/ps4-real-minecraft-launch.jar",
+      "sce_sys/param.sfo"
+    ],
+    "java17GameSessionBodyUnchanged": true,
+    "savedLoginImplementationUnchanged": true,
+    "legacyWorldsReadOrMigrated": false,
+    "stableAndMainCommit": "05682a082cbcdf017f3c774d8d587b01f7cc2b22",
+    "rollback234Sha256": "66d686f8fe6a8cadcfc6e6e88f7e92892e8bfe06ee03cfce876c67cd061324a7"
+  },
+  "physical263Acceptance": {
+    "titleScreen": "not_tested",
+    "controls": "not_tested",
+    "audio": "not_tested",
+    "worldLoading": "not_tested",
+    "saving": "not_tested",
+    "multiplayer": "not_tested",
+    "returnToLauncher": "not_tested"
+  },
+  "authentication": {
+    "temporaryProvider": "Creator-selected personal Prism registration",
+    "registrationPermissionForDistributionVerified": false,
+    "alilauncherOwnRegistrationRemainsPermanent": true,
+    "ownMinecraftServicesApproval": "pending_as_last_reported",
+    "ownershipOrTlsChecksBypassed": false,
+    "tokensOrRawAccountLogsInGit": false
+  },
+  "publicReleaseCreated": false,
+  "publicAlphaReady": false
+}

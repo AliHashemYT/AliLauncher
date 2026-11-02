@@ -43,3 +43,6 @@ downloads and legitimate entitlement checks remain separate requirements.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md). This private development
 repository is not a public binary release or a completed license clearance.
+
+Experimental26.3 shader and memory dependencies have additional upstream credits
+in [the native26.3 attribution record](docs/minecraft263-upstream.md).
