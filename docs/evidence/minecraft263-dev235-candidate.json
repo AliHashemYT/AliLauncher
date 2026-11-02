@@ -12,7 +12,7 @@
     "bytesReadBack": 1085669376,
     "fullFileSha256Matched": true,
     "installedOrLaunchedRemotely": false,
-    "receiptSha256": "716e4406067514716646083b99e533fe45cee3f0eb6a76a030085407bbc5204f"
+    "packageValidationReceiptSha256": "716e4406067514716646083b99e533fe45cee3f0eb6a76a030085407bbc5204f"
   },
   "pkg": {
     "bytes": 1085669376,
