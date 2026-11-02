@@ -1,0 +1,16 @@
+{
+  "fontLicense": "SIL OFL1.1",
+  "inputs": [
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlow/Barlow-Medium.ttf",
+      "path": "H:\\JAVA PS4\\native\\launcher-v185\\assets\\Barlow-Medium.ttf",
+      "sha256": "f8906f762cb73dca441da034bc363b2d8e2e68bc10d5c05e58717646c20cc4b4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlow/OFL.txt",
+      "path": "H:\\JAVA PS4\\native\\launcher-v185\\assets\\OFL.txt",
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+    }
+  ],
+  "bakedBytes": 137317
+}

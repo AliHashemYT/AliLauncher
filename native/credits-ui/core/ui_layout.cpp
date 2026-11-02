@@ -1,0 +1,47 @@
+// AliLauncher — created and maintained by AliHashemYT.
+// Isolated credits overlay; launcher-v231 remains unchanged.
+#include "ui_layout.h"
+#include <algorithm>
+std::vector<LcTarget> lc_targets(const LcUi&u,const LcStore&s){
+ using namespace orbiscraft;std::vector<LcTarget> v;
+ auto add=[&](int id,int value,Rect r,std::string label="",unsigned flags=Focusable|Clickable){v.push_back({r,id,value,flags,label});};
+ auto finish=[&](){if(!u.modal)add(LC_SETTING,7,{20,487,154,34},"About AliLauncher");return v;};
+ if(u.modal){
+  if(u.modal==20){add(LC_CANCEL,0,{321,542,870,55},"Close About");return finish();}
+  if(u.modal==3||u.modal==7){add(u.modal==3?LC_DELETE:LC_ACCEPT,0,{321,386,420,65},u.modal==3?"Move to Trash":"Exit AliLauncher");add(LC_CANCEL,0,{755,386,420,65},"Cancel");}
+  else{add(LC_NAME,0,lc_name_rect(),"",Focusable|Clickable|TextField|Draggable);const char*keys="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -_.";
+   for(int k=0;k<40;k++)add(LC_KEY,k,{321.f+(k%10)*87,304.f+(k/10)*57,75,46},keys[k]==' '?"Space":std::string(1,keys[k]));
+   add(LC_ACCEPT,0,{321,542,280,55},"Done");add(LC_ERASE,0,{616,542,280,55},"Backspace");add(LC_CANCEL,0,{911,542,280,55},"Cancel");}return finish();
+ }
+ for(int n=0;n<6;n++)add(LC_NAV,LC_NAV_TABS[n],{16,152.f+n*56,166,45},LC_NAV_NAMES[n]);
+ add(LC_SEARCH,u.tab,lc_search_rect(),"",Focusable|Clickable|TextField|Draggable);add(LC_SEARCH_GO,0,{892,29,100,46},"Search");
+ if(u.tab==0&&!u.profile){
+  add(ALI_TOP_NAV,3,{383,92,110,35},"Discover");add(ALI_TOP_NAV,2,{501,92,110,35},"Browse");
+  add(LC_CREATE,0,{204,144,140,40},"+ Create");add(ALI_IMPORT,0,{354,144,130,40},"Import");add(ALI_GROUP,0,{494,144,138,40},"+ Group");
+  add(ALI_SORT,0,{646,144,112,40},u.librarySort==0?"Recent":u.librarySort==1?"A - Z":"Version");add(ALI_FILTER,0,{766,144,112,40},u.libraryFilter==0?"All":u.libraryFilter==1?"Fabric":"Vanilla");add(ALI_VIEW,0,{886,144,106,40},u.listView?"Grid":"List");
+  auto items=ali_library(u,s);int at=0;for(int n=0;n<(int)items.size();n++)if(items[n]==u.selected)at=n;int capacity=u.listView?7:6,start=at/capacity*capacity;
+  for(int n=0;n<capacity&&start+n<(int)items.size();n++){int id=items[start+n];Rect r=u.listView?Rect{204,202.f+n*60,788,54}:lc_card_rect(n);add(LC_CARD,id,r);add(LC_PLAY,id,{r.x+r.w-75,r.y+r.h-33,65,28},"Play");}
+  add(LC_PAGE,-1,{204,658,90,28},"<");add(LC_PAGE,1,{902,658,90,28},">");add(ALI_GROUP_FILTER,0,{666,658,222,28},u.groupFilter.empty()?"All groups":u.groupFilter);return finish();
+ }
+ if(ali_profile_header(u,s)){
+  add(LC_BACK,0,{204,89,90,30},"< Library");add(LC_PROFILE_ACTION,0,{842,145,150,48},"Play");add(ALI_COVER,0,{204,130,104,104});add(ALI_INSTANCE_SETTINGS,0,{798,145,32,48},"...");add(LC_PROFILE_ACTION,4,{326,198,204,31},"Version / loader");add(LC_PROFILE_ACTION,5,{842,204,150,31},"Duplicate");
+  if(ali_detail_page(u,s)){const char*tabs[]={"Content","Logs","Screenshots"};for(int n=0;n<3;n++)add(ALI_DETAIL,n,{204.f+n*157,247,147,35},tabs[n]);}
+  if(u.tab==0||u.tab==8){if(u.detailTab==0){const char*names[]={"Mods","Data Packs","Resources","Shaders","Worlds"};for(int n=0;n<5;n++)add(ALI_CATEGORY,n,{204.f+n*157,289,147,32},std::string(names[n])+" ("+std::to_string(u.contentCounts[n])+")");}}
+ }
+ if(u.tab==1){auto kinds=ali_templates(u);for(int n=0;n<(int)kinds.size();n++)add(LC_TEMPLATE,kinds[n],{204,191.f+n*49,788,43});if(u.showUntested)add(LC_PROFILE_ACTION,4,{204,589,788,39},"Open complete official version catalog (unsupported versions are labeled)");add(ALI_UNTESTED,0,{204,637,788,39},u.showUntested?"[x] Show untested versions / templates":"[ ] Show untested versions / templates");return finish();}
+ if(u.tab==0&&u.profile)return finish();
+ if(u.tab==2||u.tab==3||u.tab==6||u.tab==8||u.tab==9||u.tab==10){
+  bool content=u.tab==8&&u.listKind=="content";int count=content?4:5;int start=u.row/count*count;
+  for(int n=0;n<count&&start+n<(int)u.rows.size();n++){int idx=start+n;Rect r=ali_row_rect(u,s,n);add(LC_RESULT,idx,r);
+   if(u.listKind=="search"&&(u.tab==2||u.tab==3))add(LC_INSTALL,idx,{900,r.y+10,82,32},"Install",Focusable|Clickable|(u.serviceBusy?Disabled:0));
+   if(content){if(u.contentCategory==0)add(ALI_CHECK_ROW,idx,{210,r.y+18,18,18},u.rows[idx].selected?"x":"");
+    if(u.contentCategory<4){add(LC_INSTALL,idx,{853,r.y+11,65,31},u.rows[idx].enabled?"ON":"OFF");if(u.contentCategory==0)add(LC_UPDATE,idx,{778,r.y+11,67,31},u.rows[idx].update?"UP":"-",Focusable|Clickable|(u.rows[idx].update?0:Disabled));}
+    if(u.contentCategory<5)add(LC_REMOVE,idx,{927,r.y+11,55,31},"X");}
+  }
+  if(content){add(ALI_CHECK_UPDATES,0,{204,329,143,30},"Check updates",Focusable|Clickable|(u.contentCategory==0?0:Disabled));add(ALI_UPDATE_ALL,0,{355,329,137,30},std::any_of(u.rows.begin(),u.rows.end(),[](const LcUi::Row&r){return r.selected;})?"Update selected":"Update all",Focusable|Clickable|(u.contentCategory==0?0:Disabled));add(LC_PROFILE_ACTION,2,{501,329,127,30},"Add content");add(ALI_SORT,0,{637,329,100,30},"Sort");add(ALI_FILTER,0,{745,329,100,30},"Filter");add(ALI_RESTORE,0,{853,329,139,30},"Restore trash");}
+  add(LC_PAGE,-1,{204,658,90,28},"<");add(LC_PAGE,1,{902,658,90,28},">");
+ }else if(u.tab==5){const char*labels[]={"Memory: toggle 1536 / 2048 MiB (keep native/GPU headroom)","Rename selected instance","Move selected instance to recoverable Trash","Repair official game files (worlds preserved)","Sign Out / Switch Account","Remember account securely","Quit AliLauncher"};for(int n=0;n<7;n++)add(LC_SETTING,n,ali_setting_rect(u,s,n),labels[n]);int y=ali_settings_actions_y(u,s);add(ALI_DISPLAY,0,{204,float(y+343),788,35},u.outputWidth==1920?"Launcher display: 1920 x 1080 (click for 720p)":"Launcher display: 1280 x 720 (click for 1080p)");if(s.count){add(ALI_COVER,1,{204,float(y),175,36},"Change cover");add(ALI_GROUP,0,{390,float(y),175,36},"Set group");add(ALI_BACKUP,0,{576,float(y),175,36},"Backup/export");add(ALI_RESTORE,1,{762,float(y),230,36},"Restore instances");}}
+ else if(u.tab==7){const char*labels[]={"Sign in / refresh account","OrbisCraft public application ID","Registered application name","Private development registration","Override client ID","Override application name","Choose configured provider","Sign out","Network diagnostics"};for(int n=0;n<9;n++)add(LC_ACCOUNT,n,{204,177.f+n*48,788,42},labels[n]);}
+ else if(u.tab==4){const char*labels[]={"Pause","Cancel","Retry","Recover lock"};for(int n=0;n<4;n++)add(LC_DOWNLOAD,n,{204.f+n*200,380,188,48},labels[n]);}
+ return finish();
+}
