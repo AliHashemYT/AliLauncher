@@ -28,8 +28,10 @@
     "physicalPs4Proof": false
   },
   "physicalPs4": {
-    "status": "pending",
-    "minecraftExecuted": false
+    "status": "selected_checks_passed",
+    "minecraftExecuted": false,
+    "evidence": "docs/evidence/port-check-0.14-physical.json",
+    "gameplayVerified": false
   },
   "fixes": [
     "Vulkan_undefined_extent_selection_with_advertised_bounds",

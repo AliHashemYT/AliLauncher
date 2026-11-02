@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "project": "AliLauncher",
+  "creator": "AliHashemYT",
+  "version": "0.14",
+  "physicalResult": "selected_Java25_LWJGL_Vulkan_draw_present_and_shutdown_checks_passed",
+  "userObservation": "triangle_displayed_then_PS4_Home",
+  "consoleCollectionComplete": true,
+  "consoleCollectionErrors": [],
+  "runs": [
+    {
+      "runId": "3046428550",
+      "childRunId": "7253503584",
+      "selectedChecksPassed": true,
+      "buildId": "alilauncher-java25-vulkan014-f4fe895dbcb24fab",
+      "version": "0.14",
+      "java": {
+        "major": 69,
+        "vmCreateCode": 0,
+        "vmDestroyCode": 0,
+        "selectedSmokePassed": true,
+        "compiledMethodFlags": 31,
+        "checksum": 620003808096,
+        "javaPhase": 105,
+        "lwjglPhase": 307,
+        "elapsedUs": 16118696,
+        "imageSha256": "83986a57a5152550cf0c6954e0f80e53fdfdd259bd3aa94e8ee4204c75ff3d1a",
+        "probeJarSha256": "dbdb00666be961c4c811bbe84ebb2ae29b811b53b76b68cc49d8626215e3f0cd"
+      },
+      "graphics": {
+        "drawOwner": "Java-LWJGL-Vulkan",
+        "shaderPipeline": true,
+        "draws": 716,
+        "presents": 716,
+        "cleanup": 1,
+        "width": 1280,
+        "height": 720,
+        "video": {
+          "opened": 1,
+          "closed": 1,
+          "submitted": 716,
+          "acknowledged": 716,
+          "pending": 0,
+          "errors": 0,
+          "width": 1280,
+          "height": 720,
+          "pitch": 1280,
+          "buffers": 4,
+          "registered": 1,
+          "registrationFailures": 0,
+          "lastCode": 0,
+          "lastSubmitted": 716,
+          "lastAcknowledged": 716
+        },
+        "surfaceCapsRawSigned": {
+          "current-width": -1,
+          "current-height": -1,
+          "min-width": 1,
+          "min-height": 1,
+          "max-width": 16384,
+          "max-height": 16384,
+          "chosen-width": 1280,
+          "chosen-height": 720
+        },
+        "renderExerciseElapsedUs": 12951970
+      },
+      "shutdown": {
+        "watchdogExpired": false,
+        "fatalFaultCount": 0,
+        "managedSignalCount": 2,
+        "workerJoinCode": 0,
+        "shellExitCode": 0,
+        "shellExitElapsedUs": 16152187,
+        "earlyNativeShellExitElapsedUs": 16151623
+      },
+      "evidence": [
+        {
+          "file": "j25-3046428550-native-startup.jsonl",
+          "bytes": 1525,
+          "sha256": "5bcaacffb7ec8a08da5c1fc368cdc1af61a92f91149b243aa5dd62eed2edcf37"
+        },
+        {
+          "file": "j25-3046428550-trace.jsonl",
+          "bytes": 12056,
+          "sha256": "a74d1e5212bad26da33e87362aa8d938d390beb64a705c00a3ef5f7db7101f0d"
+        },
+        {
+          "file": "j25-3046428550-summary.json",
+          "bytes": 922,
+          "sha256": "90dce609b829efe1b5cd4d668b398f29db8241678f6faf24aed7b077af7c6c9b"
+        },
+        {
+          "file": "j25-3046428550-java.log",
+          "bytes": 380,
+          "sha256": "74241c6897e4fbc919e95d8d549364ebabecf2e7aa5ed658d03c7e01db4fe72e"
+        },
+        {
+          "file": "j25-3046428550-fault.jsonl",
+          "bytes": 668,
+          "sha256": "dbb19ae5e2f7c89c59739fea1f70d1b0b1d6bc652d55298d1d7c38b10ede87ec"
+        },
+        {
+          "file": "sdl-7253503584-trace.jsonl",
+          "bytes": 73128,
+          "sha256": "dc60ad0b8d0aa6e27deb203786c39ca30799e998bba163fd78a767014dd79438"
+        },
+        {
+          "file": "sdl-7253503584-summary.json",
+          "bytes": 640,
+          "sha256": "68e7a1d8f2911907a117bc424ee693609a407df8c22a0ceece2d03ecc65443b0"
+        },
+        {
+          "file": "sdl-7253503584-driver.log",
+          "bytes": 12233,
+          "sha256": "d43074ee72e998a9058880ec2428328a71297fe212eae515b8370bafec6c451b"
+        }
+      ]
+    }
+  ],
+  "minecraftExecuted": false,
+  "minecraft263GameplayVerified": false,
+  "fullJava25ModuleClosureVerified": false,
+  "allSdlInputAudioVerified": false,
+  "shadercPorted": false,
+  "spvcPorted": false,
+  "vmaPorted": false,
+  "nativeCanonicalizerResolved": false,
+  "rawConsoleLogsExcludedFromGit": true,
+  "accountsAccessed": false,
+  "worldsAccessed": false
+}
