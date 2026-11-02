@@ -85,12 +85,15 @@
     "installOrLaunchPerformed": false
   },
   "physicalPs4": {
-    "status": "sign_in_and_launcher_passed_gameplay_not_tested",
-    "restoredPlayabilityConfirmed": false,
+    "status": "sign_in_launcher_and_gameplay_user_reported_with_normal_game_return_trace",
+    "restoredPlayabilityConfirmed": true,
     "signInVerified": true,
     "minecraftOwnershipAndProfileStageVerified": true,
-    "worldGameplayVerified": false,
-    "evidence": "release/dev233-physical-auth.json"
+    "worldGameplayVerified": true,
+    "evidence": "release/dev233-physical-auth.json",
+    "verificationScope": "World gameplay user-reported; native game handoff/normal return traced; save integrity and individual controls/audio not independently measured",
+    "gameplayEvidence": "release/dev233-physical-gameplay.json",
+    "rememberedLogin": false
   },
   "preservation": {
     "worldsTouched": false,

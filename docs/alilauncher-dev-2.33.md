@@ -88,3 +88,14 @@ is inferred from this memory-only private test.
 [Sanitized physical account evidence](../release/dev233-physical-auth.json).
 Continue with the installed2.33 package for the first matching-world test; no
 unchanged replacement PKG or world reset is needed.
+
+## Subsequent physical gameplay report
+
+The creator reports that gameplay works and that the next cold use requires
+sign-in again. Separate collection confirms game loadexec0, the fresh-game
+capability ticket0, normal game-end/return request0 and subsequent launcher
+account-result0. Cold remembered login is not a2.33 feature: the private grant
+was deliberately memory-only. [Gameplay/return evidence](../release/dev233-physical-gameplay.json).
+Save-file integrity and individual controls/audio results were not itemized.
+The isolated2.34 candidate adds per-client encrypted persistence;2.33 remains
+a playable rollback.

@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "version": "2.33",
+  "buildId": "alilauncher-dev233-e2a9ff4cfe434df6",
+  "userObservation": "Gameplay works; account forgotten on next use",
+  "worldGameplayUserReported": true,
+  "gameProcessHandoffAndNormalReturnTraceVerified": true,
+  "worldSaveIntegrityIndependentlyVerified": false,
+  "controlsAndAudioIndividuallyItemized": false,
+  "coldStartRememberedLoginPassed": false,
+  "repeatQrCause": "Private2.33 deliberately used memory-only credentials to avoid replacing the legacy global client store",
+  "lifecycle": [
+    {
+      "stage": "startup_account_result",
+      "code": 0,
+      "frontendRunId": "1793639167067774",
+      "unixTime": 1793639371
+    },
+    {
+      "stage": "startup_account_result",
+      "code": 0,
+      "frontendRunId": "1793640258692452",
+      "unixTime": 1793640420
+    },
+    {
+      "stage": "game_loadexec_requested",
+      "code": 0,
+      "frontendRunId": "1793640258692452",
+      "unixTime": 1793640427
+    },
+    {
+      "stage": "fresh_game_process_ticket_consumed",
+      "code": 0,
+      "frontendRunId": "1793640428635482",
+      "unixTime": 1793640428
+    },
+    {
+      "stage": "normal_game_end_fresh_launcher_requested",
+      "code": 0,
+      "frontendRunId": "1793640428635482",
+      "unixTime": 1793640611
+    },
+    {
+      "stage": "startup_account_result",
+      "code": 0,
+      "frontendRunId": "1793640614158811",
+      "unixTime": 1793640655
+    }
+  ],
+  "files": [
+    {
+      "file": "lifecycle.jsonl",
+      "bytes": 278648,
+      "sha256": "ffcdc9d9722de2f6174f05b98a43918b12443fe5ec3ca995aa9db052850a332a",
+      "stable": true
+    },
+    {
+      "file": "service-bootstrap-2.27.log",
+      "bytes": 2319398,
+      "sha256": "81d05a781c65f3dbaea06ed14736efe262f0ce47ab6940fd019f47d9a0f9c968",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-107.jsonl",
+      "bytes": 292,
+      "sha256": "222c80e1c0e3466b7137ecb6d3d6fa7609659cbe7c7998b1ca4824af731b12ce",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-67.jsonl",
+      "bytes": 584,
+      "sha256": "0567f12c7280c10c35e0301fd58b66d76baf8df7a2c0cc52fea1c5b013303609",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-73.jsonl",
+      "bytes": 328,
+      "sha256": "ececa3178c8da66d0808dd7085f81e8a81c0fefebc3df52f9ec34a1b20171cc9",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-74.jsonl",
+      "bytes": 292,
+      "sha256": "e779ac3f90a7c0b20c977f66ccd17d35cc1398a360875689a1a7ddd617a0f847",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-79.jsonl",
+      "bytes": 292,
+      "sha256": "ac1cb4bbbd462dc744febf0c3956e796f310c448c4b2ebdc705d26a57dbe2da4",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-81.jsonl",
+      "bytes": 292,
+      "sha256": "8b3817da412e2eeda8fdb6304587fad41f009c8c7e4f24f8852692ba3364b822",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-82.jsonl",
+      "bytes": 292,
+      "sha256": "4d5cd84dbe5ca613cd185d17523808c6f142e326c8cdf05d8760555a8cdebd68",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-90.jsonl",
+      "bytes": 292,
+      "sha256": "2d032baf9891cfd1c018ff1ea4e3d9104c5780f57f1046a868dc3d0671aeef85",
+      "stable": true
+    },
+    {
+      "file": "auth-stages-2.27-99.jsonl",
+      "bytes": 292,
+      "sha256": "0a1621a20976c0c2041f306f7d93a0a67045616b00599dfb6ba519953984a7e3",
+      "stable": true
+    }
+  ],
+  "collectionErrors": [],
+  "rawLogsExcludedFromGit": true,
+  "worldsRead": false,
+  "accountStoresRead": false
+}
