@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "libffi",
+  "version": "3.4.8",
+  "sourceUrl": "https://github.com/libffi/libffi/releases/download/v3.4.8/libffi-3.4.8.tar.gz",
+  "releaseUrl": "https://github.com/libffi/libffi/releases/tag/v3.4.8",
+  "archiveSha256": "bc9842a18898bfacb0ed1252c4febcc7e78fa139fd27fdc7a3e30d9d9356119b",
+  "target": "x86_64-pc-freebsd12-elf",
+  "abi": "FFI_UNIX64",
+  "configuration": "native/libffi/fficonfig-orbis.h",
+  "license": "MIT",
+  "upstreamSourcePatches": []
+}

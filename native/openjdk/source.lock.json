@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/battleblow/jdk17u.git",
+  "branch": "bsd-port",
+  "commit": "4393b4c31a406bdf46aea1c092c1828846a5b962",
+  "tree": "ccbdd42b8a7fe46cb4d2719ef21d94c02c01b467",
+  "target": "OpenOrbis 0.5.4 x86_64 userland, Zero interpreter research port",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726"
+    },
+    {
+      "path": "ASSEMBLY_EXCEPTION",
+      "sha256": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb"
+    },
+    {
+      "path": "ADDITIONAL_LICENSE_INFO",
+      "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916"
+    },
+    {
+      "path": "make/conf/version-numbers.conf",
+      "sha256": "5cb6c2e75a3da6110b68be8a568a7a773a13ba9d9b07095316e5b21c6f2f1d35"
+    },
+    {
+      "path": "make/hotspot/lib/JvmFeatures.gmk",
+      "sha256": "2661f7f5aa971c252bb6693566ebda34cfb84f9ecc61537bfe7ef9dac4963570"
+    },
+    {
+      "path": "make/autoconf/flags-cflags.m4",
+      "sha256": "3825abae35ac0a6bda1c045317bb52d1b457d7bf7011eaed4aa61c539f79c505"
+    },
+    {
+      "path": "make/src/classes/build/tools/jfr/GenerateJfrFiles.java",
+      "sha256": "11bea7fe9b898cf633698d25cbf9bb499e7f33c4995b6e192a03b4d69184e68b"
+    },
+    {
+      "path": "src/hotspot/share/prims/jvmtiGen.java",
+      "sha256": "9569e91fb50df1cb3ce2b849d10229d8265f5f7a8284c20b946c9abbacb89932"
+    },
+    {
+      "path": "src/hotspot/share/prims/jvmti.xml",
+      "sha256": "bc06ffbe787114a8f39bc16844cf6e0753b0b2d7c8c44b32c7d3d0115fcd4ff8"
+    },
+    {
+      "path": "src/hotspot/share/prims/jvmtiH.xsl",
+      "sha256": "29409498c39b54ca11b8b171fb0e8f3108d5a123dedc87873e7e43d5027969e1"
+    },
+    {
+      "path": "src/hotspot/share/prims/jvmtiHpp.xsl",
+      "sha256": "07693c843c863e3000ab2ee216b6222a8fa4e754ff4c1ef990d9d49edcdedbce"
+    },
+    {
+      "path": "src/hotspot/share/jfr/metadata/metadata.xml",
+      "sha256": "0d127199d9503ff2142ba19ab9e5b09ccfb56530df4d34a5e9b26011de2a11bb"
+    },
+    {
+      "path": "src/hotspot/share/jfr/metadata/metadata.xsd",
+      "sha256": "387b7b01c7b8554a6302e1d2b68f8fe3710c98d6ef2e56a158160228356c61db"
+    },
+    {
+      "path": "src/hotspot/cpu/zero/bytecodeInterpreter_zero.cpp",
+      "sha256": "064506778024f15c1c7f53736a972a205adc6d37115aab92ba504e155b82465c"
+    },
+    {
+      "path": "src/hotspot/cpu/zero/zeroInterpreter_zero.cpp",
+      "sha256": "461ac233ed2f5530d95249cdf4349338041c979ab7195d8ff5dd66568a03b6c3"
+    },
+    {
+      "path": "src/hotspot/os/bsd/os_bsd.cpp",
+      "sha256": "5528ef807048f9673c768b24f89c53c8e6a9ff05a3ca3f440b76f17d3322bc9c"
+    },
+    {
+      "path": "src/hotspot/os_cpu/bsd_zero/os_bsd_zero.cpp",
+      "sha256": "38b8dde5d33068a84bab2854521472128abe656ab3e68c496d242a4fbbcd9979"
+    },
+    {
+      "path": "src/java.base/share/native/include/classfile_constants.h.template",
+      "sha256": "8f312fd1529a4f735af6f5590fcf6dc06cdb939cfa2e87f5229138e52c972c4d"
+    },
+    {
+      "path": "src/java.base/share/native/libfdlibm/fdlibm.h",
+      "sha256": "e4ea313c104a3c902fed790ce9ef22eb8f7b7c38d8f495957dc9ff842c8b2c37"
+    },
+    {
+      "path": "src/java.base/share/native/libfdlibm/jfdlibm.h",
+      "sha256": "903c0281ef81886b24a4e0b8e14059dc060ac7a5edd3767dca5abd692c7c3a02"
+    }
+  ]
+}

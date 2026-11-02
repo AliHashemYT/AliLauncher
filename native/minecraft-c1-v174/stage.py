@@ -1,0 +1,49 @@
+"""Upload only a validated project package; preserve full FTP readback."""
+from pathlib import Path
+from datetime import datetime,timezone
+from ftplib import FTP
+import hashlib,json,time,os
+ROOT=Path(__file__).resolve().parents[2]
+def bind(p):
+ p=Path(p).resolve()
+ with p.open('rb') as f:h=hashlib.file_digest(f,'sha256').hexdigest()
+ return dict(path=str(p),bytes=p.stat().st_size,sha256=h)
+def main():
+ target=ROOT/'artifacts/minecraft-c1-delivery-1.74-v1.json';assert not target.exists()
+ source=ROOT/'artifacts/minecraft-c1-package-1.74-v1.json';r=json.loads(source.read_text(encoding='utf-8'));assert r['status']=='private_c1_test_package_structurally_cryptographically_and_payload_validated'
+ package=Path(r['package']['path']);assert bind(package)==r['package'];out=Path('D:/PS4-Java-Builds/minecraft-c1-delivery-1.74')/datetime.now(timezone.utc).strftime('run-%Y%m%dT%H%M%S%fZ');out.mkdir(parents=True)
+ # Preserve newly authored source/artifacts. Earlier dependency/source inputs
+ # remain bound by their existing immutable preservation index.
+ directories=[ROOT/'native/minecraft-c1-v174',ROOT/'native/network-interface-v1']
+ files={p.resolve() for folder in directories for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts}
+ files|={p.resolve() for pattern in ['minecraft-c1-*.json','c1-console-1.68-success-v1.json'] for p in (ROOT/'artifacts').glob(pattern)}
+ rows=[bind(p) for p in sorted(files)];index=out/'preservation-index.json';index.write_text(json.dumps(dict(schema=1,files=rows,ancestorIndex='H:/JAVA PS4/artifacts/minecraft-c1-handoff-1.73-v1.json',scope='Additive new source and evidence; original dependency/source freeze remains unchanged.'),indent=2)+'\n',encoding='utf-8')
+ remote='/data/pkg/PS4-Java-Minecraft-JIT-1.74.pkg';readback=out/'package-readback.pkg';deadline=time.monotonic()+600
+ with FTP(timeout=45) as ftp:
+  ftp.connect('192.168.1.18',2121);ftp.login();ftp.voidcmd('TYPE I');ftp.cwd('/data/pkg');names={Path(p).name for p in ftp.nlst()};assert Path(remote).name not in names,'Remote package exists; no overwrite'
+  sent=0;next_upload=64*1024*1024
+  def uploaded(block):
+   nonlocal sent,next_upload
+   sent+=len(block)
+   if time.monotonic()>deadline:raise TimeoutError('Upload exceeded delivery bound')
+   if sent>=next_upload:print(json.dumps(dict(uploadedBytes=sent,totalBytes=r['package']['bytes'])),flush=True);next_upload+=64*1024*1024
+  with package.open('rb') as stream:ftp.storbinary('STOR '+remote,stream,65536,uploaded)
+  print('Upload completed; verifying full readback',flush=True)
+  assert ftp.size(remote)==r['package']['bytes']
+  with readback.open('xb') as output:
+   count=0;next_readback=64*1024*1024
+   def block(b):
+    nonlocal count,next_readback
+    count+=len(b)
+    if count>r['package']['bytes'] or time.monotonic()>deadline:raise ValueError('Readback bound')
+    output.write(b)
+    if count>=next_readback:print(json.dumps(dict(readbackBytes=count,totalBytes=r['package']['bytes'])),flush=True);next_readback+=64*1024*1024
+   ftp.retrbinary('RETR '+remote,block,65536)
+ assert bind(package)==r['package'];rb=bind(readback);assert rb['bytes']==r['package']['bytes'] and rb['sha256']==r['package']['sha256']
+ for row in rows:assert bind(row['path'])==row,'New input changed during transfer'
+ result=dict(schema=1,status='actual_Minecraft_C1_package_uploaded_with_full_file_readback',appVersion='1.74',buildId=r['buildId'],packageReport=bind(source),package=r['package'],packageReadback=rb,remotePath=remote,endpoint='192.168.1.18:2121',preservationIndex=bind(index),fileCountPreserved=len(rows),transferVerified=True,consoleInstalled=False,consoleTested=False,standaloneC1TestedScopeVerifiedOnPs4=True,priorMinecraftC1ExecutionVerifiedOnPs4=True,minecraftC1ExecutionVerified=False,minecraftPerformanceImprovementMeasured=False,workingGameFilesChanged=False,consoleControlled=False)
+ target.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+ for row in rows:os.chmod(row['path'],0o444)
+ os.chmod(index,0o444);os.chmod(target,0o444)
+ print(json.dumps(dict(report=str(target),remote=remote,sha256=rb['sha256'],bytes=rb['bytes'],frozen=len(rows))))
+if __name__=='__main__':main()
