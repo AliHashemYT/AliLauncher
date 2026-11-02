@@ -4,6 +4,7 @@
   "creator": "AliHashemYT",
   "defaultProvider": "own",
   "defaultClientId": "",
+  "authorizedOwnClientIds": [],
   "privateOverrideEnabledByDefault": false,
   "thirdPartyRegistrations": [
     {
