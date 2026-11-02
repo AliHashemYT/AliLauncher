@@ -1,6 +1,6 @@
-# Port Check 0.14 — surface extent repair and early startup evidence
+# Port Check 0.14 â€” surface extent repair and early startup evidence
 
-AliLauncher — created and maintained by AliHashemYT.
+AliLauncher â€” created and maintained by AliHashemYT.
 
 Physical 0.14 execution is pending. This is an isolated Java25/LWJGL/Vulkan
 diagnostic, not Minecraft26.3 or a gameplay/performance result.
@@ -75,3 +75,14 @@ needed. A Home return alone does not pass the test.
 The working **PSJV00004** launcher, Java17 runtime, accounts, instances, worlds,
 mods, saved settings and rescue packages are outside this test. Private local
 build inputs remain an inherited developer dependency, not an alpha-ready claim.
+
+## Verified delivery
+
+`/data/pkg/AliLauncher-26.3-Port-Check-0.14.pkg` — 82051072 bytes. Full FTP readback matched
+SHA-256 `51bbabf09b05590390684bbb9f44069284bf5a91ce8ec91c0c39d0282b04ad4f`.
+
+Source: `da789ffaa726a5d6f2816117f2cc77e8da1e23dc`, branch `experimental/java25`.
+Build: `alilauncher-java25-vulkan014-f4fe895dbcb24fab`. All 176 extracted payload hashes matched.
+
+[Sanitized candidate receipt](evidence/port-check-0.14-candidate.json).
+Physical operation is pending; the successful host run is not a PS4 pass.

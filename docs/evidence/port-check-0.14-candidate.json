@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "version": "0.14",
+  "sourceCommit": "da789ffaa726a5d6f2816117f2cc77e8da1e23dc",
+  "sourceBranch": "experimental/java25",
+  "buildId": "alilauncher-java25-vulkan014-f4fe895dbcb24fab",
+  "titleId": "ALIP26301",
+  "remotePath": "/data/pkg/AliLauncher-26.3-Port-Check-0.14.pkg",
+  "packageBytes": 82051072,
+  "packageSha256": "51bbabf09b05590390684bbb9f44069284bf5a91ce8ec91c0c39d0282b04ad4f",
+  "completeFtpReadbackVerified": true,
+  "extractedPayloadHashesVerified": 176,
+  "nativeDrawingHelperLinked": false,
+  "pc": {
+    "hostDrawsAndPresents": 2013,
+    "hostGpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "failureInjectionCases": [
+      "init",
+      "acquire",
+      "fence",
+      "ack"
+    ],
+    "extentAcceptedCases": 6,
+    "extentRejectedCases": 18,
+    "parserSyntheticPositive": 1,
+    "parserNegativeCases": 64,
+    "physicalPs4Proof": false
+  },
+  "physicalPs4": {
+    "status": "pending",
+    "minecraftExecuted": false
+  },
+  "fixes": [
+    "Vulkan_undefined_extent_selection_with_advertised_bounds",
+    "early_native_startup_before_JVM",
+    "named_Vulkan_swapchain_pipeline_first_present_diagnostics",
+    "first_failure_preservation",
+    "per_image_semaphores_and_uncertain_work_cleanup_deferral"
+  ],
+  "worldsTouched": false,
+  "accountsAccessed": false,
+  "currentLauncherReplaced": false,
+  "publicAlpha": false
+}
