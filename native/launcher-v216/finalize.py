@@ -1,0 +1,19 @@
+"""Freeze the delivered experimental legacy candidate; no console success inferred."""
+from pathlib import Path
+from datetime import datetime,timezone
+import json
+from common import ROOT,HERE,bind
+
+target=ROOT/'artifacts/native-launcher-handoff-2.16-v1.json';assert not target.exists()
+required=['native-launcher-build-2.16-v3.json','native-launcher-package-2.16-v1.json','native-launcher-delivery-2.16-v1.json','launcher-keystone-reference-2.16-v1.json','launcher-package-preservation-2.16-v1.json','launcher-legacy-integration-2.16-v1.json','launcher-legacy-payloads-2.16-v1.json','launcher-standard-template-2.15-v1.json','launcher-standard-default-reference-2.16-v1.json','native-launcher-2.14-outcome-v1.json','native-launcher-preservation-2.16-v1.json','launcher-mesh-alignment-reference-2.16-v1.json']
+for name in required:assert(ROOT/'artifacts'/name).is_file(),name
+bp=ROOT/'artifacts/native-launcher-build-2.16-v3.json';b=json.loads(bp.read_text());p=json.loads((ROOT/'artifacts/native-launcher-package-2.16-v1.json').read_text());d=json.loads((ROOT/'artifacts/native-launcher-delivery-2.16-v1.json').read_text());legacy=json.loads((ROOT/'artifacts/launcher-legacy-integration-2.16-v1.json').read_text())
+assert p['sourceSession']==bind(bp) and d['package']==p['package'] and d['transferVerified'] and not d['installOrLaunchPerformed']
+for row in b['sources']+b['javaSources']:assert bind(row['path'])==row
+receipts=sorted(set([ROOT/'artifacts'/n for n in required]+list((ROOT/'artifacts').glob('*2.16-v1.json'))))
+source=[f for folder in [HERE,ROOT/'native/legacy189',ROOT/'native/legacy-lwjgl2',ROOT/'native/legacy-runtime',ROOT/'native/forge189']for f in sorted(folder.rglob('*'))if f.is_file()and '__pycache__'not in f.parts];assert all(not f.is_symlink()for f in source)
+result=dict(schema=1,status='delivered_experimental_native189_candidate_physical_title_world_pending',utc=datetime.now(timezone.utc).isoformat(),remote=d['remote'],package=d['package'],buildId=b['buildId'],finalBuild=bind(bp),supersededInternalBuilds=['native-launcher-build-2.16-v1.json','native-launcher-build-2.16-v2.json'],receipts=[bind(f)for f in receipts],source=[bind(f)for f in source],documents=[bind(ROOT/'docs/native-launcher-2.16.md'),bind(ROOT/'docs/agent-handoff.md'),bind(ROOT/'README.md')],analysisParser=bind(ROOT/'scripts/analyze-streaming-benchmark-216.py'),legacyEvidence=bind(ROOT/'artifacts/launcher-legacy-integration-2.16-v1.json'),hostVanillaTitlePassed=True,hostVanillaMilliseconds=legacy['hostVanillaTitleMilliseconds'],hostForgeTitlePassed=False,forgeDemoRejectionPreserved=True,physical189TitleVerified=False,physical189WorldVerified=False,physical189AudioVerified=False,optifineIncluded=False,optifineCompatibilityVerified=False,modern1201MainBodyPreserved=True,onlyNativeArchiveMemberChanged='GLFW/orbis-15-platform.o',gpuJvmAudioArchivesPreserved=True,controllerFpsFixRetained=True,modJarsPreserved=49,modernHeapMiB=2048,legacyInitialHeapMiB=1536,preferredExistingInstance='i-bench204-fo',existingConsoleWorldDataModified=False,rescueModified=False,publicRedistributionReady=False,nextAction='Manual install216; select Minecraft1.8.9Vanilla with USBkeyboard/mouse, allow firstofficialdownload, actualtitle/newseparate1.8testworld/input/audio/SaveQuit/reopen/QuitGame. Neveropen1.20worldin1.8. Ifstable,emptyForgeprofiletest. LeavefailureFTP/noolderlaunch.',sourceProvenance='New legacy/native/object/package sources bound; historical whole-engine public clean build remains partial. Post-package collector adds historical215 and214-216 stage-log recognition; no consumed runtime source changed.')
+target.write_text(json.dumps(result,indent=2)+'\n')
+assert HERE.resolve()==(ROOT/'native/launcher-v216').resolve()
+for f in source+[ROOT/'docs/native-launcher-2.16.md',target]+receipts:f.chmod(0o444)
+print(target)

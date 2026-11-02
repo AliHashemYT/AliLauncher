@@ -1,0 +1,5 @@
+# OrbisCraft 2.07 candidate
+
+Final build v9. See H:/JAVA PS4/docs/native-launcher-2.07.md. Physical 2.03: 112.728 s observer world entry, 91.673 s spawn, 70.428 summed CPU-s decoding saved chunks; two server samples show Fabric reverse mapping inside PaletteCodecCache. Whole run mesh295.750 CPU-s / noise102.826 CPU-s; inclusive totals, not critical-path durations. One mesh worker, four Java processors, six allowed cores. Individual block-freeze attribution remains pending.
+
+Changes: bounded exact-result mapping cache; redacted log batching; narrower timings; two auto mesh workers and regular nearby deferred queue; coarse block/section/frame traces and rolling lows. Genuine FO49, Controlify batching/DS4/config migration, driver/C1/heap/audio/network/settings preserved. Three new benchmark instances share identical closed-world snapshot bytes. Original instances/worlds/selection and rescue unchanged. Physical 2.07 improvement, extra-worker memory headroom and sustained stability must be measured.

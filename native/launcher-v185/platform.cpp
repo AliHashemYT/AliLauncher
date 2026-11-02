@@ -1,0 +1,77 @@
+#include "platform.h"
+#include "ui.h"
+#include "font.h"
+#include <orbis/VideoOut.h>
+#include <orbis/UserService.h>
+#include <orbis/Pad.h>
+#include <orbis/Sysmodule.h>
+#include <orbis/SystemService.h>
+#include <orbis/libkernel.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <pthread.h>
+#include <atomic>
+#include <errno.h>
+#include <time.h>
+#include <algorithm>
+static const char* ROOT="/data/ps4java/launcher/v1";
+static LcStore store;static LcInstance selected;static int selectedHeap=1536;
+static std::atomic<bool> copying(false),copyDone(false);static std::atomic<uint64_t> copiedFiles(0),copiedBytes(0);
+static int copyCode;static LcInstance copySource,copyResult;static char copyName[65];static LcStore copyStore;
+static void event(const char*stage,int code){FILE*f=fopen("/data/ps4java/launcher/v1/lifecycle.jsonl","ab");if(f){fprintf(f,"{\"stage\":\"%s\",\"code\":%d,\"processTimeUs\":%llu,\"unixTime\":%lld}\n",stage,code,(unsigned long long)sceKernelGetProcessTime(),(long long)time(NULL));fflush(f);fsync(fileno(f));fclose(f);}}
+static bool regular(const char*p){struct stat st;return !lstat(p,&st)&&S_ISREG(st.st_mode)&&!S_ISLNK(st.st_mode);}
+extern "C" int orbiscraft_boot_game(void){
+ if(lc_init(&store,ROOT))return 0;
+ const std::string ticket=std::string(ROOT)+"/launch.ticket";if(!regular(ticket.c_str()))return 0;
+ char id[48]={};FILE*f=fopen(ticket.c_str(),"rb");if(!f)return 0;char line[96]={};bool ok=fgets(line,sizeof(line),f)!=nullptr;fclose(f);if(unlink(ticket.c_str()))return 0;
+ if(ok&&sscanf(line,"id=%47s",id)==1)for(int i=0;i<store.count;i++)if(!strcmp(id,store.items[i].id)&&!strcmp(store.items[i].loader,"vanilla")){selected=store.items[i];selectedHeap=selected.heap;event("fresh_game_process_ticket_consumed",0);return 1;}
+ event("invalid_ticket_rejected",EINVAL);return 0;
+}
+extern "C" int orbiscraft_selected_heap(void){return selectedHeap;}
+extern "C" int orbiscraft_exec_game(void){
+ char body[96];snprintf(body,sizeof(body),"id=%s\n",selected.id);int c=lc_atomic((std::string(ROOT)+"/launch.ticket").c_str(),body);if(c)return c;event("game_loadexec_requested",0);
+ c=sceSystemServiceLoadExec("/app0/eboot.bin",nullptr);event("game_loadexec_returned",c);if(c){unlink((std::string(ROOT)+"/launch.ticket").c_str());lc_release(&store);}return c?c:EIO;
+}
+extern "C" int orbiscraft_return_launcher(int code){
+ if(code){event("game_error_exit_preserved",code);return ENOTSUP;}
+ int c=lc_release(&store);event("normal_game_end_fresh_launcher_requested",c);if(c)return c;
+ c=sceSystemServiceLoadExec("/app0/eboot.bin",nullptr);event("launcher_loadexec_returned",c);return c?c:EIO;
+}
+static void progress(uint64_t files,uint64_t bytes){copiedFiles=files;copiedBytes=bytes;}
+static void* cloneWorker(void*){copyCode=lc_clone(&copyStore,&copySource,copyName,&copyResult,progress);copyDone.store(true,std::memory_order_release);return nullptr;}
+struct Display{
+ int handle=-1;void*memory=nullptr;off_t offset=0;bool allocated=false;uint32_t*frames[2]={};int current=0;int64_t flip=0;
+ static constexpr size_t bytes=(2*1280*720*4+0x1fffff)&~size_t(0x1fffff);
+ int open(){handle=sceVideoOutOpen(ORBIS_VIDEO_USER_MAIN,ORBIS_VIDEO_OUT_BUS_MAIN,0,nullptr);if(handle<0)return handle;int c=sceKernelAllocateDirectMemory(0,sceKernelGetDirectMemorySize(),bytes,0x200000,3,&offset);if(c)return c;allocated=true;c=sceKernelMapDirectMemory(&memory,bytes,0x33,0,offset,0x200000);if(c)return c;frames[0]=(uint32_t*)memory;frames[1]=frames[0]+1280*720;OrbisVideoOutBufferAttribute a={};sceVideoOutSetBufferAttribute(&a,0x80000000,1,0,1280,720,1280);c=sceVideoOutRegisterBuffers(handle,0,(void*const*)frames,2,&a);if(c)return c;return sceVideoOutSetFlipRate(handle,0);}
+ int present(){int c=sceVideoOutSubmitFlip(handle,current,ORBIS_VIDEO_OUT_FLIP_VSYNC,++flip);if(c)return c;for(int n=0;n<2000;n++){OrbisVideoOutFlipStatus s={};c=sceVideoOutGetFlipStatus(handle,&s);if(c)return c;if(s.flipArg==flip){current=1-current;return 0;}sceKernelUsleep(1000);}return ETIMEDOUT;}
+ int close(){int c=handle>=0?sceVideoOutClose(handle):0;if(c)return c;handle=-1;if(memory){c=sceKernelMunmap(memory,bytes);if(c)return c;memory=nullptr;}if(allocated){c=sceKernelReleaseDirectMemory(offset,bytes);if(c)return c;allocated=false;}return 0;}
+ ~Display(){close();}
+};
+extern "C" int orbiscraft_frontend(void){
+ int c=lc_init(&store,ROOT);if(c)return -c;LcUi ui;bool stale=regular((std::string(ROOT)+"/active.lock").c_str());if(stale){lc_release(&store);ui.safe=true;ui.message="Previous game did not exit normally. Safe Mode selected.";}
+ OrbisSysModuleInternal modules[]={ORBIS_SYSMODULE_INTERNAL_VIDEO_OUT,ORBIS_SYSMODULE_INTERNAL_USER_SERVICE,ORBIS_SYSMODULE_INTERNAL_PAD};
+ for(auto m:modules){c=(int32_t)sceSysmoduleLoadModuleInternal(m);if(c){event("frontend_module_error",c);return c;}}
+ OrbisUserServiceInitializeParams params={};params.priority=ORBIS_KERNEL_PRIO_FIFO_LOWEST;sceUserServiceInitialize(&params);int user=-1;c=sceUserServiceGetInitialUser(&user);if(c||user<0)return c?c:EINVAL;c=scePadInit();if(c)return c;int pad=scePadOpen(user,0,0,nullptr);if(pad<0)return pad;
+ unsigned char*font=(unsigned char*)malloc(LC_FONT_BYTES);if(!font){scePadClose(pad);return ENOMEM;}FILE*f=fopen("/app0/launcher/font.bin","rb");if(!f||fread(font,1,LC_FONT_BYTES,f)!=LC_FONT_BYTES){if(f)fclose(f);free(font);scePadClose(pad);return EIO;}fclose(f);
+ Display display;c=display.open();event("frontend_video_open",c);if(c){free(font);scePadClose(pad);return c;}
+ uint32_t previous=0;bool connected=false;uint64_t nextRepeat=0;pthread_t worker={};int action=0;
+ while(!action){
+  if(copying&&copyDone.load(std::memory_order_acquire)){pthread_join(worker,nullptr);copying=false;copyDone=false;lc_reload(&store);ui.selected=std::max(0,store.count-1);ui.message=copyCode?copyStore.error:"Copy ready. Original remains untouched.";}
+  OrbisPadData p={};c=scePadReadState(pad,&p);connected=!c&&p.connected;
+  uint32_t b=connected?p.buttons:0;if(connected){if(p.leftStick.x<55)b|=LC_LEFT;if(p.leftStick.x>200)b|=LC_RIGHT;if(p.leftStick.y<55)b|=LC_UP;if(p.leftStick.y>200)b|=LC_DOWN;}
+  uint32_t pressed=b&~previous;uint64_t now=sceKernelGetProcessTime();uint32_t direction=b&(LC_UP|LC_DOWN|LC_LEFT|LC_RIGHT);
+  if(direction&&b==previous&&now>=nextRepeat){pressed|=direction;nextRepeat=now+160000;}else if(b!=previous)nextRepeat=now+420000;previous=b;
+  if(pressed&&!copying){action=lc_input(ui,store,pressed,&selected);if(action==3){copySource=selected;copyStore=store;snprintf(copyName,sizeof(copyName),"%s",ui.edit.c_str());copiedFiles=0;copiedBytes=0;copying=true;copyDone=false;pthread_attr_t a;int e=pthread_attr_init(&a);if(!e){e=pthread_attr_setstacksize(&a,512*1024);if(!e)e=pthread_create(&worker,&a,cloneWorker,nullptr);pthread_attr_destroy(&a);}if(e){copying=false;ui.message="Cannot start copy worker";}action=0;}}
+  if(copying){ui.copiedFiles=copiedFiles;ui.copiedBytes=copiedBytes;}
+  lc_draw(display.frames[display.current],font,ui,store,connected,copying);c=display.present();if(c){event("frontend_present_error",c);action=-1;}
+ }
+ if(copying)pthread_join(worker,nullptr);
+ int closeCode=display.close();event("frontend_video_released",closeCode);free(font);int padCode=scePadClose(pad);event("frontend_pad_released",padCode);
+ if(closeCode||padCode){lc_release(&store);return closeCode?closeCode:padCode;}
+ if(action==1){selectedHeap=selected.heap;event("instance_play_selected",selectedHeap);return 1;}
+ return action==2?0:EIO;
+}

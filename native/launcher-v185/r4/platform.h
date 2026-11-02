@@ -1,0 +1,12 @@
+#pragma once
+#ifdef __cplusplus
+extern "C" {
+#endif
+int orbiscraft_boot_game(void);
+int orbiscraft_frontend(void);
+int orbiscraft_exec_game(void);
+int orbiscraft_return_launcher(int);
+int orbiscraft_selected_heap(void);
+#ifdef __cplusplus
+}
+#endif

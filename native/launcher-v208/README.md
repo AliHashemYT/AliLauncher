@@ -1,0 +1,5 @@
+# OrbisCraft 2.08 mesh-address alignment repair
+
+Read H:/JAVA PS4/docs/native-launcher-2.08.md and artifacts/native-launcher-2.07-outcome-v1.json. Final runtime build2.08-v1. Only MeshGrowth/SodiumArena runtime bodies change beyond version strings; all linked native archives and framebuffer/controls match207. Actual delivered207 bridge reproduces wrong vertex/index draw addresses in the genuine Sodium arena replay; aligned208 has zero in the same fixture. Physical208 rendering is unverified. Preserve FO49,2GiB,C1,controllerFPS,audio/LAN/auth and all worlds. Do not reset Bench204 copies. No remote PS4 control.
+
+Package/keystone/full SHA FTP readback must pass before the short manual terrain-visibility test. Exact receipts and final handoff are authoritative. Existing immutable generators/receipts must not be rerun. Native Zink cache archive is reused from207, not rebuilt. Collector includes200-208 whitelisted logs, excludes private account/vault/SaveData. Historical whole-engine public-build provenance remains partial.

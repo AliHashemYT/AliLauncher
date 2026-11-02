@@ -1,0 +1,7 @@
+# OrbisCraft2.12 reservation-repair candidate
+
+Read H:/JAVA PS4/docs/native-launcher-2.12.md and artifacts/native-launcher-2.11-outcome-v1.json. Source preserves frozen211. Native policyv1;finalbuild/package/testsv2. Internalbuild-v1notdelivered. OnlyRADVac_orbis_drm.c.o changed from211;Javahelperbodies unchanged beyondversionstrings.
+
+Allthreephysical211runsrejectedNULL/2GiB-alignedReserveVirtualRangewithEINVAL;demandmodeneverenabled.212usesnonfixednonzerohints/pagealignment,checkedhigh32containment,boundedVA-onlysizes.33,570,816privatebytes+exactliveBOphysicalbacking,existingCPUpreflightandGPU-idleretirementretained. CandidatefailsGPUinitifnotenabled,noquietlegacyfallback. NewGPUexecutionandstabilityunverified.
+
+Build freshreceipt revisionsonly;pythonbuild_demand_memory.py,verify_demand_memory.py,build.py,thenfinal-boundregressions/package/extraction/keystone/preservation/deliver/fullSHAreadback. OutputG:/OrbisCraft-Builds. Neveroverwriteoldreceiptsorpreparedbenchmarkcopies/worlds;noaccount/vault/SaveDatareads,noremoteconsolecontrol. Newmanualtestonlyafterconcreteverifiedpackage. Reserverawargslogged;GPUevidencecannotbeinferredfromCPUfixtures. Wholehistoricalpublicbuildprovenancepartial.

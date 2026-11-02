@@ -1,0 +1,20 @@
+#pragma once
+#include <stdint.h>
+enum { LC_MAX=32 };
+struct LcInstance { char id[48],name[65],loader[16]; int heap; int mods; int64_t lastPlayed; char minecraft[64],fabricLoader[32],preset[24],gameMode[16],compatibility[24]; };
+struct LcStore { char root[512]; LcInstance items[LC_MAX]; int count; char error[192]; };
+int lc_init(LcStore*,const char*);
+int lc_reload(LcStore*);
+int lc_create(LcStore*,const char*,const char*,int,LcInstance*);
+int lc_clone(LcStore*,const LcInstance*,const char*,LcInstance*,void(*)(uint64_t,uint64_t));
+int lc_rename(LcStore*,const LcInstance*,const char*);
+int lc_memory(LcStore*,const LcInstance*,int);
+int lc_trash(LcStore*,const LcInstance*);
+int lc_select(LcStore*,const LcInstance*,int safe);
+int lc_release(LcStore*);
+int lc_atomic(const char*,const char*);
+int lc_version(LcStore*,const LcInstance*,const char*,const char*,const char*);
+int lc_restore(LcStore*,const char*);
+int lc_seed_optimized(LcStore*);
+int lc_mode(LcStore*,const LcInstance*,const char*);
+int lc_create_template(LcStore*,const char*,int,LcInstance*);

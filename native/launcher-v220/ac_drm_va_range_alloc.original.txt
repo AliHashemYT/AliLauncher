@@ -1,0 +1,175 @@
+int
+ac_drm_va_range_alloc(ac_drm_device *dev, enum amdgpu_gpu_va_range va_range_type, uint64_t size,
+                      uint64_t va_base_alignment, uint64_t va_base_required,
+                      uint64_t *va_base_allocated, amdgpu_va_handle *va_range_handle, uint64_t flags)
+{
+   if (!size)
+      return -EINVAL;
+
+   /* AMDGPU_VA_RANGE_HIGH arrives on EVERY call and is deliberately ignored: this device reports
+    * high_va_offset = high_va_max = 0, so there is no second window to serve it from. Saying so once beats
+    * either pretending or failing - libdrm itself falls back to the low range when the high one is empty. */
+   if (flags & AMDGPU_VA_RANGE_HIGH) {
+      static unsigned said;
+      if (orbis_budget(&said, 1)) {
+         mesa_logi("orbis-drm: AMDGPU_VA_RANGE_HIGH ignored - this device reports no high VA window");
+      }
+   }
+
+   /* THE PAGE SIZE IS A FLOOR ON THE ALIGNMENT, not a formality: RADV rounds a mapping up to it, so two VA
+    * ranges closer together than one page would be mapped on top of each other. */
+   const uint64_t align = MAX2(va_base_alignment, orbis_page_size());
+   /* 32-bit requests are a HARD constraint, not a preference: address32_hi is reported as 0. */
+   /* A 32-bit request must land in the 4 GiB window amdgpu_sw_info_address32_hi names, which is the one the
+    * arena's base lives in - not "below 4 GiB", which was only true while this port chose its own window. */
+    const uint64_t hi_window_end = ((orbis_va_base >> 32) + 1) << 32;
+   const uint64_t limit = (flags & AMDGPU_VA_RANGE_32_BIT) ? MIN2(hi_window_end, orbis_va_end) : orbis_va_end;
+
+   struct amdgpu_va *va = calloc(1, sizeof(*va));
+   if (!va)
+      return -ENOMEM;
+   va->size = size;
+
+   simple_mtx_lock(&orbis_va_lock);
+
+   /* ⚠ NEVER HAND BACK AN ADDRESS, TO ASK WHETHER RECYCLING THEM IS WHAT MAKES THIS PORT RANDOM.
+    *
+    * Two runs of the SHIPPED configuration, back to back, same 802 cases, same driver, same env:
+    *
+    *   run A   binding_model 580 Pass   geometry 179 Pass / 0 Fail    multiview 3 Pass / 21 Fail
+    *   run B   binding_model 579 FAIL   geometry 148 Pass / 31 Fail   multiview 3 Pass / 21 Fail
+    *
+    * 613 tests went Pass -> Fail with nothing changed. The driver's own log cannot tell the runs apart: the
+    * same seven ring sizes to the byte, the same sixteen aliasing warnings, no VA errors in either.
+    *
+    * ⚠ AND MULTIVIEW IS THE PROOF THAT COUNTING HIDES IT. Both runs report 3 Pass / 21 Fail - and the THREE
+    * ARE DIFFERENT TESTS EACH TIME. Six distinct cases passed across two runs, three per run. The count looks
+    * like a stable measurement; the identity is a coin toss. Every number this port has reasoned from - "63
+    * failures", "78/78", "180/181", the eight ring configurations - is a count.
+    *
+    * The suspect has been on the open list all along: this allocator is first-fit over a sorted list, and a
+    * retired range is removed from that list, so its address is available again immediately. A buffer still
+    * being written through a stale pointer then lands in whatever moved in.
+    *
+    * ORBIS_VA_NO_REUSE=1 keeps a high-water mark and allocates only above it, so no address is ever handed
+    * out twice in a process. If the flakiness goes away, address recycling IS the mechanism and the fix is a
+    * real quarantine rather than another multiplier somewhere else.
+    *
+    * ⚠ IT WILL EXHAUST THE ARENA ON A LONG RUN, and that is expected rather than a failure of the experiment:
+    * a 1 GiB window cannot serve a CTS sweep without reuse. "out of device VA" below says so plainly, and a
+    * run that gets far enough to answer the question before it is still an answer. */
+   static int no_reuse = -1;
+   static uint64_t va_high_water;
+   if (no_reuse < 0) {
+      const char *const e = getenv("ORBIS_VA_NO_REUSE");
+      no_reuse = (e != NULL && *e != '\0' && *e != '0') ? 1 : 0;
+      if (no_reuse)
+         mesa_logi("orbis-drm: ORBIS_VA_NO_REUSE - no virtual address will be handed out twice. This asks "
+                   "whether recycling them is what makes this port's results random; expect the arena to run "
+                   "out on a long run, which is the cost of the answer rather than a fault.");
+   }
+
+   struct amdgpu_va **link = &orbis_va_list;
+   uint64_t candidate = orbis_align_up(MAX2(va_base_required, orbis_va_base), align);
+
+   /* The high-water mark never applies to a replay address, which must be satisfied exactly or refused. */
+   if (no_reuse && !va_base_required)
+      candidate = orbis_align_up(MAX2(candidate, va_high_water), align);
+
+   if (va_base_required) {
+      /* A replay address (VK_KHR_buffer_device_address's capture/replay). It is satisfied EXACTLY or not at
+       * all - moving it would make a captured trace address different memory than it captured. */
+      if (va_base_required < orbis_va_base || va_base_required + size > limit ||
+          (va_base_required & (align - 1))) {
+         simple_mtx_unlock(&orbis_va_lock);
+         free(va);
+         return -EINVAL;
+      }
+      candidate = va_base_required;
+   }
+
+   for (;;) {
+      while (*link && (*link)->base + (*link)->size <= candidate)
+         link = &(*link)->next;
+
+      const bool clash = *link && candidate + size > (*link)->base;
+      if (!clash)
+         break;
+
+      if (va_base_required) {
+         /* The exact address is taken. */
+         simple_mtx_unlock(&orbis_va_lock);
+         free(va);
+         return -EINVAL;
+      }
+      candidate = orbis_align_up((*link)->base + (*link)->size, align);
+      link = &(*link)->next;
+   }
+
+   if (candidate + size > limit) {
+      simple_mtx_unlock(&orbis_va_lock);
+      free(va);
+      mesa_loge("orbis-drm: out of %s VA for %" PRIu64 " bytes%s",
+                (flags & AMDGPU_VA_RANGE_32_BIT) ? "32-bit" : "device", size,
+                no_reuse ? " - with ORBIS_VA_NO_REUSE set, so this is the window being consumed rather than "
+                           "fragmented, and everything measured before this line still stands"
+                         : "");
+      return -ENOMEM;
+   }
+
+   /* Raise the mark before the range is committed, so a failure above cannot leave it half-advanced. */
+   if (no_reuse)
+      va_high_water = candidate + size;
+
+   /* ⚠ A PAGE OF SLACK AFTER EVERY RANGE, BECAUSE RADV'S PAD PAGE CANNOT ALIAS HERE.
+    *
+    * RADEON_FLAG_VM_PAD_1PAGE makes RADV map offset 0 of a buffer A SECOND TIME, at the address just past the
+    * buffer. It is an overrun absorber: a shader that reads or writes slightly past the end lands on a real page,
+    * and on Linux that page IS page 0 of the same buffer, so the access is harmless to everything else.
+    *
+    * This arena is ONE flat mapping and cannot alias, so a write through that page does NOT come back to the
+    * buffer - it lands on the arena bytes after it.
+    *
+    * ⚠ AND THAT IS NOT THE DEFECT I FIRST WROTE HERE. I claimed the overrun reaches the NEXT ALLOCATION; it does
+    * not. radv_amdgpu_bo_va_size reserves `align64(bo_size, page) + page`, so the pad page's address is inside the
+    * BO's OWN VA reservation and no other buffer can be there. The slack below is therefore belt-and-braces rather
+    * than a fix, and it is kept only because it is one page against a 1 GiB arena and it makes the invariant
+    * explicit instead of inherited from another file's arithmetic.
+    *
+    * Which is one mechanism for every symptom left in this hunt:
+    *   - a descriptor pool with float data in it from element 1280 on: `46391d1c 44046408 45f31ab8 45f3647e`
+    *     decodes as 11847.28, 529.56, 7779.34, 7788.56 - world coordinates, written past the end of whatever
+    *     allocation sits before that pool
+    *   - a float at dword 0 of a command stream, in the submissions right after the GPU-driven frame
+    *   - and then scattered unmapped reads, because the GPU builds descriptors out of those floats
+    *
+    * So: never place two ranges adjacent. One page of slack means an overrun writes into nothing, exactly as the
+    * pad page intends, and the cost is a page per allocation - 16 KiB against a 1 GiB arena, times the ~150
+    * allocations a Gothic boot makes.
+    *
+    * THE GAP IS RESERVED, NOT MERELY SKIPPED: it is part of this range's recorded size, so the first-fit walk below
+    * cannot hand it to anybody, and freeing this range returns the gap with it. */
+   {
+      const char *const off = getenv("ORBIS_NO_VA_GAP");
+      const uint64_t    gap = off != NULL ? 0 : orbis_page_size();
+      if (gap != 0 && candidate + size + gap <= limit) {
+         va->size = size + gap;
+         static unsigned said;
+         if (orbis_budget(&said, 1)) {
+            mesa_logi("orbis-drm: reserving one %" PRIu64 " KiB page of slack after every VA range - RADV's pad "
+                      "page cannot alias in a flat arena, so without it an overrun writes into the next "
+                      "allocation (ORBIS_NO_VA_GAP=1 disables it)",
+                      gap / 1024);
+         }
+      }
+   }
+
+   va->base = candidate;
+   va->next = *link;
+   *link = va;
+   simple_mtx_unlock(&orbis_va_lock);
+
+   *va_base_allocated = va->base;
+   *va_range_handle = va;
+   return 0;
+}

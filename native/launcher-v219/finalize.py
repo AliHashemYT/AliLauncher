@@ -1,0 +1,19 @@
+"""Freeze the exact delivered OptiFine candidate; physical testing remains pending."""
+from pathlib import Path
+from datetime import datetime,timezone
+import json
+from common import ROOT,HERE,bind
+assert HERE.resolve()==(ROOT/'native/launcher-v219').resolve()
+target=ROOT/'artifacts/native-launcher-handoff-2.19-v2.json';assert not target.exists()
+required=['native-launcher-build-2.19-v2.json','native-launcher-package-2.19-v2.json','native-launcher-delivery-2.19-v2.json','launcher-keystone-reference-2.19-v2.json','launcher-package-preservation-2.19-v2.json','launcher-legacy-integration-2.19-v2.json','launcher-legacy-gameplay-2.19-v2.json','launcher-optifine-reference-2.19-v1.json','launcher-legacy-display-2.19-v1.json','launcher-legacy-payloads-2.19-v2.json','native-launcher-2.18-outcome-v1.json','launcher-standard-template-2.15-v1.json','launcher-standard-default-reference-2.19-v2.json','launcher-streaming-analysis-reference-2.19-v2.json']
+for name in required:assert(ROOT/'artifacts'/name).is_file(),name
+bp=ROOT/'artifacts/native-launcher-build-2.19-v2.json';b=json.loads(bp.read_text());p=json.loads((ROOT/'artifacts/native-launcher-package-2.19-v2.json').read_text());d=json.loads((ROOT/'artifacts/native-launcher-delivery-2.19-v2.json').read_text());opt=json.loads((ROOT/'artifacts/launcher-optifine-reference-2.19-v1.json').read_text())
+assert p['sourceSession']==bind(bp) and d['package']==p['package'] and d['transferVerified'] and not d['installOrLaunchPerformed']
+assert opt['build']==bind(bp) and opt['actualOriginalOptiFineTitleWorldSaveReloadPass'] and not opt['physicalOptiFineVerified']
+for row in b['sources']+b['javaSources']:assert bind(row['path'])==row
+receipts=sorted(set([ROOT/'artifacts'/n for n in required]+list((ROOT/'artifacts').glob('*2.19-v2.json'))))
+source=[f for folder in [HERE,ROOT/'native/legacy-runtime-v219',ROOT/'native/legacy-display-v219']for f in sorted(folder.rglob('*'))if f.is_file()and '__pycache__'not in f.parts];assert all(not f.is_symlink()for f in source)
+result=dict(schema=1,status='delivered_genuine_OptiFine_M5_and_1080_legacy_candidate_PC_verified_physical219_pending',utc=datetime.now(timezone.utc).isoformat(),remote=d['remote'],package=d['package'],buildId=b['buildId'],finalBuild=bind(bp),receipts=[bind(f)for f in receipts],source=[bind(f)for f in source],documents=[bind(ROOT/'docs/native-launcher-2.19.md'),bind(ROOT/'docs/agent-handoff.md'),bind(ROOT/'README.md')],analysisParser=bind(ROOT/'scripts/analyze-streaming-benchmark-219.py'),hostOptiFineOriginalTitleWorldSaveReopenPassed=True,hostVanillaTitleWorldSaveReopenPassed=True,hostNative1080AndF8Passed=True,physical218VanillaUserReportedFine=True,physical219OptiFineVerified=False,physical219ResolutionVerified=False,physicalSpeedupMeasured=False,modernMainAndNativeArchivesPreserved=True,modJarsPreserved=49,standardTemplateFilesPreserved=17,legacyHeapMiB=1536,modernHeapMiB=2048,preferredExistingInstance='i-bench204-fo',existingConsoleWorldDataModified=False,rescueModified=False,proprietaryOptiFineOrDerivedGameInPackage=False,privateDerivedGameCacheNotForRedistribution=True,publicRedistributionReady=False,nextAction='Install219only/selectMinecraft1.8.9Optimized/allowofficialM5download/check1080andtitle/createNEWseparate1.8.9world/move/audio/SaveQuit/reopen/QuitGame. F8requests720. Neveropen1.20worldin1.8. LeavefailureFTP/noanotherbuild.',sourceProvenance='Exact consumed source/object/package inputs bound. Historical whole-engine public clean build remains partial. Collector/parser/final verification and delivery docs are host-only and may have been finalized after packaging; runtime inputs remain hash-bound.')
+target.write_text(json.dumps(result,indent=2)+'\n')
+for f in source+[ROOT/'docs/native-launcher-2.19.md',ROOT/'scripts/analyze-streaming-benchmark-219.py',target]+receipts:f.chmod(0o444)
+print(target)

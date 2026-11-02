@@ -1,0 +1,5 @@
+#2.12 scope
+
+Physical211 hasthreecompletedgame runs,alllegacyfallback:16chunksmesh-growthGPUfailure,shaderApplytextureallocation/stagingmapfailure,10chunksnormalexit0/noallocfail.Useexactoutcome/550stablewhitelistedfiles. No211demandGPUexecutionorRAMsavingclaim.
+
+212 repair:nonzerohints/pagealignment,boundedVA-onlycapacities,high32containment/cleanup,failure-transparentactivation. Hostfailedreserve/retry/windowboundaries/retirementchecks;physicalPS4pending. ControllerFPS/alignedmesh/FO49/C1/2GiB/audio/LAN/worldsunchanged.

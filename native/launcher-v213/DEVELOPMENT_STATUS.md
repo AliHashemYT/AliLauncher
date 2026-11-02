@@ -1,0 +1,1 @@
+2.13 native guard-alias candidate. See docs/native-launcher-2.13.md. Physical 2.12 single-view CPU preflight passed; window creation failed before GPU submissions. 2.13 coherent aliases and gameplay remain unverified. No performance claim.

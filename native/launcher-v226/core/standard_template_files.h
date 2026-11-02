@@ -1,0 +1,20 @@
+#pragma once
+static const char*const lc_standard_files[]={
+ "config/borderlessmining.json",
+ "config/continuity.json",
+ "config/dynamic_fps.json",
+ "config/entityculling.json",
+ "config/ferritecore.mixin.properties",
+ "config/holdthatchunk.json",
+ "config/immediatelyfast.json",
+ "config/indium-renderer.properties",
+ "config/iris.properties",
+ "config/lambdynlights.toml",
+ "config/modelfix-client.json",
+ "config/moreculling.toml",
+ "config/orbiscraft-streaming.properties",
+ "config/sodium-extra-options.json",
+ "config/sodium-extra.properties",
+ "config/sodium-options.json",
+ "options.txt",
+};

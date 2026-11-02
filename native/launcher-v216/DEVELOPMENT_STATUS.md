@@ -1,0 +1,1 @@
+2.16 fragmented direct-memory fallback candidate.2.13 physically rendered and played ~293seconds after join, then JavaGLbufferallocationfailure. Preserve its normal path/settings/controller performance.2.16GPU segmentation and sustained stability pending physical test. See docs/native-launcher-2.16.md.

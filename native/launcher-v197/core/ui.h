@@ -1,0 +1,35 @@
+#pragma once
+#include "store.h"
+#include <stdint.h>
+#include <string>
+#include <vector>
+enum { LC_UP=16,LC_RIGHT=32,LC_DOWN=64,LC_LEFT=128,LC_L1=1024,LC_R1=2048,LC_TRIANGLE=4096,LC_CIRCLE=8192,LC_CROSS=16384,LC_SQUARE=32768,LC_OPTIONS=8 };
+struct LcUi {
+ int tab=0,selected=0,focus=0,modal=0,key=0,setting=0,createKind=0;
+ bool safe=false,confirmDelete=false,shift=false,accountRequired=false;
+ bool profile=false,navFocus=false,toolbarFocus=false;
+ int navIndex=0,profileAction=0;
+ std::string edit,message;
+ uint64_t copiedBytes=0,copiedFiles=0;
+ struct Row {std::string id,title,description,status,version,actionId;bool enabled=true;};
+ std::vector<Row> rows;
+ std::string query,request,serviceTitle,serviceMessage,listKind,projectId,requestAction,clientId;
+ int row=0,offset=0,totalResults=0,versionFilter=0,sort=0,category=0,serviceControl=0;
+ bool serviceBusy=false;
+ std::string accountId,accountName="OrbisCraft",overrideId,overrideName;
+ bool privateDevelopment=false,useOverride=false,rememberAccount=false;
+ int accountRow=0;
+};
+void lc_draw(uint32_t*,const unsigned char*,LcUi&,const LcStore&,bool connected,bool busy);
+// 1 play,2 exit,3 clone. Other edits/creates run through the store.
+int lc_input(LcUi&,LcStore&,uint32_t,LcInstance*);
+void lc_search(LcUi&,const LcStore&);
+void lc_page(LcUi&,const LcStore&,int);
+void lc_row_action(LcUi&,LcStore&,int);
+void lc_account_load(LcUi&,const LcStore&);
+int lc_account_save(LcUi&,const LcStore&);
+int lc_account_signout(const LcStore&);
+int lc_account_storage(const LcStore&,bool);
+void lc_draw_failure(uint32_t*,const unsigned char*,int);
+void lc_navigate(LcUi&,const LcStore&,int);
+void lc_profile_action(LcUi&,const LcStore&,int);
