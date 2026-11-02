@@ -1,11 +1,14 @@
-# Port Check 0.13 — Java-owned Vulkan drawing candidate
+# Port Check 0.13 â€” Java-owned Vulkan drawing candidate
 
-AliLauncher — created and maintained by AliHashemYT.
+AliLauncher â€” created and maintained by AliHashemYT.
 
-**Physical PS4 result: pending. This is not Minecraft and is not a gameplay or
-PS4 performance result.** Native compilation and strict linking have passed;
+**Physical PS4 result: FAILED. No visible triangle or demonstration.**
+Two matching console runs stopped at `AssertionError: real WSI extent`, then
+shut down the JVM and requested Home after 3.84 and 4.00 seconds. Installed SFO
+confirms0.13; no frames were presented. [Physical evidence](evidence/port-check-0.13-physical.json).
+This is not Minecraft or a PS4 performance result. Native compilation and strict linking have passed;
 the final package passed extraction/hash checks and complete FTP readback.
-PC fault checks passed. Physical execution remains pending.
+PC fault checks passed. Physical execution failed as recorded above.
 
 ## What changed from 0.12
 
@@ -42,7 +45,7 @@ to PS4 or prove runtime GLSL compilation.**
 | Real Java-owned Vulkan draw/present loop | Windows Java 25, NVIDIA GeForce RTX 2070 SUPER: 2,013 draws and frames, cleanup completed | Host SDL/Vulkan drivers; no PS4 VideoOut acknowledgment test |
 | Failure preservation | PC injected init, acquire, fence and acknowledgment failures retained the first exception | Fault simulation, not a physical GPU fault |
 | Package payload/integrity and delivery | SELF/TLS/lifecycle/PKG validation; all 165 extracted payloads verified; entire FTP file read back and SHA-256 matched | Physical installation/execution pending |
-| PS4 draw/present and shutdown | Not tested | Requires manual console run and matching logs |
+| PS4 draw/present and shutdown | FAILED: Java extent assertion, zero draws/presents; orderly shutdown | Numeric caps were not logged; corrected0.14 must prove selection and presentation |
 | Minecraft 26.3 | Not executed | No title, world, controls, saving or FPS claim |
 
 The ignored local host receipt is
@@ -53,7 +56,7 @@ native libraries are not packaged for PS4. Build, package and delivery receipts
 must bind the actual final source and payload hashes; raw local logs stay out of
 Git.
 
-## Isolation and manual test
+## Isolation and superseded manual test
 
 This remains the separate **ALIP26301** Port Check application. It replaces a
 previous Port Check installation, not the working **PSJV00004** AliLauncher.
@@ -64,7 +67,7 @@ unchanged.
 Verified FTP destination:
 `/data/pkg/AliLauncher-26.3-Port-Check-0.13.pkg`.
 
-Full-file SHA-256 readback passed. Manually install and launch once.
+Full-file SHA-256 readback passed. This failed candidate is superseded; do not reinstall it for gameplay.
 Expected output is a colored triangle over changing backgrounds for approximately
 12 seconds followed by PS4 Home. No world loading or input exercise is needed.
 Report triangle/colors, Home/error/black screen, and leave FTP available for
@@ -102,5 +105,5 @@ SHA-256: `2c19f6256417d621607e35ab65b6760c376b961a9cd21240bc68cf879c8e1b23`.
 
 [Sanitized candidate receipt](evidence/port-check-0.13-candidate.json) records
 source, package and PC checks. Immutable local build/package/delivery receipts
-remain alongside their respective outputs, with raw logs outside Git. No
-physical 0.13 pass, gameplay milestone, stable tag or alpha release is claimed.
+remain alongside their respective outputs, with raw logs outside Git. The
+physical 0.13 failure is now recorded; no gameplay milestone, stable tag or alpha release is claimed.

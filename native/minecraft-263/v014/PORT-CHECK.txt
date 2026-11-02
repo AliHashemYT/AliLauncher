@@ -1,0 +1,22 @@
+AliLauncher — created and maintained by AliHashemYT.
+Java 25 / Minecraft 26.3 Port Check 0.14 — NOT MINECRAFT.
+
+Separate title ALIP26301. Working AliLauncher PSJV00004 is not replaced.
+No authentication, Minecraft files, saved accounts, profiles or worlds accessed.
+
+Retains selected Java25/C1, JNI/libffi, thread and GC regression checks.
+Adds Java/LWJGL-owned direct Vulkan device, swapchain, SPIR-V shader pipeline,
+vertex buffer, draws, submission, presentation, resource cleanup and SDL window.
+Native observer checks actual PS4 VideoOut acknowledgments, not a drawing helper.
+Expected: colored triangle on changing backgrounds for about 12 seconds, Home.
+Physical success requires matching per-run logs, ACKs and clean JVM shutdown.
+An uncertain GPU wait defers resource destruction to process termination.
+
+This private incremental build inherits recorded local Java25/SDL/Mesa archives.
+It is not a redistributable/fresh-clone alpha or Minecraft gameplay milestone.
+Retain upstream legal notices in this package and corresponding source records.
+
+0.13 PHYSICAL TEST FAILED: Java assertion on Vulkan surface extent, then normal
+JVM shutdown and Home, with zero presented frames. 0.14 handles undefined extent
+within advertised bounds, records early native startup before JVM creation and
+traces each graphics setup stage. Physical success of this fix is UNVERIFIED.

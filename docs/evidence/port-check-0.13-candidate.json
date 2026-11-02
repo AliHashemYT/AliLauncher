@@ -36,9 +36,11 @@
     "physicalPs4Proof": false
   },
   "physicalPs4": {
-    "status": "pending",
+    "status": "failed",
     "minecraftExecuted": false,
-    "gameplayVerified": false
+    "gameplayVerified": false,
+    "diagnosis": "real WSI extent Java assertion before swapchain creation",
+    "evidence": "docs/evidence/port-check-0.13-physical.json"
   },
   "authentication": {
     "executed": false,

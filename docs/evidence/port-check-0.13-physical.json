@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "project": "AliLauncher",
+  "creator": "AliHashemYT",
+  "version": "0.13",
+  "physicalResult": "failed",
+  "classification": "Java_assertion_then_orderly_JVM_and_shell_exit",
+  "collectionHadErrors": false,
+  "installedMetadata": [
+    {
+      "remote": "/user/appmeta/ALIP26301/param.sfo",
+      "read": false,
+      "error": "error_perm: 550 Requested action not taken. File unavailable."
+    },
+    {
+      "remote": "/system_data/priv/appmeta/ALIP26301/param.sfo",
+      "read": true,
+      "titleId": "ALIP26301",
+      "appVersion": "0.13",
+      "version": "0.13",
+      "title": "AliLauncher 26.3 Port Check",
+      "bytes": 1076,
+      "sha256": "1047a62f7b259f4ed93597a1fa2308aec6eee80b0fa967dc9a433f3ce2193259"
+    }
+  ],
+  "preservedRollback": {
+    "remote": "/data/pkg/AliLauncher-2.31.pkg",
+    "bytes": 972292096,
+    "sha256": "5bb5c01c0549053e2f21b6c754c2475f8dc956b4fff23ec8bb22c07897965446",
+    "fullReadbackVerified": true,
+    "installedOrLaunched": false
+  },
+  "runs": [
+    {
+      "runId": "2502600184",
+      "childRunId": "6703130224",
+      "appVersion": "0.13",
+      "buildId": "alilauncher-java25-vulkan013-a59b29a05752404a",
+      "physicalResult": "failed_no_triangle_controlled_exit",
+      "firstFailure": "java.lang.AssertionError: real WSI extent",
+      "firstFailureSource": "Native25Lwjgl.java:112",
+      "exitCode": 92,
+      "wrapperExitMeaning": "EPROTO_after_Java_exception_not_stable_game_preflight",
+      "vmCreateCode": 0,
+      "vmDestroyCode": 0,
+      "javaSmokePassed": true,
+      "compiledMethodFlags": 31,
+      "lwjglMaxPhase": 304,
+      "nativeTimeout": false,
+      "nativeFatalObservations": 0,
+      "managedSignalObservations": 2,
+      "presented": 0,
+      "acknowledged": 0,
+      "timestamps": [
+        {
+          "stage": "main-entered",
+          "elapsedUs": 7132,
+          "value": 0
+        },
+        {
+          "stage": "JNI-CreateJavaVM-begin",
+          "elapsedUs": 1348089,
+          "value": 0
+        },
+        {
+          "stage": "JNI-CreateJavaVM-return",
+          "elapsedUs": 2281286,
+          "value": 0
+        },
+        {
+          "stage": "java25-probe-return",
+          "elapsedUs": 2539693,
+          "value": 0
+        },
+        {
+          "stage": "java25-LWJGL-exception",
+          "elapsedUs": 3804232,
+          "value": 92
+        },
+        {
+          "stage": "DestroyJavaVM-return",
+          "elapsedUs": 3809730,
+          "value": 0
+        },
+        {
+          "stage": "worker-join",
+          "elapsedUs": 3843254,
+          "value": 0
+        },
+        {
+          "stage": "shell-exit-request",
+          "elapsedUs": 3843857,
+          "value": 0
+        }
+      ],
+      "evidence": [
+        {
+          "file": "j25-2502600184-trace.jsonl",
+          "bytes": 12115,
+          "sha256": "0245f724df1dc61cc9053c484c01cf88f0589ce865a3861e380b6c6ab79a74a0"
+        },
+        {
+          "file": "j25-2502600184-summary.json",
+          "bytes": 923,
+          "sha256": "5ce45ccb45d6d8ae399ecb0382b285000e66b5a03b55082a34d47b0b9fa3bf63"
+        },
+        {
+          "file": "j25-2502600184-java.log",
+          "bytes": 581,
+          "sha256": "33f58f10a73fbcacc28015c29820fdf4bef17bbf5585222ed85732998380616f"
+        },
+        {
+          "file": "j25-2502600184-fault.jsonl",
+          "bytes": 668,
+          "sha256": "005b1ae2ad5c1334e7f83632a21dd427ff1cf9a7238722027debcd1d50337ff2"
+        },
+        {
+          "file": "sdl-6703130224-trace.jsonl",
+          "bytes": 11745,
+          "sha256": "341fc07b722500f978e5c449a45e9256a771b8813c3c1635ee113c881c37195c"
+        },
+        {
+          "file": "sdl-6703130224-summary.json",
+          "bytes": 614,
+          "sha256": "499086aeba44b66f57395ce809b59ce1a0bdb99d18d8743b6cab0da9419e8d94"
+        },
+        {
+          "file": "sdl-6703130224-driver.log",
+          "bytes": 5856,
+          "sha256": "c4376c585153c59e114d6bad25b652ab1bd62a4784334a11725ffb8b29b6ede8"
+        }
+      ]
+    },
+    {
+      "runId": "2519083255",
+      "childRunId": "6912019564",
+      "appVersion": "0.13",
+      "buildId": "alilauncher-java25-vulkan013-a59b29a05752404a",
+      "physicalResult": "failed_no_triangle_controlled_exit",
+      "firstFailure": "java.lang.AssertionError: real WSI extent",
+      "firstFailureSource": "Native25Lwjgl.java:112",
+      "exitCode": 92,
+      "wrapperExitMeaning": "EPROTO_after_Java_exception_not_stable_game_preflight",
+      "vmCreateCode": 0,
+      "vmDestroyCode": 0,
+      "javaSmokePassed": true,
+      "compiledMethodFlags": 31,
+      "lwjglMaxPhase": 304,
+      "nativeTimeout": false,
+      "nativeFatalObservations": 0,
+      "managedSignalObservations": 2,
+      "presented": 0,
+      "acknowledged": 0,
+      "timestamps": [
+        {
+          "stage": "main-entered",
+          "elapsedUs": 66995,
+          "value": 0
+        },
+        {
+          "stage": "JNI-CreateJavaVM-begin",
+          "elapsedUs": 1467400,
+          "value": 0
+        },
+        {
+          "stage": "JNI-CreateJavaVM-return",
+          "elapsedUs": 2411471,
+          "value": 0
+        },
+        {
+          "stage": "java25-probe-return",
+          "elapsedUs": 2660397,
+          "value": 0
+        },
+        {
+          "stage": "java25-LWJGL-exception",
+          "elapsedUs": 3920440,
+          "value": 92
+        },
+        {
+          "stage": "DestroyJavaVM-return",
+          "elapsedUs": 3926022,
+          "value": 0
+        },
+        {
+          "stage": "worker-join",
+          "elapsedUs": 3996905,
+          "value": 0
+        },
+        {
+          "stage": "shell-exit-request",
+          "elapsedUs": 3997524,
+          "value": 0
+        }
+      ],
+      "evidence": [
+        {
+          "file": "j25-2519083255-trace.jsonl",
+          "bytes": 12120,
+          "sha256": "1fc48ca80c31253614dfb0aa3bf4b07c332e59451906e104854fcae82e35e295"
+        },
+        {
+          "file": "j25-2519083255-summary.json",
+          "bytes": 923,
+          "sha256": "3075b661141226597a27b21e23d648c67817de29de2a0d2331dbd1fbbff5084e"
+        },
+        {
+          "file": "j25-2519083255-java.log",
+          "bytes": 581,
+          "sha256": "33f58f10a73fbcacc28015c29820fdf4bef17bbf5585222ed85732998380616f"
+        },
+        {
+          "file": "j25-2519083255-fault.jsonl",
+          "bytes": 668,
+          "sha256": "005b1ae2ad5c1334e7f83632a21dd427ff1cf9a7238722027debcd1d50337ff2"
+        },
+        {
+          "file": "sdl-6912019564-trace.jsonl",
+          "bytes": 11747,
+          "sha256": "fbaed2e14315754ed51b5959acddfef77986637bc626369c467f221e319e7f68"
+        },
+        {
+          "file": "sdl-6912019564-summary.json",
+          "bytes": 614,
+          "sha256": "38ba34308a8b34338a6d5ca31cf64061a8a4c4e9e6d99845a7c0518c9758b713"
+        },
+        {
+          "file": "sdl-6912019564-driver.log",
+          "bytes": 5856,
+          "sha256": "010bdc286f6937c03dcbfd9e79aa22e5401e84b5967d2dbc5cf250f6523e7f65"
+        }
+      ]
+    }
+  ],
+  "worldsAccessed": false,
+  "accountsAccessed": false,
+  "minecraftExecuted": false,
+  "numericSurfaceCapabilitiesCaptured": false,
+  "sourceBackedExplanation": "Java fixed-extent assertion did not implement Vulkan undefined-currentExtent handling retained by working native helper",
+  "nextFix": "Select actual SDL pixel extent for undefined currentExtent within bounds; retain strict720p; log raw caps and exact selected extent"
+}
