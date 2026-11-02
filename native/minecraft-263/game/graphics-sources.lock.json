@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "sources": [
+    {
+      "name": "shaderc",
+      "repository": "https://github.com/google/shaderc",
+      "commit": "baec0c74d6dca70c52d937e2e5bf6ffcd449e430",
+      "tag": "v2026.2",
+      "url": "https://codeload.github.com/google/shaderc/tar.gz/baec0c74d6dca70c52d937e2e5bf6ffcd449e430",
+      "archive": {
+        "path": "G:\\OrbisCraft-Builds\\sources\\minecraft263\\shaderc-baec0c74d6dca70c52d937e2e5bf6ffcd449e430.tar.gz",
+        "bytes": 229116,
+        "sha256": "d164c53f71de3e1ffc2ea0edd650fc3931ecdac32b537aad48fccb009976a3c8"
+      },
+      "directory": "G:\\OrbisCraft-Builds\\sources\\minecraft263\\shaderc-baec0c74d6dca70c52d937e2e5bf6ffcd449e430"
+    },
+    {
+      "name": "glslang",
+      "repository": "https://github.com/KhronosGroup/glslang",
+      "commit": "5ed4003a18a10a9d1bd7e43aaf1664499abffa83",
+      "tag": null,
+      "url": "https://codeload.github.com/KhronosGroup/glslang/tar.gz/5ed4003a18a10a9d1bd7e43aaf1664499abffa83",
+      "archive": {
+        "path": "G:\\OrbisCraft-Builds\\sources\\minecraft263\\glslang-5ed4003a18a10a9d1bd7e43aaf1664499abffa83.tar.gz",
+        "bytes": 4321644,
+        "sha256": "66ada8e61f1bd59faaddeff2f047d139fb6cb60ac17d7fcecaebe27a169ecb2f"
+      },
+      "directory": "G:\\OrbisCraft-Builds\\sources\\minecraft263\\glslang-5ed4003a18a10a9d1bd7e43aaf1664499abffa83"
+    },
+    {
+      "name": "spirv-tools",
+      "repository": "https://github.com/KhronosGroup/SPIRV-Tools",
+      "commit": "c1cb30bb04e2bf911755a40df1242cc6e3d83e26",
+      "tag": null,
+      "url": "https://codeload.github.com/KhronosGroup/SPIRV-Tools/tar.gz/c1cb30bb04e2bf911755a40df1242cc6e3d83e26",
+      "archive": {
+        "path": "G:\\OrbisCraft-Builds\\sources\\minecraft263\\spirv-tools-c1cb30bb04e2bf911755a40df1242cc6e3d83e26.tar.gz",
+        "bytes": 3476023,
+        "sha256": "469f0e1221354803d7c81deb334c172a681826adb11471b36ada5a77cf53ad45"
+      },
+      "directory": "G:\\OrbisCraft-Builds\\sources\\minecraft263\\spirv-tools-c1cb30bb04e2bf911755a40df1242cc6e3d83e26"
+    },
+    {
+      "name": "spirv-headers",
+      "repository": "https://github.com/KhronosGroup/SPIRV-Headers",
+      "commit": "ad9184e76a66b1001c29db9b0a3e87f646c64de0",
+      "tag": null,
+      "url": "https://codeload.github.com/KhronosGroup/SPIRV-Headers/tar.gz/ad9184e76a66b1001c29db9b0a3e87f646c64de0",
+      "archive": {
+        "path": "G:\\OrbisCraft-Builds\\sources\\minecraft263\\spirv-headers-ad9184e76a66b1001c29db9b0a3e87f646c64de0.tar.gz",
+        "bytes": 565709,
+        "sha256": "b5b7eba62453eb8c6f6a5fbf7155b71cde693bafe9cd5f03b79ed8c714816afe"
+      },
+      "directory": "G:\\OrbisCraft-Builds\\sources\\minecraft263\\spirv-headers-ad9184e76a66b1001c29db9b0a3e87f646c64de0"
+    },
+    {
+      "name": "spirv-cross",
+      "repository": "https://github.com/KhronosGroup/SPIRV-Cross",
+      "commit": "a0fba56c34a6700f1724bf9b751da5b488a3775c",
+      "tag": "vulkan-sdk-1.4.341.0",
+      "url": "https://codeload.github.com/KhronosGroup/SPIRV-Cross/tar.gz/a0fba56c34a6700f1724bf9b751da5b488a3775c",
+      "archive": {
+        "path": "G:\\OrbisCraft-Builds\\sources\\minecraft263\\spirv-cross-a0fba56c34a6700f1724bf9b751da5b488a3775c.tar.gz",
+        "bytes": 1965172,
+        "sha256": "1e79592b0a498ffb854f7d71e0d5811fcedb87a25201644bbf5dbba438e01264"
+      },
+      "directory": "G:\\OrbisCraft-Builds\\sources\\minecraft263\\spirv-cross-a0fba56c34a6700f1724bf9b751da5b488a3775c"
+    },
+    {
+      "name": "freetype",
+      "repository": "https://github.com/freetype/freetype",
+      "commit": "3bd82b5f543bc84ccf2b1d0cdb63b95218099ee6",
+      "tag": "VER-2-14-1",
+      "url": "https://codeload.github.com/freetype/freetype/tar.gz/3bd82b5f543bc84ccf2b1d0cdb63b95218099ee6",
+      "archive": {
+        "path": "G:\\OrbisCraft-Builds\\sources\\minecraft263\\freetype-3bd82b5f543bc84ccf2b1d0cdb63b95218099ee6.tar.gz",
+        "bytes": 2518687,
+        "sha256": "03eba5df4bc725d8cb7b9d7e161892d6f01fc48108d557a99841903cb38f1e94"
+      },
+      "directory": "G:\\OrbisCraft-Builds\\sources\\minecraft263\\freetype-3bd82b5f543bc84ccf2b1d0cdb63b95218099ee6"
+    }
+  ],
+  "desktopNativeBinariesUsed": false
+}

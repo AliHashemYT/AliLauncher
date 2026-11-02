@@ -4,7 +4,16 @@ This directory is an in-progress Orbis port, not a playable Minecraft 26.3 relea
 Stable AliLauncher 2.31, the Java17 C1 runtime, 1.8.9/1.20.1 profiles, account
 storage and worlds are not replaced. Never open a previous world in the new port.
 
-## Current physical milestone — combined Java/LWJGL 0.12 passed
+## Current work — authentic26.3 client integration
+
+The real-client candidate and its PC/native build evidence are documented in
+[the integration notes](../../docs/minecraft-26.3-real-client.md). It invokes the
+official Minecraft main in a separate Java25 process, with genuine native
+shader/font/memory/audio providers. Its PS4 title screen is **not yet verified**.
+The latest selected physical prerequisite is Java-owned Vulkan0.14:716 draws
+and716 real VideoOut acknowledgments; see `docs/port-check-0.14.md`.
+
+## Previous selected physical milestone — combined Java/LWJGL 0.12 passed
 
 Physical0.12 now PASSED the selected combined integration test. User saw colors
 and confirmed Home. Java run3027715842 and SDL child7425321923 share build
