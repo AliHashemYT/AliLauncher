@@ -21,11 +21,15 @@ Native resolver selection is the wrapper's responsibility. A blocked system DNS
 needs a user-selected application resolver and an understandable native UI error;
 the new network settings UI and physical verification are still pending.
 
-Run `verify.py --help` for explicit tool/dependency paths. It compiles the actual
-changed Java classes, runs the existing 74-check service reference plus new
-recovery/configuration cases, and compiles the actual Orbis DNS objects.
-An explicitly supplied retained bridge provides unchanged dependencies. This
-does not prove the full runtime builds from a fresh clone.
+Run `verify.py --help` for explicit tool/dependency paths. By default it builds
+the full bridge from tracked source/pinned public dependencies, compiles the
+actual changed Java classes, runs the existing74-check service reference plus
+new recovery/configuration cases, and compiles actual Orbis DNS objects.
+`--dependency-bridge` is an optional, explicitly labeled comparison override.
+`build_frontend.py` produces the26-unit native frontend archive without old
+objects/receipts. Neither component proves the complete native runtime/PKG.
+See `docs/alpha-build.md` for baseline bytecode reproduction and hash-contract
+requirements. No new bridge may be shipped with the old expected hash.
 
 No synthetic host fixture is a Minecraft launch, account login, or PS4 result.
 No custom controller mod, runtime optimization, save migration or world version

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "scope": "Preserved 2.31 immutable runtime preflight path set; actual hashes generated from final stage",
+  "paths": [
+    "runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$NullInputStream.class",
+    "runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$NullOutputStream.class",
+    "runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$1.class",
+    "runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$2.class",
+    "runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$3.class",
+    "runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$4.class",
+    "runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$5.class",
+    "runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$6.class",
+    "runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect$Type.class",
+    "runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$Redirect.class",
+    "runtime/ps4-process-compat-classes/java/lang/ProcessBuilder$RedirectPipeImpl.class",
+    "runtime/ps4-process-compat-classes/java/lang/ProcessBuilder.class",
+    "runtime/ps4-gameplay-compat.jar",
+    "runtime/ps4-real-minecraft-launch.jar",
+    "runtime/minecraft/game-log4j2.xml"
+  ]
+}

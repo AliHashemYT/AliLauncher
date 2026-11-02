@@ -1,0 +1,744 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "baseline": "2.31 effective bridge source (2.27 generated integration plus 2.28 services)",
+  "sources": [
+    {
+      "name": "AccountSession.java",
+      "source": "native/launcher-v231/auth/AccountSession.java",
+      "bytes": 34625,
+      "sha256": "68eb3b914ab1ed9cf0e1875498b3c2586b967da4467001ffd4dce4be999ec886",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "AuthLogGuard.java",
+      "source": "native/launcher-v231/auth/AuthLogGuard.java",
+      "bytes": 2755,
+      "sha256": "af3e50ddc9ff8416669075fd37f2b0b2fe588683248ff0454be74abe9ed5cc35",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "C1Dispatch.java",
+      "source": "native/launcher-v231/fabric/generated/C1Dispatch.java",
+      "bytes": 4491,
+      "sha256": "63ca240cab7cd45a11353f91620ba748027c33e2eedab2430a2550377dc2d1a4",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "C1GameTelemetry.java",
+      "source": "native/alpha/bridge/snapshots/C1GameTelemetry.java",
+      "bytes": 517,
+      "sha256": "a140f8239bd6424425e27bd4b44ac5ca5e5cdaa2f3c3c883a16dc2245b07b5cd",
+      "origin": "preserved exact generated integration source; no downloaded game code"
+    },
+    {
+      "name": "ChunkProfileLoader.java",
+      "source": "native/launcher-v231/fabric/ChunkProfileLoader.java",
+      "bytes": 12138,
+      "sha256": "7f31e70bd944af92be9710fb14f5cb3836c31b8c9a1c9c0d5cbe33a8e401c356",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "ChunkTimings.java",
+      "source": "native/launcher-v231/fabric/ChunkTimings.java",
+      "bytes": 9788,
+      "sha256": "178bbdd8e9c745da0c5ff55e34a0307417509d1571d9bf874ec217c5c273af0d",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "Clipboard.java",
+      "source": "native/legacy-runtime-v227/clipboard/Clipboard.java",
+      "bytes": 841,
+      "sha256": "56f199be009f2c0d6854ce9f5331aa03171245cf9f74aead587d742d911065ab",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "ClipboardOwner.java",
+      "source": "native/legacy-runtime-v227/clipboard/ClipboardOwner.java",
+      "bytes": 137,
+      "sha256": "74e78d49c733b26aafabdcfba52abc7e685223adabfafe38f1e59951ec6ded3e",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "ControlifyProfilePolicy.java",
+      "source": "native/launcher-v231/fabric/ControlifyProfilePolicy.java",
+      "bytes": 6544,
+      "sha256": "876d0fdcc8eefaa83f6fbf6603052b493dbc295b8b649dc0209bfe202b62f9c9",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "ControllerInventory.java",
+      "source": "native/launcher-v231/fabric/ControllerInventory.java",
+      "bytes": 974,
+      "sha256": "35854d4a35cce477add03884daf2cb7378c1951ae31c278223732dcf9d833bdb",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "CpuScaling.java",
+      "source": "native/launcher-v231/fabric/generated/CpuScaling.java",
+      "bytes": 2038,
+      "sha256": "afe751bd6432cdf898161ace765bc9e63ff760b9b72150ab415f1d92e81f496f",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "DataFlavor.java",
+      "source": "native/legacy-runtime-v227/clipboard/DataFlavor.java",
+      "bytes": 745,
+      "sha256": "c51c5ce6c5294d87974b4bb3c84f8d465b186bda6b27dc05ebea47c626929f62",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "Dimension.java",
+      "source": "native/legacy-runtime-v227/headless/Dimension.java",
+      "bytes": 7633,
+      "sha256": "89438ad96840c2816e0ce8223393c9737107490a41c884624a53302d3cfa7aef",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "FabricBoot.java",
+      "source": "native/launcher-v231/fabric/FabricBoot.java",
+      "bytes": 6637,
+      "sha256": "8e0705077c67c5d808f6ee6ab633b5f0b57770664d55d59e1c7751f6742e7c48",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "FabricEvents.java",
+      "source": "native/launcher-v231/fabric/FabricEvents.java",
+      "bytes": 646,
+      "sha256": "fc39e867a3e8e7d72feed459453fd9a2834309842c5110f9132c20be33e8be7f",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "FabricNames.java",
+      "source": "native/launcher-v231/fabric/FabricNames.java",
+      "bytes": 5141,
+      "sha256": "65be05f82776995c5ebafda83693047371ca60642dbc17d393903cde5858afae",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "FileBudget.java",
+      "source": "native/launcher-v231/core/FileBudget.java",
+      "bytes": 435,
+      "sha256": "301f9539e3c945bb99c7ce0c0d001cf2b40dafc5b92115ea98dfbd60fefadac8",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "Forge189Content.java",
+      "source": "native/forge189/Forge189Content.java",
+      "bytes": 14392,
+      "sha256": "8f105d21ad1fc69fb69dac5f39795b41c9d397c4c80ac39ae1650a1b09465231",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "FramebufferGuard.java",
+      "source": "native/launcher-v231/fabric/FramebufferGuard.java",
+      "bytes": 3167,
+      "sha256": "fcc43c4a36d85b652e369a7c75b3fdc3ce011142edd5a2d4053ab2f918f4baa4",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "GameplayPatches.java",
+      "source": "native/launcher-v231/fabric/generated/GameplayPatches.java",
+      "bytes": 7726,
+      "sha256": "6e91ac130c138f65265c699cf4062de261d895feb3d2162e1fa6fa50694bc40d",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "GpuStorage.java",
+      "source": "native/launcher-v231/fabric/GpuStorage.java",
+      "bytes": 2307,
+      "sha256": "336f1b99fd5a130a906da6f3b366ce5c88557b3177bf34b1457457eb215a7e0e",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "GraphicsHashes.java",
+      "source": "native/launcher-v231/fabric/GraphicsHashes.java",
+      "bytes": 1247,
+      "sha256": "3659cb2af782c2b32cf3157b023e7e1fcbcd7f63ca494a01e7537a5aff95c148",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "GraphicsPatches.java",
+      "source": "native/launcher-v231/fabric/GraphicsPatches.java",
+      "bytes": 9582,
+      "sha256": "2f423c1ba11f0f288330430438fba9e0ce902986bd6ec8d5d36fc7f486d3a46a",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "HeapExperiment.java",
+      "source": "native/launcher-v231/fabric/generated/HeapExperiment.java",
+      "bytes": 2277,
+      "sha256": "5fd6852f1c61c8659fbf9f06381427b3353e50faf4a3520365a60e8e5c004a15",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "InlineFabricHooks.java",
+      "source": "native/launcher-v231/fabric/InlineFabricHooks.java",
+      "bytes": 3365,
+      "sha256": "c00a1a72d969de93a1a05be2eeedf39eec676631aaad6eb5b5aae1198e2b133d",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "InstanceSelection.java",
+      "source": "native/launcher-v231/core/InstanceSelection.java",
+      "bytes": 4258,
+      "sha256": "defc154913302c5c09ea9ac78ecf63dce82db1069196c862b559f2d4a6c940bc",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "Json.java",
+      "source": "native/launcher-v231/services/Json.java",
+      "bytes": 6167,
+      "sha256": "e3e066d6055f9a3a05b3a0373f0fa5e606c870fa35602004d0e1519c362d6ffa",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LauncherAccount.java",
+      "source": "native/launcher-v231/auth/LauncherAccount.java",
+      "bytes": 7746,
+      "sha256": "1610eac38d059910685c8139be99187078e0147288ee1d1ae7d8792e27252658",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LauncherServicesWorker.java",
+      "source": "native/launcher-v227/services/LauncherServicesWorker.java",
+      "bytes": 64522,
+      "sha256": "35c24b36bd5e5bdeda71d2be636891a5559e087357f527477512b94fa71dc6e6",
+      "origin": "Exact initial bridge source; its constant values are preserved in dependent classes before the source hotfix pass"
+    },
+    {
+      "name": "LaunchIdentity.java",
+      "source": "native/launcher-v231/auth/LaunchIdentity.java",
+      "bytes": 5140,
+      "sha256": "ae59f7c269dae188a1fa9e47af038a9d30f4794ce005292e1c1ff2344dc71392",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "Legacy189Content.java",
+      "source": "native/legacy189/Legacy189Content.java",
+      "bytes": 20183,
+      "sha256": "0a58555e653be6652913ac20367d453543b8a0251260233923f1850c574f3b06",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyClassHeader.java",
+      "source": "native/forge189/LegacyClassHeader.java",
+      "bytes": 441,
+      "sha256": "ea3706144354f2312b17513492affd2f481cbb5f6408dd7f11af84e3297cbd8a",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyClassMapping.java",
+      "source": "native/legacy-runtime-v227/LegacyClassMapping.java",
+      "bytes": 1935,
+      "sha256": "57a7035140456e0962415b5d2bcb00613f9d53b68782aa5909d2beaf4fee104d",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyDiagnostics.java",
+      "source": "native/legacy-runtime-v227/LegacyDiagnostics.java",
+      "bytes": 2879,
+      "sha256": "a72ffdaa83996b67fb068607a70fa4d5684a7d3fe9eceaae9e0de867f60c8829",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyFailureDiagnostics.java",
+      "source": "native/legacy-runtime-v227/LegacyFailureDiagnostics.java",
+      "bytes": 688,
+      "sha256": "acbdd9cd7b1ed907f453466cbe2b0ef5a25002ac92bb34a1491a936179fcdfd0",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyForgeFields.java",
+      "source": "native/legacy-runtime-v227/LegacyForgeFields.java",
+      "bytes": 1045,
+      "sha256": "89ea30b129aec059334c7dea1d5cb81870db08a824cb8176d8f3c929e6cc6987",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyForgeImages.java",
+      "source": "native/legacy-runtime-v227/LegacyForgeImages.java",
+      "bytes": 524,
+      "sha256": "8b144c1c9e92403f5c4e8286df029c37969c0f753ec6481ab67eb9b8e938f988",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyForgePatches.java",
+      "source": "native/legacy-runtime-v227/LegacyForgePatches.java",
+      "bytes": 9477,
+      "sha256": "b80cda6e069974ab8c392e28c80fabc49c7ed0da751138755c5a5a5aaff9ec68",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyForgeShutdown.java",
+      "source": "native/legacy-runtime-v227/LegacyForgeShutdown.java",
+      "bytes": 3706,
+      "sha256": "90dd343e1654a16d3defa2600e1652443a99847c4c5412dc67e5920b67f64fbe",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyGame.java",
+      "source": "native/legacy-runtime-v227/LegacyGame.java",
+      "bytes": 10582,
+      "sha256": "8ed24215d36130bfa5548cd5cb824a8e3e1d8cf87fe1b521e5e5d0ea21b9a2ba",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyJoypad.java",
+      "source": "native/legacy-runtime-v227/LegacyJoypad.java",
+      "bytes": 4704,
+      "sha256": "2d89e7035908249de907c4b18c68433dfe2236fa8fbab11dba9fc1228c020703",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyLoader.java",
+      "source": "native/legacy-runtime-v227/LegacyLoader.java",
+      "bytes": 4400,
+      "sha256": "b23f3a704ea120427324251fb16889959bec603d48c7e002ebe56f10004f7729",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyLogging.java",
+      "source": "native/legacy-runtime-v227/LegacyLogging.java",
+      "bytes": 1601,
+      "sha256": "08aed83b5e77b62eb0768ee21a3e3f7b1e6f0901ca62daa2be29fb1483f2af92",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyNative.java",
+      "source": "native/legacy-runtime-v227/LegacyNative.java",
+      "bytes": 227,
+      "sha256": "08272763620c65be4338e8d38ebcededbcf0cb5dde793a57ce651faaa364e77e",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyOptiFine.java",
+      "source": "native/legacy-runtime-v227/LegacyOptiFine.java",
+      "bytes": 9989,
+      "sha256": "40a1aa6d9846046188a19d0b0334e64ddba0d99236f65047ffc0a4fab58c311a",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyOptiFineImages.java",
+      "source": "native/legacy-runtime-v227/LegacyOptiFineImages.java",
+      "bytes": 3426,
+      "sha256": "6025fd5733c5fc48590db9f774f20fcd90892ea010371c1c6f31bd6652f19439",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyOptiFinePatches.java",
+      "source": "native/legacy-runtime-v227/LegacyOptiFinePatches.java",
+      "bytes": 2506,
+      "sha256": "7313c86d9709759dfeb3cbcc11a77fe079efc0574852343c829d14fccd091116",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyRenderSettings.java",
+      "source": "native/legacy-runtime-v227/LegacyRenderSettings.java",
+      "bytes": 3394,
+      "sha256": "4a923d241cee8f5b9bfc44f936cc6c98b4e5f67772278dacb3636b1c76b05ac3",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyRepairs.java",
+      "source": "native/legacy-runtime-v227/LegacyRepairs.java",
+      "bytes": 6785,
+      "sha256": "4d910775bbd1351f939232a538affe84b31e654b368197e56ba1ad6e17997abb",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyResolution.java",
+      "source": "native/legacy-runtime-v227/LegacyResolution.java",
+      "bytes": 4524,
+      "sha256": "76489e1c07e0004ee64ba6b232386bb2839bca6c48ccdf4fd9fcbdb9d48c2e00",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyServerPatches.java",
+      "source": "native/legacy-runtime-v227/LegacyServerPatches.java",
+      "bytes": 6041,
+      "sha256": "545988eddf9aa7964aed092cf5a19ccdf8c7dde83ea9fed451783bbe7293a66c",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyServerWork.java",
+      "source": "native/legacy-runtime-v227/LegacyServerWork.java",
+      "bytes": 1456,
+      "sha256": "b522541911cd1c3df87fa0155afa5e49720611375fbcf8a7bd9c47e65dc01e1b",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyShutdown.java",
+      "source": "native/legacy-runtime-v227/LegacyShutdown.java",
+      "bytes": 2374,
+      "sha256": "c80de3667fc52590ad580a9f71a7af8b8a44bcf637f44d64a78b61f879b66324",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyTickIndex.java",
+      "source": "native/legacy-runtime-v227/LegacyTickIndex.java",
+      "bytes": 5115,
+      "sha256": "747eb514c3351d4250665a268608f8ef93d66e210a1c27100f630826d9fd99e4",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "LegacyTrace.java",
+      "source": "native/legacy-runtime-v227/LegacyTrace.java",
+      "bytes": 2162,
+      "sha256": "8f30933284670e2097ba405830a87f5a8a7625c670a43eb601ab206d76c56a40",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "MeshGrowth.java",
+      "source": "native/launcher-v231/fabric/MeshGrowth.java",
+      "bytes": 2312,
+      "sha256": "e873a741aaba46eb1d29f8334906df8cb7e8603de44fe7745d7ba62f2bf72bf1",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "MeshWorkQueue.java",
+      "source": "native/launcher-v231/fabric/MeshWorkQueue.java",
+      "bytes": 7788,
+      "sha256": "bcbc66898e595f9b571c99daa518a18de9f9f19925d036c4c4a5f154c73c89ca",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "ModCompatibility.java",
+      "source": "native/launcher-v231/fabric/ModCompatibility.java",
+      "bytes": 8007,
+      "sha256": "4c4789813818a73cec1732366345a24e45de6acf204ac7eacc2c474b0655121b",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "ModResourceRoots.java",
+      "source": "native/launcher-v231/core/ModResourceRoots.java",
+      "bytes": 872,
+      "sha256": "0d9504d9c0fc071fecf92fc5f9157247eb160151b79b8003e76f2ecd9e043366",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "NativeAccountUi.java",
+      "source": "native/launcher-v231/auth/NativeAccountUi.java",
+      "bytes": 3175,
+      "sha256": "1d36b1eb6d5e2bf5104d94d4015eed70274d1ca2a98b9882b8dfb4034de650fc",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "NetworkDiagnostics.java",
+      "source": "native/launcher-v231/services/NetworkDiagnostics.java",
+      "bytes": 2552,
+      "sha256": "86d801c971706a56bd37354584658d8bd1ee0e07827ed5dbf2fe91b8422636e1",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "OfficialGameInstall.java",
+      "source": "native/launcher-v231/services/OfficialGameInstall.java",
+      "bytes": 11561,
+      "sha256": "a18919a515548e26c072a95a950970db190d0a32e47f7e9c7bec4fe56986f34a",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "OrbisControllerIdentity.java",
+      "source": "native/launcher-v231/fabric/OrbisControllerIdentity.java",
+      "bytes": 1997,
+      "sha256": "e1092b8f1341c202990905cda1495517fbd6bcfffb11d010baf39625974d6b7e",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "PaletteCodecCache.java",
+      "source": "native/alpha/bridge/snapshots/PaletteCodecCache.java",
+      "bytes": 3841,
+      "sha256": "a89a7db548872fed554a39dd8be7720d12685df16c5c53e869493d90c46423d7",
+      "origin": "preserved exact generated integration source; no downloaded game code"
+    },
+    {
+      "name": "PipelinePlans.java",
+      "source": "native/launcher-v231/fabric/PipelinePlans.java",
+      "bytes": 7878,
+      "sha256": "08fcc4cf1806ceba8fcf45b5b22ff343957cff1c70a82a01e8479654723f9c09",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "PipelineProfile.java",
+      "source": "native/launcher-v231/fabric/PipelineProfile.java",
+      "bytes": 5301,
+      "sha256": "f2b40fe4e9d431f3c3a8ac747b7348a1d8e7257c9e623ae8359160ff32dc175b",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "PlatformSession.java",
+      "source": "native/launcher-v231/auth/PlatformSession.java",
+      "bytes": 1715,
+      "sha256": "ec10c95f34df3f3c97030b5017970d219c29b53a135a1b08d5bf75ce718a2d9a",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "PreparePatchedClient.java",
+      "source": "native/launcher-v231/fabric/PreparePatchedClient.java",
+      "bytes": 2489,
+      "sha256": "e55faa3fbcd5afb4d9ab190eab3e4a24254a512ae96738fb5e655e65697a5553",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "RealMinecraftStart.java",
+      "source": "native/alpha/bridge/snapshots/RealMinecraftStart.java",
+      "bytes": 20361,
+      "sha256": "272a049bc896d817450c8d67c94347c8ab5db23bc4364057c02573fe9876aa2c",
+      "origin": "preserved exact generated integration source; no downloaded game code"
+    },
+    {
+      "name": "RefreshVault.java",
+      "source": "native/launcher-v231/auth/RefreshVault.java",
+      "bytes": 5047,
+      "sha256": "7f5783430004f629a87dad77866091d92fe0a4cc6b107c5c39fab0c08b2984d0",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "ScreenshotPolicy.java",
+      "source": "native/launcher-v231/fabric/ScreenshotPolicy.java",
+      "bytes": 2616,
+      "sha256": "0ac7b0c2df86fb2f0c007269d04fafecc445a326e405f5256f2c97515d3761e3",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "SessionPolicy.java",
+      "source": "native/launcher-v231/auth/SessionPolicy.java",
+      "bytes": 1470,
+      "sha256": "714bccf1806fea793f25f8507355cd4254e61fd0b0fda9e69e6b75e3e0a14b75",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "SodiumArena.java",
+      "source": "native/launcher-v231/fabric/SodiumArena.java",
+      "bytes": 7741,
+      "sha256": "08a9b56e5be20f1f06c54cc56a73bb4c627ce1c41e7fc01b54de561e9a2045b2",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "StreamingHashes.java",
+      "source": "native/launcher-v231/fabric/StreamingHashes.java",
+      "bytes": 409,
+      "sha256": "46e8331bc81d6ebfa90ede2d32d67d24e63a15dbe8997b750c1cb572d97245d0",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "StreamingPatches.java",
+      "source": "native/launcher-v231/fabric/StreamingPatches.java",
+      "bytes": 4619,
+      "sha256": "b31bda1f49f9e6f9ff5dcdea2c44713d2cefe7f8e7c0810a3efa09b2516fd54d",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "StreamingPolicy.java",
+      "source": "native/launcher-v231/fabric/StreamingPolicy.java",
+      "bytes": 1864,
+      "sha256": "558168a08c6928dc1e32a9aefa1860f10e23044d52d4fadd25f5d5564616087e",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "StreamTrace.java",
+      "source": "native/launcher-v231/fabric/StreamTrace.java",
+      "bytes": 10523,
+      "sha256": "ba3b3355e2451001d988ea667e7e3c856da5ac5c4a740948d5670732872478c5",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "StringSelection.java",
+      "source": "native/legacy-runtime-v227/clipboard/StringSelection.java",
+      "bytes": 780,
+      "sha256": "f3b12c4d29d7e012d70b28d6738bd4ccb0f2280628497de0f59d40be64887f4c",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "ThreadStageSpans.java",
+      "source": "native/launcher-v231/fabric/ThreadStageSpans.java",
+      "bytes": 1055,
+      "sha256": "2a9972c89299fa9f26012bdbe115c517982d93f27b97b3d0b97cee38555e9fef",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "Toolkit.java",
+      "source": "native/legacy-runtime-v227/clipboard/Toolkit.java",
+      "bytes": 443,
+      "sha256": "89deb5ba7fc16b3094e1b463b6d1f64c7f0c3d6e2b86738377017f09e7c79418",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "Transferable.java",
+      "source": "native/legacy-runtime-v227/clipboard/Transferable.java",
+      "bytes": 287,
+      "sha256": "0ef3a50bd7b61d29ebef4c9c02e86c648451ebc32919e18359c5de0e91a91150",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "TransitionHooks.java",
+      "source": "native/alpha/bridge/snapshots/TransitionHooks.java",
+      "bytes": 1839,
+      "sha256": "1308d917fc12ce07d419c0b68a23e50778ceef906ac1c855c86f1b68c2eab0dc",
+      "origin": "preserved exact generated integration source; no downloaded game code"
+    },
+    {
+      "name": "TrustedHttps.java",
+      "source": "native/launcher-v231/services/TrustedHttps.java",
+      "bytes": 2344,
+      "sha256": "4c5fd0db702ba32dc9519395d0912835603dfab83f07537aa8901a24e9468ed0",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "UnsupportedFlavorException.java",
+      "source": "native/legacy-runtime-v227/clipboard/UnsupportedFlavorException.java",
+      "bytes": 233,
+      "sha256": "21b5ae39a6b664af6a6b64a98c006e605a8ff14a43da0200d1690a8372b06525",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "UploadRingPolicy.java",
+      "source": "native/launcher-v231/fabric/UploadRingPolicy.java",
+      "bytes": 682,
+      "sha256": "03ca22812a62e32114e29badd17f13088855002e01215c745a82e0e936dd7554",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "VanillaPlans.java",
+      "source": "native/launcher-v231/fabric/VanillaPlans.java",
+      "bytes": 1702,
+      "sha256": "aa8d8ab28fa9e31fcde2dc85057c387d6aec0dcf362899e671e31bee8cf46ec9",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "VanillaRenderPatches.java",
+      "source": "native/launcher-v231/fabric/VanillaRenderPatches.java",
+      "bytes": 2135,
+      "sha256": "8ab46ac8e713ae3e7c031bdf44e7bba23cedc9d60126a0e65095c58e09d2682c",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "WasFinalHolder.java",
+      "source": "native/legacy-runtime-v227/WasFinalHolder.java",
+      "bytes": 253,
+      "sha256": "a411e700553a7c54aefea6c1b266282c9d2850ab178676c29761779379632cdd",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "WorldDiagnosticPolicy.java",
+      "source": "native/launcher-v231/fabric/generated/WorldDiagnosticPolicy.java",
+      "bytes": 2080,
+      "sha256": "39fa4f36d9ee63aff4e64c5a25c90039457205af75aa000fe300eafa7bbc0fa2",
+      "origin": "tracked exact source match"
+    },
+    {
+      "name": "WorldPerformanceObserver.java",
+      "source": "native/launcher-v231/fabric/generated/WorldPerformanceObserver.java",
+      "bytes": 12685,
+      "sha256": "9030279447f01f2719e222e2276beac8c428f57beeeee43677f62a9217f8db57",
+      "origin": "tracked exact source match"
+    }
+  ],
+  "alphaOverrides": {
+    "AccountSession.java": "native/alpha/auth/AccountSession.java",
+    "OfficialGameInstall.java": "native/alpha/services/OfficialGameInstall.java",
+    "LauncherServicesWorker.java": "native/alpha/services/LauncherServicesWorker.java",
+    "Legacy189Content.java": "native/alpha/services/Legacy189Content.java",
+    "OfficialDownloadCache.java": "native/alpha/services/OfficialDownloadCache.java"
+  },
+  "compileDependencies": [
+    "bridge-fabric-loader",
+    "bridge-asm",
+    "bridge-asm-tree",
+    "bridge-asm-commons",
+    "bridge-asm-analysis",
+    "bridge-asm-util",
+    "bridge-lwjgl",
+    "bridge-lwjgl-glfw",
+    "bridge-lwjgl-opengl",
+    "bridge-lwjgl-stb",
+    "bridge-datafixerupper",
+    "bridge-guava"
+  ],
+  "proprietaryGameFilesUsed": false,
+  "fullNativeRuntimeBuildProven": false,
+  "compileApiSources": [
+    {
+      "source": "native/legacy-lwjgl2/backend/org/ps4java/legacy/LegacyPlatform.java",
+      "bytes": 11371,
+      "sha256": "9b1958de10ecba30e9aaa4246fd1f9a6191bd6d25ca463a80c667eb610043402",
+      "role": "Actual legacy adapter source compiled for bridge API references only; not bundled into bridge"
+    },
+    {
+      "source": "native/legacy-lwjgl2/headless-images/backend/org/ps4java/legacy/ImageCodec.java",
+      "bytes": 2573,
+      "sha256": "a888925c34e83ff9ff52b00b430d92b4f6403d014e39b0dad649cdf2884b07ce",
+      "role": "Actual legacy adapter source compiled for bridge API references only; not bundled into bridge"
+    },
+    {
+      "source": "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/BufferedImage.java",
+      "bytes": 2354,
+      "sha256": "c2f26e90315984439b941ee9889ed760faca5cf7c06eeeb3929eefcf032c45c1",
+      "role": "Actual legacy adapter source compiled for bridge API references only; not bundled into bridge"
+    },
+    {
+      "source": "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/DataBuffer.java",
+      "bytes": 100,
+      "sha256": "e246b9ef23d26cd588d607124e4c27c923d45f24ea5c94386d18404cf27f5d7d",
+      "role": "Actual legacy adapter source compiled for bridge API references only; not bundled into bridge"
+    },
+    {
+      "source": "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/DataBufferInt.java",
+      "bytes": 222,
+      "sha256": "c97b135fc972c1a24489bea8755e42d1d9636da7253e950343b0aa788f67c79a",
+      "role": "Actual legacy adapter source compiled for bridge API references only; not bundled into bridge"
+    },
+    {
+      "source": "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/Graphics.java",
+      "bytes": 1865,
+      "sha256": "80c40a62dded2167fa3a2eb59f3b8748c8b91eca9b6eb2f45f97ba26217d165a",
+      "role": "Actual legacy adapter source compiled for bridge API references only; not bundled into bridge"
+    },
+    {
+      "source": "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/Image.java",
+      "bytes": 323,
+      "sha256": "1d4644070c6ce36a1761c8d06344c63e212ddb5a095b59899681cd38f0cce9be",
+      "role": "Actual legacy adapter source compiled for bridge API references only; not bundled into bridge"
+    },
+    {
+      "source": "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/ImageIO.java",
+      "bytes": 1952,
+      "sha256": "da4addcf5d3bd3e0d26a6cc02a543a0f2664a6623d372f3dcdfa6feb49cea3d1",
+      "role": "Actual legacy adapter source compiled for bridge API references only; not bundled into bridge"
+    },
+    {
+      "source": "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/ImageObserver.java",
+      "bytes": 232,
+      "sha256": "5b7b63cc524c63fa7c6e963a33cca1c68b6e41669bf16c4d81e196216a59de2b",
+      "role": "Actual legacy adapter source compiled for bridge API references only; not bundled into bridge"
+    },
+    {
+      "source": "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/RenderedImage.java",
+      "bytes": 99,
+      "sha256": "1bd26ea6ddb32b6106474eacf0689a46402e7ed649d325c952c295f5e532bd26",
+      "role": "Actual legacy adapter source compiled for bridge API references only; not bundled into bridge"
+    },
+    {
+      "source": "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/WritableRaster.java",
+      "bytes": 202,
+      "sha256": "e33fb9ccc0fee7f6966b04a6072157451e1d14c7ada7a7fa5279989aa8668322",
+      "role": "Actual legacy adapter source compiled for bridge API references only; not bundled into bridge"
+    }
+  ],
+  "lateSources": [
+    {
+      "name": "LauncherServicesWorker.java",
+      "source": "native/launcher-v231/services/LauncherServicesWorker.java",
+      "bytes": 68911,
+      "sha256": "5ecadd5f03e8255827d1a03a37f26342c8d5b745ba86c3b2a69d36fb9d9dfc59",
+      "origin": "Effective 2.28/2.31 source hotfix; compile after initial sources to preserve already-inlined constants"
+    },
+    {
+      "name": "ContentLibrary.java",
+      "source": "native/launcher-v231/services/ContentLibrary.java",
+      "bytes": 21327,
+      "sha256": "b2d5d64b5f80dd14e4c97855305f23d40131449400b8a3f341894136e078dc89",
+      "origin": "Effective 2.28/2.31 source hotfix; compile after initial sources to preserve already-inlined constants"
+    }
+  ]
+}

@@ -43,3 +43,11 @@ downloads and legitimate entitlement checks remain separate requirements.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md). This private development
 repository is not a public binary release or a completed license clearance.
+# Portable alpha build integration
+
+The source-built bridge, native frontend component builder, immutable runtime
+input contract and public dependency locks are maintained as AliLauncher
+integration work by AliHashemYT with AI-assisted development. Preserved generated
+integration sources and upstream-derived Java/API components retain their
+original notices. These build scripts do not imply authorship of OpenJDK,
+Fabric, ASM, LWJGL, DataFixerUpper, Guava, OpenOrbis or orbis-compat.

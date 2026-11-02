@@ -53,6 +53,12 @@ def audit(build,package,stage,metadata=None):
                 entries=set(jar.namelist())
                 if entries.intersection({'net/minecraft/client/main/Main.class','com/mojang/authlib/GameProfile.class','optifine/OptiFineClassTransformer.class','Config.class'}):forbidden.append(name)
     commands=[c['command'] for c in build['commands']]
+    link=next(command for command in commands if '-pie' in command)
+    direct=[s for s in link if s.endswith('.o')]
+    named={str(Path(row['path']).resolve()).lower() for row in build['objects'].values()}
+    direct_rows=[{'index':index,'name':Path(path).name,**binding(Path(path)),
+                  'representedInNamedObjectSummary':str(Path(path).resolve()).lower() in named}
+                 for index,path in enumerate(direct)]
     archives=sorted(set(s for command in commands for s in command if s.endswith('.a')))
     archive_rows=[]
     for path in archives:
@@ -70,7 +76,10 @@ def audit(build,package,stage,metadata=None):
     return {'schema':1,'creator':'AliHashemYT','baseline':'AliLauncher 2.31','package':{k:package['package'][k] for k in ('bytes','sha256')},
         'payloadCount':len(observed),'payloadBytes':sum(r['bytes'] for r in observed),'allPayloadBindingsVerified':True,'jarCount':jars,
         'forbiddenPayloads':sorted(set(forbidden)),'noticeOrLicenseFileCount':len(license_names),
-        'compiledObjectCount':len(build['objects']),'staticArchives':archive_rows,'sourceTreeBindingCount':len(source_rows),
+        'compiledObjectCount':len(build['objects']),'compiledObjectCountScope':'Legacy receipt named-object summary only; not the full link closure',
+        'directLinkedObjectCount':len(direct),'directLinkedObjects':direct_rows,
+        'directObjectsOutsideNamedSummary':sum(not r['representedInNamedObjectSummary'] for r in direct_rows),
+        'staticArchives':archive_rows,'sourceTreeBindingCount':len(source_rows),
         'sourceCommit':'05682a082cbcdf017f3c774d8d587b01f7cc2b22','physicalBaseline':'User reported 2.31 Minecraft launch succeeded; no fresh-install alpha claim.',
         'findings':findings,'alphaReady':False,'freshInstallVerified':False,'fullBuildReproducible':False,
         'scope':'Read-only historical payload hash and selected forbidden-content inventory, not exhaustive legal authorization or a token-value scan.'}

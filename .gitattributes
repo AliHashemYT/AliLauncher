@@ -1,5 +1,7 @@
 # Preserve byte-bound frozen source snapshots without newline conversion.
 * -text
+# Preserve the exact generated-source snapshot bytes while treating CRLF as EOL.
+native/alpha/bridge/snapshots/*.java whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 *.png binary
 *.jpg binary
 *.jpeg binary

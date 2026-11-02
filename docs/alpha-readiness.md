@@ -40,7 +40,7 @@ to its pre-serialization staging file. Whole PKG/payload hashes match the receip
 
 | Area | Confirmed condition | Work in this branch | Remaining gate |
 |---|---|---|---|
-| Full build | 56 compiled objects and 31 static archive arguments depend on ignored historical receipts/generated trees and external archives | Pinned public input lock/fetcher, explicit audit and portable trust-store/config preparation | Reconstruct and clean-build complete C1/Mesa/native/Java image dependency recipes; clean-clone build not passed |
+| Full build | Final link has147 direct objects and31 static archive arguments; the named receipt summary covered only56 objects | Complete source-built bridge and26-unit frontend archive, pinned public inputs, explicit audit and portable preparation | Complete C1/Mesa/Java image/provider recipes and final package still need clean-build validation |
 | First registration | 2.31 has no packaged initial client configuration | Alpha AccountSession accepts validated immutable package defaults without replacing user config | Link/package alpha bridge and physically test QR on an empty installation |
 | Registration authority | Own ID blank; Prism permission not evidenced | Explicit private-test config uses the requested GUID and honest Prism notice; no entitlement/TLS bypass | Authorized AliLauncher registration/Minecraft access or documented permission; fresh login/refresh/revocation tests |
 | DNS | Generated engine assumes the developer's router | Application-local system/custom DNS parser and link wrapper compile for Orbis | Full engine integration, remove stale JVM property, native settings/retry UI and PS4 tests |
@@ -49,14 +49,14 @@ to its pre-serialization staging file. Whole PKG/payload hashes match the receip
 | Licenses | A notice file existing does not establish full source/relinking coverage | All49 preset mod declarations/bundled license hashes inventoried | Complete modified GPL/LGPL/AGPL source/relinking and nonstandard-license review before distributing candidate |
 | Fresh acceptance | No separate clean tester-console result for this candidate | Full matrix and fail-closed package/source/lock evidence gate | Every required real-console fresh/upgrade test remains unverified |
 
-`release/dependencies.lock.json` is a **fetch-stage** lock, not a claim that all
-native dependencies have a portable build recipe. Source archives for Mesa,
+`release/dependencies.lock.json` pins public inputs; the bridge/frontend now have
+component recipes, while the complete engine does not. Source archives for Mesa,
 orbis-compat and the porting kit now have fixed archive SHA-256 pins rather than
 trusting a newly downloaded file's self-written receipt.
 
 ## Checks actually performed in this branch
 
-- Actual alpha Java source compiled on host JDK17 with an explicitly retained
+- In the initial audit, alpha Java source compiled on host JDK17 with an explicitly retained
   unchanged dependency bridge. Existing service fixtures: **74 passed**.
 - New installer fixtures: **15 passed**, including disconnect/resume, corrupt
   cache repair, complete-partial recovery, missing/corrupt assets, ownership
@@ -66,8 +66,8 @@ trusting a newly downloaded file's self-written receipt.
 - DNS boundary checks passed on PC; both production DNS translation units
   compiled to native Orbis objects. They have not been linked/run on PS4.
 - Pinned libffi and public Mozilla CA downloads were fetched over validated HTTPS
-  and checksum verified. All12 lock entries were schema checked; the other10
-  downloads are not claimed freshly fetched in this audit.
+  and checksum verified. The initial12-entry lock was schema checked. Later bridge
+  APIs and JNI header pins are recorded in the component-build report below.
 - LWJGL3.3.1 public Git source freshly fetched at its pinned commit/tree; clean
   offline reuse passed and a deliberate untracked cache marker was rejected
   without deleting work. This is source acquisition, not an Orbis LWJGL build.
@@ -83,6 +83,33 @@ trusting a newly downloaded file's self-written receipt.
   `release/fresh-clone-check.json` for exact commit and step evidence.
 - The local pre-push baseline guard rejected an actual `--dry-run` update to
   main. GitHub main/stable refs remain unchanged; no server protection is claimed.
+
+## Source component build milestone
+
+`release/alpha-components-evidence.json` records the following PC/build results:
+
+- Complete baseline Java bridge rebuilt without an inherited compiled bridge:
+  **177/177 class files byte-identical**, no missing/extra classes. The old JAR
+  was opened only for post-build comparison, never used on the compiler path.
+- Alpha bridge built from source/public pinned compile APIs:179 classes,
+  **719,695 bytes**, SHA-256
+  `ce8e0ce05fb70d8ce7c19c921e48f59dd340e0aafb56b856862f3fe518fab10d`.
+  Repeated builds matched byte-for-byte. No Minecraft client/assets were inputs.
+- Native frontend archive:26 Orbis units,197 recorded transitive compile inputs,
+  JNI/ELF ABI checks passed; repeated archives were byte-identical. It is not a
+  linked executable and has not been run on PS4.
+- The74 existing service checks and15 recovery checks passed using the fully
+  source-built alpha bridge. The optional retained-bridge override is no longer
+  needed by the default verification path.
+- The immutable15-file input table was generated/verified for the new bridge in
+  a local development fixture. Its other14 runtime inputs were retained for this
+  fixture, so this is not proof they were rebuilt from source. Stale bridge
+  hashes and missing/unsafe inputs are rejected by dedicated tests.
+- Deeper audit corrected the link-closure count:147 direct object files,94 not
+  represented in the56-entry named-object summary, plus31 static archive
+  arguments. The full engine closure remains incomplete.
+
+No component result above is a physical PS4 test or an alpha PKG/release.
 
 ## Release rule
 

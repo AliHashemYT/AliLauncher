@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """AliLauncher — created and maintained by AliHashemYT.
 
-Exercise the alpha source changes. The dependency bridge is explicitly supplied
-from a retained build; this is NOT proof of a fresh-clone whole-runtime build.
+Exercise the alpha source changes. By default the complete bridge is built from
+tracked source/pinned public APIs. This is NOT a whole native runtime/PKG build.
 """
 from pathlib import Path
 import argparse, hashlib, json, os, subprocess
@@ -14,12 +14,19 @@ def bind(path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--dependency-bridge',type=Path,required=True)
+    p.add_argument('--dependency-bridge',type=Path,help='Optional explicit bridge override; default builds the full bridge from source')
+    p.add_argument('--fetch',action='store_true',help='Fetch missing pinned public bridge compile dependencies')
+    p.add_argument('--cache',type=Path,default=ROOT/'.deps/alpha-downloads')
     p.add_argument('--jdk',type=Path,default=ROOT/'.deps/jdk-17.0.16+8')
     p.add_argument('--compiler',type=Path,default=ROOT/'.deps/llvm-mingw-20250709-ucrt-x86_64/bin/clang++.exe')
     p.add_argument('--toolchain',type=Path,default=ROOT/'.deps/openorbis-0.5.4');a=p.parse_args()
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False);steps=[];env=dict(os.environ)
     for key in ['_JAVA_OPTIONS','JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','CLASSPATH']:env.pop(key,None)
+    complete_bridge=None
+    if a.dependency_bridge is None:
+        import build_bridge
+        complete_bridge=build_bridge.build(a.jdk.resolve(),a.cache.resolve(),out/'bridge','alpha',a.fetch)
+        a.dependency_bridge=out/'bridge/ps4-real-minecraft-launch.jar'
     def run(label,command):
         r=subprocess.run(list(map(str,command)),env=env,capture_output=True,text=True,encoding='utf8',errors='replace',timeout=180)
         log=out/(label+'.log');log.write_text(r.stdout+r.stderr,encoding='utf8')
@@ -41,8 +48,10 @@ def main():
             '-isystem',a.toolchain/'include','-isystem',a.toolchain/'include/c++/v1','-c',HERE/'network'/(name+'.cpp'),'-o',out/(name+'.o')])
     result={'schema':1,'status':'pc_source_checks_passed','physicalPs4':False,'pkgBuilt':False,'freshCloneBuildProven':False,
         'verificationScript':bind(Path(__file__)),
+        'completeBridgeBuiltFromSource':complete_bridge is not None,'providedBridgeOverride':complete_bridge is None,
         'dependencyBridge':bind(a.dependency_bridge),'sources':{s.relative_to(ROOT).as_posix():bind(s) for s in sources+list((HERE/'network').glob('*')) if s.is_file()},
-        'steps':steps,'limitations':['Inherited bridge used as compile/runtime dependency; does not prove whole-runtime reproducibility.',
+        'steps':steps,'limitations':(['Explicit provided bridge used as compile/runtime dependency.'] if complete_bridge is None else ['Complete bridge compiled from tracked source and pinned public APIs.'])+[
+            'Does not prove whole-native-runtime reproducibility.',
             'Host fixtures use synthetic content, not Minecraft or a Microsoft account.',
             'Orbis objects compiled only; alpha engine linkage and physical execution pending.']}
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')

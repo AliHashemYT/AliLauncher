@@ -1,0 +1,3739 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "scope": "pc_source_component_builds_only",
+  "baselineBridge": {
+    "schema": 1,
+    "creator": "AliHashemYT",
+    "status": "complete_bridge_source_build_passed",
+    "variant": "baseline",
+    "javac": "javac 17.0.16",
+    "sourceLock": {
+      "bytes": 29892,
+      "sha256": "0bb684020dba40e89b7d5067452b0f03137061d8e62b11a638ad5ae1a3027682"
+    },
+    "sources": {
+      "native/launcher-v231/auth/AccountSession.java": {
+        "bytes": 34625,
+        "sha256": "68eb3b914ab1ed9cf0e1875498b3c2586b967da4467001ffd4dce4be999ec886"
+      },
+      "native/launcher-v231/auth/AuthLogGuard.java": {
+        "bytes": 2755,
+        "sha256": "af3e50ddc9ff8416669075fd37f2b0b2fe588683248ff0454be74abe9ed5cc35"
+      },
+      "native/launcher-v231/fabric/generated/C1Dispatch.java": {
+        "bytes": 4491,
+        "sha256": "63ca240cab7cd45a11353f91620ba748027c33e2eedab2430a2550377dc2d1a4"
+      },
+      "native/alpha/bridge/snapshots/C1GameTelemetry.java": {
+        "bytes": 517,
+        "sha256": "a140f8239bd6424425e27bd4b44ac5ca5e5cdaa2f3c3c883a16dc2245b07b5cd"
+      },
+      "native/launcher-v231/fabric/ChunkProfileLoader.java": {
+        "bytes": 12138,
+        "sha256": "7f31e70bd944af92be9710fb14f5cb3836c31b8c9a1c9c0d5cbe33a8e401c356"
+      },
+      "native/launcher-v231/fabric/ChunkTimings.java": {
+        "bytes": 9788,
+        "sha256": "178bbdd8e9c745da0c5ff55e34a0307417509d1571d9bf874ec217c5c273af0d"
+      },
+      "native/legacy-runtime-v227/clipboard/Clipboard.java": {
+        "bytes": 841,
+        "sha256": "56f199be009f2c0d6854ce9f5331aa03171245cf9f74aead587d742d911065ab"
+      },
+      "native/legacy-runtime-v227/clipboard/ClipboardOwner.java": {
+        "bytes": 137,
+        "sha256": "74e78d49c733b26aafabdcfba52abc7e685223adabfafe38f1e59951ec6ded3e"
+      },
+      "native/launcher-v231/fabric/ControlifyProfilePolicy.java": {
+        "bytes": 6544,
+        "sha256": "876d0fdcc8eefaa83f6fbf6603052b493dbc295b8b649dc0209bfe202b62f9c9"
+      },
+      "native/launcher-v231/fabric/ControllerInventory.java": {
+        "bytes": 974,
+        "sha256": "35854d4a35cce477add03884daf2cb7378c1951ae31c278223732dcf9d833bdb"
+      },
+      "native/launcher-v231/fabric/generated/CpuScaling.java": {
+        "bytes": 2038,
+        "sha256": "afe751bd6432cdf898161ace765bc9e63ff760b9b72150ab415f1d92e81f496f"
+      },
+      "native/legacy-runtime-v227/clipboard/DataFlavor.java": {
+        "bytes": 745,
+        "sha256": "c51c5ce6c5294d87974b4bb3c84f8d465b186bda6b27dc05ebea47c626929f62"
+      },
+      "native/legacy-runtime-v227/headless/Dimension.java": {
+        "bytes": 7633,
+        "sha256": "89438ad96840c2816e0ce8223393c9737107490a41c884624a53302d3cfa7aef"
+      },
+      "native/launcher-v231/fabric/FabricBoot.java": {
+        "bytes": 6637,
+        "sha256": "8e0705077c67c5d808f6ee6ab633b5f0b57770664d55d59e1c7751f6742e7c48"
+      },
+      "native/launcher-v231/fabric/FabricEvents.java": {
+        "bytes": 646,
+        "sha256": "fc39e867a3e8e7d72feed459453fd9a2834309842c5110f9132c20be33e8be7f"
+      },
+      "native/launcher-v231/fabric/FabricNames.java": {
+        "bytes": 5141,
+        "sha256": "65be05f82776995c5ebafda83693047371ca60642dbc17d393903cde5858afae"
+      },
+      "native/launcher-v231/core/FileBudget.java": {
+        "bytes": 435,
+        "sha256": "301f9539e3c945bb99c7ce0c0d001cf2b40dafc5b92115ea98dfbd60fefadac8"
+      },
+      "native/forge189/Forge189Content.java": {
+        "bytes": 14392,
+        "sha256": "8f105d21ad1fc69fb69dac5f39795b41c9d397c4c80ac39ae1650a1b09465231"
+      },
+      "native/launcher-v231/fabric/FramebufferGuard.java": {
+        "bytes": 3167,
+        "sha256": "fcc43c4a36d85b652e369a7c75b3fdc3ce011142edd5a2d4053ab2f918f4baa4"
+      },
+      "native/launcher-v231/fabric/generated/GameplayPatches.java": {
+        "bytes": 7726,
+        "sha256": "6e91ac130c138f65265c699cf4062de261d895feb3d2162e1fa6fa50694bc40d"
+      },
+      "native/launcher-v231/fabric/GpuStorage.java": {
+        "bytes": 2307,
+        "sha256": "336f1b99fd5a130a906da6f3b366ce5c88557b3177bf34b1457457eb215a7e0e"
+      },
+      "native/launcher-v231/fabric/GraphicsHashes.java": {
+        "bytes": 1247,
+        "sha256": "3659cb2af782c2b32cf3157b023e7e1fcbcd7f63ca494a01e7537a5aff95c148"
+      },
+      "native/launcher-v231/fabric/GraphicsPatches.java": {
+        "bytes": 9582,
+        "sha256": "2f423c1ba11f0f288330430438fba9e0ce902986bd6ec8d5d36fc7f486d3a46a"
+      },
+      "native/launcher-v231/fabric/generated/HeapExperiment.java": {
+        "bytes": 2277,
+        "sha256": "5fd6852f1c61c8659fbf9f06381427b3353e50faf4a3520365a60e8e5c004a15"
+      },
+      "native/launcher-v231/fabric/InlineFabricHooks.java": {
+        "bytes": 3365,
+        "sha256": "c00a1a72d969de93a1a05be2eeedf39eec676631aaad6eb5b5aae1198e2b133d"
+      },
+      "native/launcher-v231/core/InstanceSelection.java": {
+        "bytes": 4258,
+        "sha256": "defc154913302c5c09ea9ac78ecf63dce82db1069196c862b559f2d4a6c940bc"
+      },
+      "native/launcher-v231/services/Json.java": {
+        "bytes": 6167,
+        "sha256": "e3e066d6055f9a3a05b3a0373f0fa5e606c870fa35602004d0e1519c362d6ffa"
+      },
+      "native/launcher-v231/auth/LauncherAccount.java": {
+        "bytes": 7746,
+        "sha256": "1610eac38d059910685c8139be99187078e0147288ee1d1ae7d8792e27252658"
+      },
+      "native/launcher-v227/services/LauncherServicesWorker.java": {
+        "bytes": 64522,
+        "sha256": "35c24b36bd5e5bdeda71d2be636891a5559e087357f527477512b94fa71dc6e6"
+      },
+      "native/launcher-v231/auth/LaunchIdentity.java": {
+        "bytes": 5140,
+        "sha256": "ae59f7c269dae188a1fa9e47af038a9d30f4794ce005292e1c1ff2344dc71392"
+      },
+      "native/legacy189/Legacy189Content.java": {
+        "bytes": 20183,
+        "sha256": "0a58555e653be6652913ac20367d453543b8a0251260233923f1850c574f3b06"
+      },
+      "native/forge189/LegacyClassHeader.java": {
+        "bytes": 441,
+        "sha256": "ea3706144354f2312b17513492affd2f481cbb5f6408dd7f11af84e3297cbd8a"
+      },
+      "native/legacy-runtime-v227/LegacyClassMapping.java": {
+        "bytes": 1935,
+        "sha256": "57a7035140456e0962415b5d2bcb00613f9d53b68782aa5909d2beaf4fee104d"
+      },
+      "native/legacy-runtime-v227/LegacyDiagnostics.java": {
+        "bytes": 2879,
+        "sha256": "a72ffdaa83996b67fb068607a70fa4d5684a7d3fe9eceaae9e0de867f60c8829"
+      },
+      "native/legacy-runtime-v227/LegacyFailureDiagnostics.java": {
+        "bytes": 688,
+        "sha256": "acbdd9cd7b1ed907f453466cbe2b0ef5a25002ac92bb34a1491a936179fcdfd0"
+      },
+      "native/legacy-runtime-v227/LegacyForgeFields.java": {
+        "bytes": 1045,
+        "sha256": "89ea30b129aec059334c7dea1d5cb81870db08a824cb8176d8f3c929e6cc6987"
+      },
+      "native/legacy-runtime-v227/LegacyForgeImages.java": {
+        "bytes": 524,
+        "sha256": "8b144c1c9e92403f5c4e8286df029c37969c0f753ec6481ab67eb9b8e938f988"
+      },
+      "native/legacy-runtime-v227/LegacyForgePatches.java": {
+        "bytes": 9477,
+        "sha256": "b80cda6e069974ab8c392e28c80fabc49c7ed0da751138755c5a5a5aaff9ec68"
+      },
+      "native/legacy-runtime-v227/LegacyForgeShutdown.java": {
+        "bytes": 3706,
+        "sha256": "90dd343e1654a16d3defa2600e1652443a99847c4c5412dc67e5920b67f64fbe"
+      },
+      "native/legacy-runtime-v227/LegacyGame.java": {
+        "bytes": 10582,
+        "sha256": "8ed24215d36130bfa5548cd5cb824a8e3e1d8cf87fe1b521e5e5d0ea21b9a2ba"
+      },
+      "native/legacy-runtime-v227/LegacyJoypad.java": {
+        "bytes": 4704,
+        "sha256": "2d89e7035908249de907c4b18c68433dfe2236fa8fbab11dba9fc1228c020703"
+      },
+      "native/legacy-runtime-v227/LegacyLoader.java": {
+        "bytes": 4400,
+        "sha256": "b23f3a704ea120427324251fb16889959bec603d48c7e002ebe56f10004f7729"
+      },
+      "native/legacy-runtime-v227/LegacyLogging.java": {
+        "bytes": 1601,
+        "sha256": "08aed83b5e77b62eb0768ee21a3e3f7b1e6f0901ca62daa2be29fb1483f2af92"
+      },
+      "native/legacy-runtime-v227/LegacyNative.java": {
+        "bytes": 227,
+        "sha256": "08272763620c65be4338e8d38ebcededbcf0cb5dde793a57ce651faaa364e77e"
+      },
+      "native/legacy-runtime-v227/LegacyOptiFine.java": {
+        "bytes": 9989,
+        "sha256": "40a1aa6d9846046188a19d0b0334e64ddba0d99236f65047ffc0a4fab58c311a"
+      },
+      "native/legacy-runtime-v227/LegacyOptiFineImages.java": {
+        "bytes": 3426,
+        "sha256": "6025fd5733c5fc48590db9f774f20fcd90892ea010371c1c6f31bd6652f19439"
+      },
+      "native/legacy-runtime-v227/LegacyOptiFinePatches.java": {
+        "bytes": 2506,
+        "sha256": "7313c86d9709759dfeb3cbcc11a77fe079efc0574852343c829d14fccd091116"
+      },
+      "native/legacy-runtime-v227/LegacyRenderSettings.java": {
+        "bytes": 3394,
+        "sha256": "4a923d241cee8f5b9bfc44f936cc6c98b4e5f67772278dacb3636b1c76b05ac3"
+      },
+      "native/legacy-runtime-v227/LegacyRepairs.java": {
+        "bytes": 6785,
+        "sha256": "4d910775bbd1351f939232a538affe84b31e654b368197e56ba1ad6e17997abb"
+      },
+      "native/legacy-runtime-v227/LegacyResolution.java": {
+        "bytes": 4524,
+        "sha256": "76489e1c07e0004ee64ba6b232386bb2839bca6c48ccdf4fd9fcbdb9d48c2e00"
+      },
+      "native/legacy-runtime-v227/LegacyServerPatches.java": {
+        "bytes": 6041,
+        "sha256": "545988eddf9aa7964aed092cf5a19ccdf8c7dde83ea9fed451783bbe7293a66c"
+      },
+      "native/legacy-runtime-v227/LegacyServerWork.java": {
+        "bytes": 1456,
+        "sha256": "b522541911cd1c3df87fa0155afa5e49720611375fbcf8a7bd9c47e65dc01e1b"
+      },
+      "native/legacy-runtime-v227/LegacyShutdown.java": {
+        "bytes": 2374,
+        "sha256": "c80de3667fc52590ad580a9f71a7af8b8a44bcf637f44d64a78b61f879b66324"
+      },
+      "native/legacy-runtime-v227/LegacyTickIndex.java": {
+        "bytes": 5115,
+        "sha256": "747eb514c3351d4250665a268608f8ef93d66e210a1c27100f630826d9fd99e4"
+      },
+      "native/legacy-runtime-v227/LegacyTrace.java": {
+        "bytes": 2162,
+        "sha256": "8f30933284670e2097ba405830a87f5a8a7625c670a43eb601ab206d76c56a40"
+      },
+      "native/launcher-v231/fabric/MeshGrowth.java": {
+        "bytes": 2312,
+        "sha256": "e873a741aaba46eb1d29f8334906df8cb7e8603de44fe7745d7ba62f2bf72bf1"
+      },
+      "native/launcher-v231/fabric/MeshWorkQueue.java": {
+        "bytes": 7788,
+        "sha256": "bcbc66898e595f9b571c99daa518a18de9f9f19925d036c4c4a5f154c73c89ca"
+      },
+      "native/launcher-v231/fabric/ModCompatibility.java": {
+        "bytes": 8007,
+        "sha256": "4c4789813818a73cec1732366345a24e45de6acf204ac7eacc2c474b0655121b"
+      },
+      "native/launcher-v231/core/ModResourceRoots.java": {
+        "bytes": 872,
+        "sha256": "0d9504d9c0fc071fecf92fc5f9157247eb160151b79b8003e76f2ecd9e043366"
+      },
+      "native/launcher-v231/auth/NativeAccountUi.java": {
+        "bytes": 3175,
+        "sha256": "1d36b1eb6d5e2bf5104d94d4015eed70274d1ca2a98b9882b8dfb4034de650fc"
+      },
+      "native/launcher-v231/services/NetworkDiagnostics.java": {
+        "bytes": 2552,
+        "sha256": "86d801c971706a56bd37354584658d8bd1ee0e07827ed5dbf2fe91b8422636e1"
+      },
+      "native/launcher-v231/services/OfficialGameInstall.java": {
+        "bytes": 11561,
+        "sha256": "a18919a515548e26c072a95a950970db190d0a32e47f7e9c7bec4fe56986f34a"
+      },
+      "native/launcher-v231/fabric/OrbisControllerIdentity.java": {
+        "bytes": 1997,
+        "sha256": "e1092b8f1341c202990905cda1495517fbd6bcfffb11d010baf39625974d6b7e"
+      },
+      "native/alpha/bridge/snapshots/PaletteCodecCache.java": {
+        "bytes": 3841,
+        "sha256": "a89a7db548872fed554a39dd8be7720d12685df16c5c53e869493d90c46423d7"
+      },
+      "native/launcher-v231/fabric/PipelinePlans.java": {
+        "bytes": 7878,
+        "sha256": "08fcc4cf1806ceba8fcf45b5b22ff343957cff1c70a82a01e8479654723f9c09"
+      },
+      "native/launcher-v231/fabric/PipelineProfile.java": {
+        "bytes": 5301,
+        "sha256": "f2b40fe4e9d431f3c3a8ac747b7348a1d8e7257c9e623ae8359160ff32dc175b"
+      },
+      "native/launcher-v231/auth/PlatformSession.java": {
+        "bytes": 1715,
+        "sha256": "ec10c95f34df3f3c97030b5017970d219c29b53a135a1b08d5bf75ce718a2d9a"
+      },
+      "native/launcher-v231/fabric/PreparePatchedClient.java": {
+        "bytes": 2489,
+        "sha256": "e55faa3fbcd5afb4d9ab190eab3e4a24254a512ae96738fb5e655e65697a5553"
+      },
+      "native/alpha/bridge/snapshots/RealMinecraftStart.java": {
+        "bytes": 20361,
+        "sha256": "272a049bc896d817450c8d67c94347c8ab5db23bc4364057c02573fe9876aa2c"
+      },
+      "native/launcher-v231/auth/RefreshVault.java": {
+        "bytes": 5047,
+        "sha256": "7f5783430004f629a87dad77866091d92fe0a4cc6b107c5c39fab0c08b2984d0"
+      },
+      "native/launcher-v231/fabric/ScreenshotPolicy.java": {
+        "bytes": 2616,
+        "sha256": "0ac7b0c2df86fb2f0c007269d04fafecc445a326e405f5256f2c97515d3761e3"
+      },
+      "native/launcher-v231/auth/SessionPolicy.java": {
+        "bytes": 1470,
+        "sha256": "714bccf1806fea793f25f8507355cd4254e61fd0b0fda9e69e6b75e3e0a14b75"
+      },
+      "native/launcher-v231/fabric/SodiumArena.java": {
+        "bytes": 7741,
+        "sha256": "08a9b56e5be20f1f06c54cc56a73bb4c627ce1c41e7fc01b54de561e9a2045b2"
+      },
+      "native/launcher-v231/fabric/StreamingHashes.java": {
+        "bytes": 409,
+        "sha256": "46e8331bc81d6ebfa90ede2d32d67d24e63a15dbe8997b750c1cb572d97245d0"
+      },
+      "native/launcher-v231/fabric/StreamingPatches.java": {
+        "bytes": 4619,
+        "sha256": "b31bda1f49f9e6f9ff5dcdea2c44713d2cefe7f8e7c0810a3efa09b2516fd54d"
+      },
+      "native/launcher-v231/fabric/StreamingPolicy.java": {
+        "bytes": 1864,
+        "sha256": "558168a08c6928dc1e32a9aefa1860f10e23044d52d4fadd25f5d5564616087e"
+      },
+      "native/launcher-v231/fabric/StreamTrace.java": {
+        "bytes": 10523,
+        "sha256": "ba3b3355e2451001d988ea667e7e3c856da5ac5c4a740948d5670732872478c5"
+      },
+      "native/legacy-runtime-v227/clipboard/StringSelection.java": {
+        "bytes": 780,
+        "sha256": "f3b12c4d29d7e012d70b28d6738bd4ccb0f2280628497de0f59d40be64887f4c"
+      },
+      "native/launcher-v231/fabric/ThreadStageSpans.java": {
+        "bytes": 1055,
+        "sha256": "2a9972c89299fa9f26012bdbe115c517982d93f27b97b3d0b97cee38555e9fef"
+      },
+      "native/legacy-runtime-v227/clipboard/Toolkit.java": {
+        "bytes": 443,
+        "sha256": "89deb5ba7fc16b3094e1b463b6d1f64c7f0c3d6e2b86738377017f09e7c79418"
+      },
+      "native/legacy-runtime-v227/clipboard/Transferable.java": {
+        "bytes": 287,
+        "sha256": "0ef3a50bd7b61d29ebef4c9c02e86c648451ebc32919e18359c5de0e91a91150"
+      },
+      "native/alpha/bridge/snapshots/TransitionHooks.java": {
+        "bytes": 1839,
+        "sha256": "1308d917fc12ce07d419c0b68a23e50778ceef906ac1c855c86f1b68c2eab0dc"
+      },
+      "native/launcher-v231/services/TrustedHttps.java": {
+        "bytes": 2344,
+        "sha256": "4c5fd0db702ba32dc9519395d0912835603dfab83f07537aa8901a24e9468ed0"
+      },
+      "native/legacy-runtime-v227/clipboard/UnsupportedFlavorException.java": {
+        "bytes": 233,
+        "sha256": "21b5ae39a6b664af6a6b64a98c006e605a8ff14a43da0200d1690a8372b06525"
+      },
+      "native/launcher-v231/fabric/UploadRingPolicy.java": {
+        "bytes": 682,
+        "sha256": "03ca22812a62e32114e29badd17f13088855002e01215c745a82e0e936dd7554"
+      },
+      "native/launcher-v231/fabric/VanillaPlans.java": {
+        "bytes": 1702,
+        "sha256": "aa8d8ab28fa9e31fcde2dc85057c387d6aec0dcf362899e671e31bee8cf46ec9"
+      },
+      "native/launcher-v231/fabric/VanillaRenderPatches.java": {
+        "bytes": 2135,
+        "sha256": "8ab46ac8e713ae3e7c031bdf44e7bba23cedc9d60126a0e65095c58e09d2682c"
+      },
+      "native/legacy-runtime-v227/WasFinalHolder.java": {
+        "bytes": 253,
+        "sha256": "a411e700553a7c54aefea6c1b266282c9d2850ab178676c29761779379632cdd"
+      },
+      "native/launcher-v231/fabric/generated/WorldDiagnosticPolicy.java": {
+        "bytes": 2080,
+        "sha256": "39fa4f36d9ee63aff4e64c5a25c90039457205af75aa000fe300eafa7bbc0fa2"
+      },
+      "native/launcher-v231/fabric/generated/WorldPerformanceObserver.java": {
+        "bytes": 12685,
+        "sha256": "9030279447f01f2719e222e2276beac8c428f57beeeee43677f62a9217f8db57"
+      },
+      "native/launcher-v231/services/LauncherServicesWorker.java": {
+        "bytes": 68911,
+        "sha256": "5ecadd5f03e8255827d1a03a37f26342c8d5b745ba86c3b2a69d36fb9d9dfc59"
+      },
+      "native/launcher-v231/services/ContentLibrary.java": {
+        "bytes": 21327,
+        "sha256": "b2d5d64b5f80dd14e4c97855305f23d40131449400b8a3f341894136e078dc89"
+      }
+    },
+    "compileOnlyApiSources": {
+      "native/legacy-lwjgl2/backend/org/ps4java/legacy/LegacyPlatform.java": {
+        "bytes": 11371,
+        "sha256": "9b1958de10ecba30e9aaa4246fd1f9a6191bd6d25ca463a80c667eb610043402"
+      },
+      "native/legacy-lwjgl2/headless-images/backend/org/ps4java/legacy/ImageCodec.java": {
+        "bytes": 2573,
+        "sha256": "a888925c34e83ff9ff52b00b430d92b4f6403d014e39b0dad649cdf2884b07ce"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/BufferedImage.java": {
+        "bytes": 2354,
+        "sha256": "c2f26e90315984439b941ee9889ed760faca5cf7c06eeeb3929eefcf032c45c1"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/DataBuffer.java": {
+        "bytes": 100,
+        "sha256": "e246b9ef23d26cd588d607124e4c27c923d45f24ea5c94386d18404cf27f5d7d"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/DataBufferInt.java": {
+        "bytes": 222,
+        "sha256": "c97b135fc972c1a24489bea8755e42d1d9636da7253e950343b0aa788f67c79a"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/Graphics.java": {
+        "bytes": 1865,
+        "sha256": "80c40a62dded2167fa3a2eb59f3b8748c8b91eca9b6eb2f45f97ba26217d165a"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/Image.java": {
+        "bytes": 323,
+        "sha256": "1d4644070c6ce36a1761c8d06344c63e212ddb5a095b59899681cd38f0cce9be"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/ImageIO.java": {
+        "bytes": 1952,
+        "sha256": "da4addcf5d3bd3e0d26a6cc02a543a0f2664a6623d372f3dcdfa6feb49cea3d1"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/ImageObserver.java": {
+        "bytes": 232,
+        "sha256": "5b7b63cc524c63fa7c6e963a33cca1c68b6e41669bf16c4d81e196216a59de2b"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/RenderedImage.java": {
+        "bytes": 99,
+        "sha256": "1bd26ea6ddb32b6106474eacf0689a46402e7ed649d325c952c295f5e532bd26"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/WritableRaster.java": {
+        "bytes": 202,
+        "sha256": "e33fb9ccc0fee7f6966b04a6072157451e1d14c7ada7a7fa5279989aa8668322"
+      }
+    },
+    "compileDependencies": {
+      "bridge-fabric-loader": {
+        "bytes": 1416842,
+        "sha256": "9ed7b7f4197153ad97d71b4b9cd9148989e8f0c600934b035ce45f3ef003efc0"
+      },
+      "bridge-asm": {
+        "bytes": 126113,
+        "sha256": "876eab6a83daecad5ca67eb9fcabb063c97b5aeb8cf1fca7a989ecde17522051"
+      },
+      "bridge-asm-tree": {
+        "bytes": 51934,
+        "sha256": "14b7880cb7c85eed101e2710432fc3ffb83275532a6a894dc4c4095d49ad59f1"
+      },
+      "bridge-asm-commons": {
+        "bytes": 73498,
+        "sha256": "3301a1c1cb4c59fcc5292648dac1d7c5aed4c0f067dfbe88873b8cdfe77404f4"
+      },
+      "bridge-asm-analysis": {
+        "bytes": 35151,
+        "sha256": "e640732fbcd3c6271925a504f125e38384688f4dfbbf92c8622dfcee0d09edb9"
+      },
+      "bridge-asm-util": {
+        "bytes": 94559,
+        "sha256": "8ba0460ecb28fd0e2980e5f3ef3433a513a457bc077f81a53bdc75b587a08d15"
+      },
+      "bridge-lwjgl": {
+        "bytes": 724243,
+        "sha256": "cf83f90e32fb973ff5edfca4ef35f55ca51bb70a579b6a1f290744f552e8e484"
+      },
+      "bridge-lwjgl-glfw": {
+        "bytes": 128801,
+        "sha256": "08bbc34eb752f863e37f83ab1c7b0c22f7cb26d0f8fb0a4a4a8c6028ac45b385"
+      },
+      "bridge-lwjgl-opengl": {
+        "bytes": 921563,
+        "sha256": "e436d2144f3a36fff772fd64233316809b795f390defd4d55660fc686e7c2834"
+      },
+      "bridge-lwjgl-stb": {
+        "bytes": 112380,
+        "sha256": "64e5ccce2fc7cbcf0c834a5be8642d9e2498ce3fe31c14ff1df741878a3f8121"
+      },
+      "bridge-datafixerupper": {
+        "bytes": 689960,
+        "sha256": "6e38e9fc5404be7e45189aa14ca6058bc85df20d6760a212b6d48e666abf0fef"
+      },
+      "bridge-guava": {
+        "bytes": 2959479,
+        "sha256": "a42edc9cab792e39fe39bb94f3fca655ed157ff87a8af78e1d6ba5b07c4a00ab"
+      }
+    },
+    "jar": {
+      "bytes": 713898,
+      "sha256": "40de07cce35cb1d4c5a89023440f0d4eebb8727229d82f8fb350e10fcbea43b4"
+    },
+    "classes": {
+      "org/ps4java/auth/AccountSession$1.class": {
+        "bytes": 726,
+        "sha256": "035e42acfeb6fed1f8284fd3317571d0835e5d0bd25b0cee96f97df7c906626a"
+      },
+      "org/ps4java/auth/AccountSession$2.class": {
+        "bytes": 1467,
+        "sha256": "e1ab3b967c8f3bce5e3bfa31b4d886e94913966a642b67aa46e6bb821133d436"
+      },
+      "org/ps4java/auth/AccountSession$AuthException.class": {
+        "bytes": 1256,
+        "sha256": "89d55a6e0440b675b46cd19ce56c72acededb0d50c3ab5d2448729d6623b9f17"
+      },
+      "org/ps4java/auth/AccountSession$Clock.class": {
+        "bytes": 348,
+        "sha256": "b7d4d427ad849dc279b39a2c0310a976a9c61c34d8197e7b6f379bcbb4c55135"
+      },
+      "org/ps4java/auth/AccountSession$EndpointFactory.class": {
+        "bytes": 1771,
+        "sha256": "7af274b24f99a56db27da287aceb8eb928926bcfbf64eae9a4f52963e86bebad"
+      },
+      "org/ps4java/auth/AccountSession$Failure.class": {
+        "bytes": 1993,
+        "sha256": "2457b4da2abf3ba4d94f71364ef61e25da4406cde532348fb77e2be2d3f97c3c"
+      },
+      "org/ps4java/auth/AccountSession$Https.class": {
+        "bytes": 4203,
+        "sha256": "7c8cdda03c2f3e8edc5b4debc03b30128f7c380e74807883910a6bbee9a7966d"
+      },
+      "org/ps4java/auth/AccountSession$RefreshSink.class": {
+        "bytes": 264,
+        "sha256": "4ee509399e7813a96245733a8572a72ff7ce8a732c24915b3223c0ebcd4ee570"
+      },
+      "org/ps4java/auth/AccountSession$Response.class": {
+        "bytes": 406,
+        "sha256": "3bc1d494effe618d5637b4988eb1316c4db81d117d89ed0fa29e4befff0122bf"
+      },
+      "org/ps4java/auth/AccountSession$Settings.class": {
+        "bytes": 4971,
+        "sha256": "57d81814d416a79fe09e688416418b78b369d863bddb6828effa1b176a29b6d9"
+      },
+      "org/ps4java/auth/AccountSession$Transport.class": {
+        "bytes": 621,
+        "sha256": "a09d05117f35b855a6172bd35d2d30a1218bfe90ef00f6f3e973c323ee3f015b"
+      },
+      "org/ps4java/auth/AccountSession$Ui.class": {
+        "bytes": 781,
+        "sha256": "3bbf10238a8a19cc37ceb6edb36c41218e306a3500aa0c9193ee64f289c53807"
+      },
+      "org/ps4java/auth/AccountSession.class": {
+        "bytes": 26426,
+        "sha256": "ed877c6b44c0a7709653a724c588065868f5c20d51bd39a019b7361f356a754f"
+      },
+      "org/ps4java/auth/AuthLogGuard.class": {
+        "bytes": 2601,
+        "sha256": "b7e6180ade3b174266fecfff1d478bee201412bf2541481e5372b255e0435846"
+      },
+      "org/ps4java/auth/LauncherAccount$1.class": {
+        "bytes": 621,
+        "sha256": "8bd7ce1779ce17cbdd8f631021d9b46c881605558daa08fb759524d3466b13d3"
+      },
+      "org/ps4java/auth/LauncherAccount$2.class": {
+        "bytes": 1565,
+        "sha256": "1aa33690184ee1d2f898250c0fa03a2b97d4982136aa7a6460f636d0517e9c35"
+      },
+      "org/ps4java/auth/LauncherAccount$State.class": {
+        "bytes": 1290,
+        "sha256": "7d063dd9faa9ef0b880c58cc49e54086a5ecc89268322d9994791b0bd8e25d62"
+      },
+      "org/ps4java/auth/LauncherAccount.class": {
+        "bytes": 7984,
+        "sha256": "c0b3a21c9e154268ba42b6fd5e52ac660a9b431d976ef03a9222fe16a9b31f53"
+      },
+      "org/ps4java/auth/LaunchIdentity$Entry.class": {
+        "bytes": 314,
+        "sha256": "e6c885059fccc028ab42898ed1897c0ac05f25d1b2d7ece1ba21cc33aa40a92b"
+      },
+      "org/ps4java/auth/LaunchIdentity.class": {
+        "bytes": 6257,
+        "sha256": "69a6a623ba24453c2b9fb58684cb6036994cd9320c6fcc821af1706c781592c1"
+      },
+      "org/ps4java/auth/NativeAccountUi.class": {
+        "bytes": 3021,
+        "sha256": "ac6446761135ce403dfd5e645e29141f3b9125b48b5687ea1490be7eb70f8156"
+      },
+      "org/ps4java/auth/PlatformSession.class": {
+        "bytes": 2399,
+        "sha256": "ce0da77f4ecd131b15b4c54c19a352193a15be77f56e2b5b73531bc1b8fad1ff"
+      },
+      "org/ps4java/auth/RefreshVault.class": {
+        "bytes": 6549,
+        "sha256": "205c340c46e2a7034ba42bb62aded5f662db3bdee2038d832d231eb053c4d533"
+      },
+      "org/ps4java/auth/SessionPolicy.class": {
+        "bytes": 1810,
+        "sha256": "39c36b8041712015d12e4e442453734a86adc653fc5622e389322a9fa0516eb3"
+      },
+      "org/ps4java/fabric/ControlifyProfilePolicy.class": {
+        "bytes": 8404,
+        "sha256": "3a329e6906aeaec71e9aded17bcb9a2b6aa70c8bef40c0bfff39aa03838686a8"
+      },
+      "org/ps4java/fabric/FabricBoot.class": {
+        "bytes": 9707,
+        "sha256": "f2c2e3a06b05d59fc875141856a28a71e5c6b63ff165c3dd7529df69ad82401a"
+      },
+      "org/ps4java/fabric/InlineFabricHooks.class": {
+        "bytes": 4720,
+        "sha256": "58cdf51db9915438f000f014fce60c4dc90d1ca9b023d4ccb95e4251dcc23505"
+      },
+      "org/ps4java/fabric/PreparePatchedClient.class": {
+        "bytes": 4534,
+        "sha256": "7a12f7097c83bac522f33028fe513b4671911adbb5f78995340c634f072abda6"
+      },
+      "org/ps4java/forge189/Forge189Content$Https$1.class": {
+        "bytes": 1014,
+        "sha256": "fdc8f8b27c9da6ffca719ef7d83f06ffc79a666958fd5d6f842dc7f9de86964d"
+      },
+      "org/ps4java/forge189/Forge189Content$Https.class": {
+        "bytes": 2648,
+        "sha256": "8baf1bdc28fb67a5541b0292c791363e2777a5a6ba854fdc11a6abd6d66f92ef"
+      },
+      "org/ps4java/forge189/Forge189Content$Ownership.class": {
+        "bytes": 284,
+        "sha256": "6f9a0e34fc557c4c80ff6a47cdb8586ede43c338dc9d21492543d4d15e7125d3"
+      },
+      "org/ps4java/forge189/Forge189Content$Progress.class": {
+        "bytes": 335,
+        "sha256": "b9dd12071106d638e819f8303306b74ead8a69add377dfa1f24cc52b8c8d224e"
+      },
+      "org/ps4java/forge189/Forge189Content$Transport.class": {
+        "bytes": 353,
+        "sha256": "3eae6c6f6838a3aaf425bb1c3aa5652b2e3a7dd6b8300ad0f8b73173e0441aef"
+      },
+      "org/ps4java/forge189/Forge189Content.class": {
+        "bytes": 17516,
+        "sha256": "4d2a363b0b42b1f8bf42fa1273cdefc2ef6ad4deb44edf28e24e6e1e27cb9bb1"
+      },
+      "org/ps4java/game/PaletteCodecCache$Entry.class": {
+        "bytes": 645,
+        "sha256": "46e8d77269f5977afd180822c3a40775ef5b7210d04776bc0cf74e7ec871c04e"
+      },
+      "org/ps4java/game/PaletteCodecCache.class": {
+        "bytes": 5950,
+        "sha256": "9accb5178a46804f0fb98bc4f17267d2b05b81615dba7cdc0e1ff9a35612666b"
+      },
+      "org/ps4java/launch/C1GameTelemetry.class": {
+        "bytes": 876,
+        "sha256": "7f2e0ba076595f5773d7c995d5e28abf6987e482b87347ea1ef96d4c36b8528b"
+      },
+      "org/ps4java/launch/ChunkProfileLoader$Plan.class": {
+        "bytes": 521,
+        "sha256": "4c1abae180471910e5660ed4e00fab9fdb0de00af5d3f6da326c636971ef10f8"
+      },
+      "org/ps4java/launch/ChunkProfileLoader.class": {
+        "bytes": 14240,
+        "sha256": "4c79f73bb3443452480dbc29b0150c15dba066702f966be9de0821d72276b464"
+      },
+      "org/ps4java/launch/ChunkTimings$Row.class": {
+        "bytes": 1508,
+        "sha256": "8fa5396b894623cc686022d3af4753c606612664e02456ce581f9330b787d577"
+      },
+      "org/ps4java/launch/ChunkTimings$Span.class": {
+        "bytes": 898,
+        "sha256": "abad0fbd3ac430133ac88bbe32271b85e727996fa473b62aea4da3cfed2df924"
+      },
+      "org/ps4java/launch/ChunkTimings.class": {
+        "bytes": 10867,
+        "sha256": "507145a8a6ec8d2bcdd56945e4f0111c79d4d35abfbc7a70837c48c9e09602b1"
+      },
+      "org/ps4java/launch/ControllerInventory.class": {
+        "bytes": 1610,
+        "sha256": "1aefda1b5a2c20d8b75150a990a6071b4f118ee7217dba4149249cb9e6b286fc"
+      },
+      "org/ps4java/launch/CpuScaling.class": {
+        "bytes": 4100,
+        "sha256": "424aed63a4d0275963725c2c6c71d82239266e157a36d746bffa30ee7ebf0b9b"
+      },
+      "org/ps4java/launch/FabricEvents.class": {
+        "bytes": 1745,
+        "sha256": "464a11272811785855d098b501597ca3445e25d7eb76a577db0713435cb35620"
+      },
+      "org/ps4java/launch/FabricNames.class": {
+        "bytes": 6516,
+        "sha256": "d7b86809b7820df1876ec3774b780f8ebd6c2ceaf459dac0d6149ab6692f5523"
+      },
+      "org/ps4java/launch/FileBudget.class": {
+        "bytes": 803,
+        "sha256": "bfdfbfcdc1a8f6cabc6c2225dc923c0be765c7663a0800e6bf84c4a471a1bc7f"
+      },
+      "org/ps4java/launch/FramebufferGuard$Target.class": {
+        "bytes": 388,
+        "sha256": "73dfe018fdce68f1ab64884c3849ee0d511ffdae9152002c328f4bfab9430c86"
+      },
+      "org/ps4java/launch/FramebufferGuard.class": {
+        "bytes": 3411,
+        "sha256": "8550983393ccf2c969369948822f7dfacdfd03085400e9a6cce8e6f3dd4eb195"
+      },
+      "org/ps4java/launch/GameplayPatches.class": {
+        "bytes": 8490,
+        "sha256": "27aedf21a684856e09b525a1bf413f36a75e61072e7d3ceadd03f677da0b9a3d"
+      },
+      "org/ps4java/launch/GpuStorage.class": {
+        "bytes": 2131,
+        "sha256": "acb0732e76b80de0157375adfb6080d299635d6c16dfd9dd18cb5c9ba1921df8"
+      },
+      "org/ps4java/launch/GraphicsHashes.class": {
+        "bytes": 1746,
+        "sha256": "e5813f9aa66bede2a8bb70bdc3d4f2dc217fd311a223261796ea518b08e665f4"
+      },
+      "org/ps4java/launch/GraphicsPatches.class": {
+        "bytes": 11632,
+        "sha256": "ea3f9a2af39182b5883421ecc98eddf7090024c554d4ba4a67f5c52b46fb81d6"
+      },
+      "org/ps4java/launch/HeapExperiment.class": {
+        "bytes": 2737,
+        "sha256": "318287a3d09d499f91cba96604ad876cbd8b23516ea27793ab11d4ac39462307"
+      },
+      "org/ps4java/launch/InstanceSelection$1.class": {
+        "bytes": 1032,
+        "sha256": "eda86865154e8e84f6892233999d1627ea465b10769341ad4e2019328709d762"
+      },
+      "org/ps4java/launch/InstanceSelection.class": {
+        "bytes": 5610,
+        "sha256": "ab8f2f75be560bae690ee7f404cd493cb4ec86870648101b9bd066bfd0d1d2a3"
+      },
+      "org/ps4java/launch/LegacyGame.class": {
+        "bytes": 17232,
+        "sha256": "faf7e3b0f32620be52e11ebab13a98866bf0761785b21e60533d0ea36db8d465"
+      },
+      "org/ps4java/launch/MeshGrowth.class": {
+        "bytes": 1410,
+        "sha256": "85075dbca5616a56921a7612bc477261f3ba79c8ee83c2ff8bc63834af3cf295"
+      },
+      "org/ps4java/launch/MeshWorkQueue$1.class": {
+        "bytes": 2863,
+        "sha256": "4e4f261c5f4a38e027f2886103f2b54be6e4d76e1cbaab4dde6db3dd7b667217"
+      },
+      "org/ps4java/launch/MeshWorkQueue$2.class": {
+        "bytes": 2382,
+        "sha256": "df34098d7c1410a4ce6a871be397d4fc43355388d4f5216f0e363e179c3bdf84"
+      },
+      "org/ps4java/launch/MeshWorkQueue$3.class": {
+        "bytes": 1323,
+        "sha256": "492016e3afa41adca6fff0f3ec85e35b09f1e5a0ca20a850edb6720e48ea0a98"
+      },
+      "org/ps4java/launch/MeshWorkQueue$BuilderFields.class": {
+        "bytes": 1512,
+        "sha256": "b28e232de3d68ebbf0fa6619cd4c16a9e289de8948f0a35eed332f6bbea96de1"
+      },
+      "org/ps4java/launch/MeshWorkQueue$Check.class": {
+        "bytes": 336,
+        "sha256": "f345a675ebd57cd9b4bc3ecf762c91c683f4a85f864caddd966983888c83b153"
+      },
+      "org/ps4java/launch/MeshWorkQueue$Job.class": {
+        "bytes": 1548,
+        "sha256": "7310f576b3b4a74dea34a5407ed19bbef30105552e773c342b9d9dda18f66acc"
+      },
+      "org/ps4java/launch/MeshWorkQueue.class": {
+        "bytes": 8576,
+        "sha256": "8d8dbd22ae2b7cbd305ebd218c2fb35105f0c37b016993d0c1fae03e8a226104"
+      },
+      "org/ps4java/launch/ModCompatibility.class": {
+        "bytes": 7916,
+        "sha256": "ee455effa3fc460fc463696afb9f9d37b31985a6318c428ffceeebf2fd39a915"
+      },
+      "org/ps4java/launch/ModResourceRoots.class": {
+        "bytes": 1901,
+        "sha256": "ffd829a921399afea1bc891f7dabc6f5fb1c12a7babb0ab80c231d60a0801a2a"
+      },
+      "org/ps4java/launch/OrbisControllerIdentity.class": {
+        "bytes": 2406,
+        "sha256": "60b4087b196e886e69a349e761d908002678171651600df2c9e2a603be5b26c8"
+      },
+      "org/ps4java/launch/PipelinePlans.class": {
+        "bytes": 7669,
+        "sha256": "07b26b709733e7db43ddddf63311110bc7b8b63e619ef4259ee7ad383f86105b"
+      },
+      "org/ps4java/launch/PipelineProfile$Entry.class": {
+        "bytes": 1611,
+        "sha256": "b6613eec4bf449130611ed40496b9d1219f67285f88d76734eeddd6d83720f06"
+      },
+      "org/ps4java/launch/PipelineProfile$Plan.class": {
+        "bytes": 1647,
+        "sha256": "e6a0a0c73a1786c4f8769d76c55b12815ee95870d5ca221d1bb2f13825fe5c25"
+      },
+      "org/ps4java/launch/PipelineProfile.class": {
+        "bytes": 8014,
+        "sha256": "354109ea0837854ac3ad51801bf6438607743a9c87437bdceab03a9d3eda3bca"
+      },
+      "org/ps4java/launch/RealMinecraftStart.class": {
+        "bytes": 20792,
+        "sha256": "d6d6dd059463f271457291b129bb4092c2a632215826b82300e6c99ad4da42cc"
+      },
+      "org/ps4java/launch/ScreenshotPolicy$1.class": {
+        "bytes": 1570,
+        "sha256": "bb1e985bbc4b1eb6da4d9168b91a1bb0ce5943ce443e2ce1330007c3fb09b9a5"
+      },
+      "org/ps4java/launch/ScreenshotPolicy$Api.class": {
+        "bytes": 1610,
+        "sha256": "ce83d6c08b3954b4f019bbba9a3347141f48b361eca50b29e32d6a9f631d597d"
+      },
+      "org/ps4java/launch/ScreenshotPolicy.class": {
+        "bytes": 3333,
+        "sha256": "ad408202504920eebf480239d8b9fa0757598e680b35e5aaf55a27819a282c72"
+      },
+      "org/ps4java/launch/SodiumArena$1.class": {
+        "bytes": 803,
+        "sha256": "87193a1711faea03b9d3cd2f848440d55f08dabed718060aa5b84ffa8dbe8dec"
+      },
+      "org/ps4java/launch/SodiumArena$Access.class": {
+        "bytes": 3678,
+        "sha256": "d11d7e96a041d9d972232bfbc2417928b6745416083de97e64bea21928aa762c"
+      },
+      "org/ps4java/launch/SodiumArena.class": {
+        "bytes": 7905,
+        "sha256": "ec9f0b9799d7a105d7bd4e75200f636dd5becfe47bcbdc4c7fa2760eb2903fb2"
+      },
+      "org/ps4java/launch/StreamingHashes.class": {
+        "bytes": 818,
+        "sha256": "67a4a781dc268173308de6480f842f206227c4353745877bb7653d5c2c90d463"
+      },
+      "org/ps4java/launch/StreamingPatches.class": {
+        "bytes": 6236,
+        "sha256": "26b3f802271058ae6768c0e246f80c99419b044af154fafb1a61d29dd46604be"
+      },
+      "org/ps4java/launch/StreamingPolicy.class": {
+        "bytes": 3227,
+        "sha256": "6307c2a7fa146ee1d00afe557b9151650f4e530ab2b28524c2c7ac981392c926"
+      },
+      "org/ps4java/launch/StreamTrace$1.class": {
+        "bytes": 5432,
+        "sha256": "b782271bd668ade0c21d2b22c93135e8858450349dcc15443a1a65f90f64efab"
+      },
+      "org/ps4java/launch/StreamTrace$Action.class": {
+        "bytes": 718,
+        "sha256": "681ba840453df11640962b64ad7dfc64b23cd7a4456cf867115dcc6db9c270d9"
+      },
+      "org/ps4java/launch/StreamTrace$Column.class": {
+        "bytes": 632,
+        "sha256": "955fb0940a8cfac6417bd6802ae5a317eea4a66eebfb4af293be58d0911c7b58"
+      },
+      "org/ps4java/launch/StreamTrace$Locate.class": {
+        "bytes": 398,
+        "sha256": "693697ab2b7d75f52c4ed319477f0cd4e192b1b5c205564506145672bdfd3006"
+      },
+      "org/ps4java/launch/StreamTrace$Pos.class": {
+        "bytes": 1421,
+        "sha256": "4c0b71952481a485b17f473670273b95e6b9490b383c581ba6a9a0eca5941069"
+      },
+      "org/ps4java/launch/StreamTrace$Token.class": {
+        "bytes": 2204,
+        "sha256": "70f71ffaf26503c81a405f99cb05f9015bf3455fe51b1f6e0528247d909a8f48"
+      },
+      "org/ps4java/launch/StreamTrace.class": {
+        "bytes": 11920,
+        "sha256": "1cd4afef250da1a072924730e09ee895ec8bbb91c29220483ae9914e3034666a"
+      },
+      "org/ps4java/launch/ThreadStageSpans$Stack.class": {
+        "bytes": 464,
+        "sha256": "1505fc92bdf601904ff28227e649fc8846a65ef935545a5bcf6e33b02c7c8008"
+      },
+      "org/ps4java/launch/ThreadStageSpans.class": {
+        "bytes": 1981,
+        "sha256": "89961d32ff2a0a271f05919b6883c2d588a0c3dd194c08f15d5358eada778ad3"
+      },
+      "org/ps4java/launch/TransitionHooks.class": {
+        "bytes": 2393,
+        "sha256": "02ac4fd0f0516a0c93b5ef92045077d23c981a45c1b476c114e11e25499b82e8"
+      },
+      "org/ps4java/launch/UploadRingPolicy.class": {
+        "bytes": 1047,
+        "sha256": "dce1ef9908f7f81fe14de2719c8837406608ac1841ddf193699705483c71fa1b"
+      },
+      "org/ps4java/launch/VanillaPlans.class": {
+        "bytes": 2151,
+        "sha256": "32aad82b377a0e85235ddd328a13184d1d1018a321beeea47992ca4060c4c031"
+      },
+      "org/ps4java/launch/VanillaRenderPatches.class": {
+        "bytes": 3275,
+        "sha256": "54f7d0be04a2739b09acd69ca1d117fecbdd5bad8dbffa55be4a777f32929871"
+      },
+      "org/ps4java/launch/WorldDiagnosticPolicy$Action.class": {
+        "bytes": 1256,
+        "sha256": "a4c3b7d1418615e6aa7432fe14898c0ca3d2cac773670fe97270e4b8b9ce8a4e"
+      },
+      "org/ps4java/launch/WorldDiagnosticPolicy.class": {
+        "bytes": 1757,
+        "sha256": "b03c4df60a38fc3f155d1976c2b808ddae57503b61a0509f7884788890fa5723"
+      },
+      "org/ps4java/launch/WorldPerformanceObserver.class": {
+        "bytes": 14047,
+        "sha256": "9e6ab194c74bcf55d6c48322d5114ff0734223739263f820b465e5f74b1e70ed"
+      },
+      "org/ps4java/legacy/clipboard/Clipboard.class": {
+        "bytes": 1180,
+        "sha256": "ae8deac133b501b222200046ad27ce2fa73df17ffe81bdf0f6ffa2f376cbe9c9"
+      },
+      "org/ps4java/legacy/clipboard/ClipboardOwner.class": {
+        "bytes": 251,
+        "sha256": "1c7643612b0df340590596303f4ed988f872d2019ae153f197520533c9c34b5a"
+      },
+      "org/ps4java/legacy/clipboard/DataFlavor.class": {
+        "bytes": 1062,
+        "sha256": "8c6196f30e9868232e6a0cb9551514b40de0c702af838d57c264c2de743c0a69"
+      },
+      "org/ps4java/legacy/clipboard/StringSelection.class": {
+        "bytes": 1458,
+        "sha256": "e512e034d38c609c54aa9b823c784dba306c80023cd09c68872ffda3fce05640"
+      },
+      "org/ps4java/legacy/clipboard/Toolkit.class": {
+        "bytes": 764,
+        "sha256": "369a98a48ed733432ed50b8cc646b961846d1a18ad6991e5a7878f2a1ff0d7e3"
+      },
+      "org/ps4java/legacy/clipboard/Transferable.class": {
+        "bytes": 494,
+        "sha256": "3d415c66298dd70a62fad0b50ba546d66481207b835ef5b14c3a1907af564677"
+      },
+      "org/ps4java/legacy/clipboard/UnsupportedFlavorException.class": {
+        "bytes": 520,
+        "sha256": "623aaeb1e8ea758d957f7eb6e136232ab2e09a7280a48eb1a2ee9c20811e95d7"
+      },
+      "org/ps4java/legacy/headless/Dimension.class": {
+        "bytes": 1697,
+        "sha256": "5042e9e9945b06a5fa8976e4aea8c38d2fdd97b8c99d321dca651391db4f5fc8"
+      },
+      "org/ps4java/legacy/LegacyClassHeader.class": {
+        "bytes": 543,
+        "sha256": "99fd99a8d2f4cd18a4185749d2bf529452e6ab113f7ea7343a06513e19595935"
+      },
+      "org/ps4java/legacy/LegacyClassMapping$1.class": {
+        "bytes": 657,
+        "sha256": "af3bf8dc7df1e796656f781c2cb5c248d57964ab38e831dd4748bdbbe9cef147"
+      },
+      "org/ps4java/legacy/LegacyClassMapping.class": {
+        "bytes": 3174,
+        "sha256": "37c4a3afd22bc109e3b9ebdee563362c7ef595b2a293feb025a1af038993b209"
+      },
+      "org/ps4java/legacy/LegacyDiagnostics.class": {
+        "bytes": 4772,
+        "sha256": "d7dd11166909442e1eec9ec1d141cda643fd0ba1d52440e50fcedceaac825b99"
+      },
+      "org/ps4java/legacy/LegacyFailureDiagnostics.class": {
+        "bytes": 1269,
+        "sha256": "a733a91f99f3a11d323dbd70c068122436e4cd105c8956576d8a20adb38cb320"
+      },
+      "org/ps4java/legacy/LegacyForgeFields.class": {
+        "bytes": 1753,
+        "sha256": "bdf0f5a41cf8632b970c3a176c738d200fa56ab15661f5cfb9bdc360a391ec85"
+      },
+      "org/ps4java/legacy/LegacyForgeImages.class": {
+        "bytes": 691,
+        "sha256": "ce37f33262c39c0de8dfb42f41d1e7cce9a152c198e4705d872092c2b913458c"
+      },
+      "org/ps4java/legacy/LegacyForgePatches.class": {
+        "bytes": 9950,
+        "sha256": "093d3ae99b71432b779e3e02f7917de1f4b5a87e0c719f51f353dbbd386a6baf"
+      },
+      "org/ps4java/legacy/LegacyForgeShutdown$Request.class": {
+        "bytes": 946,
+        "sha256": "d110d5272dac9836efc045ef3cca0a5c24478b09f62c021b8a9af309053ed9f9"
+      },
+      "org/ps4java/legacy/LegacyForgeShutdown.class": {
+        "bytes": 4677,
+        "sha256": "88c9c3c56a04322b15b5fc4d0a17342878ca98c71e5000e444d71a7fd8400c00"
+      },
+      "org/ps4java/legacy/LegacyJoypad.class": {
+        "bytes": 7739,
+        "sha256": "ece408196bb5a382da63a2695d6bb747284ef6cd934fd3cd34b42c6d97307d81"
+      },
+      "org/ps4java/legacy/LegacyLoader.class": {
+        "bytes": 7223,
+        "sha256": "4cb1bc60c00fff0628dec88c8c1049f9527d34ef703b16293ec7d0261a58ff9b"
+      },
+      "org/ps4java/legacy/LegacyLogging.class": {
+        "bytes": 2727,
+        "sha256": "c08e7d441088f1751fad9f869b2f148ba4a40c4b89a5008bbb79751f102820ef"
+      },
+      "org/ps4java/legacy/LegacyNative.class": {
+        "bytes": 258,
+        "sha256": "c66a717035fc178e2127f1d42a12dddfa5d7df78f5629a4fbbf6e6ee5c99add4"
+      },
+      "org/ps4java/legacy/LegacyOptiFine.class": {
+        "bytes": 15880,
+        "sha256": "105835c397686a6b5c42c3dca55dcb8867b2e26e897acc4dd1d3fe681463417e"
+      },
+      "org/ps4java/legacy/LegacyOptiFineImages.class": {
+        "bytes": 4145,
+        "sha256": "ba356f67aadaab6d4bdba0368790c31aa362088710d28605bad94f481cd575c0"
+      },
+      "org/ps4java/legacy/LegacyOptiFinePatches$1$1.class": {
+        "bytes": 1835,
+        "sha256": "fa0b93f8a935c030f8662d3f0209eca82dff03cec40225dc48d2765d8fbb40f1"
+      },
+      "org/ps4java/legacy/LegacyOptiFinePatches$1.class": {
+        "bytes": 1474,
+        "sha256": "2265c01527de489524acead1624e9b7b412262aee56ebf4ae3ef03ccf68f49f6"
+      },
+      "org/ps4java/legacy/LegacyOptiFinePatches.class": {
+        "bytes": 2222,
+        "sha256": "971aca92cad50d12e0b9ebd8470dccd8a97eed1d176aa4b3b09065cd1f66540d"
+      },
+      "org/ps4java/legacy/LegacyRenderSettings.class": {
+        "bytes": 4644,
+        "sha256": "3cde419c03bbd2348f290ed64b759609bf4dae5d8b3c27d1164d78e6d2717a31"
+      },
+      "org/ps4java/legacy/LegacyRepairs$1$1.class": {
+        "bytes": 1561,
+        "sha256": "46ea729e5439686829f35ef8f100f8ac82357d81fe3e2269f4986150a4aac3c1"
+      },
+      "org/ps4java/legacy/LegacyRepairs$1$2.class": {
+        "bytes": 2353,
+        "sha256": "78ef3155094601ed9dcda5cc490f2e0d76673284b335ed1e8d0771bd6ca02181"
+      },
+      "org/ps4java/legacy/LegacyRepairs$1$3.class": {
+        "bytes": 1378,
+        "sha256": "bdb0654ae382f0cca2856cf04e3eb069949a4b70d825a378014e120ab7ca689e"
+      },
+      "org/ps4java/legacy/LegacyRepairs$1.class": {
+        "bytes": 2261,
+        "sha256": "5fefeb1bef08b624f5a979f006e9dacd186468a0191bf75f49195c08cfa8015d"
+      },
+      "org/ps4java/legacy/LegacyRepairs.class": {
+        "bytes": 3272,
+        "sha256": "8f5e0093a43ff9bcdf8f7c956bccbcfc814b635de7253a010ae08553fc0dc313"
+      },
+      "org/ps4java/legacy/LegacyResolution.class": {
+        "bytes": 7723,
+        "sha256": "f28bbcc79c59c0c5b8e720f7826dc553877e3f872905071b91a4eb8209c3e1e7"
+      },
+      "org/ps4java/legacy/LegacyServerPatches$1$1.class": {
+        "bytes": 1691,
+        "sha256": "bd7b54569926eff484d820495b68eb0388a8fe146da7942e1d7e8a35aab1da85"
+      },
+      "org/ps4java/legacy/LegacyServerPatches$1.class": {
+        "bytes": 1699,
+        "sha256": "b887d03fe2dbe1ee363c2d0321c4e107cb528acb60f9a54863a7086548debffe"
+      },
+      "org/ps4java/legacy/LegacyServerPatches.class": {
+        "bytes": 6520,
+        "sha256": "12da0b2f1ad1386c0fcb33a9289d9f3624413d8cb7ab1a96cb49fe53a0350b67"
+      },
+      "org/ps4java/legacy/LegacyServerWork.class": {
+        "bytes": 2184,
+        "sha256": "506ec6111040d98f948d91c2ee0f03dc029ea42cc4e31302a85eb28fbb5577e0"
+      },
+      "org/ps4java/legacy/LegacyShutdown.class": {
+        "bytes": 2815,
+        "sha256": "868765197c42bba6817018b89d62cec95838fe8c3b6af4080c4378f5f8869708"
+      },
+      "org/ps4java/legacy/LegacyTickIndex$1.class": {
+        "bytes": 831,
+        "sha256": "1da9b5d2dac0182272cd54c02ff5bdcbf38a58d7ec33a91e6ab281ca6d092c90"
+      },
+      "org/ps4java/legacy/LegacyTickIndex$2.class": {
+        "bytes": 1073,
+        "sha256": "c2069657766d535c40affe3a2d60c6d0be647efdf1d593da8c3eeb6f2dd9b7f5"
+      },
+      "org/ps4java/legacy/LegacyTickIndex$3.class": {
+        "bytes": 1566,
+        "sha256": "a8e4f5d7eeb3b59165fcdb3d8bec8848142bbd74cdb81f20e60060b26eea08f7"
+      },
+      "org/ps4java/legacy/LegacyTickIndex$Access.class": {
+        "bytes": 2083,
+        "sha256": "4bda595c9c0119634f05e0f31871e0d3e586e973039747b1afb60f59fb8e15ac"
+      },
+      "org/ps4java/legacy/LegacyTickIndex.class": {
+        "bytes": 6021,
+        "sha256": "66acb3d48cb972bdefdeb9c7dd8f01876583b06ff510e784570377ac94ddb3b1"
+      },
+      "org/ps4java/legacy/LegacyTrace.class": {
+        "bytes": 2931,
+        "sha256": "454f4e39a7e7087bfeff03d60237a34da7490eb4a4a84f1b1820275714d5e088"
+      },
+      "org/ps4java/legacy/WasFinalHolder.class": {
+        "bytes": 399,
+        "sha256": "ed180c119cc04476dba36c70566a9f78e412ac8bb8d31ee7f673e79c35d6b1eb"
+      },
+      "org/ps4java/legacy189/Legacy189Content$Https$1.class": {
+        "bytes": 1025,
+        "sha256": "91d171e6f4cd4bf2109dd007cfb4c6b1164297322701d19627758975049d8725"
+      },
+      "org/ps4java/legacy189/Legacy189Content$Https.class": {
+        "bytes": 2668,
+        "sha256": "3031efefbe9d03cda18ecbb377cde74f212055a6b1427318e60a4dce919c8a1f"
+      },
+      "org/ps4java/legacy189/Legacy189Content$Ownership.class": {
+        "bytes": 289,
+        "sha256": "fd0523552a2fb6a0f8a52dadd31968c6449ca837b178ea81c9b4b052f0d209ca"
+      },
+      "org/ps4java/legacy189/Legacy189Content$Progress.class": {
+        "bytes": 340,
+        "sha256": "0e1bd68468aafbb8c275bc7a1113d6d922ea061f14d8b56428712f58d471d3cc"
+      },
+      "org/ps4java/legacy189/Legacy189Content$Transport.class": {
+        "bytes": 358,
+        "sha256": "3fb9957dbf8418d6e772bfb54b691679029616c6485cdac0ac2428c9e736171b"
+      },
+      "org/ps4java/legacy189/Legacy189Content.class": {
+        "bytes": 22954,
+        "sha256": "4d7974190c05ded9989a2b29bf8bc7674983305ea044c5e2809cd2aad9193928"
+      },
+      "org/ps4java/perf/C1Dispatch$A.class": {
+        "bytes": 402,
+        "sha256": "0e15eff440f6725633daadcd849d3c5b1a0a5d1f4133184ebaaca008c49b980b"
+      },
+      "org/ps4java/perf/C1Dispatch$B.class": {
+        "bytes": 402,
+        "sha256": "40d863aca1333a10a6c73803c6864eec8065b20bb26f62b909e4cdd2ac0cd7e4"
+      },
+      "org/ps4java/perf/C1Dispatch$Base.class": {
+        "bytes": 588,
+        "sha256": "cdbfc1f5a834de07da6ee1792816d088726816c16a6a0832435be823be1b4294"
+      },
+      "org/ps4java/perf/C1Dispatch$C.class": {
+        "bytes": 402,
+        "sha256": "2545cd18b2426450685c67cc4365540224333d869e4d2a155e56832c344e29ad"
+      },
+      "org/ps4java/perf/C1Dispatch$D.class": {
+        "bytes": 402,
+        "sha256": "274f4569ad74981c39c4b5fe09386dea881e250349a7e2d0c9b13a9d72bc9755"
+      },
+      "org/ps4java/perf/C1Dispatch$E.class": {
+        "bytes": 402,
+        "sha256": "f8cba55141b0f3530e822b303a5ae6ec38bed638753c30f667093e95bf530a53"
+      },
+      "org/ps4java/perf/C1Dispatch$F.class": {
+        "bytes": 404,
+        "sha256": "aad2dec324b53fd3d5827aa4b67546a8724e0b69566c1738ee2b529b0bee470a"
+      },
+      "org/ps4java/perf/C1Dispatch$G.class": {
+        "bytes": 404,
+        "sha256": "e99e72713596a9d289eaa4b6da8f212b9eaa7a904f3e9375e6d979178642238b"
+      },
+      "org/ps4java/perf/C1Dispatch$H.class": {
+        "bytes": 404,
+        "sha256": "a9e750b8e62cc3e996ae5aadc4e83693a8992edaf2e0dc6e871a64dc6149ab1f"
+      },
+      "org/ps4java/perf/C1Dispatch$Operation.class": {
+        "bytes": 249,
+        "sha256": "7327e5e523c106c6a13a4c3d7574ee1c6eec1b090251f7f88791dbadf988bf85"
+      },
+      "org/ps4java/perf/C1Dispatch.class": {
+        "bytes": 4074,
+        "sha256": "cd443d2cfaabcdef0ea4a5022fea80f6014b62e7fee8e42a12746189f77e449e"
+      },
+      "org/ps4java/services/ContentLibrary.class": {
+        "bytes": 25749,
+        "sha256": "66c9cc7103428b275b0ba9110e1bb6921464f784414026fa786d17479baac6b8"
+      },
+      "org/ps4java/services/Json$Parser.class": {
+        "bytes": 3651,
+        "sha256": "aa97c1600592dc59cfa92a57b402451c4f0ce0abfea089da4ff61706f418ba31"
+      },
+      "org/ps4java/services/Json.class": {
+        "bytes": 4512,
+        "sha256": "8c59352b68fe9fdf5a0bc266bf1978c97ad01f1339be8b0a9167270dd886b651"
+      },
+      "org/ps4java/services/LauncherServicesWorker$1.class": {
+        "bytes": 1095,
+        "sha256": "a707e0ba97433dbd9e8d99ebfb0b6c5c2d16aba4bb9bcc058ae23af4471445d9"
+      },
+      "org/ps4java/services/LauncherServicesWorker$Https$1.class": {
+        "bytes": 1180,
+        "sha256": "7c38844f8cf78f3de02af30ce431f6dfc00b54617eb957d913927680cd0ce084"
+      },
+      "org/ps4java/services/LauncherServicesWorker$Https.class": {
+        "bytes": 3070,
+        "sha256": "0f230990588f9874ced4d4d815539f30e9c8feb725d0524de3100e59e96abe2d"
+      },
+      "org/ps4java/services/LauncherServicesWorker$ModsTransaction.class": {
+        "bytes": 3400,
+        "sha256": "945d86e69edb1bf24890736ae8dfbddca99e279f22cf37906f7faaed8a9d5a63"
+      },
+      "org/ps4java/services/LauncherServicesWorker$NetworkProblem.class": {
+        "bytes": 819,
+        "sha256": "895de7f4a646874410657f40014f907eedf12e1fe4f696eb44fd01b3ff8ae0cf"
+      },
+      "org/ps4java/services/LauncherServicesWorker$Progress.class": {
+        "bytes": 356,
+        "sha256": "fcb8ee473a02597a7ad946427944cbca8e05c6939cfaa82b981469fdd65a7e8a"
+      },
+      "org/ps4java/services/LauncherServicesWorker$Reply.class": {
+        "bytes": 1587,
+        "sha256": "47ce0f74fb383fe62a5a2da4890e6a8107e1a5f3c8c90c8ad58c867652934702"
+      },
+      "org/ps4java/services/LauncherServicesWorker$Stopped.class": {
+        "bytes": 656,
+        "sha256": "a21a1f34d0c5475529652f842348c75e7db9236ec90171435f7ef7765368a4b2"
+      },
+      "org/ps4java/services/LauncherServicesWorker$Transport.class": {
+        "bytes": 494,
+        "sha256": "2383ae7931574aecc7256626cabdf9846a23a5d454a33030c2fcfa9b2bdc3f2f"
+      },
+      "org/ps4java/services/LauncherServicesWorker.class": {
+        "bytes": 62716,
+        "sha256": "dcc96201a876cbbdc761dc7170afc526a959ce4f78b0fd0b92f856a614e26895"
+      },
+      "org/ps4java/services/NetworkDiagnostics.class": {
+        "bytes": 4223,
+        "sha256": "cbd07999f8a4b64e613b28a8f42192f35763b92b03c2827f606eed08381bbf79"
+      },
+      "org/ps4java/services/OfficialGameInstall.class": {
+        "bytes": 13919,
+        "sha256": "dd3301395b460f43fd3eb92196a9f3bf57051d55ae458cd81cb175f0dd041846"
+      },
+      "org/ps4java/services/TrustedHttps.class": {
+        "bytes": 3400,
+        "sha256": "d4d4635b44ecafaaa4bb5d14d3145bd1dc627fcd678de2849580e44b51f74d9c"
+      }
+    },
+    "retainedCompiledBridgeUsedAsInput": false,
+    "proprietaryMinecraftFilesUsed": false,
+    "physicalPs4Tested": false,
+    "fullNativeRuntimeBuildPassed": false,
+    "pkgBuilt": false,
+    "comparisonOnly": {
+      "reference": {
+        "bytes": 368383,
+        "sha256": "2a3f3bb6d6f0d99310da2690e21860f4435bf92ec226c867c06629ad83569219"
+      },
+      "missingClasses": [],
+      "addedClasses": [],
+      "changedClasses": [],
+      "identicalClassCount": 177
+    }
+  },
+  "alphaBridge": {
+    "schema": 1,
+    "creator": "AliHashemYT",
+    "status": "complete_bridge_source_build_passed",
+    "variant": "alpha",
+    "javac": "javac 17.0.16",
+    "sourceLock": {
+      "bytes": 29892,
+      "sha256": "0bb684020dba40e89b7d5067452b0f03137061d8e62b11a638ad5ae1a3027682"
+    },
+    "sources": {
+      "native/launcher-v231/auth/AccountSession.java": {
+        "bytes": 34625,
+        "sha256": "68eb3b914ab1ed9cf0e1875498b3c2586b967da4467001ffd4dce4be999ec886"
+      },
+      "native/launcher-v231/auth/AuthLogGuard.java": {
+        "bytes": 2755,
+        "sha256": "af3e50ddc9ff8416669075fd37f2b0b2fe588683248ff0454be74abe9ed5cc35"
+      },
+      "native/launcher-v231/fabric/generated/C1Dispatch.java": {
+        "bytes": 4491,
+        "sha256": "63ca240cab7cd45a11353f91620ba748027c33e2eedab2430a2550377dc2d1a4"
+      },
+      "native/alpha/bridge/snapshots/C1GameTelemetry.java": {
+        "bytes": 517,
+        "sha256": "a140f8239bd6424425e27bd4b44ac5ca5e5cdaa2f3c3c883a16dc2245b07b5cd"
+      },
+      "native/launcher-v231/fabric/ChunkProfileLoader.java": {
+        "bytes": 12138,
+        "sha256": "7f31e70bd944af92be9710fb14f5cb3836c31b8c9a1c9c0d5cbe33a8e401c356"
+      },
+      "native/launcher-v231/fabric/ChunkTimings.java": {
+        "bytes": 9788,
+        "sha256": "178bbdd8e9c745da0c5ff55e34a0307417509d1571d9bf874ec217c5c273af0d"
+      },
+      "native/legacy-runtime-v227/clipboard/Clipboard.java": {
+        "bytes": 841,
+        "sha256": "56f199be009f2c0d6854ce9f5331aa03171245cf9f74aead587d742d911065ab"
+      },
+      "native/legacy-runtime-v227/clipboard/ClipboardOwner.java": {
+        "bytes": 137,
+        "sha256": "74e78d49c733b26aafabdcfba52abc7e685223adabfafe38f1e59951ec6ded3e"
+      },
+      "native/launcher-v231/fabric/ControlifyProfilePolicy.java": {
+        "bytes": 6544,
+        "sha256": "876d0fdcc8eefaa83f6fbf6603052b493dbc295b8b649dc0209bfe202b62f9c9"
+      },
+      "native/launcher-v231/fabric/ControllerInventory.java": {
+        "bytes": 974,
+        "sha256": "35854d4a35cce477add03884daf2cb7378c1951ae31c278223732dcf9d833bdb"
+      },
+      "native/launcher-v231/fabric/generated/CpuScaling.java": {
+        "bytes": 2038,
+        "sha256": "afe751bd6432cdf898161ace765bc9e63ff760b9b72150ab415f1d92e81f496f"
+      },
+      "native/legacy-runtime-v227/clipboard/DataFlavor.java": {
+        "bytes": 745,
+        "sha256": "c51c5ce6c5294d87974b4bb3c84f8d465b186bda6b27dc05ebea47c626929f62"
+      },
+      "native/legacy-runtime-v227/headless/Dimension.java": {
+        "bytes": 7633,
+        "sha256": "89438ad96840c2816e0ce8223393c9737107490a41c884624a53302d3cfa7aef"
+      },
+      "native/launcher-v231/fabric/FabricBoot.java": {
+        "bytes": 6637,
+        "sha256": "8e0705077c67c5d808f6ee6ab633b5f0b57770664d55d59e1c7751f6742e7c48"
+      },
+      "native/launcher-v231/fabric/FabricEvents.java": {
+        "bytes": 646,
+        "sha256": "fc39e867a3e8e7d72feed459453fd9a2834309842c5110f9132c20be33e8be7f"
+      },
+      "native/launcher-v231/fabric/FabricNames.java": {
+        "bytes": 5141,
+        "sha256": "65be05f82776995c5ebafda83693047371ca60642dbc17d393903cde5858afae"
+      },
+      "native/launcher-v231/core/FileBudget.java": {
+        "bytes": 435,
+        "sha256": "301f9539e3c945bb99c7ce0c0d001cf2b40dafc5b92115ea98dfbd60fefadac8"
+      },
+      "native/forge189/Forge189Content.java": {
+        "bytes": 14392,
+        "sha256": "8f105d21ad1fc69fb69dac5f39795b41c9d397c4c80ac39ae1650a1b09465231"
+      },
+      "native/launcher-v231/fabric/FramebufferGuard.java": {
+        "bytes": 3167,
+        "sha256": "fcc43c4a36d85b652e369a7c75b3fdc3ce011142edd5a2d4053ab2f918f4baa4"
+      },
+      "native/launcher-v231/fabric/generated/GameplayPatches.java": {
+        "bytes": 7726,
+        "sha256": "6e91ac130c138f65265c699cf4062de261d895feb3d2162e1fa6fa50694bc40d"
+      },
+      "native/launcher-v231/fabric/GpuStorage.java": {
+        "bytes": 2307,
+        "sha256": "336f1b99fd5a130a906da6f3b366ce5c88557b3177bf34b1457457eb215a7e0e"
+      },
+      "native/launcher-v231/fabric/GraphicsHashes.java": {
+        "bytes": 1247,
+        "sha256": "3659cb2af782c2b32cf3157b023e7e1fcbcd7f63ca494a01e7537a5aff95c148"
+      },
+      "native/launcher-v231/fabric/GraphicsPatches.java": {
+        "bytes": 9582,
+        "sha256": "2f423c1ba11f0f288330430438fba9e0ce902986bd6ec8d5d36fc7f486d3a46a"
+      },
+      "native/launcher-v231/fabric/generated/HeapExperiment.java": {
+        "bytes": 2277,
+        "sha256": "5fd6852f1c61c8659fbf9f06381427b3353e50faf4a3520365a60e8e5c004a15"
+      },
+      "native/launcher-v231/fabric/InlineFabricHooks.java": {
+        "bytes": 3365,
+        "sha256": "c00a1a72d969de93a1a05be2eeedf39eec676631aaad6eb5b5aae1198e2b133d"
+      },
+      "native/launcher-v231/core/InstanceSelection.java": {
+        "bytes": 4258,
+        "sha256": "defc154913302c5c09ea9ac78ecf63dce82db1069196c862b559f2d4a6c940bc"
+      },
+      "native/launcher-v231/services/Json.java": {
+        "bytes": 6167,
+        "sha256": "e3e066d6055f9a3a05b3a0373f0fa5e606c870fa35602004d0e1519c362d6ffa"
+      },
+      "native/launcher-v231/auth/LauncherAccount.java": {
+        "bytes": 7746,
+        "sha256": "1610eac38d059910685c8139be99187078e0147288ee1d1ae7d8792e27252658"
+      },
+      "native/launcher-v227/services/LauncherServicesWorker.java": {
+        "bytes": 64522,
+        "sha256": "35c24b36bd5e5bdeda71d2be636891a5559e087357f527477512b94fa71dc6e6"
+      },
+      "native/launcher-v231/auth/LaunchIdentity.java": {
+        "bytes": 5140,
+        "sha256": "ae59f7c269dae188a1fa9e47af038a9d30f4794ce005292e1c1ff2344dc71392"
+      },
+      "native/legacy189/Legacy189Content.java": {
+        "bytes": 20183,
+        "sha256": "0a58555e653be6652913ac20367d453543b8a0251260233923f1850c574f3b06"
+      },
+      "native/forge189/LegacyClassHeader.java": {
+        "bytes": 441,
+        "sha256": "ea3706144354f2312b17513492affd2f481cbb5f6408dd7f11af84e3297cbd8a"
+      },
+      "native/legacy-runtime-v227/LegacyClassMapping.java": {
+        "bytes": 1935,
+        "sha256": "57a7035140456e0962415b5d2bcb00613f9d53b68782aa5909d2beaf4fee104d"
+      },
+      "native/legacy-runtime-v227/LegacyDiagnostics.java": {
+        "bytes": 2879,
+        "sha256": "a72ffdaa83996b67fb068607a70fa4d5684a7d3fe9eceaae9e0de867f60c8829"
+      },
+      "native/legacy-runtime-v227/LegacyFailureDiagnostics.java": {
+        "bytes": 688,
+        "sha256": "acbdd9cd7b1ed907f453466cbe2b0ef5a25002ac92bb34a1491a936179fcdfd0"
+      },
+      "native/legacy-runtime-v227/LegacyForgeFields.java": {
+        "bytes": 1045,
+        "sha256": "89ea30b129aec059334c7dea1d5cb81870db08a824cb8176d8f3c929e6cc6987"
+      },
+      "native/legacy-runtime-v227/LegacyForgeImages.java": {
+        "bytes": 524,
+        "sha256": "8b144c1c9e92403f5c4e8286df029c37969c0f753ec6481ab67eb9b8e938f988"
+      },
+      "native/legacy-runtime-v227/LegacyForgePatches.java": {
+        "bytes": 9477,
+        "sha256": "b80cda6e069974ab8c392e28c80fabc49c7ed0da751138755c5a5a5aaff9ec68"
+      },
+      "native/legacy-runtime-v227/LegacyForgeShutdown.java": {
+        "bytes": 3706,
+        "sha256": "90dd343e1654a16d3defa2600e1652443a99847c4c5412dc67e5920b67f64fbe"
+      },
+      "native/legacy-runtime-v227/LegacyGame.java": {
+        "bytes": 10582,
+        "sha256": "8ed24215d36130bfa5548cd5cb824a8e3e1d8cf87fe1b521e5e5d0ea21b9a2ba"
+      },
+      "native/legacy-runtime-v227/LegacyJoypad.java": {
+        "bytes": 4704,
+        "sha256": "2d89e7035908249de907c4b18c68433dfe2236fa8fbab11dba9fc1228c020703"
+      },
+      "native/legacy-runtime-v227/LegacyLoader.java": {
+        "bytes": 4400,
+        "sha256": "b23f3a704ea120427324251fb16889959bec603d48c7e002ebe56f10004f7729"
+      },
+      "native/legacy-runtime-v227/LegacyLogging.java": {
+        "bytes": 1601,
+        "sha256": "08aed83b5e77b62eb0768ee21a3e3f7b1e6f0901ca62daa2be29fb1483f2af92"
+      },
+      "native/legacy-runtime-v227/LegacyNative.java": {
+        "bytes": 227,
+        "sha256": "08272763620c65be4338e8d38ebcededbcf0cb5dde793a57ce651faaa364e77e"
+      },
+      "native/legacy-runtime-v227/LegacyOptiFine.java": {
+        "bytes": 9989,
+        "sha256": "40a1aa6d9846046188a19d0b0334e64ddba0d99236f65047ffc0a4fab58c311a"
+      },
+      "native/legacy-runtime-v227/LegacyOptiFineImages.java": {
+        "bytes": 3426,
+        "sha256": "6025fd5733c5fc48590db9f774f20fcd90892ea010371c1c6f31bd6652f19439"
+      },
+      "native/legacy-runtime-v227/LegacyOptiFinePatches.java": {
+        "bytes": 2506,
+        "sha256": "7313c86d9709759dfeb3cbcc11a77fe079efc0574852343c829d14fccd091116"
+      },
+      "native/legacy-runtime-v227/LegacyRenderSettings.java": {
+        "bytes": 3394,
+        "sha256": "4a923d241cee8f5b9bfc44f936cc6c98b4e5f67772278dacb3636b1c76b05ac3"
+      },
+      "native/legacy-runtime-v227/LegacyRepairs.java": {
+        "bytes": 6785,
+        "sha256": "4d910775bbd1351f939232a538affe84b31e654b368197e56ba1ad6e17997abb"
+      },
+      "native/legacy-runtime-v227/LegacyResolution.java": {
+        "bytes": 4524,
+        "sha256": "76489e1c07e0004ee64ba6b232386bb2839bca6c48ccdf4fd9fcbdb9d48c2e00"
+      },
+      "native/legacy-runtime-v227/LegacyServerPatches.java": {
+        "bytes": 6041,
+        "sha256": "545988eddf9aa7964aed092cf5a19ccdf8c7dde83ea9fed451783bbe7293a66c"
+      },
+      "native/legacy-runtime-v227/LegacyServerWork.java": {
+        "bytes": 1456,
+        "sha256": "b522541911cd1c3df87fa0155afa5e49720611375fbcf8a7bd9c47e65dc01e1b"
+      },
+      "native/legacy-runtime-v227/LegacyShutdown.java": {
+        "bytes": 2374,
+        "sha256": "c80de3667fc52590ad580a9f71a7af8b8a44bcf637f44d64a78b61f879b66324"
+      },
+      "native/legacy-runtime-v227/LegacyTickIndex.java": {
+        "bytes": 5115,
+        "sha256": "747eb514c3351d4250665a268608f8ef93d66e210a1c27100f630826d9fd99e4"
+      },
+      "native/legacy-runtime-v227/LegacyTrace.java": {
+        "bytes": 2162,
+        "sha256": "8f30933284670e2097ba405830a87f5a8a7625c670a43eb601ab206d76c56a40"
+      },
+      "native/launcher-v231/fabric/MeshGrowth.java": {
+        "bytes": 2312,
+        "sha256": "e873a741aaba46eb1d29f8334906df8cb7e8603de44fe7745d7ba62f2bf72bf1"
+      },
+      "native/launcher-v231/fabric/MeshWorkQueue.java": {
+        "bytes": 7788,
+        "sha256": "bcbc66898e595f9b571c99daa518a18de9f9f19925d036c4c4a5f154c73c89ca"
+      },
+      "native/launcher-v231/fabric/ModCompatibility.java": {
+        "bytes": 8007,
+        "sha256": "4c4789813818a73cec1732366345a24e45de6acf204ac7eacc2c474b0655121b"
+      },
+      "native/launcher-v231/core/ModResourceRoots.java": {
+        "bytes": 872,
+        "sha256": "0d9504d9c0fc071fecf92fc5f9157247eb160151b79b8003e76f2ecd9e043366"
+      },
+      "native/launcher-v231/auth/NativeAccountUi.java": {
+        "bytes": 3175,
+        "sha256": "1d36b1eb6d5e2bf5104d94d4015eed70274d1ca2a98b9882b8dfb4034de650fc"
+      },
+      "native/launcher-v231/services/NetworkDiagnostics.java": {
+        "bytes": 2552,
+        "sha256": "86d801c971706a56bd37354584658d8bd1ee0e07827ed5dbf2fe91b8422636e1"
+      },
+      "native/launcher-v231/services/OfficialGameInstall.java": {
+        "bytes": 11561,
+        "sha256": "a18919a515548e26c072a95a950970db190d0a32e47f7e9c7bec4fe56986f34a"
+      },
+      "native/launcher-v231/fabric/OrbisControllerIdentity.java": {
+        "bytes": 1997,
+        "sha256": "e1092b8f1341c202990905cda1495517fbd6bcfffb11d010baf39625974d6b7e"
+      },
+      "native/alpha/bridge/snapshots/PaletteCodecCache.java": {
+        "bytes": 3841,
+        "sha256": "a89a7db548872fed554a39dd8be7720d12685df16c5c53e869493d90c46423d7"
+      },
+      "native/launcher-v231/fabric/PipelinePlans.java": {
+        "bytes": 7878,
+        "sha256": "08fcc4cf1806ceba8fcf45b5b22ff343957cff1c70a82a01e8479654723f9c09"
+      },
+      "native/launcher-v231/fabric/PipelineProfile.java": {
+        "bytes": 5301,
+        "sha256": "f2b40fe4e9d431f3c3a8ac747b7348a1d8e7257c9e623ae8359160ff32dc175b"
+      },
+      "native/launcher-v231/auth/PlatformSession.java": {
+        "bytes": 1715,
+        "sha256": "ec10c95f34df3f3c97030b5017970d219c29b53a135a1b08d5bf75ce718a2d9a"
+      },
+      "native/launcher-v231/fabric/PreparePatchedClient.java": {
+        "bytes": 2489,
+        "sha256": "e55faa3fbcd5afb4d9ab190eab3e4a24254a512ae96738fb5e655e65697a5553"
+      },
+      "native/alpha/bridge/snapshots/RealMinecraftStart.java": {
+        "bytes": 20361,
+        "sha256": "272a049bc896d817450c8d67c94347c8ab5db23bc4364057c02573fe9876aa2c"
+      },
+      "native/launcher-v231/auth/RefreshVault.java": {
+        "bytes": 5047,
+        "sha256": "7f5783430004f629a87dad77866091d92fe0a4cc6b107c5c39fab0c08b2984d0"
+      },
+      "native/launcher-v231/fabric/ScreenshotPolicy.java": {
+        "bytes": 2616,
+        "sha256": "0ac7b0c2df86fb2f0c007269d04fafecc445a326e405f5256f2c97515d3761e3"
+      },
+      "native/launcher-v231/auth/SessionPolicy.java": {
+        "bytes": 1470,
+        "sha256": "714bccf1806fea793f25f8507355cd4254e61fd0b0fda9e69e6b75e3e0a14b75"
+      },
+      "native/launcher-v231/fabric/SodiumArena.java": {
+        "bytes": 7741,
+        "sha256": "08a9b56e5be20f1f06c54cc56a73bb4c627ce1c41e7fc01b54de561e9a2045b2"
+      },
+      "native/launcher-v231/fabric/StreamingHashes.java": {
+        "bytes": 409,
+        "sha256": "46e8331bc81d6ebfa90ede2d32d67d24e63a15dbe8997b750c1cb572d97245d0"
+      },
+      "native/launcher-v231/fabric/StreamingPatches.java": {
+        "bytes": 4619,
+        "sha256": "b31bda1f49f9e6f9ff5dcdea2c44713d2cefe7f8e7c0810a3efa09b2516fd54d"
+      },
+      "native/launcher-v231/fabric/StreamingPolicy.java": {
+        "bytes": 1864,
+        "sha256": "558168a08c6928dc1e32a9aefa1860f10e23044d52d4fadd25f5d5564616087e"
+      },
+      "native/launcher-v231/fabric/StreamTrace.java": {
+        "bytes": 10523,
+        "sha256": "ba3b3355e2451001d988ea667e7e3c856da5ac5c4a740948d5670732872478c5"
+      },
+      "native/legacy-runtime-v227/clipboard/StringSelection.java": {
+        "bytes": 780,
+        "sha256": "f3b12c4d29d7e012d70b28d6738bd4ccb0f2280628497de0f59d40be64887f4c"
+      },
+      "native/launcher-v231/fabric/ThreadStageSpans.java": {
+        "bytes": 1055,
+        "sha256": "2a9972c89299fa9f26012bdbe115c517982d93f27b97b3d0b97cee38555e9fef"
+      },
+      "native/legacy-runtime-v227/clipboard/Toolkit.java": {
+        "bytes": 443,
+        "sha256": "89deb5ba7fc16b3094e1b463b6d1f64c7f0c3d6e2b86738377017f09e7c79418"
+      },
+      "native/legacy-runtime-v227/clipboard/Transferable.java": {
+        "bytes": 287,
+        "sha256": "0ef3a50bd7b61d29ebef4c9c02e86c648451ebc32919e18359c5de0e91a91150"
+      },
+      "native/alpha/bridge/snapshots/TransitionHooks.java": {
+        "bytes": 1839,
+        "sha256": "1308d917fc12ce07d419c0b68a23e50778ceef906ac1c855c86f1b68c2eab0dc"
+      },
+      "native/launcher-v231/services/TrustedHttps.java": {
+        "bytes": 2344,
+        "sha256": "4c5fd0db702ba32dc9519395d0912835603dfab83f07537aa8901a24e9468ed0"
+      },
+      "native/legacy-runtime-v227/clipboard/UnsupportedFlavorException.java": {
+        "bytes": 233,
+        "sha256": "21b5ae39a6b664af6a6b64a98c006e605a8ff14a43da0200d1690a8372b06525"
+      },
+      "native/launcher-v231/fabric/UploadRingPolicy.java": {
+        "bytes": 682,
+        "sha256": "03ca22812a62e32114e29badd17f13088855002e01215c745a82e0e936dd7554"
+      },
+      "native/launcher-v231/fabric/VanillaPlans.java": {
+        "bytes": 1702,
+        "sha256": "aa8d8ab28fa9e31fcde2dc85057c387d6aec0dcf362899e671e31bee8cf46ec9"
+      },
+      "native/launcher-v231/fabric/VanillaRenderPatches.java": {
+        "bytes": 2135,
+        "sha256": "8ab46ac8e713ae3e7c031bdf44e7bba23cedc9d60126a0e65095c58e09d2682c"
+      },
+      "native/legacy-runtime-v227/WasFinalHolder.java": {
+        "bytes": 253,
+        "sha256": "a411e700553a7c54aefea6c1b266282c9d2850ab178676c29761779379632cdd"
+      },
+      "native/launcher-v231/fabric/generated/WorldDiagnosticPolicy.java": {
+        "bytes": 2080,
+        "sha256": "39fa4f36d9ee63aff4e64c5a25c90039457205af75aa000fe300eafa7bbc0fa2"
+      },
+      "native/launcher-v231/fabric/generated/WorldPerformanceObserver.java": {
+        "bytes": 12685,
+        "sha256": "9030279447f01f2719e222e2276beac8c428f57beeeee43677f62a9217f8db57"
+      },
+      "native/launcher-v231/services/LauncherServicesWorker.java": {
+        "bytes": 68911,
+        "sha256": "5ecadd5f03e8255827d1a03a37f26342c8d5b745ba86c3b2a69d36fb9d9dfc59"
+      },
+      "native/launcher-v231/services/ContentLibrary.java": {
+        "bytes": 21327,
+        "sha256": "b2d5d64b5f80dd14e4c97855305f23d40131449400b8a3f341894136e078dc89"
+      },
+      "native/alpha/auth/AccountSession.java": {
+        "bytes": 34695,
+        "sha256": "184cc81edb5f113cdd2fdc715668f50cad59437f6b98515cf312b4735a7e7c7d"
+      },
+      "native/alpha/services/OfficialGameInstall.java": {
+        "bytes": 12439,
+        "sha256": "042f0dfdb9f03716a243c73bd20d0ebe68d84938caf9ff0161a428087f43de1b"
+      },
+      "native/alpha/services/LauncherServicesWorker.java": {
+        "bytes": 69223,
+        "sha256": "54b7332bb4147c533fd674a9ca834e0ebb27e2014846a2f67db3b83a44098f20"
+      },
+      "native/alpha/services/Legacy189Content.java": {
+        "bytes": 20566,
+        "sha256": "ab6108b3d905cfc85686be874e78eab19e463768535dd01ff2d2c0b7512076de"
+      },
+      "native/alpha/services/OfficialDownloadCache.java": {
+        "bytes": 1579,
+        "sha256": "859e156291b1a98b2ea04ef5e1831a07aeeb9fd5d3e226cd21ed58cccc969cf8"
+      }
+    },
+    "compileOnlyApiSources": {
+      "native/legacy-lwjgl2/backend/org/ps4java/legacy/LegacyPlatform.java": {
+        "bytes": 11371,
+        "sha256": "9b1958de10ecba30e9aaa4246fd1f9a6191bd6d25ca463a80c667eb610043402"
+      },
+      "native/legacy-lwjgl2/headless-images/backend/org/ps4java/legacy/ImageCodec.java": {
+        "bytes": 2573,
+        "sha256": "a888925c34e83ff9ff52b00b430d92b4f6403d014e39b0dad649cdf2884b07ce"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/BufferedImage.java": {
+        "bytes": 2354,
+        "sha256": "c2f26e90315984439b941ee9889ed760faca5cf7c06eeeb3929eefcf032c45c1"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/DataBuffer.java": {
+        "bytes": 100,
+        "sha256": "e246b9ef23d26cd588d607124e4c27c923d45f24ea5c94386d18404cf27f5d7d"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/DataBufferInt.java": {
+        "bytes": 222,
+        "sha256": "c97b135fc972c1a24489bea8755e42d1d9636da7253e950343b0aa788f67c79a"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/Graphics.java": {
+        "bytes": 1865,
+        "sha256": "80c40a62dded2167fa3a2eb59f3b8748c8b91eca9b6eb2f45f97ba26217d165a"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/Image.java": {
+        "bytes": 323,
+        "sha256": "1d4644070c6ce36a1761c8d06344c63e212ddb5a095b59899681cd38f0cce9be"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/ImageIO.java": {
+        "bytes": 1952,
+        "sha256": "da4addcf5d3bd3e0d26a6cc02a543a0f2664a6623d372f3dcdfa6feb49cea3d1"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/ImageObserver.java": {
+        "bytes": 232,
+        "sha256": "5b7b63cc524c63fa7c6e963a33cca1c68b6e41669bf16c4d81e196216a59de2b"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/RenderedImage.java": {
+        "bytes": 99,
+        "sha256": "1bd26ea6ddb32b6106474eacf0689a46402e7ed649d325c952c295f5e532bd26"
+      },
+      "native/legacy-lwjgl2/headless-images/java/org/ps4java/legacy/image/WritableRaster.java": {
+        "bytes": 202,
+        "sha256": "e33fb9ccc0fee7f6966b04a6072157451e1d14c7ada7a7fa5279989aa8668322"
+      }
+    },
+    "compileDependencies": {
+      "bridge-fabric-loader": {
+        "bytes": 1416842,
+        "sha256": "9ed7b7f4197153ad97d71b4b9cd9148989e8f0c600934b035ce45f3ef003efc0"
+      },
+      "bridge-asm": {
+        "bytes": 126113,
+        "sha256": "876eab6a83daecad5ca67eb9fcabb063c97b5aeb8cf1fca7a989ecde17522051"
+      },
+      "bridge-asm-tree": {
+        "bytes": 51934,
+        "sha256": "14b7880cb7c85eed101e2710432fc3ffb83275532a6a894dc4c4095d49ad59f1"
+      },
+      "bridge-asm-commons": {
+        "bytes": 73498,
+        "sha256": "3301a1c1cb4c59fcc5292648dac1d7c5aed4c0f067dfbe88873b8cdfe77404f4"
+      },
+      "bridge-asm-analysis": {
+        "bytes": 35151,
+        "sha256": "e640732fbcd3c6271925a504f125e38384688f4dfbbf92c8622dfcee0d09edb9"
+      },
+      "bridge-asm-util": {
+        "bytes": 94559,
+        "sha256": "8ba0460ecb28fd0e2980e5f3ef3433a513a457bc077f81a53bdc75b587a08d15"
+      },
+      "bridge-lwjgl": {
+        "bytes": 724243,
+        "sha256": "cf83f90e32fb973ff5edfca4ef35f55ca51bb70a579b6a1f290744f552e8e484"
+      },
+      "bridge-lwjgl-glfw": {
+        "bytes": 128801,
+        "sha256": "08bbc34eb752f863e37f83ab1c7b0c22f7cb26d0f8fb0a4a4a8c6028ac45b385"
+      },
+      "bridge-lwjgl-opengl": {
+        "bytes": 921563,
+        "sha256": "e436d2144f3a36fff772fd64233316809b795f390defd4d55660fc686e7c2834"
+      },
+      "bridge-lwjgl-stb": {
+        "bytes": 112380,
+        "sha256": "64e5ccce2fc7cbcf0c834a5be8642d9e2498ce3fe31c14ff1df741878a3f8121"
+      },
+      "bridge-datafixerupper": {
+        "bytes": 689960,
+        "sha256": "6e38e9fc5404be7e45189aa14ca6058bc85df20d6760a212b6d48e666abf0fef"
+      },
+      "bridge-guava": {
+        "bytes": 2959479,
+        "sha256": "a42edc9cab792e39fe39bb94f3fca655ed157ff87a8af78e1d6ba5b07c4a00ab"
+      }
+    },
+    "jar": {
+      "bytes": 719695,
+      "sha256": "ce8e0ce05fb70d8ce7c19c921e48f59dd340e0aafb56b856862f3fe518fab10d"
+    },
+    "classes": {
+      "org/ps4java/auth/AccountSession$1.class": {
+        "bytes": 726,
+        "sha256": "ec8286949c3cf2e01efefcf952dedb6c32a40bdb31dfe6740b50a7a1d3367041"
+      },
+      "org/ps4java/auth/AccountSession$2.class": {
+        "bytes": 1467,
+        "sha256": "3dd0998507d6a8108ba3dc026ccd610b268a674cf6ac6537ffe6e3c5fd378280"
+      },
+      "org/ps4java/auth/AccountSession$AuthException.class": {
+        "bytes": 1256,
+        "sha256": "5adaa7a2f897d745ca1ee85569c87fab925ab60482bf782196fe772348aa06b4"
+      },
+      "org/ps4java/auth/AccountSession$Clock.class": {
+        "bytes": 348,
+        "sha256": "b7d4d427ad849dc279b39a2c0310a976a9c61c34d8197e7b6f379bcbb4c55135"
+      },
+      "org/ps4java/auth/AccountSession$EndpointFactory.class": {
+        "bytes": 1771,
+        "sha256": "1174d94198c5e48623105ef2c7b9c1ffaf1836dd8d14d886435da6f5c2c57103"
+      },
+      "org/ps4java/auth/AccountSession$Failure.class": {
+        "bytes": 1993,
+        "sha256": "95c9d9de9711c4b3b1ab06944c2d4f5e74609ba9f9bb29f4e0ce2ab4f11d70be"
+      },
+      "org/ps4java/auth/AccountSession$Https.class": {
+        "bytes": 4203,
+        "sha256": "d5c2721e2025cc2305c7a81bf14f46d121fa7aac24f3566c107a29e3c0cb53b2"
+      },
+      "org/ps4java/auth/AccountSession$RefreshSink.class": {
+        "bytes": 264,
+        "sha256": "4ee509399e7813a96245733a8572a72ff7ce8a732c24915b3223c0ebcd4ee570"
+      },
+      "org/ps4java/auth/AccountSession$Response.class": {
+        "bytes": 406,
+        "sha256": "0381a5440707b2d70c057d1ef55555b7c1a48bf9287fe6efe68aa18547b191d1"
+      },
+      "org/ps4java/auth/AccountSession$Settings.class": {
+        "bytes": 5266,
+        "sha256": "9af98eab4fb7f671e1c625601a80ae21850490e5abd4de7263d8d6307bff9d42"
+      },
+      "org/ps4java/auth/AccountSession$Transport.class": {
+        "bytes": 621,
+        "sha256": "a09d05117f35b855a6172bd35d2d30a1218bfe90ef00f6f3e973c323ee3f015b"
+      },
+      "org/ps4java/auth/AccountSession$Ui.class": {
+        "bytes": 781,
+        "sha256": "0afd785d6e48388c0a9f22d9271e6f040ca780112de9f9c25ebd2336f4d42f12"
+      },
+      "org/ps4java/auth/AccountSession.class": {
+        "bytes": 26426,
+        "sha256": "8f4e2d4a9b3d0469633962e4ebb5167305003111aaa5f3053792606e28930ae7"
+      },
+      "org/ps4java/auth/AuthLogGuard.class": {
+        "bytes": 2601,
+        "sha256": "b7e6180ade3b174266fecfff1d478bee201412bf2541481e5372b255e0435846"
+      },
+      "org/ps4java/auth/LauncherAccount$1.class": {
+        "bytes": 621,
+        "sha256": "8bd7ce1779ce17cbdd8f631021d9b46c881605558daa08fb759524d3466b13d3"
+      },
+      "org/ps4java/auth/LauncherAccount$2.class": {
+        "bytes": 1565,
+        "sha256": "1aa33690184ee1d2f898250c0fa03a2b97d4982136aa7a6460f636d0517e9c35"
+      },
+      "org/ps4java/auth/LauncherAccount$State.class": {
+        "bytes": 1290,
+        "sha256": "7d063dd9faa9ef0b880c58cc49e54086a5ecc89268322d9994791b0bd8e25d62"
+      },
+      "org/ps4java/auth/LauncherAccount.class": {
+        "bytes": 7984,
+        "sha256": "c0b3a21c9e154268ba42b6fd5e52ac660a9b431d976ef03a9222fe16a9b31f53"
+      },
+      "org/ps4java/auth/LaunchIdentity$Entry.class": {
+        "bytes": 314,
+        "sha256": "e6c885059fccc028ab42898ed1897c0ac05f25d1b2d7ece1ba21cc33aa40a92b"
+      },
+      "org/ps4java/auth/LaunchIdentity.class": {
+        "bytes": 6257,
+        "sha256": "69a6a623ba24453c2b9fb58684cb6036994cd9320c6fcc821af1706c781592c1"
+      },
+      "org/ps4java/auth/NativeAccountUi.class": {
+        "bytes": 3021,
+        "sha256": "ac6446761135ce403dfd5e645e29141f3b9125b48b5687ea1490be7eb70f8156"
+      },
+      "org/ps4java/auth/PlatformSession.class": {
+        "bytes": 2399,
+        "sha256": "ce0da77f4ecd131b15b4c54c19a352193a15be77f56e2b5b73531bc1b8fad1ff"
+      },
+      "org/ps4java/auth/RefreshVault.class": {
+        "bytes": 6549,
+        "sha256": "205c340c46e2a7034ba42bb62aded5f662db3bdee2038d832d231eb053c4d533"
+      },
+      "org/ps4java/auth/SessionPolicy.class": {
+        "bytes": 1810,
+        "sha256": "39c36b8041712015d12e4e442453734a86adc653fc5622e389322a9fa0516eb3"
+      },
+      "org/ps4java/fabric/ControlifyProfilePolicy.class": {
+        "bytes": 8404,
+        "sha256": "3a329e6906aeaec71e9aded17bcb9a2b6aa70c8bef40c0bfff39aa03838686a8"
+      },
+      "org/ps4java/fabric/FabricBoot.class": {
+        "bytes": 9707,
+        "sha256": "f2c2e3a06b05d59fc875141856a28a71e5c6b63ff165c3dd7529df69ad82401a"
+      },
+      "org/ps4java/fabric/InlineFabricHooks.class": {
+        "bytes": 4720,
+        "sha256": "58cdf51db9915438f000f014fce60c4dc90d1ca9b023d4ccb95e4251dcc23505"
+      },
+      "org/ps4java/fabric/PreparePatchedClient.class": {
+        "bytes": 4534,
+        "sha256": "7a12f7097c83bac522f33028fe513b4671911adbb5f78995340c634f072abda6"
+      },
+      "org/ps4java/forge189/Forge189Content$Https$1.class": {
+        "bytes": 1014,
+        "sha256": "fdc8f8b27c9da6ffca719ef7d83f06ffc79a666958fd5d6f842dc7f9de86964d"
+      },
+      "org/ps4java/forge189/Forge189Content$Https.class": {
+        "bytes": 2648,
+        "sha256": "8baf1bdc28fb67a5541b0292c791363e2777a5a6ba854fdc11a6abd6d66f92ef"
+      },
+      "org/ps4java/forge189/Forge189Content$Ownership.class": {
+        "bytes": 284,
+        "sha256": "6f9a0e34fc557c4c80ff6a47cdb8586ede43c338dc9d21492543d4d15e7125d3"
+      },
+      "org/ps4java/forge189/Forge189Content$Progress.class": {
+        "bytes": 335,
+        "sha256": "b9dd12071106d638e819f8303306b74ead8a69add377dfa1f24cc52b8c8d224e"
+      },
+      "org/ps4java/forge189/Forge189Content$Transport.class": {
+        "bytes": 353,
+        "sha256": "3eae6c6f6838a3aaf425bb1c3aa5652b2e3a7dd6b8300ad0f8b73173e0441aef"
+      },
+      "org/ps4java/forge189/Forge189Content.class": {
+        "bytes": 17516,
+        "sha256": "4d2a363b0b42b1f8bf42fa1273cdefc2ef6ad4deb44edf28e24e6e1e27cb9bb1"
+      },
+      "org/ps4java/game/PaletteCodecCache$Entry.class": {
+        "bytes": 645,
+        "sha256": "46e8d77269f5977afd180822c3a40775ef5b7210d04776bc0cf74e7ec871c04e"
+      },
+      "org/ps4java/game/PaletteCodecCache.class": {
+        "bytes": 5950,
+        "sha256": "9accb5178a46804f0fb98bc4f17267d2b05b81615dba7cdc0e1ff9a35612666b"
+      },
+      "org/ps4java/launch/C1GameTelemetry.class": {
+        "bytes": 876,
+        "sha256": "7f2e0ba076595f5773d7c995d5e28abf6987e482b87347ea1ef96d4c36b8528b"
+      },
+      "org/ps4java/launch/ChunkProfileLoader$Plan.class": {
+        "bytes": 521,
+        "sha256": "4c1abae180471910e5660ed4e00fab9fdb0de00af5d3f6da326c636971ef10f8"
+      },
+      "org/ps4java/launch/ChunkProfileLoader.class": {
+        "bytes": 14240,
+        "sha256": "4c79f73bb3443452480dbc29b0150c15dba066702f966be9de0821d72276b464"
+      },
+      "org/ps4java/launch/ChunkTimings$Row.class": {
+        "bytes": 1508,
+        "sha256": "8fa5396b894623cc686022d3af4753c606612664e02456ce581f9330b787d577"
+      },
+      "org/ps4java/launch/ChunkTimings$Span.class": {
+        "bytes": 898,
+        "sha256": "abad0fbd3ac430133ac88bbe32271b85e727996fa473b62aea4da3cfed2df924"
+      },
+      "org/ps4java/launch/ChunkTimings.class": {
+        "bytes": 10867,
+        "sha256": "507145a8a6ec8d2bcdd56945e4f0111c79d4d35abfbc7a70837c48c9e09602b1"
+      },
+      "org/ps4java/launch/ControllerInventory.class": {
+        "bytes": 1610,
+        "sha256": "1aefda1b5a2c20d8b75150a990a6071b4f118ee7217dba4149249cb9e6b286fc"
+      },
+      "org/ps4java/launch/CpuScaling.class": {
+        "bytes": 4100,
+        "sha256": "424aed63a4d0275963725c2c6c71d82239266e157a36d746bffa30ee7ebf0b9b"
+      },
+      "org/ps4java/launch/FabricEvents.class": {
+        "bytes": 1745,
+        "sha256": "464a11272811785855d098b501597ca3445e25d7eb76a577db0713435cb35620"
+      },
+      "org/ps4java/launch/FabricNames.class": {
+        "bytes": 6516,
+        "sha256": "d7b86809b7820df1876ec3774b780f8ebd6c2ceaf459dac0d6149ab6692f5523"
+      },
+      "org/ps4java/launch/FileBudget.class": {
+        "bytes": 803,
+        "sha256": "bfdfbfcdc1a8f6cabc6c2225dc923c0be765c7663a0800e6bf84c4a471a1bc7f"
+      },
+      "org/ps4java/launch/FramebufferGuard$Target.class": {
+        "bytes": 388,
+        "sha256": "73dfe018fdce68f1ab64884c3849ee0d511ffdae9152002c328f4bfab9430c86"
+      },
+      "org/ps4java/launch/FramebufferGuard.class": {
+        "bytes": 3411,
+        "sha256": "8550983393ccf2c969369948822f7dfacdfd03085400e9a6cce8e6f3dd4eb195"
+      },
+      "org/ps4java/launch/GameplayPatches.class": {
+        "bytes": 8490,
+        "sha256": "27aedf21a684856e09b525a1bf413f36a75e61072e7d3ceadd03f677da0b9a3d"
+      },
+      "org/ps4java/launch/GpuStorage.class": {
+        "bytes": 2131,
+        "sha256": "acb0732e76b80de0157375adfb6080d299635d6c16dfd9dd18cb5c9ba1921df8"
+      },
+      "org/ps4java/launch/GraphicsHashes.class": {
+        "bytes": 1746,
+        "sha256": "e5813f9aa66bede2a8bb70bdc3d4f2dc217fd311a223261796ea518b08e665f4"
+      },
+      "org/ps4java/launch/GraphicsPatches.class": {
+        "bytes": 11632,
+        "sha256": "ea3f9a2af39182b5883421ecc98eddf7090024c554d4ba4a67f5c52b46fb81d6"
+      },
+      "org/ps4java/launch/HeapExperiment.class": {
+        "bytes": 2737,
+        "sha256": "318287a3d09d499f91cba96604ad876cbd8b23516ea27793ab11d4ac39462307"
+      },
+      "org/ps4java/launch/InstanceSelection$1.class": {
+        "bytes": 1032,
+        "sha256": "eda86865154e8e84f6892233999d1627ea465b10769341ad4e2019328709d762"
+      },
+      "org/ps4java/launch/InstanceSelection.class": {
+        "bytes": 5610,
+        "sha256": "ab8f2f75be560bae690ee7f404cd493cb4ec86870648101b9bd066bfd0d1d2a3"
+      },
+      "org/ps4java/launch/LegacyGame.class": {
+        "bytes": 17232,
+        "sha256": "faf7e3b0f32620be52e11ebab13a98866bf0761785b21e60533d0ea36db8d465"
+      },
+      "org/ps4java/launch/MeshGrowth.class": {
+        "bytes": 1410,
+        "sha256": "85075dbca5616a56921a7612bc477261f3ba79c8ee83c2ff8bc63834af3cf295"
+      },
+      "org/ps4java/launch/MeshWorkQueue$1.class": {
+        "bytes": 2863,
+        "sha256": "4e4f261c5f4a38e027f2886103f2b54be6e4d76e1cbaab4dde6db3dd7b667217"
+      },
+      "org/ps4java/launch/MeshWorkQueue$2.class": {
+        "bytes": 2382,
+        "sha256": "df34098d7c1410a4ce6a871be397d4fc43355388d4f5216f0e363e179c3bdf84"
+      },
+      "org/ps4java/launch/MeshWorkQueue$3.class": {
+        "bytes": 1323,
+        "sha256": "492016e3afa41adca6fff0f3ec85e35b09f1e5a0ca20a850edb6720e48ea0a98"
+      },
+      "org/ps4java/launch/MeshWorkQueue$BuilderFields.class": {
+        "bytes": 1512,
+        "sha256": "b28e232de3d68ebbf0fa6619cd4c16a9e289de8948f0a35eed332f6bbea96de1"
+      },
+      "org/ps4java/launch/MeshWorkQueue$Check.class": {
+        "bytes": 336,
+        "sha256": "f345a675ebd57cd9b4bc3ecf762c91c683f4a85f864caddd966983888c83b153"
+      },
+      "org/ps4java/launch/MeshWorkQueue$Job.class": {
+        "bytes": 1548,
+        "sha256": "7310f576b3b4a74dea34a5407ed19bbef30105552e773c342b9d9dda18f66acc"
+      },
+      "org/ps4java/launch/MeshWorkQueue.class": {
+        "bytes": 8576,
+        "sha256": "8d8dbd22ae2b7cbd305ebd218c2fb35105f0c37b016993d0c1fae03e8a226104"
+      },
+      "org/ps4java/launch/ModCompatibility.class": {
+        "bytes": 7916,
+        "sha256": "ee455effa3fc460fc463696afb9f9d37b31985a6318c428ffceeebf2fd39a915"
+      },
+      "org/ps4java/launch/ModResourceRoots.class": {
+        "bytes": 1901,
+        "sha256": "ffd829a921399afea1bc891f7dabc6f5fb1c12a7babb0ab80c231d60a0801a2a"
+      },
+      "org/ps4java/launch/OrbisControllerIdentity.class": {
+        "bytes": 2406,
+        "sha256": "60b4087b196e886e69a349e761d908002678171651600df2c9e2a603be5b26c8"
+      },
+      "org/ps4java/launch/PipelinePlans.class": {
+        "bytes": 7669,
+        "sha256": "07b26b709733e7db43ddddf63311110bc7b8b63e619ef4259ee7ad383f86105b"
+      },
+      "org/ps4java/launch/PipelineProfile$Entry.class": {
+        "bytes": 1611,
+        "sha256": "b6613eec4bf449130611ed40496b9d1219f67285f88d76734eeddd6d83720f06"
+      },
+      "org/ps4java/launch/PipelineProfile$Plan.class": {
+        "bytes": 1647,
+        "sha256": "e6a0a0c73a1786c4f8769d76c55b12815ee95870d5ca221d1bb2f13825fe5c25"
+      },
+      "org/ps4java/launch/PipelineProfile.class": {
+        "bytes": 8014,
+        "sha256": "354109ea0837854ac3ad51801bf6438607743a9c87437bdceab03a9d3eda3bca"
+      },
+      "org/ps4java/launch/RealMinecraftStart.class": {
+        "bytes": 20792,
+        "sha256": "d6d6dd059463f271457291b129bb4092c2a632215826b82300e6c99ad4da42cc"
+      },
+      "org/ps4java/launch/ScreenshotPolicy$1.class": {
+        "bytes": 1570,
+        "sha256": "bb1e985bbc4b1eb6da4d9168b91a1bb0ce5943ce443e2ce1330007c3fb09b9a5"
+      },
+      "org/ps4java/launch/ScreenshotPolicy$Api.class": {
+        "bytes": 1610,
+        "sha256": "ce83d6c08b3954b4f019bbba9a3347141f48b361eca50b29e32d6a9f631d597d"
+      },
+      "org/ps4java/launch/ScreenshotPolicy.class": {
+        "bytes": 3333,
+        "sha256": "ad408202504920eebf480239d8b9fa0757598e680b35e5aaf55a27819a282c72"
+      },
+      "org/ps4java/launch/SodiumArena$1.class": {
+        "bytes": 803,
+        "sha256": "87193a1711faea03b9d3cd2f848440d55f08dabed718060aa5b84ffa8dbe8dec"
+      },
+      "org/ps4java/launch/SodiumArena$Access.class": {
+        "bytes": 3678,
+        "sha256": "d11d7e96a041d9d972232bfbc2417928b6745416083de97e64bea21928aa762c"
+      },
+      "org/ps4java/launch/SodiumArena.class": {
+        "bytes": 7905,
+        "sha256": "ec9f0b9799d7a105d7bd4e75200f636dd5becfe47bcbdc4c7fa2760eb2903fb2"
+      },
+      "org/ps4java/launch/StreamingHashes.class": {
+        "bytes": 818,
+        "sha256": "67a4a781dc268173308de6480f842f206227c4353745877bb7653d5c2c90d463"
+      },
+      "org/ps4java/launch/StreamingPatches.class": {
+        "bytes": 6236,
+        "sha256": "26b3f802271058ae6768c0e246f80c99419b044af154fafb1a61d29dd46604be"
+      },
+      "org/ps4java/launch/StreamingPolicy.class": {
+        "bytes": 3227,
+        "sha256": "6307c2a7fa146ee1d00afe557b9151650f4e530ab2b28524c2c7ac981392c926"
+      },
+      "org/ps4java/launch/StreamTrace$1.class": {
+        "bytes": 5432,
+        "sha256": "b782271bd668ade0c21d2b22c93135e8858450349dcc15443a1a65f90f64efab"
+      },
+      "org/ps4java/launch/StreamTrace$Action.class": {
+        "bytes": 718,
+        "sha256": "681ba840453df11640962b64ad7dfc64b23cd7a4456cf867115dcc6db9c270d9"
+      },
+      "org/ps4java/launch/StreamTrace$Column.class": {
+        "bytes": 632,
+        "sha256": "955fb0940a8cfac6417bd6802ae5a317eea4a66eebfb4af293be58d0911c7b58"
+      },
+      "org/ps4java/launch/StreamTrace$Locate.class": {
+        "bytes": 398,
+        "sha256": "693697ab2b7d75f52c4ed319477f0cd4e192b1b5c205564506145672bdfd3006"
+      },
+      "org/ps4java/launch/StreamTrace$Pos.class": {
+        "bytes": 1421,
+        "sha256": "4c0b71952481a485b17f473670273b95e6b9490b383c581ba6a9a0eca5941069"
+      },
+      "org/ps4java/launch/StreamTrace$Token.class": {
+        "bytes": 2204,
+        "sha256": "70f71ffaf26503c81a405f99cb05f9015bf3455fe51b1f6e0528247d909a8f48"
+      },
+      "org/ps4java/launch/StreamTrace.class": {
+        "bytes": 11920,
+        "sha256": "1cd4afef250da1a072924730e09ee895ec8bbb91c29220483ae9914e3034666a"
+      },
+      "org/ps4java/launch/ThreadStageSpans$Stack.class": {
+        "bytes": 464,
+        "sha256": "1505fc92bdf601904ff28227e649fc8846a65ef935545a5bcf6e33b02c7c8008"
+      },
+      "org/ps4java/launch/ThreadStageSpans.class": {
+        "bytes": 1981,
+        "sha256": "89961d32ff2a0a271f05919b6883c2d588a0c3dd194c08f15d5358eada778ad3"
+      },
+      "org/ps4java/launch/TransitionHooks.class": {
+        "bytes": 2393,
+        "sha256": "02ac4fd0f0516a0c93b5ef92045077d23c981a45c1b476c114e11e25499b82e8"
+      },
+      "org/ps4java/launch/UploadRingPolicy.class": {
+        "bytes": 1047,
+        "sha256": "dce1ef9908f7f81fe14de2719c8837406608ac1841ddf193699705483c71fa1b"
+      },
+      "org/ps4java/launch/VanillaPlans.class": {
+        "bytes": 2151,
+        "sha256": "32aad82b377a0e85235ddd328a13184d1d1018a321beeea47992ca4060c4c031"
+      },
+      "org/ps4java/launch/VanillaRenderPatches.class": {
+        "bytes": 3275,
+        "sha256": "54f7d0be04a2739b09acd69ca1d117fecbdd5bad8dbffa55be4a777f32929871"
+      },
+      "org/ps4java/launch/WorldDiagnosticPolicy$Action.class": {
+        "bytes": 1256,
+        "sha256": "a4c3b7d1418615e6aa7432fe14898c0ca3d2cac773670fe97270e4b8b9ce8a4e"
+      },
+      "org/ps4java/launch/WorldDiagnosticPolicy.class": {
+        "bytes": 1757,
+        "sha256": "b03c4df60a38fc3f155d1976c2b808ddae57503b61a0509f7884788890fa5723"
+      },
+      "org/ps4java/launch/WorldPerformanceObserver.class": {
+        "bytes": 14047,
+        "sha256": "9e6ab194c74bcf55d6c48322d5114ff0734223739263f820b465e5f74b1e70ed"
+      },
+      "org/ps4java/legacy/clipboard/Clipboard.class": {
+        "bytes": 1180,
+        "sha256": "ae8deac133b501b222200046ad27ce2fa73df17ffe81bdf0f6ffa2f376cbe9c9"
+      },
+      "org/ps4java/legacy/clipboard/ClipboardOwner.class": {
+        "bytes": 251,
+        "sha256": "1c7643612b0df340590596303f4ed988f872d2019ae153f197520533c9c34b5a"
+      },
+      "org/ps4java/legacy/clipboard/DataFlavor.class": {
+        "bytes": 1062,
+        "sha256": "8c6196f30e9868232e6a0cb9551514b40de0c702af838d57c264c2de743c0a69"
+      },
+      "org/ps4java/legacy/clipboard/StringSelection.class": {
+        "bytes": 1458,
+        "sha256": "e512e034d38c609c54aa9b823c784dba306c80023cd09c68872ffda3fce05640"
+      },
+      "org/ps4java/legacy/clipboard/Toolkit.class": {
+        "bytes": 764,
+        "sha256": "369a98a48ed733432ed50b8cc646b961846d1a18ad6991e5a7878f2a1ff0d7e3"
+      },
+      "org/ps4java/legacy/clipboard/Transferable.class": {
+        "bytes": 494,
+        "sha256": "3d415c66298dd70a62fad0b50ba546d66481207b835ef5b14c3a1907af564677"
+      },
+      "org/ps4java/legacy/clipboard/UnsupportedFlavorException.class": {
+        "bytes": 520,
+        "sha256": "623aaeb1e8ea758d957f7eb6e136232ab2e09a7280a48eb1a2ee9c20811e95d7"
+      },
+      "org/ps4java/legacy/headless/Dimension.class": {
+        "bytes": 1697,
+        "sha256": "5042e9e9945b06a5fa8976e4aea8c38d2fdd97b8c99d321dca651391db4f5fc8"
+      },
+      "org/ps4java/legacy/LegacyClassHeader.class": {
+        "bytes": 543,
+        "sha256": "99fd99a8d2f4cd18a4185749d2bf529452e6ab113f7ea7343a06513e19595935"
+      },
+      "org/ps4java/legacy/LegacyClassMapping$1.class": {
+        "bytes": 657,
+        "sha256": "af3bf8dc7df1e796656f781c2cb5c248d57964ab38e831dd4748bdbbe9cef147"
+      },
+      "org/ps4java/legacy/LegacyClassMapping.class": {
+        "bytes": 3174,
+        "sha256": "37c4a3afd22bc109e3b9ebdee563362c7ef595b2a293feb025a1af038993b209"
+      },
+      "org/ps4java/legacy/LegacyDiagnostics.class": {
+        "bytes": 4772,
+        "sha256": "d7dd11166909442e1eec9ec1d141cda643fd0ba1d52440e50fcedceaac825b99"
+      },
+      "org/ps4java/legacy/LegacyFailureDiagnostics.class": {
+        "bytes": 1269,
+        "sha256": "a733a91f99f3a11d323dbd70c068122436e4cd105c8956576d8a20adb38cb320"
+      },
+      "org/ps4java/legacy/LegacyForgeFields.class": {
+        "bytes": 1753,
+        "sha256": "bdf0f5a41cf8632b970c3a176c738d200fa56ab15661f5cfb9bdc360a391ec85"
+      },
+      "org/ps4java/legacy/LegacyForgeImages.class": {
+        "bytes": 691,
+        "sha256": "ce37f33262c39c0de8dfb42f41d1e7cce9a152c198e4705d872092c2b913458c"
+      },
+      "org/ps4java/legacy/LegacyForgePatches.class": {
+        "bytes": 9950,
+        "sha256": "093d3ae99b71432b779e3e02f7917de1f4b5a87e0c719f51f353dbbd386a6baf"
+      },
+      "org/ps4java/legacy/LegacyForgeShutdown$Request.class": {
+        "bytes": 946,
+        "sha256": "d110d5272dac9836efc045ef3cca0a5c24478b09f62c021b8a9af309053ed9f9"
+      },
+      "org/ps4java/legacy/LegacyForgeShutdown.class": {
+        "bytes": 4677,
+        "sha256": "88c9c3c56a04322b15b5fc4d0a17342878ca98c71e5000e444d71a7fd8400c00"
+      },
+      "org/ps4java/legacy/LegacyJoypad.class": {
+        "bytes": 7739,
+        "sha256": "ece408196bb5a382da63a2695d6bb747284ef6cd934fd3cd34b42c6d97307d81"
+      },
+      "org/ps4java/legacy/LegacyLoader.class": {
+        "bytes": 7223,
+        "sha256": "4cb1bc60c00fff0628dec88c8c1049f9527d34ef703b16293ec7d0261a58ff9b"
+      },
+      "org/ps4java/legacy/LegacyLogging.class": {
+        "bytes": 2727,
+        "sha256": "c08e7d441088f1751fad9f869b2f148ba4a40c4b89a5008bbb79751f102820ef"
+      },
+      "org/ps4java/legacy/LegacyNative.class": {
+        "bytes": 258,
+        "sha256": "c66a717035fc178e2127f1d42a12dddfa5d7df78f5629a4fbbf6e6ee5c99add4"
+      },
+      "org/ps4java/legacy/LegacyOptiFine.class": {
+        "bytes": 15880,
+        "sha256": "105835c397686a6b5c42c3dca55dcb8867b2e26e897acc4dd1d3fe681463417e"
+      },
+      "org/ps4java/legacy/LegacyOptiFineImages.class": {
+        "bytes": 4145,
+        "sha256": "ba356f67aadaab6d4bdba0368790c31aa362088710d28605bad94f481cd575c0"
+      },
+      "org/ps4java/legacy/LegacyOptiFinePatches$1$1.class": {
+        "bytes": 1835,
+        "sha256": "fa0b93f8a935c030f8662d3f0209eca82dff03cec40225dc48d2765d8fbb40f1"
+      },
+      "org/ps4java/legacy/LegacyOptiFinePatches$1.class": {
+        "bytes": 1474,
+        "sha256": "2265c01527de489524acead1624e9b7b412262aee56ebf4ae3ef03ccf68f49f6"
+      },
+      "org/ps4java/legacy/LegacyOptiFinePatches.class": {
+        "bytes": 2222,
+        "sha256": "971aca92cad50d12e0b9ebd8470dccd8a97eed1d176aa4b3b09065cd1f66540d"
+      },
+      "org/ps4java/legacy/LegacyRenderSettings.class": {
+        "bytes": 4644,
+        "sha256": "3cde419c03bbd2348f290ed64b759609bf4dae5d8b3c27d1164d78e6d2717a31"
+      },
+      "org/ps4java/legacy/LegacyRepairs$1$1.class": {
+        "bytes": 1561,
+        "sha256": "46ea729e5439686829f35ef8f100f8ac82357d81fe3e2269f4986150a4aac3c1"
+      },
+      "org/ps4java/legacy/LegacyRepairs$1$2.class": {
+        "bytes": 2353,
+        "sha256": "78ef3155094601ed9dcda5cc490f2e0d76673284b335ed1e8d0771bd6ca02181"
+      },
+      "org/ps4java/legacy/LegacyRepairs$1$3.class": {
+        "bytes": 1378,
+        "sha256": "bdb0654ae382f0cca2856cf04e3eb069949a4b70d825a378014e120ab7ca689e"
+      },
+      "org/ps4java/legacy/LegacyRepairs$1.class": {
+        "bytes": 2261,
+        "sha256": "5fefeb1bef08b624f5a979f006e9dacd186468a0191bf75f49195c08cfa8015d"
+      },
+      "org/ps4java/legacy/LegacyRepairs.class": {
+        "bytes": 3272,
+        "sha256": "8f5e0093a43ff9bcdf8f7c956bccbcfc814b635de7253a010ae08553fc0dc313"
+      },
+      "org/ps4java/legacy/LegacyResolution.class": {
+        "bytes": 7723,
+        "sha256": "f28bbcc79c59c0c5b8e720f7826dc553877e3f872905071b91a4eb8209c3e1e7"
+      },
+      "org/ps4java/legacy/LegacyServerPatches$1$1.class": {
+        "bytes": 1691,
+        "sha256": "bd7b54569926eff484d820495b68eb0388a8fe146da7942e1d7e8a35aab1da85"
+      },
+      "org/ps4java/legacy/LegacyServerPatches$1.class": {
+        "bytes": 1699,
+        "sha256": "b887d03fe2dbe1ee363c2d0321c4e107cb528acb60f9a54863a7086548debffe"
+      },
+      "org/ps4java/legacy/LegacyServerPatches.class": {
+        "bytes": 6520,
+        "sha256": "12da0b2f1ad1386c0fcb33a9289d9f3624413d8cb7ab1a96cb49fe53a0350b67"
+      },
+      "org/ps4java/legacy/LegacyServerWork.class": {
+        "bytes": 2184,
+        "sha256": "506ec6111040d98f948d91c2ee0f03dc029ea42cc4e31302a85eb28fbb5577e0"
+      },
+      "org/ps4java/legacy/LegacyShutdown.class": {
+        "bytes": 2815,
+        "sha256": "868765197c42bba6817018b89d62cec95838fe8c3b6af4080c4378f5f8869708"
+      },
+      "org/ps4java/legacy/LegacyTickIndex$1.class": {
+        "bytes": 831,
+        "sha256": "1da9b5d2dac0182272cd54c02ff5bdcbf38a58d7ec33a91e6ab281ca6d092c90"
+      },
+      "org/ps4java/legacy/LegacyTickIndex$2.class": {
+        "bytes": 1073,
+        "sha256": "c2069657766d535c40affe3a2d60c6d0be647efdf1d593da8c3eeb6f2dd9b7f5"
+      },
+      "org/ps4java/legacy/LegacyTickIndex$3.class": {
+        "bytes": 1566,
+        "sha256": "a8e4f5d7eeb3b59165fcdb3d8bec8848142bbd74cdb81f20e60060b26eea08f7"
+      },
+      "org/ps4java/legacy/LegacyTickIndex$Access.class": {
+        "bytes": 2083,
+        "sha256": "4bda595c9c0119634f05e0f31871e0d3e586e973039747b1afb60f59fb8e15ac"
+      },
+      "org/ps4java/legacy/LegacyTickIndex.class": {
+        "bytes": 6021,
+        "sha256": "66acb3d48cb972bdefdeb9c7dd8f01876583b06ff510e784570377ac94ddb3b1"
+      },
+      "org/ps4java/legacy/LegacyTrace.class": {
+        "bytes": 2931,
+        "sha256": "454f4e39a7e7087bfeff03d60237a34da7490eb4a4a84f1b1820275714d5e088"
+      },
+      "org/ps4java/legacy/WasFinalHolder.class": {
+        "bytes": 399,
+        "sha256": "ed180c119cc04476dba36c70566a9f78e412ac8bb8d31ee7f673e79c35d6b1eb"
+      },
+      "org/ps4java/legacy189/Legacy189Content$Https$1.class": {
+        "bytes": 1025,
+        "sha256": "2856479c82e1d73d52331b8e8bae8b7cb3b62092e3fba6a8f426a0ac87a80134"
+      },
+      "org/ps4java/legacy189/Legacy189Content$Https.class": {
+        "bytes": 2668,
+        "sha256": "60c4c0e29ddb6a7277da6cf26ccbe99ebc6d95913e764bbb8b1e83cddc70a434"
+      },
+      "org/ps4java/legacy189/Legacy189Content$Ownership.class": {
+        "bytes": 289,
+        "sha256": "fd0523552a2fb6a0f8a52dadd31968c6449ca837b178ea81c9b4b052f0d209ca"
+      },
+      "org/ps4java/legacy189/Legacy189Content$Progress.class": {
+        "bytes": 340,
+        "sha256": "0e1bd68468aafbb8c275bc7a1113d6d922ea061f14d8b56428712f58d471d3cc"
+      },
+      "org/ps4java/legacy189/Legacy189Content$Transport.class": {
+        "bytes": 358,
+        "sha256": "3fb9957dbf8418d6e772bfb54b691679029616c6485cdac0ac2428c9e736171b"
+      },
+      "org/ps4java/legacy189/Legacy189Content.class": {
+        "bytes": 23557,
+        "sha256": "de3f85dbb8929e623408ce6d0ec07d1a131ae5ef00040a379e29e793a8ffda79"
+      },
+      "org/ps4java/perf/C1Dispatch$A.class": {
+        "bytes": 402,
+        "sha256": "0e15eff440f6725633daadcd849d3c5b1a0a5d1f4133184ebaaca008c49b980b"
+      },
+      "org/ps4java/perf/C1Dispatch$B.class": {
+        "bytes": 402,
+        "sha256": "40d863aca1333a10a6c73803c6864eec8065b20bb26f62b909e4cdd2ac0cd7e4"
+      },
+      "org/ps4java/perf/C1Dispatch$Base.class": {
+        "bytes": 588,
+        "sha256": "cdbfc1f5a834de07da6ee1792816d088726816c16a6a0832435be823be1b4294"
+      },
+      "org/ps4java/perf/C1Dispatch$C.class": {
+        "bytes": 402,
+        "sha256": "2545cd18b2426450685c67cc4365540224333d869e4d2a155e56832c344e29ad"
+      },
+      "org/ps4java/perf/C1Dispatch$D.class": {
+        "bytes": 402,
+        "sha256": "274f4569ad74981c39c4b5fe09386dea881e250349a7e2d0c9b13a9d72bc9755"
+      },
+      "org/ps4java/perf/C1Dispatch$E.class": {
+        "bytes": 402,
+        "sha256": "f8cba55141b0f3530e822b303a5ae6ec38bed638753c30f667093e95bf530a53"
+      },
+      "org/ps4java/perf/C1Dispatch$F.class": {
+        "bytes": 404,
+        "sha256": "aad2dec324b53fd3d5827aa4b67546a8724e0b69566c1738ee2b529b0bee470a"
+      },
+      "org/ps4java/perf/C1Dispatch$G.class": {
+        "bytes": 404,
+        "sha256": "e99e72713596a9d289eaa4b6da8f212b9eaa7a904f3e9375e6d979178642238b"
+      },
+      "org/ps4java/perf/C1Dispatch$H.class": {
+        "bytes": 404,
+        "sha256": "a9e750b8e62cc3e996ae5aadc4e83693a8992edaf2e0dc6e871a64dc6149ab1f"
+      },
+      "org/ps4java/perf/C1Dispatch$Operation.class": {
+        "bytes": 249,
+        "sha256": "7327e5e523c106c6a13a4c3d7574ee1c6eec1b090251f7f88791dbadf988bf85"
+      },
+      "org/ps4java/perf/C1Dispatch.class": {
+        "bytes": 4074,
+        "sha256": "cd443d2cfaabcdef0ea4a5022fea80f6014b62e7fee8e42a12746189f77e449e"
+      },
+      "org/ps4java/services/ContentLibrary.class": {
+        "bytes": 25749,
+        "sha256": "66c9cc7103428b275b0ba9110e1bb6921464f784414026fa786d17479baac6b8"
+      },
+      "org/ps4java/services/Json$Parser.class": {
+        "bytes": 3651,
+        "sha256": "aa97c1600592dc59cfa92a57b402451c4f0ce0abfea089da4ff61706f418ba31"
+      },
+      "org/ps4java/services/Json.class": {
+        "bytes": 4512,
+        "sha256": "8c59352b68fe9fdf5a0bc266bf1978c97ad01f1339be8b0a9167270dd886b651"
+      },
+      "org/ps4java/services/LauncherServicesWorker$1.class": {
+        "bytes": 1095,
+        "sha256": "e243a2c8027657ae3ded4253dfac5b48caf70bc1ccaf31e67df3b167bc0064d0"
+      },
+      "org/ps4java/services/LauncherServicesWorker$Https$1.class": {
+        "bytes": 1180,
+        "sha256": "7c38844f8cf78f3de02af30ce431f6dfc00b54617eb957d913927680cd0ce084"
+      },
+      "org/ps4java/services/LauncherServicesWorker$Https.class": {
+        "bytes": 3070,
+        "sha256": "0f230990588f9874ced4d4d815539f30e9c8feb725d0524de3100e59e96abe2d"
+      },
+      "org/ps4java/services/LauncherServicesWorker$ModsTransaction.class": {
+        "bytes": 3400,
+        "sha256": "f5a24a94e413b684aac71835ec715006cad16ba3fc9b860c2255221787633637"
+      },
+      "org/ps4java/services/LauncherServicesWorker$NetworkProblem.class": {
+        "bytes": 819,
+        "sha256": "895de7f4a646874410657f40014f907eedf12e1fe4f696eb44fd01b3ff8ae0cf"
+      },
+      "org/ps4java/services/LauncherServicesWorker$Progress.class": {
+        "bytes": 356,
+        "sha256": "fcb8ee473a02597a7ad946427944cbca8e05c6939cfaa82b981469fdd65a7e8a"
+      },
+      "org/ps4java/services/LauncherServicesWorker$Reply.class": {
+        "bytes": 1587,
+        "sha256": "47ce0f74fb383fe62a5a2da4890e6a8107e1a5f3c8c90c8ad58c867652934702"
+      },
+      "org/ps4java/services/LauncherServicesWorker$Stopped.class": {
+        "bytes": 656,
+        "sha256": "a21a1f34d0c5475529652f842348c75e7db9236ec90171435f7ef7765368a4b2"
+      },
+      "org/ps4java/services/LauncherServicesWorker$Transport.class": {
+        "bytes": 494,
+        "sha256": "2383ae7931574aecc7256626cabdf9846a23a5d454a33030c2fcfa9b2bdc3f2f"
+      },
+      "org/ps4java/services/LauncherServicesWorker.class": {
+        "bytes": 62979,
+        "sha256": "a730b936021cb0a446451e44574d7f80d2f606d292f987a8ecddff09a4b1169a"
+      },
+      "org/ps4java/services/NetworkDiagnostics.class": {
+        "bytes": 4223,
+        "sha256": "cbd07999f8a4b64e613b28a8f42192f35763b92b03c2827f606eed08381bbf79"
+      },
+      "org/ps4java/services/OfficialDownloadCache$Progress.class": {
+        "bytes": 353,
+        "sha256": "18b35f1d701fc439c4e7505212d57c00e445975236e3ad671664302b1d6fc1db"
+      },
+      "org/ps4java/services/OfficialDownloadCache.class": {
+        "bytes": 3618,
+        "sha256": "63f12ee93548c9c2b8964b60743a8016567cdb981e12b474e4bc3b79d81f7f22"
+      },
+      "org/ps4java/services/OfficialGameInstall.class": {
+        "bytes": 14222,
+        "sha256": "202e9f35462f63dcd0cc26db64f63397a0526133c81a1dfbefaade49c0343e7f"
+      },
+      "org/ps4java/services/TrustedHttps.class": {
+        "bytes": 3400,
+        "sha256": "d4d4635b44ecafaaa4bb5d14d3145bd1dc627fcd678de2849580e44b51f74d9c"
+      }
+    },
+    "retainedCompiledBridgeUsedAsInput": false,
+    "proprietaryMinecraftFilesUsed": false,
+    "physicalPs4Tested": false,
+    "fullNativeRuntimeBuildPassed": false,
+    "pkgBuilt": false
+  },
+  "frontend": {
+    "schema": 1,
+    "creator": "AliHashemYT",
+    "status": "native_frontend_source_archive_built",
+    "archive": {
+      "bytes": 7442220,
+      "sha256": "b6847cb8e92dbd1e1971092eb0196d984b1911689e9c1bd800ded6a5ff8cec84"
+    },
+    "objects": [
+      {
+        "source": "native/launcher-v231/core/open_recovery.cpp",
+        "sourceBinding": {
+          "bytes": 1193,
+          "sha256": "fc6a456a33c4517d69305d34e282e5551e71f0df42d3f378fb6a4feed1c72b37"
+        },
+        "object": {
+          "bytes": 4824,
+          "sha256": "36e1bc1b4accdc42aee52ce81efe4d5540c8116012039f7165a4cf54477553a2"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/copy_file.cpp",
+        "sourceBinding": {
+          "bytes": 1671,
+          "sha256": "ac8ca8e8a4ac172d6f66fa362f05625eef1fd0ea5b78ea032bc119d3c0ecc341"
+        },
+        "object": {
+          "bytes": 71688,
+          "sha256": "69bd0d2e386218907c3cba0b9df65853cd8affef9f17c8cca902916d1e4ecc29"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/loading_screen.cpp",
+        "sourceBinding": {
+          "bytes": 4487,
+          "sha256": "731473224b86cfc5f31bc661557100ddd7824568cea470314525b98893f64e3d"
+        },
+        "object": {
+          "bytes": 24184,
+          "sha256": "83602baf01d3365702ce6408243cb62dbc495a31ed60c19727c407a958cb4f11"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/ui_layout.cpp",
+        "sourceBinding": {
+          "bytes": 6171,
+          "sha256": "1d89a5ed07793cd86ef4b545be5b06df1ef3cb98c87434840d3ddf548464ca55"
+        },
+        "object": {
+          "bytes": 662776,
+          "sha256": "eebfe0a8a9231bf14dd86e773ec4410bc6d2976795d96ed3eb766e90c2d59666"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/directory_policy.cpp",
+        "sourceBinding": {
+          "bytes": 849,
+          "sha256": "e11598239eb4175ca733258bec74e28cd38fc7c4e3a8cf37a43d12e6b1966ef4"
+        },
+        "object": {
+          "bytes": 5944,
+          "sha256": "659d95bc10cc1a1ad045c694cbcd58af6811b8c8b300436274dacc4482a85872"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/file_budget.cpp",
+        "sourceBinding": {
+          "bytes": 4077,
+          "sha256": "7db664c7cba1f2cacdb00deaad4eabe9b48cf9ca1b873e596d0c338b9602ef1b"
+        },
+        "object": {
+          "bytes": 91952,
+          "sha256": "b7ac3f8b011d6e0d1b9f1c3521c6e2eac8412503843cde65607580d91615153c"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/store.cpp",
+        "sourceBinding": {
+          "bytes": 26656,
+          "sha256": "a37ba97cdcebf94195038b600b12ca5fdb60b0fff5f22e172eca82502f7b58db"
+        },
+        "object": {
+          "bytes": 742000,
+          "sha256": "9c181cf987d93b4fa3917967beb7eb60f052e897ba3d8a4bd39da4b8b344ad2c"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/ui.cpp",
+        "sourceBinding": {
+          "bytes": 14033,
+          "sha256": "8ca01715fa72db63a10497a96f9128123dd26894930e580b7e38732df59f2ed1"
+        },
+        "object": {
+          "bytes": 735672,
+          "sha256": "20a3544bae4ef049a04559ba0a819f6910b567df6074014f64152d84db2ddafb"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/platform.cpp",
+        "sourceBinding": {
+          "bytes": 20284,
+          "sha256": "b6a742d0521fee14af69afcf8c7d297582ae6578d92b73014e959a75af2fea30"
+        },
+        "object": {
+          "bytes": 543392,
+          "sha256": "9dafc6d668d5feb57432d6124efa77c66fcecc06e4cf62c91f434085b5f18d40"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/services.cpp",
+        "sourceBinding": {
+          "bytes": 11431,
+          "sha256": "91786fa7beb217c1bebe45e8284f6162b2354bd31ea1a581b81237a7473486dc"
+        },
+        "object": {
+          "bytes": 454936,
+          "sha256": "d707cad93a2b717b29bb4f96c669341100db1908ac200e56f4e82aa05a3beb0b"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/catalog_ui.cpp",
+        "sourceBinding": {
+          "bytes": 6025,
+          "sha256": "54e0d2bfca4917854ec1c369ae1c7f14fa965b1577aa4a4296871af8e8d02062"
+        },
+        "object": {
+          "bytes": 460888,
+          "sha256": "d2394990988df1a25d4298656930c8f8ed606c966a849432618810f78a353d55"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/account.cpp",
+        "sourceBinding": {
+          "bytes": 2105,
+          "sha256": "b9944e56cea3ac3cdb74114834688a613b78c05fed6976a577044423f9832e26"
+        },
+        "object": {
+          "bytes": 231672,
+          "sha256": "8db6a1f1d565374a9453cbf6ea57e9f90e331bca602375e8d2ef289b8ca13828"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/r4_bridge.cpp",
+        "sourceBinding": {
+          "bytes": 12312,
+          "sha256": "846d2a8f84cd61cdd673d768c72398e250b7de52d75151fcc57e1876b93597a7"
+        },
+        "object": {
+          "bytes": 364584,
+          "sha256": "3b872cc2014a84967297d0c91a5c6f232c4f141c65440d77cb7ae61ee743b497"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/artwork.cpp",
+        "sourceBinding": {
+          "bytes": 4539,
+          "sha256": "a66c0b1d34a3369ca3ed17a39f50a715c567f07004a1be84b5a17693c5400789"
+        },
+        "object": {
+          "bytes": 863080,
+          "sha256": "48e01292df8a4d6e660056d06abf18762be17aff5792077e044e395af973bec5"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/core/ali_actions.cpp",
+        "sourceBinding": {
+          "bytes": 5139,
+          "sha256": "a468dd161c9d3c4ef63094cab084e713ce9187b9f98062f1019231b429f02f2d"
+        },
+        "object": {
+          "bytes": 611256,
+          "sha256": "536cf52cf4d2f96dff8c7efbb28955cbfa0d67d16d5371129184850c7d9f44b7"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/input/model.cpp",
+        "sourceBinding": {
+          "bytes": 12265,
+          "sha256": "99f2d3dc47cc43f6c630c489ddf74670faac55b692ae16e9994ea7f783168cc4"
+        },
+        "object": {
+          "bytes": 193392,
+          "sha256": "3b80e6c383dee4059225865bd7212fff79d32cc4db578e55acf676c03fbd9268"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/input/orbis_input.cpp",
+        "sourceBinding": {
+          "bytes": 4564,
+          "sha256": "e504f7b75bd391a2b0dd38ff7a84055bb09c59b48f9e5615219144aef496147a"
+        },
+        "object": {
+          "bytes": 54032,
+          "sha256": "19a731bce6ea80dcd0f9477b4c0bd080bc93234ada00685fd686c511af8b8a27"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/input/touchpad.cpp",
+        "sourceBinding": {
+          "bytes": 4989,
+          "sha256": "9232d6ece5896bcd870f0dbe10e8e7603b2730dfcffcab2ed0341b98f8865979"
+        },
+        "object": {
+          "bytes": 51072,
+          "sha256": "3a41c02d603d64ff40b134dbdfbf8410f73e911cd0a8accb4cd25b2a7dd002fc"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/auth/platform_session.cpp",
+        "sourceBinding": {
+          "bytes": 7214,
+          "sha256": "c7d161b77b92e702faa3fd45144e5d3e2f686b8bb162f369e9adcf2231d31e39"
+        },
+        "object": {
+          "bytes": 296720,
+          "sha256": "3e27525db9ff5b7b65ee86b0836fef54b47f9ecf4026580a9f9c898be5a1aee7"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/auth/handoff.cpp",
+        "sourceBinding": {
+          "bytes": 6925,
+          "sha256": "7c798687c52be5f68410be6f48cf006c5e05f6a682b9a0520c11da89bb5621e1"
+        },
+        "object": {
+          "bytes": 280272,
+          "sha256": "d85561fc9dc93d4b4ced6288bfac35ad00d41053a333cb3de26ee6f78a080545"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/auth/shared_capability.cpp",
+        "sourceBinding": {
+          "bytes": 3619,
+          "sha256": "ca449cf78400cd6cc10fc9f541328fdf2deecac4b1bfe9a64cd935579bfc47d2"
+        },
+        "object": {
+          "bytes": 147392,
+          "sha256": "09b96fe5b76a4b314569fc176e8566365f8339ce7256ee7be0ba2a3f1ed6cf4e"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/auth/native_ui.cpp",
+        "sourceBinding": {
+          "bytes": 15222,
+          "sha256": "93cd50be55218d9bc666da147a1827f5e4be661af9392de38d44596cc3624c6a"
+        },
+        "object": {
+          "bytes": 342264,
+          "sha256": "73bd9947cbc63d7825d549d470e9d458367a5db00faac11692e0f0f4291883b2"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/auth/qrcodegen/qrcodegen.c",
+        "sourceBinding": {
+          "bytes": 43071,
+          "sha256": "dfb1a56b23de212aabdb1054f9e5a576ad1bf7d1f26049c68cc9fbb4526b22fc"
+        },
+        "object": {
+          "bytes": 142072,
+          "sha256": "d6f63e5cb9d5c88168af177a4fc8c3a47fa8c0ed719a696c0243d6016231c37b"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/launcher-v231/io_profile.c",
+        "sourceBinding": {
+          "bytes": 3499,
+          "sha256": "f62c0da89813b47a9505edd6ca7ce6fcdd2dcb2efa711d76b7ce285063c75bd9"
+        },
+        "object": {
+          "bytes": 26368,
+          "sha256": "bd255000910d5b19391af0184f4a9b352c45c4a25414bc6bae74365f57973a84"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/alpha/network/dns_config.cpp",
+        "sourceBinding": {
+          "bytes": 2878,
+          "sha256": "8ff01f09f79d86bcda5f43de41460e4edcab7c272569aded523cad28e2e9870a"
+        },
+        "object": {
+          "bytes": 17720,
+          "sha256": "695704fb74fd9505f52217de3f5fb807e420b7dd2e16c83fcab8bbcaf2ecaa98"
+        },
+        "elf64TargetVerified": true
+      },
+      {
+        "source": "native/alpha/network/dns_wrap.cpp",
+        "sourceBinding": {
+          "bytes": 1116,
+          "sha256": "91456314fe6f3c3cbf6d041f2e72bb61c70db577f3e074edc02618ea356a8d56"
+        },
+        "object": {
+          "bytes": 5608,
+          "sha256": "f29f72ca12415768764608da28c3dab359d02e7c5ea2777147eb56f324db611a"
+        },
+        "elf64TargetVerified": true
+      }
+    ],
+    "compiler": {
+      "bytes": 16896,
+      "sha256": "41e9f23eac23b5bd696927655268f104e84c13424c9ad06dd7ff3d5b2f2c6d0e"
+    },
+    "transitiveCompileInputs": {
+      "/alilauncher/native/launcher-v231/core/open_recovery.cpp": {
+        "bytes": 1193,
+        "sha256": "fc6a456a33c4517d69305d34e282e5551e71f0df42d3f378fb6a4feed1c72b37"
+      },
+      "/build/frontend/jni_abi_check.h": {
+        "bytes": 214,
+        "sha256": "0604740640b21b14f7564c7dfccee1fdec72725e18ef5dfa27964232b62d92be"
+      },
+      "/sources/public-compile-headers/jni.h": {
+        "bytes": 75678,
+        "sha256": "1266aea5b9f5d5db1cb6f8e5c6c43cfa7f80bc4f72d7fe42c6131bb939dc70f4"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/stdio.h": {
+        "bytes": 3521,
+        "sha256": "777cfa4abaf423cfbc0f9b6500c2bf5fe260dc867338e905e7a34418c32d2aed"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__config": {
+        "bytes": 53713,
+        "sha256": "2a2a6710bf53198557d62faf75cda9621930fc661cc1b609026b601ef915f8bd"
+      },
+      "/tools/openorbis-0.5.4/include/stdio.h": {
+        "bytes": 5831,
+        "sha256": "3c4ba0b070b949946913b625d5b0437faf8d1ce8ea2c854bf676e238058f8db5"
+      },
+      "/tools/openorbis-0.5.4/include/features.h": {
+        "bytes": 865,
+        "sha256": "6d228e77b88b69f70f9157548b6ec673ffc6b998ce6035fbbee0caddb8442903"
+      },
+      "/build/frontend/orbis-compat-source/include/bits/alltypes.h": {
+        "bytes": 4194,
+        "sha256": "a73c55f6f2094c472dd417207701d8a2adcc34bb816948d5a6a56c206174b830"
+      },
+      "/tools/openorbis-0.5.4/include/bits/alltypes.h": {
+        "bytes": 12052,
+        "sha256": "9327f8d406830c8a446de93bd35719b5128f66d22e640de707308e089afca1fe"
+      },
+      "/tools/openorbis-0.5.4/include/stdarg.h": {
+        "bytes": 351,
+        "sha256": "20b903cf4ddd7e0244e0bee6e615e24e1921bab2f0986957fe4f7869c608890a"
+      },
+      "/sources/public-compile-headers/jni_md.h": {
+        "bytes": 2208,
+        "sha256": "88cb5c33e306900dd35a78d5a439087123b8e91b0986bb5acb42cc9bd2fcc42e"
+      },
+      "/alilauncher/native/nio-fs-v1/orbis_fs.h": {
+        "bytes": 840,
+        "sha256": "98b629f7b46add20f69385613e59e81c058d4b6950882aa9731a08471aa63576"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/stddef.h": {
+        "bytes": 1101,
+        "sha256": "3f3d5856a32b57ef1fd1742e9b2f10ceb04e156cc3e714b4f1381fde321d1179"
+      },
+      "/tools/openorbis-0.5.4/include/stddef.h": {
+        "bytes": 491,
+        "sha256": "a155a9dde1a8c8a19104df8c2394ae3ebc8937861e8347a417c9b08026af97e6"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__nullptr": {
+        "bytes": 1734,
+        "sha256": "3ae4cecb126730c52b9b0de609014580f3bc37f24fde9ada2a4bb2f4bb61bbb4"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/stdint.h": {
+        "bytes": 2328,
+        "sha256": "b58da07f11b3f7aa75146285829a7ac8ec2ee1971a4316890d07e38b9bb163ea"
+      },
+      "/tools/openorbis-0.5.4/include/stdint.h": {
+        "bytes": 2578,
+        "sha256": "b6e77f1611e56cf499233172cab8bc09c0f7d937f3daa5ad552e1712fc6663e5"
+      },
+      "/tools/openorbis-0.5.4/include/bits/stdint.h": {
+        "bytes": 540,
+        "sha256": "a901e488e09ba0e5d796d2db619ef834e120e6e3c38de8fb8e763eb148780728"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/errno.h": {
+        "bytes": 5144,
+        "sha256": "ec9516dff3e8879f9c446b7140505af8a4ab8548e6d4c85f4cef2dd72bd54f30"
+      },
+      "/build/frontend/orbis-compat-source/include/errno.h": {
+        "bytes": 1449,
+        "sha256": "d7985b0dd1b53f27f1c23ae6e90a53983a722f9412544c1b5fc9977d70b0a7ad"
+      },
+      "/tools/openorbis-0.5.4/include/errno.h": {
+        "bytes": 369,
+        "sha256": "a461912e4058202de8ec414cbd67e04a84965bbff9aff61523bd3baf090b217d"
+      },
+      "/tools/openorbis-0.5.4/include/bits/errno.h": {
+        "bytes": 5793,
+        "sha256": "dbe138bbfe8906c794aff99ed3f961e5eb5340c0e7767f6e7d826df48ad053fd"
+      },
+      "/tools/openorbis-0.5.4/include/fcntl.h": {
+        "bytes": 4653,
+        "sha256": "4cb867736986ebfd7aff110f3331bec093256a024bfa5084da482610f38ead3f"
+      },
+      "/tools/openorbis-0.5.4/include/bits/fcntl.h": {
+        "bytes": 1188,
+        "sha256": "7378a19206335494d34eecf4534b786975483c9373c9d5f3884c04659b02a85c"
+      },
+      "/alilauncher/native/launcher-v231/core/copy_file.cpp": {
+        "bytes": 1671,
+        "sha256": "ac8ca8e8a4ac172d6f66fa362f05625eef1fd0ea5b78ea032bc119d3c0ecc341"
+      },
+      "/alilauncher/native/launcher-v231/core/copy_file.h": {
+        "bytes": 172,
+        "sha256": "0ecad902aa35a0b4bd980854a3646bac087410de23840b33d66a83457eb066fb"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/stdlib.h": {
+        "bytes": 5225,
+        "sha256": "81eb836bba035d24877e3372a54abd0c1c9b3c7fcefadd4d960ae33bee93414f"
+      },
+      "/build/frontend/orbis-compat-source/include/stdlib.h": {
+        "bytes": 843,
+        "sha256": "512a9df3d42a0cbbf9f4a6771b356bdd74e25f0cd2d98ddd65049a8a16bccee0"
+      },
+      "/tools/openorbis-0.5.4/include/stdlib.h": {
+        "bytes": 4705,
+        "sha256": "b975489d3757ef8f9e01b76e2fe6a92ad068e0eaaf5dcd8bd232d59701176c6a"
+      },
+      "/tools/openorbis-0.5.4/include/alloca.h": {
+        "bytes": 219,
+        "sha256": "8768404d7cf4af5fb135b1a2ca91765bd2be311ac072e0ec8b68f5cb3e6e0f3e"
+      },
+      "/alilauncher/native/launcher-v231/core/loading_screen.cpp": {
+        "bytes": 4487,
+        "sha256": "731473224b86cfc5f31bc661557100ddd7824568cea470314525b98893f64e3d"
+      },
+      "/alilauncher/native/launcher-v231/core/loading_screen.h": {
+        "bytes": 334,
+        "sha256": "879430d25ad80b9c039deab4dfbd3c6b37d3aa82a586673ed881db87bf26d80d"
+      },
+      "/alilauncher/native/launcher-v231/core/font.h": {
+        "bytes": 5978,
+        "sha256": "317c82958e972b1dcfea9dbf4ddfa3a5d471c8b81ca0bec457144518a5c5c6e8"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/string.h": {
+        "bytes": 4689,
+        "sha256": "cf0606814bea9a699479df7cf2b261d79c6478fa6c46877d9152a00063bfc867"
+      },
+      "/tools/openorbis-0.5.4/include/string.h": {
+        "bytes": 3002,
+        "sha256": "e1476e6c640683e104fc08484a634fdd1e31a59859363e5a6761900904b0b4cb"
+      },
+      "/tools/openorbis-0.5.4/include/strings.h": {
+        "bytes": 942,
+        "sha256": "e3263b440f52fe7acd9ede39a526a2a10dd6ea88277853436d786db24f614c22"
+      },
+      "/tools/openorbis-0.5.4/include/pthread.h": {
+        "bytes": 9566,
+        "sha256": "697639ba04b6d7623f87a8b391cdb7333c07c2c66c6081bea055a9008f3aaff1"
+      },
+      "/tools/openorbis-0.5.4/include/sched.h": {
+        "bytes": 4365,
+        "sha256": "2fa4740e8965111572a1050295159a23c542eec1f00a9bd3e431542e8d405b54"
+      },
+      "/tools/openorbis-0.5.4/include/time.h": {
+        "bytes": 4354,
+        "sha256": "f342d251a95b0bddbc51c96a5eebc68dbafb2bd808c34ceb47ae9e005842ea08"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/VideoOut.h": {
+        "bytes": 5764,
+        "sha256": "910142e308e7ad9a6e1bc952e5ba1f24e8b7348f86180f62f4fa27c1e0ff016f"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/_types/kernel.h": {
+        "bytes": 7882,
+        "sha256": "2f9c270f7b0cc626e85cf16d61d5a4fa459c4af1cba2c5617048b3660249ba91"
+      },
+      "/tools/openorbis-0.5.4/include/sys/time.h": {
+        "bytes": 2254,
+        "sha256": "2199cd4c44b3ebc8a18ca2ff146983e43b8747cc4ed2b4c2f71b583895b4e3cb"
+      },
+      "/tools/openorbis-0.5.4/include/sys/select.h": {
+        "bytes": 1332,
+        "sha256": "cda463ae12b5b189bea17a69b403d6f53949f013d926d92fb325be11f95db3ae"
+      },
+      "/tools/openorbis-0.5.4/include/sys/stat.h": {
+        "bytes": 3098,
+        "sha256": "ab361ee4caeb0235de94f47d1e4b7d8c7276e368a8a799f10ee0faa7527bc4c6"
+      },
+      "/tools/openorbis-0.5.4/include/bits/stat.h": {
+        "bytes": 600,
+        "sha256": "a96849e423028de4bfa00bc0f874baa94d0151e574d91195528a7bd04676b67b"
+      },
+      "/tools/openorbis-0.5.4/include/sys/types.h": {
+        "bytes": 1910,
+        "sha256": "6118194c1a6214f9a05e264c5e5318b541534c9a86860ef9288e890674cce42c"
+      },
+      "/tools/openorbis-0.5.4/include/endian.h": {
+        "bytes": 1964,
+        "sha256": "cb16e20d89a3c4d93fdbe772029d653404025a41d6f498b785d26d8066aafc85"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/_types/user.h": {
+        "bytes": 1597,
+        "sha256": "2caf5b5c8dea7aaebaab827169d838717fd1dc12188349237092bc27643692a4"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/_types/video.h": {
+        "bytes": 1589,
+        "sha256": "db650729043436b6c7d551696f7e708bd954c2954ab4c80fe9633fcc4556fb9e"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/_types/errors.h": {
+        "bytes": 13404,
+        "sha256": "c02b9e5e48fc013abcd0c7eb650a57ea30df27f4abaf4a27ad528707e315407d"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/libkernel.h": {
+        "bytes": 24411,
+        "sha256": "3c9de7af9d0ec7227540fc2defbc5c08e3bcd7693caa6ff8088a125f7b35a4cf"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/_types/pthread.h": {
+        "bytes": 2156,
+        "sha256": "fa375c3d9bea10ea4abb9b328603bc5b47fab199fe69217c726af057ca1766c5"
+      },
+      "/alilauncher/native/launcher-v231/core/ui_layout.cpp": {
+        "bytes": 6171,
+        "sha256": "1d89a5ed07793cd86ef4b545be5b06df1ef3cb98c87434840d3ddf548464ca55"
+      },
+      "/alilauncher/native/launcher-v231/core/ui_layout.h": {
+        "bytes": 2310,
+        "sha256": "0e14d498089ef9d033ead22205556be861ed2425730f0d3322beb36a1d65219e"
+      },
+      "/alilauncher/native/launcher-v231/core/ui.h": {
+        "bytes": 2483,
+        "sha256": "9f6eb4061efaf05de3358e42046c06073f373939b59e2d6787bf313b2cba4fc7"
+      },
+      "/alilauncher/native/launcher-v231/core/store.h": {
+        "bytes": 1714,
+        "sha256": "61997040d40252bfba0e6b1f78b700c8011d23bebcf4122c4a682a5bcac9a3e9"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/string": {
+        "bytes": 165898,
+        "sha256": "e9cdf126142821a6ff3e67c45a44436675908c37c08afc4fdbc89b1f5e39a34e"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/string_view": {
+        "bytes": 34553,
+        "sha256": "13e29871f751b4c85ced91844c2844f244c88e0c84a2b038a5596daf2facd038"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__string": {
+        "bytes": 47193,
+        "sha256": "aa14c9443b461eda524216872291b9030976e6e0497d1f5e8d041f156f9a18d3"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/algorithm": {
+        "bytes": 203772,
+        "sha256": "138c3f365c0cbe49d6203bfb2ea8fbbc1be68a5d1c3a16f05dfa4542ff603b1f"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/initializer_list": {
+        "bytes": 2842,
+        "sha256": "be7ebd1afa2d8c9270f38d1d40f422b4b6ad64ed3005568830d6b1cdd07b99c8"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/cstddef": {
+        "bytes": 5333,
+        "sha256": "fd373b669dfab90e268fbdef31269fdd252326182a522f2942502752be8c6ea2"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/version": {
+        "bytes": 15335,
+        "sha256": "4de4326881963cb9d8835625ac27772035ed6f147f9f17ec08364cb0c963e6de"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/type_traits": {
+        "bytes": 151384,
+        "sha256": "ad4484da588dcbaffd4b6c405f51ebe43cd9b1a702a1e709f387b2a364780522"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/cstring": {
+        "bytes": 2554,
+        "sha256": "e8ebf2fbb378b64572ad8c039397e899a08c1999301b1a247f3a51c8fbdae9c2"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/utility": {
+        "bytes": 49441,
+        "sha256": "405881162e2adad1522476a3bb6a88fc797ab1112fa41c1a0603235966d763c0"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__tuple": {
+        "bytes": 20675,
+        "sha256": "01dc75a17de7b7cda18db8276316ad56e0ab8a91431516e916f615024688965a"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/cstdint": {
+        "bytes": 2798,
+        "sha256": "a03f7f41872b9591e8ccac6785a37c2b4fd23e897feb4d82c9f20430e10f2657"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__debug": {
+        "bytes": 7955,
+        "sha256": "60d80bbd3aedc251e0b7618c03f68e5dde83e40b058e300894e478e661073567"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/iosfwd": {
+        "bytes": 8465,
+        "sha256": "05708a564195109a6d4a687fde253ed2690175c1873fc283ba6da8eabb7dcfce"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/wchar.h": {
+        "bytes": 8421,
+        "sha256": "b75a80006f23b89dc72a66c35c60d2cd2da19a620b3ca8199e2716a86760ed3b"
+      },
+      "/tools/openorbis-0.5.4/include/wchar.h": {
+        "bytes": 6819,
+        "sha256": "4c9278135459b5aca30f1298f7eddbbfeb1516252f036bbaed29ce5c9afbca21"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/memory": {
+        "bytes": 164753,
+        "sha256": "3adeb83e0e943c6c3cacf08d346bdf8ed2549c49c4523aee76b009c6b6608272"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/typeinfo": {
+        "bytes": 11536,
+        "sha256": "4b181ae1fb7fe263325f1060961107c331b468445aa99304462d88b11dcd703c"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/exception": {
+        "bytes": 9471,
+        "sha256": "8daf57efc2b5053d4aa70d747ee0e371dbb436054fa65d28c20f181103e35bc0"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/cstdlib": {
+        "bytes": 4807,
+        "sha256": "68d6ae744b82446d03eea33af9782b34e8ec0b323ff25281be5cfa204aa93511"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/new": {
+        "bytes": 14122,
+        "sha256": "68dbd5e9db4f4ac63abb72603f7d22affb9b30017022bbf9ccb8ef1324d2876b"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/limits": {
+        "bytes": 40659,
+        "sha256": "8ec46c718cc9fd675d7bc4f389d9d9a08455ddb477c72d82465d036243cc2454"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__undef_macros": {
+        "bytes": 1047,
+        "sha256": "081f0a08312dd2a8e7617cdaf6b702f594c0cc31e59549b7b7e77f53ade95544"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/iterator": {
+        "bytes": 71791,
+        "sha256": "f0c5212897806a3edde7fbbd2cfd4b938b631429cbe8eebababfb4177cbf3415"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__functional_base": {
+        "bytes": 17821,
+        "sha256": "6f54994671a95735f77b2ffb2b5130ae9b9c6c7fa9066bac4c53e90619e55854"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/tuple": {
+        "bytes": 56571,
+        "sha256": "a87c3c37c5bce0b795d43bb976030a536948a11898c7699321758b8f62601085"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/stdexcept": {
+        "bytes": 7842,
+        "sha256": "6d4ea163d86f0db6e1f77aebcfddabae5476d9e4dd43afe31a192f15fdf01911"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/atomic": {
+        "bytes": 99097,
+        "sha256": "d87fd1e4720332a174e4a0d931b19b71fea96dc77520e9be93c93ddd6dfe0ff3"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__threading_support": {
+        "bytes": 21186,
+        "sha256": "ecad8cf4753c0f166ec01de17f61753ddeece984170f1954e91ae1dd88ffef11"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/chrono": {
+        "bytes": 116317,
+        "sha256": "2a7e8c0347f134bb41091dbaf9d9cd77d6cdd516f931e99ba3339d8468a719a7"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/ctime": {
+        "bytes": 1706,
+        "sha256": "eb91e619d0e0653445539277233ff932a7499d6dc46804dc3419aa3e52210d11"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/ratio": {
+        "bytes": 16429,
+        "sha256": "4cf158f26a77b9b4a851d153755aa16bb3645f83df853f269de90f6d7a288f02"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/climits": {
+        "bytes": 907,
+        "sha256": "e775c5a34897c6b3fbccc9214ab145103436b43483bc35e3a2abb40e7c517696"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/limits.h": {
+        "bytes": 1472,
+        "sha256": "4c083b008caebadeab9bfc45f4450acf9cf4a488272344a66cbaf1fe4322ab25"
+      },
+      "/tools/openorbis-0.5.4/include/limits.h": {
+        "bytes": 4179,
+        "sha256": "d6fb743478f7a8dd27f057db844a806165709641b0d0e78fbf0cabf5c88f1e12"
+      },
+      "/tools/openorbis-0.5.4/include/bits/limits.h": {
+        "bytes": 23,
+        "sha256": "980524369ba37c013c00e7a233bb82362b85a7b5413bc9b292084933203eaf96"
+      },
+      "/tools/openorbis-0.5.4/include/semaphore.h": {
+        "bytes": 810,
+        "sha256": "c20f266e552137e6827b6622f2ddf60cf09f08175cf0c34f673910cb14a0cc05"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/functional": {
+        "bytes": 101933,
+        "sha256": "3daf4492a9a24fd140043d4e5b6d0592b9f5c541934e716d4e690e1c2602e593"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/bit": {
+        "bytes": 14473,
+        "sha256": "7f73c067d5492fc7a79940886bfada262bc0399ce8d492e0df63c7fc47d5768d"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/cstdio": {
+        "bytes": 4413,
+        "sha256": "8fde8a81591d7afb3a4a4bb3f80df7a61b6dacd53d8b2ae0c503e3702c39a1b2"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/cwchar": {
+        "bytes": 6285,
+        "sha256": "6a3d246b9c191357aac9054f6c40371ece497bddf3b4c34eabf5e592fac212e5"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/cwctype": {
+        "bytes": 1691,
+        "sha256": "b0f9cedd3d1c26a4713ea99b8f429e3cf996c13c5f9a7093711c5a1c2f99bead"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/cctype": {
+        "bytes": 1758,
+        "sha256": "0a6d4c0172f9c173ff40d5441dd327acdf5c57b7238fe888c2ae9c4252e756f9"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/ctype.h": {
+        "bytes": 1149,
+        "sha256": "950f00b7b74314a83d3283e003f4753a79de0bc56688e3c9a979115181016951"
+      },
+      "/tools/openorbis-0.5.4/include/ctype.h": {
+        "bytes": 1760,
+        "sha256": "76c395437284ba5b5d4eb59e05a2744585efbb7284034128748f309cd589f0f0"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/wctype.h": {
+        "bytes": 1554,
+        "sha256": "060e864770cdb8e4b53859abdf54ab7d7942a1fb9367b77fc5e6b100bd89db90"
+      },
+      "/tools/openorbis-0.5.4/include/wctype.h": {
+        "bytes": 1915,
+        "sha256": "cfb9a3d564aad013b7bb8d326fd9b01263c87ff73fb69c823e7695b4989fc2e9"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/vector": {
+        "bytes": 112053,
+        "sha256": "ee178a3bca668559e0a5cabcc1bf454dcc32fc08e1ea60a61201cc50274194c5"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__bit_reference": {
+        "bytes": 53188,
+        "sha256": "a6af24a7bf68bd7417bfcca49d030c2378f14564246465c5d56da0539d972c68"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__split_buffer": {
+        "bytes": 22428,
+        "sha256": "a6b55375f33b8a079fa8fdade1307c44dede6714d1c3a5774a9fae6c6bf0802c"
+      },
+      "/alilauncher/native/launcher-v231/input/input.h": {
+        "bytes": 5616,
+        "sha256": "477126386ee2b46bdf606d29373035b9565a9811ecbb9d0846052c758f3559ae"
+      },
+      "/alilauncher/native/lwjgl/glfw/devices/hid_hooks.h": {
+        "bytes": 1250,
+        "sha256": "d913a4b69a61dc0d23bbea1f1411db0aa0d497a11fd0066479169955f5fa95a9"
+      },
+      "/alilauncher/native/launcher-v231/core/directory_policy.cpp": {
+        "bytes": 849,
+        "sha256": "e11598239eb4175ca733258bec74e28cd38fc7c4e3a8cf37a43d12e6b1966ef4"
+      },
+      "/alilauncher/native/launcher-v231/core/directory_policy.h": {
+        "bytes": 286,
+        "sha256": "17fb68785c037f63eb38c8c8872a4108b8ebae803d4d576853e62216b5095007"
+      },
+      "/alilauncher/native/launcher-v231/core/file_budget.cpp": {
+        "bytes": 4077,
+        "sha256": "7db664c7cba1f2cacdb00deaad4eabe9b48cf9ca1b873e596d0c338b9602ef1b"
+      },
+      "/alilauncher/native/launcher-v231/core/file_budget.h": {
+        "bytes": 132,
+        "sha256": "46a9ac91ee513af71a252933d56f37ffaea69b29f047d875344f7e2254bdee50"
+      },
+      "/build/frontend/orbis-compat-source/include/unistd.h": {
+        "bytes": 1925,
+        "sha256": "e9d88a577c9bf5cc88cec93c7e380dc67ed44701c68fb18fef7df6f0450fb52a"
+      },
+      "/tools/openorbis-0.5.4/include/unistd.h": {
+        "bytes": 13343,
+        "sha256": "2a642628d16f73dfbd384ec42c66dc9043182f83131f35468cbd57aa65508751"
+      },
+      "/tools/openorbis-0.5.4/include/bits/posix.h": {
+        "bytes": 64,
+        "sha256": "abf1648b5e7ec62a420d5a870198355efca45164baa9619464bfd3872916ab7d"
+      },
+      "/alilauncher/native/launcher-v231/core/store.cpp": {
+        "bytes": 26656,
+        "sha256": "a37ba97cdcebf94195038b600b12ca5fdb60b0fff5f22e172eca82502f7b58db"
+      },
+      "/alilauncher/native/launcher-v231/core/standard_template_files.h": {
+        "bytes": 619,
+        "sha256": "2e4ecdbdbaf1dff3a105014ca4d7061e815bb467458d3ec35207d0eb01d411b4"
+      },
+      "/tools/openorbis-0.5.4/include/dirent.h": {
+        "bytes": 1735,
+        "sha256": "4dba813823df961d22daec19624ce40ea4aeecd4ffe8bcbda616052397261d9a"
+      },
+      "/tools/openorbis-0.5.4/include/bits/dirent.h": {
+        "bytes": 230,
+        "sha256": "4c8208fdd3a4d4b75910c2f60a18a1a809a898a0a454339cb799dd79729adbb3"
+      },
+      "/alilauncher/native/launcher-v231/core/host_posix.h": {
+        "bytes": 551,
+        "sha256": "cfe2c8c617252b0a5c913067c8e57185258b38404bebe0dc484ae001ced19341"
+      },
+      "/alilauncher/native/launcher-v231/core/nofollow.h": {
+        "bytes": 1257,
+        "sha256": "80da4bdeecdb40a3eb1ae90baf2d68b5e5b5b233f3eee4c6959a995f920da428"
+      },
+      "/alilauncher/native/launcher-v231/core/ui.cpp": {
+        "bytes": 14033,
+        "sha256": "8ca01715fa72db63a10497a96f9128123dd26894930e580b7e38732df59f2ed1"
+      },
+      "/alilauncher/native/launcher-v231/core/artwork.h": {
+        "bytes": 335,
+        "sha256": "a4b53ba4a761a40005f76c1444cab7cf4d7790137e0737d019974d4d65ee4699"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/math.h": {
+        "bytes": 49178,
+        "sha256": "52f76194464faa1dfc91ccd689b2225f69dfda84f5a3010e08acb82bb5c47174"
+      },
+      "/tools/openorbis-0.5.4/include/math.h": {
+        "bytes": 17116,
+        "sha256": "58287f18ea3a475e376a1b43326a3fefb38677c9082c616c541e3c836dfa1879"
+      },
+      "/alilauncher/native/launcher-v231/core/ali_draw.inc": {
+        "bytes": 10509,
+        "sha256": "4c4dcd06f02caed3afff839939258fedfdb7a171434319e3b8c6d8f4d3fbf3ab"
+      },
+      "/alilauncher/native/launcher-v231/core/platform.cpp": {
+        "bytes": 20284,
+        "sha256": "b6a742d0521fee14af69afcf8c7d297582ae6578d92b73014e959a75af2fea30"
+      },
+      "/alilauncher/native/launcher-v231/core/platform.h": {
+        "bytes": 501,
+        "sha256": "c68f8695ba16dc5abf12ab4b4702b1701fe3ea85c26f608f80589287ab643d48"
+      },
+      "/alilauncher/native/launcher-v231/core/r4_bridge.h": {
+        "bytes": 1319,
+        "sha256": "2e27d163316ad3a01a41cc13583120535ea00f7c8a1c0dcf69d1abea6dd94f20"
+      },
+      "/alilauncher/native/launcher-v231/input/touchpad.h": {
+        "bytes": 1121,
+        "sha256": "f0de50bc17ac4b92551574c8ad601df284561324f3b7866757b74462fc7c4b7b"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/Pad.h": {
+        "bytes": 3859,
+        "sha256": "b2964a4f42d25fbf77a44ab13a1bb30410847f8491354ce25809d412576f6400"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/_types/pad.h": {
+        "bytes": 2865,
+        "sha256": "4e48eeba93631f57bc44e77632915b3c03016df2d19e5355fe693ca995be7839"
+      },
+      "/alilauncher/native/launcher-v231/core/services.h": {
+        "bytes": 497,
+        "sha256": "1f707dd6792b4e29bf962158f3114adfb0a2447853ed0d2fce0d6ff34b29cd1f"
+      },
+      "/alilauncher/native/launcher-v231/auth/handoff.h": {
+        "bytes": 421,
+        "sha256": "feacf0b90ef9167f7aff8342c96134a27976b0636204f2c74ae40d8aaa9d14b4"
+      },
+      "/build/frontend/identity.h": {
+        "bytes": 79,
+        "sha256": "aa2a331bcd27959276054f3d28c545b4f711deb34ba8ca2293b204b8b0e52736"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/UserService.h": {
+        "bytes": 15414,
+        "sha256": "251076b4443a4d8e286d953b61710aeb81f99c7c4f58896f6f3c4f5354f8c35f"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/Sysmodule.h": {
+        "bytes": 1868,
+        "sha256": "087bdac6c9b2aa2ceaacfc4233d453ae5526077dee2af256e2f92525a6631ab1"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/_types/sysmodule.h": {
+        "bytes": 10993,
+        "sha256": "b2eb6c3fe513bf37059a0d939377d84553eefe7157fba65182ef8ffc787eda85"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/SystemService.h": {
+        "bytes": 3901,
+        "sha256": "aeac17387c90f710950dc1d72c17dbf1d7508a706376fe6af9fc4a8c7b18bc02"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/_types/sys_service.h": {
+        "bytes": 3632,
+        "sha256": "423b43c35be3eeba42f9123589f75ccb790605d7eadc3bb3e77df99820a22ce6"
+      },
+      "/alilauncher/native/launcher-v231/core/services.cpp": {
+        "bytes": 11431,
+        "sha256": "91786fa7beb217c1bebe45e8284f6162b2354bd31ea1a581b81237a7473486dc"
+      },
+      "/alilauncher/native/openjdk/zero_bootstrap_probe.h": {
+        "bytes": 1387,
+        "sha256": "f7f7f7911c5770e1838f66c6d8688e8e16b1d2574064a5f89431ebbe8c87e16a"
+      },
+      "/alilauncher/native/minecraft-c1-v183/runtime.h": {
+        "bytes": 698,
+        "sha256": "a17adcd52ceb3eab5f2a4c265eb0fa50a5d1c3e7566b027d3c791cd89da494b3"
+      },
+      "/alilauncher/native/launcher-v231/auth/native_ui.h": {
+        "bytes": 331,
+        "sha256": "b60adb496ceac52ef58535a25e6f51d94eef3bbd8de80acfbf6b1c5208910eba"
+      },
+      "/alilauncher/native/launcher-v231/auth/platform_session.h": {
+        "bytes": 303,
+        "sha256": "d2b83bfa94aa33b09a34ff33fe47c2c1330c98e7ce346780d873f9f27da8fcbf"
+      },
+      "/alilauncher/native/gpu/window-v117/fault.h": {
+        "bytes": 80,
+        "sha256": "08c4357eb0311dfd5d91c040d004943007ed5b30cf330a959f58e8eaa2a8dd6e"
+      },
+      "/alilauncher/native/gpu/v107/fault.h": {
+        "bytes": 194,
+        "sha256": "ec7c38bab9cdb400d703f60243cd4bd22a9e0667d5ad9310fcc4fbbb494522b8"
+      },
+      "/alilauncher/native/launcher-v231/core/catalog_ui.cpp": {
+        "bytes": 6025,
+        "sha256": "54e0d2bfca4917854ec1c369ae1c7f14fa965b1577aa4a4296871af8e8d02062"
+      },
+      "/alilauncher/native/launcher-v231/core/account.cpp": {
+        "bytes": 2105,
+        "sha256": "b9944e56cea3ac3cdb74114834688a613b78c05fed6976a577044423f9832e26"
+      },
+      "/alilauncher/native/launcher-v231/core/r4_bridge.cpp": {
+        "bytes": 12312,
+        "sha256": "846d2a8f84cd61cdd673d768c72398e250b7de52d75151fcc57e1876b93597a7"
+      },
+      "/alilauncher/native/launcher-v231/core/artwork.cpp": {
+        "bytes": 4539,
+        "sha256": "a66c0b1d34a3369ca3ed17a39f50a715c567f07004a1be84b5a17693c5400789"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/deque": {
+        "bytes": 108890,
+        "sha256": "e2e713055dd16f750a55554e363ad6c4775d1374e406da6adf3113115672ccb8"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/map": {
+        "bytes": 84571,
+        "sha256": "38d0f528a7c44a42c0f1f4f2dc9b1d01700ed24d9aaab77a8c89946659911a12"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__tree": {
+        "bytes": 104837,
+        "sha256": "7c5d91a679e95c951720f6a65eb3872f51d3a7135bfb4e67084027189417162f"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__node_handle": {
+        "bytes": 6074,
+        "sha256": "6a8d1b5867095843feb5c5974902c1b65cdb8bf32f03199dd393366983375d3a"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/optional": {
+        "bytes": 42592,
+        "sha256": "e4dc1125b05ecd5ff58948a35a7e8f33d91ee0365b4f143aa0e813840ed01138"
+      },
+      "/alilauncher/native/launcher-v231/third_party/stb/stb_image.h": {
+        "bytes": 279342,
+        "sha256": "d3d4b91b75f10e18a879f04033c56ad270a8e1da74b8562b3ee2fdeb070dcd0c"
+      },
+      "/tools/openorbis-0.5.4/include/assert.h": {
+        "bytes": 428,
+        "sha256": "477f9fcf67e8eccb59dea935f0dc7abd40829f8d61a3e73e4151ff6a18ef25f9"
+      },
+      "/tools/llvm-mingw-20250709/lib/clang/20/include/emmintrin.h": {
+        "bytes": 201616,
+        "sha256": "48ec3b11cc4a7c5f7af2f23229b1402440b2d89d53cf4ee023211fe957d466d4"
+      },
+      "/tools/llvm-mingw-20250709/lib/clang/20/include/xmmintrin.h": {
+        "bytes": 120252,
+        "sha256": "1170eca99f1c81888a66103da14e2c0c72d0a9c383f6c355db610a4e508e5ce9"
+      },
+      "/tools/llvm-mingw-20250709/lib/clang/20/include/mmintrin.h": {
+        "bytes": 60004,
+        "sha256": "b3a59c5b4bd653d0ea3b96b82fadc4a7adb97ae9dc7bb2abd8872e9348238a3b"
+      },
+      "/tools/llvm-mingw-20250709/lib/clang/20/include/mm_malloc.h": {
+        "bytes": 1929,
+        "sha256": "5cd8a3d288d469c9e5a2fc8a8ee624f50889dbcd06dea1262ef7aaf510a204af"
+      },
+      "/alilauncher/native/launcher-v231/core/ali_actions.cpp": {
+        "bytes": 5139,
+        "sha256": "a468dd161c9d3c4ef63094cab084e713ce9187b9f98062f1019231b429f02f2d"
+      },
+      "/alilauncher/native/launcher-v231/input/model.cpp": {
+        "bytes": 12265,
+        "sha256": "99f2d3dc47cc43f6c630c489ddf74670faac55b692ae16e9994ea7f783168cc4"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/cmath": {
+        "bytes": 17153,
+        "sha256": "da4548569443895c6b2604f5e6644c245bc02a1655cbf91139dd66f54512f32e"
+      },
+      "/alilauncher/native/launcher-v231/input/orbis_input.cpp": {
+        "bytes": 4564,
+        "sha256": "e504f7b75bd391a2b0dd38ff7a84055bb09c59b48f9e5615219144aef496147a"
+      },
+      "/alilauncher/native/lwjgl/glfw/devices/orbis_hid_source.h": {
+        "bytes": 378,
+        "sha256": "f2e6058b8f62e12b757f736f553637562e5967ce9a8e074454c561e5de42b2d1"
+      },
+      "/alilauncher/native/lwjgl/glfw/devices/orbis_mouse_abi.h": {
+        "bytes": 1161,
+        "sha256": "f5dfb5910e5840e9dbf23224e69bec909ee51a27c5b6cc54d15af3bd462df94a"
+      },
+      "/alilauncher/native/lwjgl/glfw/devices/keyboard_loader.h": {
+        "bytes": 245,
+        "sha256": "57977c91e003ea0198898a2518821ae7e67ec43015a9be7a870c9be0cc0bfa35"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/stdbool.h": {
+        "bytes": 815,
+        "sha256": "888270d1d26ffc56121ce454bbf386f4e61a11d7eea2e5ef153860e6611e355d"
+      },
+      "/tools/openorbis-0.5.4/include/stdbool.h": {
+        "bytes": 167,
+        "sha256": "5cd1f701b5e927e4e39bcc69f4b7e437a98c8821168e69171c626502a6fc13d9"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/Keyboard.h": {
+        "bytes": 1034,
+        "sha256": "0f300aa544c181280a4fb54faae8f0cb73ab617538ff6242be553ff0044f307c"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/_types/keyboard.h": {
+        "bytes": 2435,
+        "sha256": "e2d2d35cb55b6bb75efbf1d7ff1fe8aff164c51f8364720b75a7c2ca93041b2e"
+      },
+      "/alilauncher/native/launcher-v231/input/touchpad.cpp": {
+        "bytes": 4989,
+        "sha256": "9232d6ece5896bcd870f0dbe10e8e7603b2730dfcffcab2ed0341b98f8865979"
+      },
+      "/alilauncher/native/launcher-v231/auth/platform_session.cpp": {
+        "bytes": 7214,
+        "sha256": "c7d161b77b92e702faa3fd45144e5d3e2f686b8bb162f369e9adcf2231d31e39"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/SaveData.h": {
+        "bytes": 2634,
+        "sha256": "5e108f65ed141a5d285d504e27c2b695408a0079c0f81604fc11104e4709ca30"
+      },
+      "/tools/openorbis-0.5.4/include/orbis/_types/save_data.h": {
+        "bytes": 5680,
+        "sha256": "948a2e335ad404e2c24d0ab8b90181c6ae42bc4a01be9b24bb5ea29b25355b0b"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/inttypes.h": {
+        "bytes": 3889,
+        "sha256": "49105e3371a36b8dc5404de20e61952bd7e7835aca20c47fc65ccb641040f7ff"
+      },
+      "/tools/openorbis-0.5.4/include/inttypes.h": {
+        "bytes": 4638,
+        "sha256": "01a5b59471e351039310fc1cfb8bf8cf89e53ef957236118876ea20aea743bfb"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/mutex": {
+        "bytes": 17668,
+        "sha256": "0b5ba3969c46fcef31faf1c7a4e7e4b153c721e8ba79c0c1cc2161b95710b5a2"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__mutex_base": {
+        "bytes": 16421,
+        "sha256": "aca1ec06f0a7c0af9d43c5477888281f66255c4f912b98f1ea492f6def9d266b"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/system_error": {
+        "bytes": 14215,
+        "sha256": "125c15aca8a9deeda1ea85db028e30b158ee3d15814437af46759e00e50a2e04"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/__errc": {
+        "bytes": 9244,
+        "sha256": "f15577f4c431b3f2bda90309c5259b935220bcc378854bc307ad9f70c71d3465"
+      },
+      "/tools/openorbis-0.5.4/include/c++/v1/cerrno": {
+        "bytes": 669,
+        "sha256": "d55619e17c898fdbea290157674f9c9d8d7343ca75e115e87b5336430b9850c7"
+      },
+      "/alilauncher/native/launcher-v231/auth/handoff.cpp": {
+        "bytes": 6925,
+        "sha256": "7c798687c52be5f68410be6f48cf006c5e05f6a682b9a0520c11da89bb5621e1"
+      },
+      "/alilauncher/native/launcher-v231/auth/shared_capability.h": {
+        "bytes": 851,
+        "sha256": "f852cb5b05812d1771072fb299d61aaf995a33f8acae2900693cac36667b754f"
+      },
+      "/tools/openorbis-0.5.4/include/sys/mman.h": {
+        "bytes": 3547,
+        "sha256": "8aa21b6e8634ffa24ae93a91c494b7101ede340ea1d69689cc33a0624a0c2e56"
+      },
+      "/tools/openorbis-0.5.4/include/bits/mman.h": {
+        "bytes": 4134,
+        "sha256": "404a7d2f0b078a6a8d8c0dda5e6d16acaf43fa02e3cd1e8759e7cc038703e5e7"
+      },
+      "/alilauncher/native/launcher-v231/auth/shared_capability.cpp": {
+        "bytes": 3619,
+        "sha256": "ca449cf78400cd6cc10fc9f541328fdf2deecac4b1bfe9a64cd935579bfc47d2"
+      },
+      "/alilauncher/native/launcher-v231/auth/native_ui.cpp": {
+        "bytes": 15222,
+        "sha256": "93cd50be55218d9bc666da147a1827f5e4be661af9392de38d44596cc3624c6a"
+      },
+      "/alilauncher/native/launcher-v231/auth/qrcodegen/qrcodegen.h": {
+        "bytes": 18251,
+        "sha256": "26e76f083ad582f246c5a4a002e34eaeb55e2f96a065552b6455424b04a03519"
+      },
+      "/alilauncher/native/launcher-v231/auth/qrcodegen/qrcodegen.c": {
+        "bytes": 43071,
+        "sha256": "dfb1a56b23de212aabdb1054f9e5a576ad1bf7d1f26049c68cc9fbb4526b22fc"
+      },
+      "/alilauncher/native/launcher-v231/io_profile.c": {
+        "bytes": 3499,
+        "sha256": "f62c0da89813b47a9505edd6ca7ce6fcdd2dcb2efa711d76b7ce285063c75bd9"
+      },
+      "/tools/llvm-mingw-20250709/lib/clang/20/include/stdatomic.h": {
+        "bytes": 8662,
+        "sha256": "728b690f127fc85faa32b9031e3a0019da92f77db92ca91b749571e45617a9ea"
+      },
+      "/alilauncher/native/alpha/network/dns_config.cpp": {
+        "bytes": 2878,
+        "sha256": "8ff01f09f79d86bcda5f43de41460e4edcab7c272569aded523cad28e2e9870a"
+      },
+      "/alilauncher/native/alpha/network/dns_config.h": {
+        "bytes": 293,
+        "sha256": "da6a808490f503b0b2aa237bdd24ccc6c6f9235a4903f42c92e5adb45338497a"
+      },
+      "/alilauncher/native/alpha/network/dns_wrap.cpp": {
+        "bytes": 1116,
+        "sha256": "91456314fe6f3c3cbf6d041f2e72bb61c70db577f3e074edc02618ea356a8d56"
+      }
+    },
+    "dependencies": {
+      "orbis-compat": {
+        "bytes": 257099,
+        "sha256": "04a487684883815e9c68467a538cf74646dd2884df1f57ea1fa01b1ecbe1b6a4"
+      },
+      "bridge-jni-header": {
+        "bytes": 75678,
+        "sha256": "1266aea5b9f5d5db1cb6f8e5c6c43cfa7f80bc4f72d7fe42c6131bb939dc70f4"
+      },
+      "bridge-jni-md-header": {
+        "bytes": 2208,
+        "sha256": "88cb5c33e306900dd35a78d5a439087123b8e91b0986bb5acb42cc9bd2fcc42e"
+      }
+    },
+    "noHistoricalReceiptRead": true,
+    "inheritedObjectsUsed": false,
+    "requiredLinkOption": "--wrap=ps4java_dns_configure",
+    "fullEngineLinked": false,
+    "physicalPs4Tested": false,
+    "pkgBuilt": false
+  },
+  "alphaSourceChecks": {
+    "schema": 1,
+    "status": "pc_source_checks_passed",
+    "physicalPs4": false,
+    "pkgBuilt": false,
+    "freshCloneBuildProven": false,
+    "verificationScript": {
+      "bytes": 4705,
+      "sha256": "29aced4152bc05b312b27478ba6672585bc413a249f2350a95b14bc1952df851"
+    },
+    "completeBridgeBuiltFromSource": true,
+    "providedBridgeOverride": false,
+    "dependencyBridge": {
+      "bytes": 719695,
+      "sha256": "ce8e0ce05fb70d8ce7c19c921e48f59dd340e0aafb56b856862f3fe518fab10d"
+    },
+    "sources": {
+      "native/alpha/services/OfficialGameInstall.java": {
+        "bytes": 12439,
+        "sha256": "042f0dfdb9f03716a243c73bd20d0ebe68d84938caf9ff0161a428087f43de1b"
+      },
+      "native/alpha/services/LauncherServicesWorker.java": {
+        "bytes": 69223,
+        "sha256": "54b7332bb4147c533fd674a9ca834e0ebb27e2014846a2f67db3b83a44098f20"
+      },
+      "native/alpha/services/Legacy189Content.java": {
+        "bytes": 20566,
+        "sha256": "ab6108b3d905cfc85686be874e78eab19e463768535dd01ff2d2c0b7512076de"
+      },
+      "native/alpha/services/OfficialDownloadCache.java": {
+        "bytes": 1579,
+        "sha256": "859e156291b1a98b2ea04ef5e1831a07aeeb9fd5d3e226cd21ed58cccc969cf8"
+      },
+      "native/alpha/services/AlphaInstallReference.java": {
+        "bytes": 4682,
+        "sha256": "fcd4fb4b4810c99dfcd4150def9177501cdfb658351348117e85aab970bd6332"
+      },
+      "native/alpha/auth/AccountSession.java": {
+        "bytes": 34695,
+        "sha256": "184cc81edb5f113cdd2fdc715668f50cad59437f6b98515cf312b4735a7e7c7d"
+      },
+      "native/alpha/auth/FirstRunReference.java": {
+        "bytes": 1859,
+        "sha256": "532fa9ebc6999a365c9f7ba414c3b7679e7b55dd8f1212aed9628331c0b33a88"
+      },
+      "native/launcher-v231/services/Json.java": {
+        "bytes": 6167,
+        "sha256": "e3e066d6055f9a3a05b3a0373f0fa5e606c870fa35602004d0e1519c362d6ffa"
+      },
+      "native/launcher-v231/services/TrustedHttps.java": {
+        "bytes": 2344,
+        "sha256": "4c5fd0db702ba32dc9519395d0912835603dfab83f07537aa8901a24e9468ed0"
+      },
+      "native/launcher-v231/services/ContentLibrary.java": {
+        "bytes": 21327,
+        "sha256": "b2d5d64b5f80dd14e4c97855305f23d40131449400b8a3f341894136e078dc89"
+      },
+      "native/launcher-v231/services/ServicesReference.java": {
+        "bytes": 18093,
+        "sha256": "fb39eaddfa2255477930c4dac537e4d69ce7005cbe3abbd5bddf04177d8ee08a"
+      },
+      "native/alpha/network/dns_config.h": {
+        "bytes": 293,
+        "sha256": "da6a808490f503b0b2aa237bdd24ccc6c6f9235a4903f42c92e5adb45338497a"
+      },
+      "native/alpha/network/dns_config.cpp": {
+        "bytes": 2878,
+        "sha256": "8ff01f09f79d86bcda5f43de41460e4edcab7c272569aded523cad28e2e9870a"
+      },
+      "native/alpha/network/dns_wrap.cpp": {
+        "bytes": 1116,
+        "sha256": "91456314fe6f3c3cbf6d041f2e72bb61c70db577f3e074edc02618ea356a8d56"
+      },
+      "native/alpha/network/reference.cpp": {
+        "bytes": 1134,
+        "sha256": "02acbf4903a2c106c37046d5584feecd7fe1979e5cb5cf909ed5c81afc9f0613"
+      }
+    },
+    "steps": [
+      {
+        "step": "compile-alpha-java",
+        "exitCode": 0,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "step": "existing-service-regressions",
+        "exitCode": 0,
+        "log": {
+          "bytes": 258,
+          "sha256": "9c96ba9a33efabfc9566fa3209086aa67aeee28252e4597794d03654cb443b96"
+        }
+      },
+      {
+        "step": "download-asset-recovery",
+        "exitCode": 0,
+        "log": {
+          "bytes": 183,
+          "sha256": "0e075cf7fa323d4d785ea4f6c6ddb7a2ecca31b92218940f052a777948d3fdd2"
+        }
+      },
+      {
+        "step": "first-run-public-defaults",
+        "exitCode": 0,
+        "log": {
+          "bytes": 137,
+          "sha256": "09d5c1e8e6984ea8eeb9fcf4e72f8ee5902685fa71b106fe44cbdc63d43f0977"
+        }
+      },
+      {
+        "step": "compile-dns-host",
+        "exitCode": 0,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "step": "dns-policy-boundaries",
+        "exitCode": 0,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "step": "compile-orbis-dns_config",
+        "exitCode": 0,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "step": "compile-orbis-dns_wrap",
+        "exitCode": 0,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "limitations": [
+      "Complete bridge compiled from tracked source and pinned public APIs.",
+      "Does not prove whole-native-runtime reproducibility.",
+      "Host fixtures use synthetic content, not Minecraft or a Microsoft account.",
+      "Orbis objects compiled only; alpha engine linkage and physical execution pending."
+    ]
+  },
+  "repeatAlphaJarByteIdentical": true,
+  "repeatFrontendArchiveByteIdentical": true,
+  "preflight": {
+    "inputs": 15,
+    "bridge": {
+      "bytes": 719695,
+      "sha256": "ce8e0ce05fb70d8ce7c19c921e48f59dd340e0aafb56b856862f3fe518fab10d"
+    },
+    "newHeaderVerifiedAgainstActualStage": true,
+    "other14ComponentsRetainedForThisDevelopmentFixture": true,
+    "integrityChecksDisabled": false
+  },
+  "frozen231SourceBindingsUnchanged": 323,
+  "physicalPs4Tested": false,
+  "fullNativeRuntimeBuildPassed": false,
+  "pkgBuilt": false
+}

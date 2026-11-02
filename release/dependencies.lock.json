@@ -111,6 +111,133 @@
       "filename": "cacert-2026-10-20.pem",
       "license": "MPL-2.0",
       "licenseReview": "Public Mozilla CA export only; no private/system-user trust material"
+    },
+    {
+      "id": "bridge-asm",
+      "version": "9.8",
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.8/asm-9.8.jar",
+      "sha256": "876eab6a83daecad5ca67eb9fcabb063c97b5aeb8cf1fca7a989ecde17522051",
+      "filename": "asm-9.8.jar",
+      "license": "BSD-3-Clause",
+      "licenseReview": "Host compile dependency; retain actual upstream notices if later redistributed. No game client or assets."
+    },
+    {
+      "id": "bridge-asm-tree",
+      "version": "9.8",
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar",
+      "sha256": "14b7880cb7c85eed101e2710432fc3ffb83275532a6a894dc4c4095d49ad59f1",
+      "filename": "asm-tree-9.8.jar",
+      "license": "BSD-3-Clause",
+      "licenseReview": "Host compile dependency; retain actual upstream notices if later redistributed. No game client or assets."
+    },
+    {
+      "id": "bridge-asm-commons",
+      "version": "9.8",
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar",
+      "sha256": "3301a1c1cb4c59fcc5292648dac1d7c5aed4c0f067dfbe88873b8cdfe77404f4",
+      "filename": "asm-commons-9.8.jar",
+      "license": "BSD-3-Clause",
+      "licenseReview": "Host compile dependency; retain actual upstream notices if later redistributed. No game client or assets."
+    },
+    {
+      "id": "bridge-asm-analysis",
+      "version": "9.8",
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.8/asm-analysis-9.8.jar",
+      "sha256": "e640732fbcd3c6271925a504f125e38384688f4dfbbf92c8622dfcee0d09edb9",
+      "filename": "asm-analysis-9.8.jar",
+      "license": "BSD-3-Clause",
+      "licenseReview": "Host compile dependency; retain actual upstream notices if later redistributed. No game client or assets."
+    },
+    {
+      "id": "bridge-asm-util",
+      "version": "9.8",
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.8/asm-util-9.8.jar",
+      "sha256": "8ba0460ecb28fd0e2980e5f3ef3433a513a457bc077f81a53bdc75b587a08d15",
+      "filename": "asm-util-9.8.jar",
+      "license": "BSD-3-Clause",
+      "licenseReview": "Host compile dependency; retain actual upstream notices if later redistributed. No game client or assets."
+    },
+    {
+      "id": "bridge-lwjgl",
+      "version": "3.3.1",
+      "url": "https://repo.maven.apache.org/maven2/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1.jar",
+      "sha256": "cf83f90e32fb973ff5edfca4ef35f55ca51bb70a579b6a1f290744f552e8e484",
+      "filename": "lwjgl-3.3.1.jar",
+      "license": "BSD-3-Clause",
+      "licenseReview": "Host compile dependency; retain actual upstream notices if later redistributed. No game client or assets."
+    },
+    {
+      "id": "bridge-lwjgl-glfw",
+      "version": "3.3.1",
+      "url": "https://repo.maven.apache.org/maven2/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1.jar",
+      "sha256": "08bbc34eb752f863e37f83ab1c7b0c22f7cb26d0f8fb0a4a4a8c6028ac45b385",
+      "filename": "lwjgl-glfw-3.3.1.jar",
+      "license": "BSD-3-Clause",
+      "licenseReview": "Host compile dependency; retain actual upstream notices if later redistributed. No game client or assets."
+    },
+    {
+      "id": "bridge-lwjgl-opengl",
+      "version": "3.3.1",
+      "url": "https://repo.maven.apache.org/maven2/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1.jar",
+      "sha256": "e436d2144f3a36fff772fd64233316809b795f390defd4d55660fc686e7c2834",
+      "filename": "lwjgl-opengl-3.3.1.jar",
+      "license": "BSD-3-Clause",
+      "licenseReview": "Host compile dependency; retain actual upstream notices if later redistributed. No game client or assets."
+    },
+    {
+      "id": "bridge-lwjgl-stb",
+      "version": "3.3.1",
+      "url": "https://repo.maven.apache.org/maven2/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1.jar",
+      "sha256": "64e5ccce2fc7cbcf0c834a5be8642d9e2498ce3fe31c14ff1df741878a3f8121",
+      "filename": "lwjgl-stb-3.3.1.jar",
+      "license": "BSD-3-Clause",
+      "licenseReview": "Host compile dependency; retain actual upstream notices if later redistributed. No game client or assets."
+    },
+    {
+      "id": "bridge-datafixerupper",
+      "version": "6.0.8",
+      "url": "https://libraries.minecraft.net/com/mojang/datafixerupper/6.0.8/datafixerupper-6.0.8.jar",
+      "sha256": "6e38e9fc5404be7e45189aa14ca6058bc85df20d6760a212b6d48e666abf0fef",
+      "filename": "datafixerupper-6.0.8.jar",
+      "license": "MIT",
+      "licenseReview": "Host compile dependency; retain actual upstream notices if later redistributed. No game client or assets."
+    },
+    {
+      "id": "bridge-guava",
+      "version": "31.1-jre",
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/31.1-jre/guava-31.1-jre.jar",
+      "sha256": "a42edc9cab792e39fe39bb94f3fca655ed157ff87a8af78e1d6ba5b07c4a00ab",
+      "filename": "guava-31.1-jre.jar",
+      "license": "Apache-2.0",
+      "licenseReview": "Host compile dependency; retain actual upstream notices if later redistributed. No game client or assets."
+    },
+    {
+      "id": "bridge-fabric-loader",
+      "version": "0.16.14",
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.16.14/fabric-loader-0.16.14.jar",
+      "sha256": "9ed7b7f4197153ad97d71b4b9cd9148989e8f0c600934b035ce45f3ef003efc0",
+      "filename": "fabric-loader-0.16.14.jar",
+      "license": "Apache-2.0 and retained bundled component licenses",
+      "licenseReview": "Compile API only; actual Orbis-patched loader runtime still requires its own reproducible build.",
+      "checksumSource": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.16.14/fabric-loader-0.16.14.jar.sha256"
+    },
+    {
+      "id": "bridge-jni-header",
+      "version": "jdk17-bsd-4393b4c31a406bdf46aea1c092c1828846a5b962",
+      "url": "https://raw.githubusercontent.com/battleblow/jdk17u/4393b4c31a406bdf46aea1c092c1828846a5b962/src/java.base/share/native/include/jni.h",
+      "sha256": "1266aea5b9f5d5db1cb6f8e5c6c43cfa7f80bc4f72d7fe42c6131bb939dc70f4",
+      "filename": "jni.h",
+      "license": "GPL-2.0 WITH Classpath-exception",
+      "licenseReview": "Public JNI API header from pinned OpenJDK source; preserve upstream header notices."
+    },
+    {
+      "id": "bridge-jni-md-header",
+      "version": "jdk17-bsd-4393b4c31a406bdf46aea1c092c1828846a5b962",
+      "url": "https://raw.githubusercontent.com/battleblow/jdk17u/4393b4c31a406bdf46aea1c092c1828846a5b962/src/java.base/unix/native/include/jni_md.h",
+      "sha256": "88cb5c33e306900dd35a78d5a439087123b8e91b0986bb5acb42cc9bd2fcc42e",
+      "filename": "jni_md.h",
+      "license": "GPL-2.0 WITH Classpath-exception",
+      "licenseReview": "Public JNI API header from pinned OpenJDK source; preserve upstream header notices."
     }
   ],
   "gitSources": [

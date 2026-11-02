@@ -13,6 +13,1040 @@
   "forbiddenPayloads": [],
   "noticeOrLicenseFileCount": 207,
   "compiledObjectCount": 56,
+  "compiledObjectCountScope": "Legacy receipt named-object summary only; not the full link closure",
+  "directLinkedObjectCount": 147,
+  "directLinkedObjects": [
+    {
+      "index": 0,
+      "name": "orbis_source-orbis.o",
+      "bytes": 34048,
+      "sha256": "f61bc9a95a3386f97689c07b2100b9c56c3aca6001642d211b08b5e18ad61ab1",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 1,
+      "name": "orbis_pad_source-orbis.o",
+      "bytes": 7128,
+      "sha256": "a71d75af5dc7f8ba19f43c86cb5d800cf23fea681f110ead7190e800f0d5dd36",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 2,
+      "name": "orbis_hid_source-orbis.o",
+      "bytes": 14432,
+      "sha256": "e578620ef3a7c48f537d46aea4b8815a6455d32a62357a20ebfe4005f1732876",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 3,
+      "name": "keyboard_loader-orbis.o",
+      "bytes": 13280,
+      "sha256": "6922f140d7429ed402a3ead8cc008b658f060035050429818ae5918094ec3e75",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 4,
+      "name": "stb_session.o",
+      "bytes": 118968,
+      "sha256": "9c1361bb26a7ae716867563257e507948cad340799286ac1c51d991dc68f7f0d",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 5,
+      "name": "provider.o",
+      "bytes": 29944,
+      "sha256": "bfa2f7aad7c42394fb7476920c4d53a8254ec144ff4bfa5905659a0b2a9d0abc",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 6,
+      "name": "audio_calls.o",
+      "bytes": 28744,
+      "sha256": "1ef8a0f2e0f87dccebf8d171a1b0b5820aa998cec23a6360a053612c7c696ff3",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 7,
+      "name": "orbis_pcm-orbis.o",
+      "bytes": 21656,
+      "sha256": "8420227399fab5dc7afbb4937c71a2f2f52f58400396d76c5f96a0b3853132fc",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 8,
+      "name": "audio_session.o",
+      "bytes": 73896,
+      "sha256": "08ed33f3256f3bcc3f5b0155e3e5956693fc497494b1a972280a8ea5c743bdfd",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 9,
+      "name": "audio_observer.o",
+      "bytes": 19904,
+      "sha256": "c156dc9b0f03bce257ceb73caa8148860a4420e9c6a0a71c8a2ebf9d2318b619",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 10,
+      "name": "java_window.o",
+      "bytes": 85424,
+      "sha256": "638aa02348c8177c6dcd4c0887cec9578050b053d9c154aac9a746fe20429798",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 11,
+      "name": "glfw_provider.o",
+      "bytes": 53176,
+      "sha256": "110225b596368f063a6f2419580ee98c8e60218bc8e1b01038985f7da1b39f97",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 12,
+      "name": "input_bridge.o",
+      "bytes": 35472,
+      "sha256": "17e5606d563d5252c0989bbd34139da01fd317d8d95091e16475157971c9ad42",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 13,
+      "name": "io_profile.o",
+      "bytes": 26392,
+      "sha256": "680a257483a196164d0f7ba4609757a4d417d4f35dd7e6f75d53f416cea50674",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 14,
+      "name": "open_recovery.o",
+      "bytes": 4896,
+      "sha256": "61b664136079a642fef91eb6e264adadc9f4a3d5233ad82f1d1ff86be70ddb62",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 15,
+      "name": "copy_file.o",
+      "bytes": 71880,
+      "sha256": "f67e40ccd37ca6384542673b47164e8e88fe60d72b6749265bcf170d934a88f4",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 16,
+      "name": "loading_screen.o",
+      "bytes": 24288,
+      "sha256": "b6b8693c8a305da6959d467c1a564f0eb43d097fa8fbecc7fc6eea6b6a61d486",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 17,
+      "name": "ui_layout.o",
+      "bytes": 662848,
+      "sha256": "a8b94c39c10eadc10e9fbd6f97e8dbe258784071c52ce78f03154bab6527f8c4",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 18,
+      "name": "directory_policy.o",
+      "bytes": 6016,
+      "sha256": "8e9cfd2045e648eff098179af09f3db8695949d56aded40752c978ebbee11c29",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 19,
+      "name": "file_budget.o",
+      "bytes": 92144,
+      "sha256": "187906860bb8bb6ac6b2729fe21e1dad1ee8659c1bdae9837207f9a0f1fef100",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 20,
+      "name": "store.o",
+      "bytes": 742096,
+      "sha256": "99f181de3229f58ee471b5450d4f74530db95a55e08c2e420706be8cfddec23b",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 21,
+      "name": "ui.o",
+      "bytes": 735760,
+      "sha256": "d502c3128e0c2b3b222ee6a98cb5e855b08e4b64c20afbfd3494de0890bf54a4",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 22,
+      "name": "platform.o",
+      "bytes": 543496,
+      "sha256": "4faeed64dafabf50d1e5b9b7a2a9e4811e0088cf09be662d48f28db163d22706",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 23,
+      "name": "services.o",
+      "bytes": 455128,
+      "sha256": "7ef93dc311098f78180ad8606055c2cba391c7c68c9b3ddaf685006ebac0d1db",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 24,
+      "name": "catalog_ui.o",
+      "bytes": 460976,
+      "sha256": "e23d10c0262c1b6db9804f41778b9a03c2ffab9fbfaa0f19dd2c5f4c088a1f56",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 25,
+      "name": "account.o",
+      "bytes": 231760,
+      "sha256": "ebeb7d7987e577c28091f4b6bc3cabbb4693036ca185a07d17fad532926ebfb5",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 26,
+      "name": "model.o",
+      "bytes": 193472,
+      "sha256": "c82ac1cd60572b7ec2b493b49dc6fa54a01373ac469a838ff466c498960ff87c",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 27,
+      "name": "orbis_input.o",
+      "bytes": 54128,
+      "sha256": "4d816b639966ea0d90fb7d0a1d0dc4a9d248447a27712fb85bfb7736a04e36cc",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 28,
+      "name": "r4_bridge.o",
+      "bytes": 364672,
+      "sha256": "5a3faa3eabae896965092d58aef8c1d5ffb47dbde3658520f244c6953c5dd2ab",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 29,
+      "name": "platform_session.o",
+      "bytes": 296928,
+      "sha256": "0ac17cbb49bf57b5d4b6c19de87e912ba2c982ef474d114c090be7b73191a19b",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 30,
+      "name": "handoff.o",
+      "bytes": 280472,
+      "sha256": "17becf362f99c4eff1c2efa75cefeef929603c8f3605ff0fde92185ede736790",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 31,
+      "name": "shared_capability.o",
+      "bytes": 147472,
+      "sha256": "cf1d50a0141527d86941d35ebee0e84be566de8b199e7bd7f58e73dff8d1a492",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 32,
+      "name": "native_ui.o",
+      "bytes": 342472,
+      "sha256": "f6abdcb7076b9e1cf5221331e3b672aa66f58f3884e0958a5c692898accdefa6",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 33,
+      "name": "qrcodegen.o",
+      "bytes": 142160,
+      "sha256": "2a978cee6e0dd30dc72f48da7efe5cf13e73ecce3942ec1964bd3ff963eecc85",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 34,
+      "name": "legacy_bridge.o",
+      "bytes": 64704,
+      "sha256": "4b569807797b645f95acee09437bdeb82b743d51b220f1601fa3e7fa5daebe2a",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 35,
+      "name": "artwork.o",
+      "bytes": 863192,
+      "sha256": "aac5f59e4c6a8b0a1aa7a7b14b8dc334a18531c6bc7aad0aa076284dcf1cd78c",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 36,
+      "name": "ali_actions.o",
+      "bytes": 611320,
+      "sha256": "59cbba3c616b35e3ad0f459474047ae3c169dfd9288dd5e5d736bcaefeec5b0a",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 37,
+      "name": "touchpad.o",
+      "bytes": 51168,
+      "sha256": "aefaf0c8197ba2a6cc3d20b6881f54274d0111c5da1c41c8b124b6aa102b0748",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 38,
+      "name": "window.c.o",
+      "bytes": 71112,
+      "sha256": "543224a9e184695b334c7edb4b4c5b17540a68a2766ef925f416f4106622e99e",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 39,
+      "name": "video_trace.o",
+      "bytes": 24760,
+      "sha256": "f47f9fdfa7bebd991a7d4d562d4a923f0a1733bdffa9c8d322a8f71c39ab7fde",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 40,
+      "name": "fault.o",
+      "bytes": 28000,
+      "sha256": "201ca30bbfb8bb033608387f9ddefddb7bff4c7086ee10ace644d12fbd4f2ec7",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 41,
+      "name": "dispatch_trace.c.o",
+      "bytes": 192256,
+      "sha256": "b8197d09eceeb73c6fcb5e778b071fe1d26a5de40b6b3da4563db8983ce65dc5",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 42,
+      "name": "wsi_guard.c.o",
+      "bytes": 193400,
+      "sha256": "83a726daa1ce48880404a06c4e23f7388d6c62152fab1abd01fe7ee2c72d00c1",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 43,
+      "name": "video_init.c.o",
+      "bytes": 6136,
+      "sha256": "d6874d0e3268e6ad3983fc228c528f80d8028e4369251b80c63b3c16e5a95d9b",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 44,
+      "name": "java_session.o",
+      "bytes": 11712,
+      "sha256": "2b475256115693d9c0f33cda07e306122849439b6d142c28605256a568b76e3b",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 45,
+      "name": "gl-runner.o",
+      "bytes": 105776,
+      "sha256": "3fa7ff7346d61971a30201d30dca30a2bfc5f916e7244f633663b0351951dcab",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 46,
+      "name": "gl-format.o",
+      "bytes": 9632,
+      "sha256": "0d3dea1ef12c9725b65a6a4d498160c93d7573416475dd7311f0ad3f9f4163dc",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 47,
+      "name": "gpu_opengl_bridge.o",
+      "bytes": 49352,
+      "sha256": "f66ae192bb333b50409b33edb4a24260909d4d7a5bc73944ecb90ea638c1fb1b",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 48,
+      "name": "main.o",
+      "bytes": 89816,
+      "sha256": "d9b1fb405b3ab5ed6306a983b7b960b72ac76268c31cf798fee441020929d7c3",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 49,
+      "name": "probe.c.o",
+      "bytes": 73760,
+      "sha256": "5aada4f8caa68ac0a84f3623eff582e47300072251cc88e93823b2dc5ee444db",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 50,
+      "name": "probe.c.o",
+      "bytes": 287280,
+      "sha256": "c897939e043f01ca3db879037dc4a6b3a55644205b7dc8a1895a6a81b1ca4940",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 51,
+      "name": "submission.c.o",
+      "bytes": 28656,
+      "sha256": "1241fc8540935f7763f292a12f890afa3e5a50f1c480da0af6f73c5296366db0",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 52,
+      "name": "context.cpp.o",
+      "bytes": 4928,
+      "sha256": "7366b2c36bf856512c19d7bfbd9eccac6f5fc51d83d91df71845791fc5520331",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 53,
+      "name": "vkloader.o",
+      "bytes": 159160,
+      "sha256": "6fd1da21cd7ef85d11b3b9f2912ae8407fa53ccac6d0740796d06622a9587f73",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 54,
+      "name": "vkthunks.o",
+      "bytes": 1622520,
+      "sha256": "19f94828fd114985ed572738ae3ea07ffda30abd5620bb6e00910a87b75b75b8",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 55,
+      "name": "libc16_mbrtowc.o",
+      "bytes": 1720,
+      "sha256": "c963fdde409c2faa76bc5904e73c8b14007c5f92ef7fd96b4e77b77caa90e13d",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 56,
+      "name": "libc16_mbtowc.o",
+      "bytes": 1488,
+      "sha256": "4d5dc34c4595fe1e423c1b1340e973d7ec2f4a15ebea9caafd61e14c928cfab8",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 57,
+      "name": "libc16_regcomp.o",
+      "bytes": 30864,
+      "sha256": "af2e03fa078b554d9ed26cf0eb014e1b2cb79b3f0f0d5b555c91a34709fef540",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 58,
+      "name": "libc16_regexec.o",
+      "bytes": 12304,
+      "sha256": "9dedd0f46a1c9c18bfd4323ffdfaa4fa0aef6bfa9cff6f87cb68210d7fec722b",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 59,
+      "name": "libc16_vfscanf.o",
+      "bytes": 8048,
+      "sha256": "ec1138cd460bb7c48194087d3204039bf7cdc38a1c919c4777291e946ac083ae",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 60,
+      "name": "orbis_crt1.o",
+      "bytes": 10016,
+      "sha256": "108254adffdd15ce1d92d9d8988d201aa6a6685bca489ba22d461ad185a857fe",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 61,
+      "name": "zero-runtime-host.o",
+      "bytes": 13160,
+      "sha256": "bc53dc49f1e89464f6a1fc3fac488dc3ccfa5107adf73147c75fcffa4f58ceab",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 62,
+      "name": "ffi_probe.o",
+      "bytes": 34000,
+      "sha256": "2e5a90c3888551ede6cb6d6da3e26ebe4f7fa98111bf2fcb444a7952a0d7fa37",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 63,
+      "name": "zlib_probe.o",
+      "bytes": 9456,
+      "sha256": "df3946a6a834fd4fc5f936976f363722294e289c40233f3ed5409a05ad1aa1c2",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 64,
+      "name": "fdlibm_probe.o",
+      "bytes": 6024,
+      "sha256": "f9866b2cc271d41ac2ea14d75b5e3e43bd91355ab62e38c13fe846d534352d9f",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 65,
+      "name": "orbis_sync_probe.o",
+      "bytes": 29888,
+      "sha256": "82ab8f68b7a6066bc319dfd64c5e31a0bcfc4d7c98de9ff4e15cede7360e3f3c",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 66,
+      "name": "core_probe.o",
+      "bytes": 50152,
+      "sha256": "5314e0c936833a21b9bd2ab6c66235cd97bbbdd22160caf3d11cfb90889224a2",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 67,
+      "name": "console_probe.o",
+      "bytes": 12088,
+      "sha256": "e7d4099a04496c21a3cbb267a35024dce31aad16443956ba033464842d8735e5",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 68,
+      "name": "memory_probe.o",
+      "bytes": 16168,
+      "sha256": "6e8b55d5cd62deeb44133898520964bcda0724f039d22f6f7be3c006ff69b459",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 69,
+      "name": "orbis_pool_probe.o",
+      "bytes": 6536,
+      "sha256": "ff3254e43af649a82b351f6e79f83c78827b78f191c5882e24e79d0eb5e9320b",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 70,
+      "name": "protection_context_probe.o",
+      "bytes": 30640,
+      "sha256": "8fdc14d6be92ee106fbe5c8b4b6ed1922884bcd2bbf13ebf0d360f54d24f0588",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 71,
+      "name": "unix-io_util_md.o",
+      "bytes": 47640,
+      "sha256": "ed33a83fab6f8ee827a07a563ee61213138e19ddf70b8213b94dd2af72ef7c85",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 72,
+      "name": "orbis-io.o",
+      "bytes": 17360,
+      "sha256": "d142bcf98162b5d241b43d721271d42f4af3b875b563d9634a51c8ec1560910a",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 73,
+      "name": "console_probe.o",
+      "bytes": 11344,
+      "sha256": "46c83039566c8fac63902915fa7a44874db089dec4bf09497511368c7e0d98d7",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 74,
+      "name": "address_audit.o",
+      "bytes": 11400,
+      "sha256": "34c235507c304eb2bf32a7ec49416829ac883f9e29280af3f110e40f44cfffb2",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 75,
+      "name": "metadata_probe.o",
+      "bytes": 13872,
+      "sha256": "98f49fe3d9b8cd02153a1b698bb1e072faf6774ee32830d143512e6c46abb122",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 76,
+      "name": "orbis_module_bridge.o",
+      "bytes": 27656,
+      "sha256": "6159e14ab1935962af34b04fe8931214c882c6f1f40234717728b4b55b296656",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 77,
+      "name": "module_bridge_probe.o",
+      "bytes": 6256,
+      "sha256": "76a6a18996e2bf5e2937113a93f2611528d184a940622a2bb79310dbeb911cb3",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 78,
+      "name": "zero_bootstrap_gpu.o",
+      "bytes": 298120,
+      "sha256": "f3dec60ea9fc70948e618708296c8bdf13fab43084272883f466fcad9e275313",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 79,
+      "name": "registry.o",
+      "bytes": 874448,
+      "sha256": "98207bb702e2f9dc99eccf6518d0a9cab650148740ee9fa3a869a8bde8020e3c",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 80,
+      "name": "nio_filesystem_session.o",
+      "bytes": 87016,
+      "sha256": "87ae0f4d154ea64943f6243defa6e14eaf745ee3ee9dadead486afb661bf2cbd",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 81,
+      "name": "xml_session.o",
+      "bytes": 76704,
+      "sha256": "0be89ff493e789e33a31d47ab96f85ebfd0221c024eec059b3859d18524bb747",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 82,
+      "name": "selector_session.o",
+      "bytes": 76776,
+      "sha256": "4ce9c25e03039b0545d1b7e58cc71e42ddb4f3eadb791a3ccb26597fd862794a",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 83,
+      "name": "tcp_session.o",
+      "bytes": 76720,
+      "sha256": "74e15a9b2b2785fb9ac2e42782e8566a9c555bc8a7ac75a6c94ef106019aec8f",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 84,
+      "name": "options_session.o",
+      "bytes": 76776,
+      "sha256": "6a1e3dc65a7df4b7106aa899ee2265df8e97db1f3de2a732d62d38fb6764356d",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 85,
+      "name": "audio_format_session.o",
+      "bytes": 76840,
+      "sha256": "be174a3350441988660359984a6f7e0b5a0217031efdb73b86054be76980cfa7",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 86,
+      "name": "zipfs_session.o",
+      "bytes": 76752,
+      "sha256": "3a1c7a73572ac5e5c153064388c7ab4120c8bfdb366071b2c1082b8300aa827d",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 87,
+      "name": "minecraft_entry_session.o",
+      "bytes": 102280,
+      "sha256": "398b6c694709a7fa693e437b958342de92085c4888d6b9be2355505410279359",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 88,
+      "name": "network_prerequisites_session.o",
+      "bytes": 105960,
+      "sha256": "ad73a4c75d301d02ea327328ad0d0714d5529f3597e90606b3b0aa018ecfdb71",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 89,
+      "name": "application_dns.o",
+      "bytes": 18688,
+      "sha256": "dd87cd574d1f73c0f9ba963ca4943458a334c1d966b1ee853ca14649d09ded15",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 90,
+      "name": "ec_session.o",
+      "bytes": 76712,
+      "sha256": "330f1b0c5b27fa5458970718981c4be84e7f6cc28c59b92dae65708a95d25114",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 91,
+      "name": "tls_session.o",
+      "bytes": 82680,
+      "sha256": "e08ba10b100ebdcd6b0822cba10a37af9d17fcb3400f1be3687fba0911609529",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 92,
+      "name": "phase_trace.o",
+      "bytes": 5096,
+      "sha256": "3fb57b2abaaf40e017184016122f69197e7decccb3f922f08e5ca6b34a073622",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 93,
+      "name": "session.o",
+      "bytes": 117224,
+      "sha256": "49f855585821915547b93cb17061303b8e6542f9345750b37810cea322aa5dc9",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 94,
+      "name": "direct_heap.o",
+      "bytes": 33200,
+      "sha256": "bb28b3f4cfc7b3c86cc24d3ec320f9fcfb46988da7eac9bdfe5f668cf80e4663",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 95,
+      "name": "orbis_heap.o",
+      "bytes": 35976,
+      "sha256": "10967cc1f9c6548b9ad9ace5d4d2b4bd48beb26547e2443b57e847d3caa392a9",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 96,
+      "name": "memory_observer.o",
+      "bytes": 13104,
+      "sha256": "cdaba1d755618e9907db204cf04662899c229b45ed2fb83b82638dfedb761041",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 97,
+      "name": "socket_available.o",
+      "bytes": 29432,
+      "sha256": "2cee5ff0acec7518c5085ced79c7d5742b8abea248027b035fb410518bfa60ba",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 98,
+      "name": "socket_session.o",
+      "bytes": 77600,
+      "sha256": "faa1ccce7f7329c3ef80b464feebb802eb00ed2e7ecb8d19b034c1540ec72a7e",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 99,
+      "name": "window_scope.o",
+      "bytes": 8680,
+      "sha256": "cd070e516d381b7da9f85b74c9c4e3212b53dc5d5b832f6ba5a3c7517859006a",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 100,
+      "name": "file_force_lock.o",
+      "bytes": 37736,
+      "sha256": "b1c42fc3ae1b3f8d0a7042cc9fc023cd99f0182326ae6fc4432597b5aede8566",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 101,
+      "name": "file_key.o",
+      "bytes": 30920,
+      "sha256": "2535a9d5d6c8363598a1617a8c53d26901ca88e227951e132ecabd7247708c34",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 102,
+      "name": "native_lock.o",
+      "bytes": 7152,
+      "sha256": "497cdfe91e3ed0bb88412576319e0859b0c5542fd3f48ecd048317b0be080269",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 103,
+      "name": "file_identity.o",
+      "bytes": 7528,
+      "sha256": "71d0ae9b2222c859db5b028647c3a6e9d0dcff3738bbefa2dc468419890ca875",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 104,
+      "name": "durability_session.o",
+      "bytes": 78840,
+      "sha256": "ce4e0fa495dbd417e9c90e9e825b2a3512bb1b3befbc7a8a3422f8efe521b059",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 105,
+      "name": "session_policy_v2.o",
+      "bytes": 11952,
+      "sha256": "c65169072b7f383988557be9f99e6c9b86246ea9ad26add3942fb7490efd9dde",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 106,
+      "name": "frame_hooks.o",
+      "bytes": 20848,
+      "sha256": "a6a0b18413c2f941af0c7ddbfeb3ad20c492a41f2f133dfd97eec1558f0d4c27",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 107,
+      "name": "telemetry.o",
+      "bytes": 12872,
+      "sha256": "d92ba2a78b9d5e35d13f7a43d22274e1670ccab02c34ab8ff1f32d30fa3712fc",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 108,
+      "name": "cursor.o",
+      "bytes": 12624,
+      "sha256": "2190080d491bb8665a9018746f48b6746b8d8539f91c10b06a1a646a852cd62e",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 109,
+      "name": "profiler.o",
+      "bytes": 37904,
+      "sha256": "0942fd0ad46e1645b1511397dc06c9d285d4870d7bb749e13dfa641d484b97dd",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 110,
+      "name": "logging_policy.o",
+      "bytes": 4632,
+      "sha256": "207ea416a4a478d636417d6cefe83d033c0429e73841fbe8bae813fd0b33a2b3",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 111,
+      "name": "permission_probe.o",
+      "bytes": 11016,
+      "sha256": "3254f3538f78675d772732b566a2b85085c56acc73bb38b733f1c90162372c4d",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 112,
+      "name": "world_file_dispatcher.o",
+      "bytes": 30976,
+      "sha256": "2597fac906745ff4fce9d49564ec28c4997a1fb72bc5e924040cb00d4463c739",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 113,
+      "name": "world_io_session.o",
+      "bytes": 77896,
+      "sha256": "e1b6539bcdace46d03efd3749168ff7c4e9421d0e3271d321880a81ba55ac28b",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 114,
+      "name": "performance.o",
+      "bytes": 43384,
+      "sha256": "8ab4ccf49fb4a606e84270244a99d2e4b61b260a97f266494a1b99f1be6eab39",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 115,
+      "name": "proof.o",
+      "bytes": 28240,
+      "sha256": "2b114e4d8463b2552f576d74bdec3cc690e1566d88321176dfad65fe521cd5b0",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 116,
+      "name": "orbis.o",
+      "bytes": 34080,
+      "sha256": "1d3148913d6f2b27ed9d02e95e18551c08ba5082344dd0680cad1c1e3a5d6c95",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 117,
+      "name": "codecache.o",
+      "bytes": 11832,
+      "sha256": "2a77f568de6867e95f8c4af72a063cacdb5f7ec6db92334b9cd7e1dcccde42b0",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 118,
+      "name": "game_status.o",
+      "bytes": 1222872,
+      "sha256": "d756dad39d2ddef42ab496de07b80957ad5a527790819c874efeb78fdcbebbe6",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 119,
+      "name": "status.o",
+      "bytes": 1001104,
+      "sha256": "cd402314a0a1cd2835d58c845877f81f591dde98ed7d7358279af5ff298b5a55",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 120,
+      "name": "session.o",
+      "bytes": 97504,
+      "sha256": "0cab0f441ba65d6fa76a87e76bf7ccfa7ee1924be6ddf5f34ff9e4846cfe9c0c",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 121,
+      "name": "vm_output.o",
+      "bytes": 9248,
+      "sha256": "bc705c83907d14881f96c00faad9107cdb2f385d2e7503aac1324ed8a7f72bcf",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 122,
+      "name": "dispatch.o",
+      "bytes": 773872,
+      "sha256": "82bd448a9df3c2660038ec0a26ebcdbef55d8c2e13c37b010509ae06fa3c920a",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 123,
+      "name": "network_interface.o",
+      "bytes": 133520,
+      "sha256": "37a7fbc470e0a5b2c2ee5894c0a3fef0bd5dbadde09d93614c64cd0bb16771fc",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 124,
+      "name": "budget.o",
+      "bytes": 16808,
+      "sha256": "d6d661e34aef2da46a595c8e85a1d4265855943f2bf142e90f45ffb468311579",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 125,
+      "name": "runtime_v2.o",
+      "bytes": 21024,
+      "sha256": "04d503b515a5afc6a6fd327c9aba2bc07ad4aa3e2c19c116e6c60277fd8512a2",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 126,
+      "name": "thread_budget.o",
+      "bytes": 16104,
+      "sha256": "f80f42f4f56be58289e52612d61372c2378ba06f2b5f1986ae4c4ff35c8afa48",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 127,
+      "name": "shutdown.o",
+      "bytes": 5408,
+      "sha256": "bb5158deaed3d1b9b1facd2d1e068a906163a27fff756b8f7874f788d50646fb",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 128,
+      "name": "gpu_budget.o",
+      "bytes": 214464,
+      "sha256": "b0854cd930e10f2abb8a06058de67a669d3266ec006e90a50c0f7df7fa83c041",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 129,
+      "name": "fps.o",
+      "bytes": 18808,
+      "sha256": "802eeebefdca707de5503acc6df9619e46cd79a4e86f9583b6b02f58026ab0a8",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 130,
+      "name": "native_heap.o",
+      "bytes": 3768,
+      "sha256": "02111622e73d637cc0ea2db3be0959293cbb181165ca64292a4da07e703934f4",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 131,
+      "name": "output_status.o",
+      "bytes": 8640,
+      "sha256": "76bf3ff90656a20b57778ee0de97e12a505b8b3504d2366b531f9d7976480753",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 132,
+      "name": "alloc_status.o",
+      "bytes": 3384,
+      "sha256": "6995d9493dd8cadaa5b17c28f202b276d1e7d85b2db017a312a0d2c3b1b49112",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 133,
+      "name": "render_sample.o",
+      "bytes": 16592,
+      "sha256": "c0088a31b127630bbad8898531794f22c84e074929c267f096036f32ca3f746b",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 134,
+      "name": "datagram_packet.o",
+      "bytes": 29384,
+      "sha256": "4bf73509d0417a16d6caccd245f580e62d464de1e5e8e902904abc89d06c14ac",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 135,
+      "name": "chunk_thread_clock.o",
+      "bytes": 31440,
+      "sha256": "665970eb11ec1d7e88666a9609d860f3a96f447dc192ea8ec4d5ea2b5e63ffa7",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 136,
+      "name": "transitions.o",
+      "bytes": 52424,
+      "sha256": "982c5f8fffd21c204836ba1abb31c729c4edf071b9cd337f6d10d6acf0ea6fd0",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 137,
+      "name": "memory_census.o",
+      "bytes": 50256,
+      "sha256": "053496ef523ad71de9c6d0b4bff81bcd0775134919feb8baeeda21425d832f4f",
+      "representedInNamedObjectSummary": true
+    },
+    {
+      "index": 138,
+      "name": "minecraft_support_session.o",
+      "bytes": 86040,
+      "sha256": "db86ab2f1fa64c90ad5ed945e7ec3e6cdae16e11ba93ba9d597f2c5d1eee2fd8",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 139,
+      "name": "minecraft_libraries_session.o",
+      "bytes": 86616,
+      "sha256": "f08ba1e0e891dea601a0567765cfa9b46a6fae60c09948d4258f9b8498cb1bd0",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 140,
+      "name": "nio_metadata_console.o",
+      "bytes": 12040,
+      "sha256": "ef24b8ee7ca14eee3966a9c8b73623f7055e835138cedc2aa56861412f401a9d",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 141,
+      "name": "orbis_metadata.o",
+      "bytes": 21024,
+      "sha256": "8bc070feab916bf89dd84432f28404d3adf9a1162296966a04658eaac3412299",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 142,
+      "name": "metadata-runner.o",
+      "bytes": 87424,
+      "sha256": "23e97b45e8e001f1f8382798e33bf74f3711029b118ca860793caa07ce23d758",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 143,
+      "name": "archive-runner.o",
+      "bytes": 99792,
+      "sha256": "55d123e6ca84d3795df34781e189e527f6d45d546213a1c7960462216d8c88dd",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 144,
+      "name": "lwjgl-builtin-hook.o",
+      "bytes": 63520,
+      "sha256": "9fe7c857801e87016a699bf159f1c76a6574202e0b8a4d1e35bbda231fd2d9d8",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 145,
+      "name": "lwjgl-java-runner.o",
+      "bytes": 99864,
+      "sha256": "46e0bef60089458b4d36c15debc4d74186e4f9ed157f095417339e79c16875fa",
+      "representedInNamedObjectSummary": false
+    },
+    {
+      "index": 146,
+      "name": "management_session.o",
+      "bytes": 76272,
+      "sha256": "672068767c7cdabfb93bf76aec528fa3b800d384c00cfb68ceaca9e113862bf3",
+      "representedInNamedObjectSummary": false
+    }
+  ],
+  "directObjectsOutsideNamedSummary": 94,
   "staticArchives": [
     {
       "name": "liborbis-compat-audio.a",

@@ -35,6 +35,12 @@ gameplay on the development PS4 does not satisfy a fresh-console test.
 See [alpha readiness and blockers](docs/alpha-readiness.md),
 [build scope](docs/alpha-build.md) and [physical acceptance matrix](docs/alpha-testing.md).
 
+The Java bridge now builds entirely from tracked source/pinned public compile
+APIs: its baseline177 classes match the working2.31 bytecode. The repaired alpha
+bridge and26-unit native frontend archive have repeatable component builds.
+Complete engine linking, packaging, registration authority and physical
+fresh-install acceptance remain separate blockers.
+
 ## Documentation
 
 - [Creator and upstream credits](CREDITS.md)
