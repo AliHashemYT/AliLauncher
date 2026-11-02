@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "previous": {
+    "path": "H:\\JAVA PS4\\native\\network-prerequisites-v1\\session.cpp",
+    "bytes": 3792,
+    "sha256": "10f96b9d5f1a332078166a6467f0ef0f3bc94ea4b63e9c679520e5ee09f0328b"
+  },
+  "current": {
+    "path": "H:\\JAVA PS4\\native\\network-prerequisites-v2\\session.cpp",
+    "bytes": 4790,
+    "sha256": "6211a6ac4d014d7678b1a1b89b226a7765e1e55f3f28c0be1cbf249ce5dff983"
+  },
+  "nativeSetup": {
+    "path": "H:\\JAVA PS4\\native\\network-prerequisites-v2\\native_net.hpp",
+    "bytes": 1879,
+    "sha256": "89898258b4ddfd9aa03a8e4346d5150cc5869ab129abb5cb2b0cfc40160158b3"
+  },
+  "randomDeviceUnchanged": false,
+  "upstreamResolverChanged": false,
+  "javaFixtureChanged": false,
+  "newFirmwareApis": [
+    "sceNetInit",
+    "sceNetPoolCreate",
+    "sceNetPoolDestroy"
+  ],
+  "firmwarePoolBytes": 262144,
+  "nonzeroInitCodeAccepted": false,
+  "poolDestroySdkReturnType": "void",
+  "globalNetTermCalled": false,
+  "crashCauseProvenOnHardware": false,
+  "inputs": [
+    {
+      "path": "H:\\JAVA PS4\\native\\network-prerequisites-v2\\prepare-source.py",
+      "bytes": 3310,
+      "sha256": "8386948a439065433d0c114db1b96e8f1c84da33911ed83b3cc682734f68c4fc"
+    }
+  ]
+}

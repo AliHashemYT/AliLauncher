@@ -1,0 +1,41 @@
+"""Upload only a validated project package; preserve full FTP readback."""
+from pathlib import Path
+from datetime import datetime,timezone
+from ftplib import FTP
+import hashlib,json,time,os
+ROOT=Path(__file__).resolve().parents[2]
+def bind(p):
+ p=Path(p).resolve()
+ with p.open('rb') as f:h=hashlib.file_digest(f,'sha256').hexdigest()
+ return dict(path=str(p),bytes=p.stat().st_size,sha256=h)
+def main():
+ target=ROOT/'artifacts/c1-standalone-delivery-1.67-v2.json';assert not target.exists()
+ source=ROOT/'artifacts/c1-standalone-package-1.67-v2.json';r=json.loads(source.read_text(encoding='utf-8'));assert r['status']=='private_c1_test_package_structurally_cryptographically_and_payload_validated'
+ package=Path(r['package']['path']);assert bind(package)==r['package'];out=Path('D:/PS4-Java-Builds/c1-delivery-1.67')/datetime.now(timezone.utc).strftime('run-%Y%m%dT%H%M%S%fZ');out.mkdir(parents=True)
+ # Preserve newly authored source/artifacts. Earlier dependency/source inputs
+ # remain bound by their existing immutable preservation index.
+ directories=list((ROOT/'native').glob('hotspot-c1-*'))+[ROOT/'native/c1-session-v167',ROOT/'native/execution-progress-v1',ROOT/'native/performance-evidence-v167']
+ files={p.resolve() for folder in directories for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts}
+ files|={p.resolve() for pattern in ['hotspot-c1-*.json','c1-*.json','execution-progress-*.json','minecraft-performance-1.64-outcome-v1.json'] for p in (ROOT/'artifacts').glob(pattern)}
+ rows=[bind(p) for p in sorted(files)];index=out/'preservation-index.json';index.write_text(json.dumps(dict(schema=1,files=rows,ancestorIndex='D:/PS4-Java-Builds/gpu-window-delivery-1.64/run-20261021T212804938839Z/preservation-index.json',scope='Additive new source and evidence; original dependency/source freeze remains unchanged.'),indent=2)+'\n',encoding='utf-8')
+ remote='/data/pkg/PS4-Java-C1-Test-1.67.pkg';readback=out/'package-readback.pkg';deadline=time.monotonic()+600
+ with FTP(timeout=45) as ftp:
+  ftp.connect('192.168.1.18',2121);ftp.login();ftp.voidcmd('TYPE I');ftp.cwd('/data/pkg');names={Path(p).name for p in ftp.nlst()};assert Path(remote).name not in names,'Remote package exists; no overwrite'
+  with package.open('rb') as stream:ftp.storbinary('STOR '+remote,stream,65536)
+  assert ftp.size(remote)==r['package']['bytes']
+  with readback.open('xb') as output:
+   count=0
+   def block(b):
+    nonlocal count
+    count+=len(b)
+    if count>r['package']['bytes'] or time.monotonic()>deadline:raise ValueError('Readback bound')
+    output.write(b)
+   ftp.retrbinary('RETR '+remote,block,65536)
+ assert bind(package)==r['package'];rb=bind(readback);assert rb['bytes']==r['package']['bytes'] and rb['sha256']==r['package']['sha256']
+ for row in rows:assert bind(row['path'])==row,'New input changed during transfer'
+ result=dict(schema=1,status='standalone_c1_package_uploaded_with_full_file_readback',appVersion='1.67',buildId=r['buildId'],packageReport=bind(source),package=r['package'],packageReadback=rb,remotePath=remote,endpoint='192.168.1.18:2121',preservationIndex=bind(index),fileCountPreserved=len(rows),transferVerified=True,consoleInstalled=False,consoleTested=False,c1VerifiedOnPs4=False,workingGameFilesChanged=False,consoleControlled=False)
+ target.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+ for row in rows:os.chmod(row['path'],0o444)
+ os.chmod(index,0o444);os.chmod(target,0o444)
+ print(json.dumps(dict(report=str(target),remote=remote,sha256=rb['sha256'],bytes=rb['bytes'],frozen=len(rows))))
+if __name__=='__main__':main()

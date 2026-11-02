@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "openorbis": {
+    "version": "0.5.4",
+    "commit": "b458dfd9d2f5c40aa249b127c9b9b4488afdc686",
+    "url": "https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz",
+    "sha256": "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526"
+  },
+  "openjdkResearch": {
+    "repository": "https://github.com/battleblow/jdk17u",
+    "branch": "bsd-port",
+    "commit": "4393b4c31a406bdf46aea1c092c1828846a5b962",
+    "target": "Zero interpreter, Orbis userland ABI; port not yet implemented"
+  },
+  "mesaResearch": {
+    "version": "25.0.7",
+    "url": "https://archive.mesa3d.org/mesa-25.0.7.tar.xz",
+    "sha256": "592272df3cf01e85e7db300c449df5061092574d099da275d19e97ef0510f8a6",
+    "backend": "OSMesa / softpipe; PS4 port not yet implemented"
+  },
+  "lwjgl": {
+    "version": "3.3.1",
+    "target": "Official Minecraft 1.20.1 native dependency ABI"
+  },
+  "emulator": {
+    "name": "shadPS4",
+    "version": "0.19.0",
+    "url": "https://github.com/shadps4-emu/shadPS4/releases/download/v.0.19.0/shadps4-win64-sdl-0.19.0.zip",
+    "sha256": "b9600602a809b7cb4aaf29cbeb0917d32caecf27bc5a9232df76200fbf80c017",
+    "scope": "Desktop emulation, not firmware 11.00/GoldHEN hardware validation"
+  },
+  "selfAuthentication": {
+    "bytes": 136,
+    "sha256": "37be4c2cd38d9ef28325ac5925d9402d4018aeed71ce6351ed7aa9671172e93e",
+    "file": "native/ps4/self-authinfo.hex",
+    "source": "OpenOrbis sample and Payload Guest; identical template",
+    "sources": [
+      {
+        "repository": "OpenOrbis/OpenOrbis-PS4-Toolchain",
+        "commit": "b458dfd9d2f5c40aa249b127c9b9b4488afdc686",
+        "file": "samples/piglet/Makefile"
+      },
+      {
+        "repository": "Al-Azif/ps4-payload-guest",
+        "commit": "f73b7fc701ff1b91e40369486325b440b5816c9e",
+        "file": "Makefile"
+      }
+    ],
+    "consoleUsbValidation": "1.06: /usb0 marker, write/fsync and Square export passed; exported report read back over FTP and matched current version/run"
+  }
+}

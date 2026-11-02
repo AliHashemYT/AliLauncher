@@ -1,0 +1,27 @@
+# Native CPU/I/O sampling for the bounded performance run
+
+The target object is recorded in `artifacts/native-performance-build-v164-v1.json`; production C passed 399 injected-ABI/error/timing checks across 41 fresh processes in `artifacts/native-performance-reference-v164-v1.json`. These are host tests with injected kernel calls and clocks, not actual PS4 CPU measurements.
+
+## Integration
+
+Compile/link `performance.c` (the object receipt supplies its exact path) and include `performance.h` in new source only. The compile template is the checked 1.63 native C contract. Public SDK `libkernel.so` exports were independently checked for getrusage, sceKernelGetCpuUsage, sceKernelGetThreadName and scePthreadGetaffinity.
+
+On the intended VM worker, before constructing VM options, call `ps4java_performance_processor_count()`. Format a persistent argument buffer such as `-XX:ActiveProcessorCount=%d` using that result. The first explicit caller's affinity query is cached. A valid low-eight-bit, nonzero mask is counted; cap is min(3, popcount(mask)), otherwise 1. Guard/tail failures never increase the processor count. The helper does not set affinity. Mask 63 therefore records six allowed bits and selects 3 for conservative Java worker-pool sizing. This does not constrain all Java/native threads to three cores.
+
+In the existing 10-second telemetry JSON object, call `ps4java_native_performance_json(file)`. It appends `,"nativePerformance":{...}` and makes at most one kernel-sampling attempt per ten seconds. `ps4java_native_performance_sample(monotonicUs)` can establish an earlier baseline; cached JSON output preserves the prior interval's CPU/I/O deltas correctly. The monotonic clock is the already validated project `ps4java_mc_now_us()`; no Linux clock ID is used. Concurrent sampling returns an explicit busy/unavailable record rather than reading partially updated state. All public entry points restore the caller's errno.
+
+## Process CPU and I/O
+
+The primary syscall is getrusage(0): SELF only. The explicit FreeBSD9 amd64 layout is 144 bytes: two 64-bit timeval pairs plus fourteen signed 64-bit counters. It is deliberately independent of the SDK MUSL rusage structure, whose reserved tail makes it 272 bytes. The actual call receives a 512-byte buffer with two guards on each side; the first144 bytes are initialized, time fields are marked with negative sentinels to reject unwritten success, and the remaining368 bytes must stay A5. Any native error, guard/tail modification, invalid timeval, counter sign or overflow makes the sample unavailable. A first valid sample establishes the baseline; decreasing time counters or nonpositive wall intervals do not produce CPU percentages.
+
+JSON records self user/system CPU microseconds, raw max-RSS and block-input/output/context-switch counters, interval deltas and `processCpuPercentCoreEquivalent = 100*CPU-time/wall-time`. This can exceed100 across multiple cores. `processCpuPercentOfObservedAffinity` appears only after a valid affinity query and divides by the observed allowed-bit count, not the worker-pool cap. It is not a claim about process-wide enforced affinity. Block counters are operations, not bytes or latency; zero does not establish absence of cached file I/O. Max-RSS units remain kernel-raw. Neither CPU field measures GPU busy time.
+
+The layout facts come from the public [FreeBSD9 resource header](https://raw.githubusercontent.com/freebsd/freebsd-src/releng/9.0/sys/sys/resource.h). The code is an independent adapter; no proprietary SDK or copied monitor implementation is included.
+
+## Optional native Java-name thread counters
+
+Thread detail is disabled by default. For a bounded diagnostic only, call `ps4java_native_performance_enable_thread_detail(1)` before sampling. It uses a guarded array of3072 public40-byte Proc_Stats records, a guarded input/output count and guarded64-byte name buffers. The value3072 is a record capacity, not a byte length; that public usage is independently visible in [Orbis-Toolbox's monitor source](https://github.com/OSM-Made/Orbis-Toolbox/blob/5ab8e80a378ab851a153359604bc7b15d025a9e6/Orbis%20Toolbox/System_Monitor.cpp). The SDK's record offsets/size are checked at compile time.
+
+At most256 names are queried per sample, with a rotating cursor and a50ms wall-time budget. At most16 printable, bounded `Java: ` names are exported. Other/system/idle names are discarded without logging. The current HotSpot adapter uses `Java: %.25s`; no idle inverse or whole-console CPU inference is made. Public lo_data is undocumented, so these optional rows are explicitly NAME-FILTERED, NOT PID-CERTIFIED. The reliable process total remains SELF getrusage. A raw native code, guards/count validity, query count, truncation and sampler cost are recorded. Thread times preserve seconds/nanoseconds; deltas require a matching previously observed TID and name with monotonically increasing user/system times. Missing, invalid or truncated rows are not reported as zero CPU.
+
+The negative host cases cover SDK272-byte overwrite, tail/left/right corruption, missing/partial writes, invalid/overflowing timevals, native errors, counter/wall-time rollback, first-sample/cached/throttled samples, more-than100% CPU, affinity fallback/count/canary cases, optional count/name guards, invalid times, non-Java name privacy, empty/truncated lists and read-only affinity behavior. Original completed sources and outputs remain unchanged.

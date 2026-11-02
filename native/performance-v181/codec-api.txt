@@ -1,0 +1,421 @@
+Compiled from "Codec.java"
+public interface com.mojang.serialization.Codec<A> extends com.mojang.serialization.Encoder<A>, com.mojang.serialization.Decoder<A> {
+  public static final com.mojang.serialization.codecs.PrimitiveCodec<java.lang.Boolean> BOOL;
+    descriptor: Lcom/mojang/serialization/codecs/PrimitiveCodec;
+  public static final com.mojang.serialization.codecs.PrimitiveCodec<java.lang.Byte> BYTE;
+    descriptor: Lcom/mojang/serialization/codecs/PrimitiveCodec;
+  public static final com.mojang.serialization.codecs.PrimitiveCodec<java.lang.Short> SHORT;
+    descriptor: Lcom/mojang/serialization/codecs/PrimitiveCodec;
+  public static final com.mojang.serialization.codecs.PrimitiveCodec<java.lang.Integer> INT;
+    descriptor: Lcom/mojang/serialization/codecs/PrimitiveCodec;
+  public static final com.mojang.serialization.codecs.PrimitiveCodec<java.lang.Long> LONG;
+    descriptor: Lcom/mojang/serialization/codecs/PrimitiveCodec;
+  public static final com.mojang.serialization.codecs.PrimitiveCodec<java.lang.Float> FLOAT;
+    descriptor: Lcom/mojang/serialization/codecs/PrimitiveCodec;
+  public static final com.mojang.serialization.codecs.PrimitiveCodec<java.lang.Double> DOUBLE;
+    descriptor: Lcom/mojang/serialization/codecs/PrimitiveCodec;
+  public static final com.mojang.serialization.codecs.PrimitiveCodec<java.lang.String> STRING;
+    descriptor: Lcom/mojang/serialization/codecs/PrimitiveCodec;
+  public static final com.mojang.serialization.codecs.PrimitiveCodec<java.nio.ByteBuffer> BYTE_BUFFER;
+    descriptor: Lcom/mojang/serialization/codecs/PrimitiveCodec;
+  public static final com.mojang.serialization.codecs.PrimitiveCodec<java.util.stream.IntStream> INT_STREAM;
+    descriptor: Lcom/mojang/serialization/codecs/PrimitiveCodec;
+  public static final com.mojang.serialization.codecs.PrimitiveCodec<java.util.stream.LongStream> LONG_STREAM;
+    descriptor: Lcom/mojang/serialization/codecs/PrimitiveCodec;
+  public static final com.mojang.serialization.Codec<com.mojang.serialization.Dynamic<?>> PASSTHROUGH;
+    descriptor: Lcom/mojang/serialization/Codec;
+  public static final com.mojang.serialization.MapCodec<com.mojang.datafixers.util.Unit> EMPTY;
+    descriptor: Lcom/mojang/serialization/MapCodec;
+  public default com.mojang.serialization.Codec<A> withLifecycle(com.mojang.serialization.Lifecycle);
+    descriptor: (Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/Codec;
+
+  public default com.mojang.serialization.Codec<A> stable();
+    descriptor: ()Lcom/mojang/serialization/Codec;
+
+  public default com.mojang.serialization.Codec<A> deprecated(int);
+    descriptor: (I)Lcom/mojang/serialization/Codec;
+
+  public static <A> com.mojang.serialization.Codec<A> of(com.mojang.serialization.Encoder<A>, com.mojang.serialization.Decoder<A>);
+    descriptor: (Lcom/mojang/serialization/Encoder;Lcom/mojang/serialization/Decoder;)Lcom/mojang/serialization/Codec;
+
+  public static <A> com.mojang.serialization.Codec<A> of(com.mojang.serialization.Encoder<A>, com.mojang.serialization.Decoder<A>, java.lang.String);
+    descriptor: (Lcom/mojang/serialization/Encoder;Lcom/mojang/serialization/Decoder;Ljava/lang/String;)Lcom/mojang/serialization/Codec;
+
+  public static <A> com.mojang.serialization.MapCodec<A> of(com.mojang.serialization.MapEncoder<A>, com.mojang.serialization.MapDecoder<A>);
+    descriptor: (Lcom/mojang/serialization/MapEncoder;Lcom/mojang/serialization/MapDecoder;)Lcom/mojang/serialization/MapCodec;
+
+  public static <A> com.mojang.serialization.MapCodec<A> of(com.mojang.serialization.MapEncoder<A>, com.mojang.serialization.MapDecoder<A>, java.util.function.Supplier<java.lang.String>);
+    descriptor: (Lcom/mojang/serialization/MapEncoder;Lcom/mojang/serialization/MapDecoder;Ljava/util/function/Supplier;)Lcom/mojang/serialization/MapCodec;
+
+  public static <F, S> com.mojang.serialization.Codec<com.mojang.datafixers.util.Pair<F, S>> pair(com.mojang.serialization.Codec<F>, com.mojang.serialization.Codec<S>);
+    descriptor: (Lcom/mojang/serialization/Codec;Lcom/mojang/serialization/Codec;)Lcom/mojang/serialization/Codec;
+
+  public static <F, S> com.mojang.serialization.Codec<com.mojang.datafixers.util.Either<F, S>> either(com.mojang.serialization.Codec<F>, com.mojang.serialization.Codec<S>);
+    descriptor: (Lcom/mojang/serialization/Codec;Lcom/mojang/serialization/Codec;)Lcom/mojang/serialization/Codec;
+
+  public static <F, S> com.mojang.serialization.MapCodec<com.mojang.datafixers.util.Pair<F, S>> mapPair(com.mojang.serialization.MapCodec<F>, com.mojang.serialization.MapCodec<S>);
+    descriptor: (Lcom/mojang/serialization/MapCodec;Lcom/mojang/serialization/MapCodec;)Lcom/mojang/serialization/MapCodec;
+
+  public static <F, S> com.mojang.serialization.MapCodec<com.mojang.datafixers.util.Either<F, S>> mapEither(com.mojang.serialization.MapCodec<F>, com.mojang.serialization.MapCodec<S>);
+    descriptor: (Lcom/mojang/serialization/MapCodec;Lcom/mojang/serialization/MapCodec;)Lcom/mojang/serialization/MapCodec;
+
+  public static <E> com.mojang.serialization.Codec<java.util.List<E>> list(com.mojang.serialization.Codec<E>);
+    descriptor: (Lcom/mojang/serialization/Codec;)Lcom/mojang/serialization/Codec;
+
+  public static <K, V> com.mojang.serialization.Codec<java.util.List<com.mojang.datafixers.util.Pair<K, V>>> compoundList(com.mojang.serialization.Codec<K>, com.mojang.serialization.Codec<V>);
+    descriptor: (Lcom/mojang/serialization/Codec;Lcom/mojang/serialization/Codec;)Lcom/mojang/serialization/Codec;
+
+  public static <K, V> com.mojang.serialization.codecs.SimpleMapCodec<K, V> simpleMap(com.mojang.serialization.Codec<K>, com.mojang.serialization.Codec<V>, com.mojang.serialization.Keyable);
+    descriptor: (Lcom/mojang/serialization/Codec;Lcom/mojang/serialization/Codec;Lcom/mojang/serialization/Keyable;)Lcom/mojang/serialization/codecs/SimpleMapCodec;
+
+  public static <K, V> com.mojang.serialization.codecs.UnboundedMapCodec<K, V> unboundedMap(com.mojang.serialization.Codec<K>, com.mojang.serialization.Codec<V>);
+    descriptor: (Lcom/mojang/serialization/Codec;Lcom/mojang/serialization/Codec;)Lcom/mojang/serialization/codecs/UnboundedMapCodec;
+
+  public static <F> com.mojang.serialization.MapCodec<java.util.Optional<F>> optionalField(java.lang.String, com.mojang.serialization.Codec<F>);
+    descriptor: (Ljava/lang/String;Lcom/mojang/serialization/Codec;)Lcom/mojang/serialization/MapCodec;
+
+  public default com.mojang.serialization.Codec<java.util.List<A>> listOf();
+    descriptor: ()Lcom/mojang/serialization/Codec;
+
+  public default <S> com.mojang.serialization.Codec<S> xmap(java.util.function.Function<? super A, ? extends S>, java.util.function.Function<? super S, ? extends A>);
+    descriptor: (Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+
+  public default <S> com.mojang.serialization.Codec<S> comapFlatMap(java.util.function.Function<? super A, ? extends com.mojang.serialization.DataResult<? extends S>>, java.util.function.Function<? super S, ? extends A>);
+    descriptor: (Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+
+  public default <S> com.mojang.serialization.Codec<S> flatComapMap(java.util.function.Function<? super A, ? extends S>, java.util.function.Function<? super S, ? extends com.mojang.serialization.DataResult<? extends A>>);
+    descriptor: (Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+
+  public default <S> com.mojang.serialization.Codec<S> flatXmap(java.util.function.Function<? super A, ? extends com.mojang.serialization.DataResult<? extends S>>, java.util.function.Function<? super S, ? extends com.mojang.serialization.DataResult<? extends A>>);
+    descriptor: (Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+
+  public default com.mojang.serialization.MapCodec<A> fieldOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+
+  public default com.mojang.serialization.MapCodec<java.util.Optional<A>> optionalFieldOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+
+  public default com.mojang.serialization.MapCodec<A> optionalFieldOf(java.lang.String, A);
+    descriptor: (Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;
+
+  public default com.mojang.serialization.MapCodec<A> optionalFieldOf(java.lang.String, A, com.mojang.serialization.Lifecycle);
+    descriptor: (Ljava/lang/String;Ljava/lang/Object;Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/MapCodec;
+
+  public default com.mojang.serialization.MapCodec<A> optionalFieldOf(java.lang.String, com.mojang.serialization.Lifecycle, A, com.mojang.serialization.Lifecycle);
+    descriptor: (Ljava/lang/String;Lcom/mojang/serialization/Lifecycle;Ljava/lang/Object;Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/MapCodec;
+
+  public default com.mojang.serialization.Codec<A> mapResult(com.mojang.serialization.Codec$ResultFunction<A>);
+    descriptor: (Lcom/mojang/serialization/Codec$ResultFunction;)Lcom/mojang/serialization/Codec;
+
+  public default com.mojang.serialization.Codec<A> orElse(java.util.function.Consumer<java.lang.String>, A);
+    descriptor: (Ljava/util/function/Consumer;Ljava/lang/Object;)Lcom/mojang/serialization/Codec;
+
+  public default com.mojang.serialization.Codec<A> orElse(java.util.function.UnaryOperator<java.lang.String>, A);
+    descriptor: (Ljava/util/function/UnaryOperator;Ljava/lang/Object;)Lcom/mojang/serialization/Codec;
+
+  public default com.mojang.serialization.Codec<A> orElseGet(java.util.function.Consumer<java.lang.String>, java.util.function.Supplier<? extends A>);
+    descriptor: (Ljava/util/function/Consumer;Ljava/util/function/Supplier;)Lcom/mojang/serialization/Codec;
+
+  public default com.mojang.serialization.Codec<A> orElseGet(java.util.function.UnaryOperator<java.lang.String>, java.util.function.Supplier<? extends A>);
+    descriptor: (Ljava/util/function/UnaryOperator;Ljava/util/function/Supplier;)Lcom/mojang/serialization/Codec;
+
+  public default com.mojang.serialization.Codec<A> orElse(A);
+    descriptor: (Ljava/lang/Object;)Lcom/mojang/serialization/Codec;
+
+  public default com.mojang.serialization.Codec<A> orElseGet(java.util.function.Supplier<? extends A>);
+    descriptor: (Ljava/util/function/Supplier;)Lcom/mojang/serialization/Codec;
+
+  public default com.mojang.serialization.Codec<A> promotePartial(java.util.function.Consumer<java.lang.String>);
+    descriptor: (Ljava/util/function/Consumer;)Lcom/mojang/serialization/Codec;
+
+  public static <A> com.mojang.serialization.Codec<A> unit(A);
+    descriptor: (Ljava/lang/Object;)Lcom/mojang/serialization/Codec;
+
+  public static <A> com.mojang.serialization.Codec<A> unit(java.util.function.Supplier<A>);
+    descriptor: (Ljava/util/function/Supplier;)Lcom/mojang/serialization/Codec;
+
+  public default <E> com.mojang.serialization.Codec<E> dispatch(java.util.function.Function<? super E, ? extends A>, java.util.function.Function<? super A, ? extends com.mojang.serialization.Codec<? extends E>>);
+    descriptor: (Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+
+  public default <E> com.mojang.serialization.Codec<E> dispatch(java.lang.String, java.util.function.Function<? super E, ? extends A>, java.util.function.Function<? super A, ? extends com.mojang.serialization.Codec<? extends E>>);
+    descriptor: (Ljava/lang/String;Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+
+  public default <E> com.mojang.serialization.Codec<E> dispatchStable(java.util.function.Function<? super E, ? extends A>, java.util.function.Function<? super A, ? extends com.mojang.serialization.Codec<? extends E>>);
+    descriptor: (Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+
+  public default <E> com.mojang.serialization.Codec<E> partialDispatch(java.lang.String, java.util.function.Function<? super E, ? extends com.mojang.serialization.DataResult<? extends A>>, java.util.function.Function<? super A, ? extends com.mojang.serialization.DataResult<? extends com.mojang.serialization.Codec<? extends E>>>);
+    descriptor: (Ljava/lang/String;Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+
+  public default <E> com.mojang.serialization.MapCodec<E> dispatchMap(java.util.function.Function<? super E, ? extends A>, java.util.function.Function<? super A, ? extends com.mojang.serialization.Codec<? extends E>>);
+    descriptor: (Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;
+
+  public default <E> com.mojang.serialization.MapCodec<E> dispatchMap(java.lang.String, java.util.function.Function<? super E, ? extends A>, java.util.function.Function<? super A, ? extends com.mojang.serialization.Codec<? extends E>>);
+    descriptor: (Ljava/lang/String;Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;
+
+  public static <N extends java.lang.Number & java.lang.Comparable<N>> java.util.function.Function<N, com.mojang.serialization.DataResult<N>> checkRange(N, N);
+    descriptor: (Ljava/lang/Number;Ljava/lang/Number;)Ljava/util/function/Function;
+
+  public static com.mojang.serialization.Codec<java.lang.Integer> intRange(int, int);
+    descriptor: (II)Lcom/mojang/serialization/Codec;
+
+  public static com.mojang.serialization.Codec<java.lang.Float> floatRange(float, float);
+    descriptor: (FF)Lcom/mojang/serialization/Codec;
+
+  public static com.mojang.serialization.Codec<java.lang.Double> doubleRange(double, double);
+    descriptor: (DD)Lcom/mojang/serialization/Codec;
+
+  public default com.mojang.serialization.Encoder withLifecycle(com.mojang.serialization.Lifecycle);
+    descriptor: (Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/Encoder;
+
+  public default com.mojang.serialization.MapEncoder fieldOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/mojang/serialization/MapEncoder;
+
+  public default com.mojang.serialization.Decoder withLifecycle(com.mojang.serialization.Lifecycle);
+    descriptor: (Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/Decoder;
+
+  public default com.mojang.serialization.Decoder promotePartial(java.util.function.Consumer);
+    descriptor: (Ljava/util/function/Consumer;)Lcom/mojang/serialization/Decoder;
+
+  public default com.mojang.serialization.MapDecoder fieldOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/mojang/serialization/MapDecoder;
+
+  private static com.mojang.serialization.DataResult lambda$checkRange$11(java.lang.Number, java.lang.Number, java.lang.Number);
+    descriptor: (Ljava/lang/Number;Ljava/lang/Number;Ljava/lang/Number;)Lcom/mojang/serialization/DataResult;
+
+  private static java.lang.String lambda$checkRange$10(java.lang.Number, java.lang.Number, java.lang.Number);
+    descriptor: (Ljava/lang/Number;Ljava/lang/Number;Ljava/lang/Number;)Ljava/lang/String;
+
+  private static com.mojang.serialization.DataResult lambda$dispatchStable$9(java.util.function.Function, java.lang.Object);
+    descriptor: (Ljava/util/function/Function;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  private static com.mojang.serialization.DataResult lambda$dispatchStable$8(java.util.function.Function, java.lang.Object);
+    descriptor: (Ljava/util/function/Function;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  private static java.lang.Object lambda$unit$7(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/Object;
+
+  private static com.mojang.serialization.DataResult lambda$optionalFieldOf$6(java.lang.Object, com.mojang.serialization.Lifecycle, com.mojang.serialization.Lifecycle, java.lang.Object);
+    descriptor: (Ljava/lang/Object;Lcom/mojang/serialization/Lifecycle;Lcom/mojang/serialization/Lifecycle;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  private static com.mojang.serialization.DataResult lambda$optionalFieldOf$5(com.mojang.serialization.Lifecycle, java.lang.Object, com.mojang.serialization.Lifecycle, java.util.Optional);
+    descriptor: (Lcom/mojang/serialization/Lifecycle;Ljava/lang/Object;Lcom/mojang/serialization/Lifecycle;Ljava/util/Optional;)Lcom/mojang/serialization/DataResult;
+
+  private static com.mojang.serialization.DataResult lambda$optionalFieldOf$4(com.mojang.serialization.Lifecycle, java.lang.Object);
+    descriptor: (Lcom/mojang/serialization/Lifecycle;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  private static java.util.Optional lambda$optionalFieldOf$3(java.lang.Object, java.lang.Object);
+    descriptor: (Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Optional;
+
+  private static java.lang.Object lambda$optionalFieldOf$2(java.lang.Object, java.util.Optional);
+    descriptor: (Ljava/lang/Object;Ljava/util/Optional;)Ljava/lang/Object;
+
+  private java.lang.String lambda$fieldOf$1(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+
+  private static java.lang.String lambda$of$0(com.mojang.serialization.MapEncoder, com.mojang.serialization.MapDecoder);
+    descriptor: (Lcom/mojang/serialization/MapEncoder;Lcom/mojang/serialization/MapDecoder;)Ljava/lang/String;
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "DataResult.java"
+public class com.mojang.serialization.DataResult<R> implements com.mojang.datafixers.kinds.App<com.mojang.serialization.DataResult$Mu, R> {
+  private final com.mojang.datafixers.util.Either<R, com.mojang.serialization.DataResult$PartialResult<R>> result;
+    descriptor: Lcom/mojang/datafixers/util/Either;
+  private final com.mojang.serialization.Lifecycle lifecycle;
+    descriptor: Lcom/mojang/serialization/Lifecycle;
+  public static <R> com.mojang.serialization.DataResult<R> unbox(com.mojang.datafixers.kinds.App<com.mojang.serialization.DataResult$Mu, R>);
+    descriptor: (Lcom/mojang/datafixers/kinds/App;)Lcom/mojang/serialization/DataResult;
+
+  public static <R> com.mojang.serialization.DataResult<R> success(R);
+    descriptor: (Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  public static <R> com.mojang.serialization.DataResult<R> error(java.util.function.Supplier<java.lang.String>, R);
+    descriptor: (Ljava/util/function/Supplier;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  public static <R> com.mojang.serialization.DataResult<R> error(java.util.function.Supplier<java.lang.String>);
+    descriptor: (Ljava/util/function/Supplier;)Lcom/mojang/serialization/DataResult;
+
+  public static <R> com.mojang.serialization.DataResult<R> success(R, com.mojang.serialization.Lifecycle);
+    descriptor: (Ljava/lang/Object;Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/DataResult;
+
+  public static <R> com.mojang.serialization.DataResult<R> error(java.util.function.Supplier<java.lang.String>, R, com.mojang.serialization.Lifecycle);
+    descriptor: (Ljava/util/function/Supplier;Ljava/lang/Object;Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/DataResult;
+
+  public static <R> com.mojang.serialization.DataResult<R> error(java.util.function.Supplier<java.lang.String>, com.mojang.serialization.Lifecycle);
+    descriptor: (Ljava/util/function/Supplier;Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/DataResult;
+
+  public static <K, V> java.util.function.Function<K, com.mojang.serialization.DataResult<V>> partialGet(java.util.function.Function<K, V>, java.util.function.Supplier<java.lang.String>);
+    descriptor: (Ljava/util/function/Function;Ljava/util/function/Supplier;)Ljava/util/function/Function;
+
+  private static <R> com.mojang.serialization.DataResult<R> create(com.mojang.datafixers.util.Either<R, com.mojang.serialization.DataResult$PartialResult<R>>, com.mojang.serialization.Lifecycle);
+    descriptor: (Lcom/mojang/datafixers/util/Either;Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/DataResult;
+
+  private com.mojang.serialization.DataResult(com.mojang.datafixers.util.Either<R, com.mojang.serialization.DataResult$PartialResult<R>>, com.mojang.serialization.Lifecycle);
+    descriptor: (Lcom/mojang/datafixers/util/Either;Lcom/mojang/serialization/Lifecycle;)V
+
+  public com.mojang.datafixers.util.Either<R, com.mojang.serialization.DataResult$PartialResult<R>> get();
+    descriptor: ()Lcom/mojang/datafixers/util/Either;
+
+  public java.util.Optional<R> result();
+    descriptor: ()Ljava/util/Optional;
+
+  public com.mojang.serialization.Lifecycle lifecycle();
+    descriptor: ()Lcom/mojang/serialization/Lifecycle;
+
+  public java.util.Optional<R> resultOrPartial(java.util.function.Consumer<java.lang.String>);
+    descriptor: (Ljava/util/function/Consumer;)Ljava/util/Optional;
+
+  public R getOrThrow(boolean, java.util.function.Consumer<java.lang.String>);
+    descriptor: (ZLjava/util/function/Consumer;)Ljava/lang/Object;
+
+  public java.util.Optional<com.mojang.serialization.DataResult$PartialResult<R>> error();
+    descriptor: ()Ljava/util/Optional;
+
+  public <T> com.mojang.serialization.DataResult<T> map(java.util.function.Function<? super R, ? extends T>);
+    descriptor: (Ljava/util/function/Function;)Lcom/mojang/serialization/DataResult;
+
+  public com.mojang.serialization.DataResult<R> promotePartial(java.util.function.Consumer<java.lang.String>);
+    descriptor: (Ljava/util/function/Consumer;)Lcom/mojang/serialization/DataResult;
+
+  private static java.lang.String appendMessages(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+  public <R2> com.mojang.serialization.DataResult<R2> flatMap(java.util.function.Function<? super R, ? extends com.mojang.serialization.DataResult<R2>>);
+    descriptor: (Ljava/util/function/Function;)Lcom/mojang/serialization/DataResult;
+
+  public <R2> com.mojang.serialization.DataResult<R2> ap(com.mojang.serialization.DataResult<java.util.function.Function<R, R2>>);
+    descriptor: (Lcom/mojang/serialization/DataResult;)Lcom/mojang/serialization/DataResult;
+
+  public <R2, S> com.mojang.serialization.DataResult<S> apply2(java.util.function.BiFunction<R, R2, S>, com.mojang.serialization.DataResult<R2>);
+    descriptor: (Ljava/util/function/BiFunction;Lcom/mojang/serialization/DataResult;)Lcom/mojang/serialization/DataResult;
+
+  public <R2, S> com.mojang.serialization.DataResult<S> apply2stable(java.util.function.BiFunction<R, R2, S>, com.mojang.serialization.DataResult<R2>);
+    descriptor: (Ljava/util/function/BiFunction;Lcom/mojang/serialization/DataResult;)Lcom/mojang/serialization/DataResult;
+
+  public <R2, R3, S> com.mojang.serialization.DataResult<S> apply3(com.mojang.datafixers.util.Function3<R, R2, R3, S>, com.mojang.serialization.DataResult<R2>, com.mojang.serialization.DataResult<R3>);
+    descriptor: (Lcom/mojang/datafixers/util/Function3;Lcom/mojang/serialization/DataResult;Lcom/mojang/serialization/DataResult;)Lcom/mojang/serialization/DataResult;
+
+  public com.mojang.serialization.DataResult<R> setPartial(java.util.function.Supplier<R>);
+    descriptor: (Ljava/util/function/Supplier;)Lcom/mojang/serialization/DataResult;
+
+  public com.mojang.serialization.DataResult<R> setPartial(R);
+    descriptor: (Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  public com.mojang.serialization.DataResult<R> mapError(java.util.function.UnaryOperator<java.lang.String>);
+    descriptor: (Ljava/util/function/UnaryOperator;)Lcom/mojang/serialization/DataResult;
+
+  public com.mojang.serialization.DataResult<R> setLifecycle(com.mojang.serialization.Lifecycle);
+    descriptor: (Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/DataResult;
+
+  public com.mojang.serialization.DataResult<R> addLifecycle(com.mojang.serialization.Lifecycle);
+    descriptor: (Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/DataResult;
+
+  public static com.mojang.serialization.DataResult$Instance instance();
+    descriptor: ()Lcom/mojang/serialization/DataResult$Instance;
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public int hashCode();
+    descriptor: ()I
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  private static com.mojang.serialization.DataResult$PartialResult lambda$mapError$31(java.util.function.UnaryOperator, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Ljava/util/function/UnaryOperator;Lcom/mojang/serialization/DataResult$PartialResult;)Lcom/mojang/serialization/DataResult$PartialResult;
+
+  private static java.lang.String lambda$mapError$30(java.util.function.UnaryOperator, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Ljava/util/function/UnaryOperator;Lcom/mojang/serialization/DataResult$PartialResult;)Ljava/lang/String;
+
+  private static com.mojang.serialization.DataResult$PartialResult lambda$setPartial$29(java.lang.Object, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Ljava/lang/Object;Lcom/mojang/serialization/DataResult$PartialResult;)Lcom/mojang/serialization/DataResult$PartialResult;
+
+  private static com.mojang.serialization.DataResult$PartialResult lambda$setPartial$28(java.util.function.Supplier, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Ljava/util/function/Supplier;Lcom/mojang/serialization/DataResult$PartialResult;)Lcom/mojang/serialization/DataResult$PartialResult;
+
+  private static com.mojang.datafixers.util.Either lambda$ap$27(com.mojang.serialization.DataResult, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Lcom/mojang/serialization/DataResult;Lcom/mojang/serialization/DataResult$PartialResult;)Lcom/mojang/datafixers/util/Either;
+
+  private static com.mojang.serialization.DataResult$PartialResult lambda$ap$26(com.mojang.serialization.DataResult$PartialResult, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Lcom/mojang/serialization/DataResult$PartialResult;Lcom/mojang/serialization/DataResult$PartialResult;)Lcom/mojang/serialization/DataResult$PartialResult;
+
+  private static java.util.Optional lambda$ap$25(com.mojang.serialization.DataResult$PartialResult, java.lang.Object);
+    descriptor: (Lcom/mojang/serialization/DataResult$PartialResult;Ljava/lang/Object;)Ljava/util/Optional;
+
+  private static java.lang.Object lambda$ap$24(java.lang.Object, java.util.function.Function);
+    descriptor: (Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+
+  private static java.lang.String lambda$ap$23(com.mojang.serialization.DataResult$PartialResult, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Lcom/mojang/serialization/DataResult$PartialResult;Lcom/mojang/serialization/DataResult$PartialResult;)Ljava/lang/String;
+
+  private static com.mojang.serialization.DataResult$PartialResult lambda$ap$22(com.mojang.serialization.DataResult$PartialResult, java.util.function.Function);
+    descriptor: (Lcom/mojang/serialization/DataResult$PartialResult;Ljava/util/function/Function;)Lcom/mojang/serialization/DataResult$PartialResult;
+
+  private static com.mojang.datafixers.util.Either lambda$ap$21(com.mojang.serialization.DataResult, java.lang.Object);
+    descriptor: (Lcom/mojang/serialization/DataResult;Ljava/lang/Object;)Lcom/mojang/datafixers/util/Either;
+
+  private static com.mojang.serialization.DataResult$PartialResult lambda$ap$20(java.lang.Object, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Ljava/lang/Object;Lcom/mojang/serialization/DataResult$PartialResult;)Lcom/mojang/serialization/DataResult$PartialResult;
+
+  private static java.lang.Object lambda$ap$19(java.lang.Object, java.util.function.Function);
+    descriptor: (Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+
+  private static java.lang.Object lambda$ap$18(java.lang.Object, java.util.function.Function);
+    descriptor: (Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+
+  private com.mojang.serialization.DataResult lambda$flatMap$17(java.util.function.Function, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Ljava/util/function/Function;Lcom/mojang/serialization/DataResult$PartialResult;)Lcom/mojang/serialization/DataResult;
+
+  private com.mojang.serialization.DataResult lambda$flatMap$16(com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Lcom/mojang/serialization/DataResult$PartialResult;)Lcom/mojang/serialization/DataResult;
+
+  private com.mojang.serialization.DataResult lambda$flatMap$15(java.util.function.Function, com.mojang.serialization.DataResult$PartialResult, java.lang.Object);
+    descriptor: (Ljava/util/function/Function;Lcom/mojang/serialization/DataResult$PartialResult;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  private static com.mojang.serialization.DataResult$PartialResult lambda$flatMap$14(com.mojang.serialization.DataResult$PartialResult, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Lcom/mojang/serialization/DataResult$PartialResult;Lcom/mojang/serialization/DataResult$PartialResult;)Lcom/mojang/serialization/DataResult$PartialResult;
+
+  private static java.lang.String lambda$flatMap$13(com.mojang.serialization.DataResult$PartialResult, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Lcom/mojang/serialization/DataResult$PartialResult;Lcom/mojang/serialization/DataResult$PartialResult;)Ljava/lang/String;
+
+  private static com.mojang.serialization.DataResult$PartialResult lambda$flatMap$12(com.mojang.serialization.DataResult$PartialResult, java.lang.Object);
+    descriptor: (Lcom/mojang/serialization/DataResult$PartialResult;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult$PartialResult;
+
+  private com.mojang.serialization.DataResult lambda$flatMap$11(java.util.function.Function, java.lang.Object);
+    descriptor: (Ljava/util/function/Function;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  private com.mojang.serialization.DataResult lambda$promotePartial$10(java.util.function.Consumer, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Ljava/util/function/Consumer;Lcom/mojang/serialization/DataResult$PartialResult;)Lcom/mojang/serialization/DataResult;
+
+  private com.mojang.serialization.DataResult lambda$promotePartial$9(com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Lcom/mojang/serialization/DataResult$PartialResult;)Lcom/mojang/serialization/DataResult;
+
+  private com.mojang.serialization.DataResult lambda$promotePartial$8(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  private com.mojang.serialization.DataResult lambda$promotePartial$7(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  private static com.mojang.serialization.DataResult$PartialResult lambda$map$6(java.util.function.Function, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Ljava/util/function/Function;Lcom/mojang/serialization/DataResult$PartialResult;)Lcom/mojang/serialization/DataResult$PartialResult;
+
+  private static java.lang.Object lambda$getOrThrow$5(java.util.function.Consumer, boolean, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Ljava/util/function/Consumer;ZLcom/mojang/serialization/DataResult$PartialResult;)Ljava/lang/Object;
+
+  private static java.lang.Object lambda$getOrThrow$4(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/Object;
+
+  private static java.util.Optional lambda$resultOrPartial$3(java.util.function.Consumer, com.mojang.serialization.DataResult$PartialResult);
+    descriptor: (Ljava/util/function/Consumer;Lcom/mojang/serialization/DataResult$PartialResult;)Ljava/util/Optional;
+
+  private static com.mojang.serialization.DataResult lambda$partialGet$2(java.util.function.Function, java.util.function.Supplier, java.lang.Object);
+    descriptor: (Ljava/util/function/Function;Ljava/util/function/Supplier;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  private static com.mojang.serialization.DataResult lambda$partialGet$1(java.util.function.Supplier, java.lang.Object);
+    descriptor: (Ljava/util/function/Supplier;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+
+  private static java.lang.String lambda$partialGet$0(java.util.function.Supplier, java.lang.Object);
+    descriptor: (Ljava/util/function/Supplier;Ljava/lang/Object;)Ljava/lang/String;
+}

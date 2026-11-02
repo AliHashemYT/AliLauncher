@@ -1,0 +1,280 @@
+Compiled from "SourceFile"
+public final class dhn extends ddy {
+  public static final com.mojang.serialization.Codec<dhn> c;
+    descriptor: Lcom/mojang/serialization/Codec;
+  private static final dcb d;
+    descriptor: Ldcb;
+  private final he<dhp> e;
+    descriptor: Lhe;
+  private final java.util.function.Supplier<dgw$a> f;
+    descriptor: Ljava/util/function/Supplier;
+  public dhn(cno, he<dhp>);
+    descriptor: (Lcno;Lhe;)V
+
+  private static dgw$a a(dhp);
+    descriptor: (Ldhp;)Ldgw$a;
+
+  public java.util.concurrent.CompletableFuture<ddx> a(java.util.concurrent.Executor, dhy, dim, cne, ddx);
+    descriptor: (Ljava/util/concurrent/Executor;Ldhy;Ldim;Lcne;Lddx;)Ljava/util/concurrent/CompletableFuture;
+
+  private void a(dim, dhy, cne, ddx);
+    descriptor: (Ldim;Ldhy;Lcne;Lddx;)V
+
+  private dho a(ddx, cne, dim, dhy);
+    descriptor: (Lddx;Lcne;Ldim;Ldhy;)Ldho;
+
+  protected com.mojang.serialization.Codec<? extends ddy> a();
+    descriptor: ()Lcom/mojang/serialization/Codec;
+
+  public he<dhp> g();
+    descriptor: ()Lhe;
+
+  public boolean a(acp<dhp>);
+    descriptor: (Lacp;)Z
+
+  public int a(int, int, dhk$a, cmo, dhy);
+    descriptor: (IILdhk$a;Lcmo;Ldhy;)I
+
+  public cmy a(int, int, cmo, dhy);
+    descriptor: (IILcmo;Ldhy;)Lcmy;
+
+  public void a(java.util.List<java.lang.String>, dhy, gu);
+    descriptor: (Ljava/util/List;Ldhy;Lgu;)V
+
+  private java.util.OptionalInt a(cmo, dhy, int, int, org.apache.commons.lang3.mutable.MutableObject<cmy>, java.util.function.Predicate<dcb>);
+    descriptor: (Lcmo;Ldhy;IILorg/apache/commons/lang3/mutable/MutableObject;Ljava/util/function/Predicate;)Ljava/util/OptionalInt;
+
+  public void a(aim, cne, dhy, ddx);
+    descriptor: (Laim;Lcne;Ldhy;Lddx;)V
+
+  public void a(ddx, dih, dhy, cne, cnm, hr<cnk>, dim);
+    descriptor: (Lddx;Ldih;Ldhy;Lcne;Lcnm;Lhr;Ldim;)V
+
+  public void a(aim, long, dhy, cnm, cne, ddx, dhg$a);
+    descriptor: (Laim;JLdhy;Lcnm;Lcne;Lddx;Ldhg$a;)V
+
+  public java.util.concurrent.CompletableFuture<ddx> a(java.util.concurrent.Executor, dim, dhy, cne, ddx);
+    descriptor: (Ljava/util/concurrent/Executor;Ldim;Ldhy;Lcne;Lddx;)Ljava/util/concurrent/CompletableFuture;
+
+  private ddx a(dim, cne, dhy, ddx, int, int);
+    descriptor: (Ldim;Lcne;Ldhy;Lddx;II)Lddx;
+
+  private dcb a(dho, int, int, int, dcb);
+    descriptor: (Ldho;IIILdcb;)Ldcb;
+
+  public int d();
+    descriptor: ()I
+
+  public int e();
+    descriptor: ()I
+
+  public int f();
+    descriptor: ()I
+
+  public void a(aim);
+    descriptor: (Laim;)V
+
+  private dho a(cne, dim, dhy, ddx);
+    descriptor: (Lcne;Ldim;Ldhy;Lddx;)Ldho;
+
+  private static void a(java.util.Set, ddx, java.lang.Throwable);
+    descriptor: (Ljava/util/Set;Lddx;Ljava/lang/Throwable;)V
+
+  private ddx b(dim, cne, dhy, ddx, int, int);
+    descriptor: (Ldim;Lcne;Ldhy;Lddx;II)Lddx;
+
+  private cnl a(clt, dhy);
+    descriptor: (Lclt;Ldhy;)Lcnl;
+
+  private dho a(cne, aim, dhy, ddx);
+    descriptor: (Lcne;Laim;Ldhy;Lddx;)Ldho;
+
+  private he a(dhy, int, int, int);
+    descriptor: (Ldhy;III)Lhe;
+
+  private dho b(cne, dim, dhy, ddx);
+    descriptor: (Lcne;Ldim;Ldhy;Lddx;)Ldho;
+
+  private dho c(cne, dim, dhy, ddx);
+    descriptor: (Lcne;Ldim;Ldhy;Lddx;)Ldho;
+
+  private ddx b(dim, dhy, cne, ddx);
+    descriptor: (Ldim;Ldhy;Lcne;Lddx;)Lddx;
+
+  private static dgw$b a(dgw$b, int, dgw$b, dgw$b, int, int, int);
+    descriptor: (Ldgw$b;ILdgw$b;Ldgw$b;III)Ldgw$b;
+
+  private static dgw$a b(he);
+    descriptor: (Lhe;)Ldgw$a;
+
+  private static com.mojang.datafixers.kinds.App a(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+    descriptor: (Lcom/mojang/serialization/codecs/RecordCodecBuilder$Instance;)Lcom/mojang/datafixers/kinds/App;
+
+  private static he a(dhn);
+    descriptor: (Ldhn;)Lhe;
+
+  private static cno b(dhn);
+    descriptor: (Ldhn;)Lcno;
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "SourceFile"
+public final class dfe implements java.lang.AutoCloseable {
+  public static final java.lang.String a;
+    descriptor: Ljava/lang/String;
+  private static final int b;
+    descriptor: I
+  private final it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap<dfd> c;
+    descriptor: Lit/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap;
+  private final java.nio.file.Path d;
+    descriptor: Ljava/nio/file/Path;
+  private final boolean e;
+    descriptor: Z
+  dfe(java.nio.file.Path, boolean);
+    descriptor: (Ljava/nio/file/Path;Z)V
+
+  private dfd b(clt) throws java.io.IOException;
+    descriptor: (Lclt;)Ldfd;
+
+  public qr a(clt) throws java.io.IOException;
+    descriptor: (Lclt;)Lqr;
+
+  public void a(clt, rh) throws java.io.IOException;
+    descriptor: (Lclt;Lrh;)V
+
+  protected void a(clt, qr) throws java.io.IOException;
+    descriptor: (Lclt;Lqr;)V
+
+  public void close() throws java.io.IOException;
+    descriptor: ()V
+
+  public void a() throws java.io.IOException;
+    descriptor: ()V
+}
+Compiled from "SourceFile"
+public class dfd implements java.lang.AutoCloseable {
+  private static final org.slf4j.Logger c;
+    descriptor: Lorg/slf4j/Logger;
+  private static final int d;
+    descriptor: I
+  protected static final int a;
+    descriptor: I
+  private static final int e;
+    descriptor: I
+  private static final int f;
+    descriptor: I
+  private static final java.nio.ByteBuffer g;
+    descriptor: Ljava/nio/ByteBuffer;
+  private static final java.lang.String h;
+    descriptor: Ljava/lang/String;
+  private static final int i;
+    descriptor: I
+  private static final int j;
+    descriptor: I
+  private static final int k;
+    descriptor: I
+  private final java.nio.channels.FileChannel l;
+    descriptor: Ljava/nio/channels/FileChannel;
+  private final java.nio.file.Path m;
+    descriptor: Ljava/nio/file/Path;
+  final dff n;
+    descriptor: Ldff;
+  private final java.nio.ByteBuffer o;
+    descriptor: Ljava/nio/ByteBuffer;
+  private final java.nio.IntBuffer p;
+    descriptor: Ljava/nio/IntBuffer;
+  private final java.nio.IntBuffer q;
+    descriptor: Ljava/nio/IntBuffer;
+  protected final dfc b;
+    descriptor: Ldfc;
+  public dfd(java.nio.file.Path, java.nio.file.Path, boolean) throws java.io.IOException;
+    descriptor: (Ljava/nio/file/Path;Ljava/nio/file/Path;Z)V
+
+  public dfd(java.nio.file.Path, java.nio.file.Path, dff, boolean) throws java.io.IOException;
+    descriptor: (Ljava/nio/file/Path;Ljava/nio/file/Path;Ldff;Z)V
+
+  private java.nio.file.Path f(clt);
+    descriptor: (Lclt;)Ljava/nio/file/Path;
+
+  public synchronized java.io.DataInputStream a(clt) throws java.io.IOException;
+    descriptor: (Lclt;)Ljava/io/DataInputStream;
+
+  private static int b();
+    descriptor: ()I
+
+  private static boolean a(byte);
+    descriptor: (B)Z
+
+  private static byte b(byte);
+    descriptor: (B)B
+
+  private java.io.DataInputStream a(clt, byte, java.io.InputStream) throws java.io.IOException;
+    descriptor: (Lclt;BLjava/io/InputStream;)Ljava/io/DataInputStream;
+
+  private java.io.DataInputStream a(clt, byte) throws java.io.IOException;
+    descriptor: (Lclt;B)Ljava/io/DataInputStream;
+
+  private static java.io.ByteArrayInputStream a(java.nio.ByteBuffer, int);
+    descriptor: (Ljava/nio/ByteBuffer;I)Ljava/io/ByteArrayInputStream;
+
+  private int a(int, int);
+    descriptor: (II)I
+
+  private static int a(int);
+    descriptor: (I)I
+
+  private static int b(int);
+    descriptor: (I)I
+
+  private static int c(int);
+    descriptor: (I)I
+
+  public boolean b(clt);
+    descriptor: (Lclt;)Z
+
+  public java.io.DataOutputStream c(clt) throws java.io.IOException;
+    descriptor: (Lclt;)Ljava/io/DataOutputStream;
+
+  public void a() throws java.io.IOException;
+    descriptor: ()V
+
+  public void d(clt) throws java.io.IOException;
+    descriptor: (Lclt;)V
+
+  protected synchronized void a(clt, java.nio.ByteBuffer) throws java.io.IOException;
+    descriptor: (Lclt;Ljava/nio/ByteBuffer;)V
+
+  private java.nio.ByteBuffer c();
+    descriptor: ()Ljava/nio/ByteBuffer;
+
+  private dfd$b a(java.nio.file.Path, java.nio.ByteBuffer) throws java.io.IOException;
+    descriptor: (Ljava/nio/file/Path;Ljava/nio/ByteBuffer;)Ldfd$b;
+
+  private void d() throws java.io.IOException;
+    descriptor: ()V
+
+  private int g(clt);
+    descriptor: (Lclt;)I
+
+  public boolean e(clt);
+    descriptor: (Lclt;)Z
+
+  private static int h(clt);
+    descriptor: (Lclt;)I
+
+  public void close() throws java.io.IOException;
+    descriptor: ()V
+
+  private void e() throws java.io.IOException;
+    descriptor: ()V
+
+  private static void a(java.nio.file.Path, java.nio.file.Path) throws java.io.IOException;
+    descriptor: (Ljava/nio/file/Path;Ljava/nio/file/Path;)V
+
+  private void i(clt) throws java.io.IOException;
+    descriptor: (Lclt;)V
+
+  static {};
+    descriptor: ()V
+}

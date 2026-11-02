@@ -1,0 +1,98 @@
+[
+  {
+    "owner": "aii",
+    "descriptor": "()V",
+    "name": "b",
+    "named": "tick"
+  },
+  {
+    "owner": "aii",
+    "descriptor": "()V",
+    "name": "f",
+    "named": "runTasks"
+  },
+  {
+    "owner": "ddy",
+    "descriptor": "(Laim;JLdhy;Lcnm;Lcne;Lddx;Ldhg$a;)V",
+    "name": "a",
+    "named": "carve"
+  },
+  {
+    "owner": "ddy",
+    "descriptor": "(Laim;Lcne;Ldhy;Lddx;)V",
+    "name": "a",
+    "named": "buildSurface"
+  },
+  {
+    "owner": "ddy",
+    "descriptor": "(Lcng;Lcne;Lddx;)V",
+    "name": "a",
+    "named": "addStructureReferences"
+  },
+  {
+    "owner": "ddy",
+    "descriptor": "(Lcng;Lddx;Lcne;)V",
+    "name": "a",
+    "named": "generateFeatures"
+  },
+  {
+    "owner": "ddy",
+    "descriptor": "(Ljava/util/concurrent/Executor;Ldhy;Ldim;Lcne;Lddx;)Ljava/util/concurrent/CompletableFuture;",
+    "name": "a",
+    "named": "populateBiomes"
+  },
+  {
+    "owner": "ddy",
+    "descriptor": "(Ljava/util/concurrent/Executor;Ldim;Ldhy;Lcne;Lddx;)Ljava/util/concurrent/CompletableFuture;",
+    "name": "a",
+    "named": "populateNoise"
+  },
+  {
+    "owner": "dec",
+    "descriptor": "(Laif;Ldvu;Laii;Ljava/util/function/Function;Lddx;)Ljava/util/concurrent/CompletableFuture;",
+    "name": "a",
+    "named": "runLoadTask"
+  },
+  {
+    "owner": "dec",
+    "descriptor": "(Ljava/util/concurrent/Executor;Laif;Lddy;Ldvu;Laii;Ljava/util/function/Function;Ljava/util/List;)Ljava/util/concurrent/CompletableFuture;",
+    "name": "a",
+    "named": "runGenerationTask"
+  },
+  {
+    "owner": "dey",
+    "descriptor": "(Laif;Lbqz;Lclt;Lqr;)Ldes;",
+    "name": "a",
+    "named": "deserialize"
+  },
+  {
+    "owner": "dey",
+    "descriptor": "(Laif;Lddx;)Lqr;",
+    "name": "a",
+    "named": "serialize"
+  },
+  {
+    "owner": "dfd",
+    "descriptor": "(Lclt;Ljava/nio/ByteBuffer;)V",
+    "name": "a",
+    "named": "writeChunk"
+  },
+  {
+    "owner": "dhn",
+    "descriptor": "(Lddx;Ldih;Ldhy;Lcne;Lcnm;Lhr;Ldim;)V",
+    "name": "a",
+    "named": "buildSurface"
+  },
+  {
+    "owner": "dhn",
+    "descriptor": "(Ldim;Lcne;Ldhy;Lddx;II)Lddx;",
+    "name": "a",
+    "named": "populateNoise"
+  },
+  {
+    "owner": "dhn",
+    "descriptor": "(Ldim;Ldhy;Lcne;Lddx;)V",
+    "name": "a",
+    "named": "populateBiomes"
+  }
+]

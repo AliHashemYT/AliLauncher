@@ -1,0 +1,1607 @@
+Compiled from "SourceFile"
+public class dey {
+  private static final com.mojang.serialization.Codec<deq<dcb>> h;
+    descriptor: Lcom/mojang/serialization/Codec;
+
+  private static final org.slf4j.Logger i;
+    descriptor: Lorg/slf4j/Logger;
+
+  private static final java.lang.String j;
+    descriptor: Ljava/lang/String;
+
+  private static final java.lang.String k;
+    descriptor: Ljava/lang/String;
+
+  private static final java.lang.String l;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String a;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String b;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String c;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String d;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String e;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String f;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String g;
+    descriptor: Ljava/lang/String;
+
+  public dey();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #83                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static des a(aif, bqz, clt, qr);
+    descriptor: (Laif;Lbqz;Lclt;Lqr;)Ldes;
+    Code:
+       0: new           #88                 // class clt
+       3: dup
+       4: aload_3
+       5: ldc           #63                 // String xPos
+       7: invokevirtual #93                 // Method qr.h:(Ljava/lang/String;)I
+      10: aload_3
+      11: ldc           #66                 // String zPos
+      13: invokevirtual #93                 // Method qr.h:(Ljava/lang/String;)I
+      16: invokespecial #96                 // Method clt."<init>":(II)V
+      19: astore        4
+      21: aload_2
+      22: aload         4
+      24: invokestatic  #102                // Method java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      27: ifne          57
+      30: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+      33: ldc           #106                // String Chunk file at {} is in the wrong location; relocating. (Expected {}, got {})
+      35: iconst_3
+      36: anewarray     #4                  // class java/lang/Object
+      39: dup
+      40: iconst_0
+      41: aload_2
+      42: aastore
+      43: dup
+      44: iconst_1
+      45: aload_2
+      46: aastore
+      47: dup
+      48: iconst_2
+      49: aload         4
+      51: aastore
+      52: invokeinterface #112,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+      57: aload_3
+      58: ldc           #55                 // String UpgradeData
+      60: bipush        10
+      62: invokevirtual #115                // Method qr.b:(Ljava/lang/String;I)Z
+      65: ifeq          85
+      68: new           #117                // class dev
+      71: dup
+      72: aload_3
+      73: ldc           #55                 // String UpgradeData
+      75: invokevirtual #121                // Method qr.p:(Ljava/lang/String;)Lqr;
+      78: aload_0
+      79: invokespecial #124                // Method dev."<init>":(Lqr;Lcmo;)V
+      82: goto          88
+      85: getstatic     #127                // Field dev.a:Ldev;
+      88: astore        5
+      90: aload_3
+      91: ldc           #70                 // String isLightOn
+      93: invokevirtual #131                // Method qr.q:(Ljava/lang/String;)Z
+      96: istore        6
+      98: aload_3
+      99: ldc           #73                 // String sections
+     101: bipush        10
+     103: invokevirtual #134                // Method qr.c:(Ljava/lang/String;I)Lqx;
+     106: astore        7
+     108: aload_0
+     109: invokevirtual #140                // Method aif.ak:()I
+     112: istore        8
+     114: iload         8
+     116: anewarray     #142                // class dej
+     119: astore        9
+     121: aload_0
+     122: invokevirtual #146                // Method aif.x_:()Ldfk;
+     125: invokevirtual #151                // Method dfk.g:()Z
+     128: istore        10
+     130: aload_0
+     131: invokevirtual #154                // Method aif.k:()Laid;
+     134: astore        11
+     136: aload         11
+     138: invokevirtual #159                // Method deb.p:()Ldwt;
+     141: astore        12
+     143: aload_0
+     144: invokevirtual #163                // Method aif.B_:()Lhs;
+     147: getstatic     #169                // Field jc.ap:Lacp;
+     150: invokeinterface #174,  2          // InterfaceMethod hs.d:(Lacp;)Lhr;
+     155: astore        13
+     157: aload         13
+     159: invokestatic  #177                // Method a:(Lhr;)Lcom/mojang/serialization/Codec;
+     162: astore        14
+     164: iconst_0
+     165: istore        15
+     167: iconst_0
+     168: istore        16
+     170: iload         16
+     172: aload         7
+     174: invokevirtual #192                // Method qx.size:()I
+     177: if_icmpge     570
+     180: aload         7
+     182: iload         16
+     184: invokevirtual #195                // Method qx.a:(I)Lqr;
+     187: astore        17
+     189: aload         17
+     191: ldc           #197                // String Y
+     193: invokevirtual #200                // Method qr.f:(Ljava/lang/String;)B
+     196: istore        18
+     198: aload_0
+     199: iload         18
+     201: invokevirtual #203                // Method aif.f:(I)I
+     204: istore        19
+     206: iload         19
+     208: iflt          438
+     211: iload         19
+     213: aload         9
+     215: arraylength
+     216: if_icmpge     438
+     219: aload         17
+     221: ldc           #205                // String block_states
+     223: bipush        10
+     225: invokevirtual #115                // Method qr.b:(Ljava/lang/String;I)Z
+     228: ifeq          285
+     231: getstatic     #207                // Field h:Lcom/mojang/serialization/Codec;
+     234: getstatic     #212                // Field rc.a:Lrc;
+     237: aload         17
+     239: ldc           #205                // String block_states
+     241: invokevirtual #121                // Method qr.p:(Ljava/lang/String;)Lqr;
+     244: invokeinterface #216,  3          // InterfaceMethod com/mojang/serialization/Codec.parse:(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+     249: aload_2
+     250: iload         18
+     252: invokedynamic #235,  0            // InvokeDynamic #0:accept:(Lclt;I)Ljava/util/function/Consumer;
+     257: invokevirtual #241                // Method com/mojang/serialization/DataResult.promotePartial:(Ljava/util/function/Consumer;)Lcom/mojang/serialization/DataResult;
+     260: iconst_0
+     261: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+     264: dup
+     265: invokestatic  #245                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     268: pop
+     269: invokedynamic #251,  0            // InvokeDynamic #1:accept:(Lorg/slf4j/Logger;)Ljava/util/function/Consumer;
+     274: invokevirtual #255                // Method com/mojang/serialization/DataResult.getOrThrow:(ZLjava/util/function/Consumer;)Ljava/lang/Object;
+     277: checkcast     #9                  // class deq
+     280: astore        20
+     282: goto          306
+     285: new           #9                  // class deq
+     288: dup
+     289: getstatic     #261                // Field cpn.o:Lhk;
+     292: getstatic     #266                // Field cpo.a:Lcpn;
+     295: invokevirtual #270                // Method cpn.n:()Ldcb;
+     298: getstatic     #273                // Field deq$d.d:Ldeq$d;
+     301: invokespecial #276                // Method deq."<init>":(Lhj;Ljava/lang/Object;Ldeq$d;)V
+     304: astore        20
+     306: aload         17
+     308: ldc_w         #278                // String biomes
+     311: bipush        10
+     313: invokevirtual #115                // Method qr.b:(Ljava/lang/String;I)Z
+     316: ifeq          373
+     319: aload         14
+     321: getstatic     #212                // Field rc.a:Lrc;
+     324: aload         17
+     326: ldc_w         #278                // String biomes
+     329: invokevirtual #121                // Method qr.p:(Ljava/lang/String;)Lqr;
+     332: invokeinterface #216,  3          // InterfaceMethod com/mojang/serialization/Codec.parse:(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+     337: aload_2
+     338: iload         18
+     340: invokedynamic #282,  0            // InvokeDynamic #2:accept:(Lclt;I)Ljava/util/function/Consumer;
+     345: invokevirtual #241                // Method com/mojang/serialization/DataResult.promotePartial:(Ljava/util/function/Consumer;)Lcom/mojang/serialization/DataResult;
+     348: iconst_0
+     349: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+     352: dup
+     353: invokestatic  #245                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     356: pop
+     357: invokedynamic #251,  0            // InvokeDynamic #1:accept:(Lorg/slf4j/Logger;)Ljava/util/function/Consumer;
+     362: invokevirtual #255                // Method com/mojang/serialization/DataResult.getOrThrow:(ZLjava/util/function/Consumer;)Ljava/lang/Object;
+     365: checkcast     #284                // class der
+     368: astore        21
+     370: goto          402
+     373: new           #9                  // class deq
+     376: dup
+     377: aload         13
+     379: invokeinterface #288,  1          // InterfaceMethod hr.t:()Lhj;
+     384: aload         13
+     386: getstatic     #292                // Field cnr.b:Lacp;
+     389: invokeinterface #295,  2          // InterfaceMethod hr.f:(Lacp;)Lhe$c;
+     394: getstatic     #297                // Field deq$d.e:Ldeq$d;
+     397: invokespecial #276                // Method deq."<init>":(Lhj;Ljava/lang/Object;Ldeq$d;)V
+     400: astore        21
+     402: new           #142                // class dej
+     405: dup
+     406: aload         20
+     408: aload         21
+     410: invokespecial #300                // Method dej."<init>":(Ldeq;Lder;)V
+     413: astore        22
+     415: aload         9
+     417: iload         19
+     419: aload         22
+     421: aastore
+     422: aload_2
+     423: iload         18
+     425: invokestatic  #305                // Method hx.a:(Lclt;I)Lhx;
+     428: astore        23
+     430: aload_1
+     431: aload         23
+     433: aload         22
+     435: invokevirtual #308                // Method bqz.a:(Lhx;Ldej;)V
+     438: aload         17
+     440: ldc           #76                 // String BlockLight
+     442: bipush        7
+     444: invokevirtual #115                // Method qr.b:(Ljava/lang/String;I)Z
+     447: istore        20
+     449: iload         10
+     451: ifeq          470
+     454: aload         17
+     456: ldc           #79                 // String SkyLight
+     458: bipush        7
+     460: invokevirtual #115                // Method qr.b:(Ljava/lang/String;I)Z
+     463: ifeq          470
+     466: iconst_1
+     467: goto          471
+     470: iconst_0
+     471: istore        21
+     473: iload         20
+     475: ifne          483
+     478: iload         21
+     480: ifeq          564
+     483: iload         15
+     485: ifne          498
+     488: aload         12
+     490: aload_2
+     491: iconst_1
+     492: invokevirtual #311                // Method dwt.b:(Lclt;Z)V
+     495: iconst_1
+     496: istore        15
+     498: iload         20
+     500: ifeq          531
+     503: aload         12
+     505: getstatic     #316                // Field cmv.b:Lcmv;
+     508: aload_2
+     509: iload         18
+     511: invokestatic  #305                // Method hx.a:(Lclt;I)Lhx;
+     514: new           #318                // class ded
+     517: dup
+     518: aload         17
+     520: ldc           #76                 // String BlockLight
+     522: invokevirtual #322                // Method qr.m:(Ljava/lang/String;)[B
+     525: invokespecial #325                // Method ded."<init>":([B)V
+     528: invokevirtual #328                // Method dwt.a:(Lcmv;Lhx;Lded;)V
+     531: iload         21
+     533: ifeq          564
+     536: aload         12
+     538: getstatic     #330                // Field cmv.a:Lcmv;
+     541: aload_2
+     542: iload         18
+     544: invokestatic  #305                // Method hx.a:(Lclt;I)Lhx;
+     547: new           #318                // class ded
+     550: dup
+     551: aload         17
+     553: ldc           #79                 // String SkyLight
+     555: invokevirtual #322                // Method qr.m:(Ljava/lang/String;)[B
+     558: invokespecial #325                // Method ded."<init>":([B)V
+     561: invokevirtual #328                // Method dwt.a:(Lcmv;Lhx;Lded;)V
+     564: iinc          16, 1
+     567: goto          170
+     570: aload_3
+     571: ldc_w         #332                // String InhabitedTime
+     574: invokevirtual #335                // Method qr.i:(Ljava/lang/String;)J
+     577: lstore        16
+     579: aload_3
+     580: invokestatic  #338                // Method a:(Lqr;)Ldec$a;
+     583: astore        18
+     585: aload_3
+     586: ldc_w         #340                // String blending_data
+     589: bipush        10
+     591: invokevirtual #115                // Method qr.b:(Ljava/lang/String;I)Z
+     594: ifeq          650
+     597: getstatic     #344                // Field din.e:Lcom/mojang/serialization/Codec;
+     600: new           #346                // class com/mojang/serialization/Dynamic
+     603: dup
+     604: getstatic     #212                // Field rc.a:Lrc;
+     607: aload_3
+     608: ldc_w         #340                // String blending_data
+     611: invokevirtual #121                // Method qr.p:(Ljava/lang/String;)Lqr;
+     614: invokespecial #349                // Method com/mojang/serialization/Dynamic."<init>":(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;)V
+     617: invokeinterface #352,  2          // InterfaceMethod com/mojang/serialization/Codec.parse:(Lcom/mojang/serialization/Dynamic;)Lcom/mojang/serialization/DataResult;
+     622: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+     625: dup
+     626: invokestatic  #245                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     629: pop
+     630: invokedynamic #251,  0            // InvokeDynamic #1:accept:(Lorg/slf4j/Logger;)Ljava/util/function/Consumer;
+     635: invokevirtual #356                // Method com/mojang/serialization/DataResult.resultOrPartial:(Ljava/util/function/Consumer;)Ljava/util/Optional;
+     638: aconst_null
+     639: invokevirtual #361                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+     642: checkcast     #342                // class din
+     645: astore        19
+     647: goto          653
+     650: aconst_null
+     651: astore        19
+     653: aload         18
+     655: getstatic     #364                // Field dec$a.b:Ldec$a;
+     658: if_acmpne     733
+     661: aload_3
+     662: ldc           #58                 // String block_ticks
+     664: bipush        10
+     666: invokevirtual #134                // Method qr.c:(Ljava/lang/String;I)Lqx;
+     669: invokedynamic #374,  0            // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+     674: aload_2
+     675: invokestatic  #379                // Method efo.a:(Lqx;Ljava/util/function/Function;Lclt;)Lefo;
+     678: astore        21
+     680: aload_3
+     681: ldc           #61                 // String fluid_ticks
+     683: bipush        10
+     685: invokevirtual #134                // Method qr.c:(Ljava/lang/String;I)Lqx;
+     688: invokedynamic #383,  0            // InvokeDynamic #4:apply:()Ljava/util/function/Function;
+     693: aload_2
+     694: invokestatic  #379                // Method efo.a:(Lqx;Ljava/util/function/Function;Lclt;)Lefo;
+     697: astore        22
+     699: new           #24                 // class dei
+     702: dup
+     703: aload_0
+     704: invokevirtual #387                // Method aif.C:()Laif;
+     707: aload_2
+     708: aload         5
+     710: aload         21
+     712: aload         22
+     714: lload         16
+     716: aload         9
+     718: aload_0
+     719: aload_3
+     720: invokestatic  #390                // Method a:(Laif;Lqr;)Ldei$c;
+     723: aload         19
+     725: invokespecial #393                // Method dei."<init>":(Lcmm;Lclt;Ldev;Lefo;Lefo;J[Ldej;Ldei$c;Ldin;)V
+     728: astore        20
+     730: goto          910
+     733: aload_3
+     734: ldc           #58                 // String block_ticks
+     736: bipush        10
+     738: invokevirtual #134                // Method qr.c:(Ljava/lang/String;I)Lqx;
+     741: invokedynamic #397,  0            // InvokeDynamic #5:apply:()Ljava/util/function/Function;
+     746: aload_2
+     747: invokestatic  #402                // Method efr.a:(Lqx;Ljava/util/function/Function;Lclt;)Lefr;
+     750: astore        21
+     752: aload_3
+     753: ldc           #61                 // String fluid_ticks
+     755: bipush        10
+     757: invokevirtual #134                // Method qr.c:(Ljava/lang/String;I)Lqx;
+     760: invokedynamic #406,  0            // InvokeDynamic #6:apply:()Ljava/util/function/Function;
+     765: aload_2
+     766: invokestatic  #402                // Method efr.a:(Lqx;Ljava/util/function/Function;Lclt;)Lefr;
+     769: astore        22
+     771: new           #408                // class des
+     774: dup
+     775: aload_2
+     776: aload         5
+     778: aload         9
+     780: aload         21
+     782: aload         22
+     784: aload_0
+     785: aload         13
+     787: aload         19
+     789: invokespecial #411                // Method des."<init>":(Lclt;Ldev;[Ldej;Lefr;Lefr;Lcmo;Lhr;Ldin;)V
+     792: astore        23
+     794: aload         23
+     796: astore        20
+     798: aload         20
+     800: lload         16
+     802: invokevirtual #414                // Method ddx.b:(J)V
+     805: aload_3
+     806: ldc_w         #416                // String below_zero_retrogen
+     809: bipush        10
+     811: invokevirtual #115                // Method qr.b:(Ljava/lang/String;I)Z
+     814: ifeq          873
+     817: getstatic     #420                // Field dgy.a:Lcom/mojang/serialization/Codec;
+     820: new           #346                // class com/mojang/serialization/Dynamic
+     823: dup
+     824: getstatic     #212                // Field rc.a:Lrc;
+     827: aload_3
+     828: ldc_w         #416                // String below_zero_retrogen
+     831: invokevirtual #121                // Method qr.p:(Ljava/lang/String;)Lqr;
+     834: invokespecial #349                // Method com/mojang/serialization/Dynamic."<init>":(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;)V
+     837: invokeinterface #352,  2          // InterfaceMethod com/mojang/serialization/Codec.parse:(Lcom/mojang/serialization/Dynamic;)Lcom/mojang/serialization/DataResult;
+     842: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+     845: dup
+     846: invokestatic  #245                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     849: pop
+     850: invokedynamic #251,  0            // InvokeDynamic #1:accept:(Lorg/slf4j/Logger;)Ljava/util/function/Consumer;
+     855: invokevirtual #356                // Method com/mojang/serialization/DataResult.resultOrPartial:(Ljava/util/function/Consumer;)Ljava/util/Optional;
+     858: aload         23
+     860: dup
+     861: invokestatic  #245                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     864: pop
+     865: invokedynamic #428,  0            // InvokeDynamic #7:accept:(Ldes;)Ljava/util/function/Consumer;
+     870: invokevirtual #432                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     873: aload_3
+     874: ldc_w         #434                // String Status
+     877: invokevirtual #437                // Method qr.l:(Ljava/lang/String;)Ljava/lang/String;
+     880: invokestatic  #440                // Method dec.a:(Ljava/lang/String;)Ldec;
+     883: astore        24
+     885: aload         23
+     887: aload         24
+     889: invokevirtual #443                // Method des.a:(Ldec;)V
+     892: aload         24
+     894: getstatic     #446                // Field dec.k:Ldec;
+     897: invokevirtual #449                // Method dec.b:(Ldec;)Z
+     900: ifeq          910
+     903: aload         23
+     905: aload         12
+     907: invokevirtual #452                // Method des.a:(Ldwt;)V
+     910: aload         20
+     912: iload         6
+     914: invokevirtual #455                // Method ddx.b:(Z)V
+     917: aload_3
+     918: ldc           #68                 // String Heightmaps
+     920: invokevirtual #121                // Method qr.p:(Ljava/lang/String;)Lqr;
+     923: astore        21
+     925: ldc           #26                 // class dhk$a
+     927: invokestatic  #461                // Method java/util/EnumSet.noneOf:(Ljava/lang/Class;)Ljava/util/EnumSet;
+     930: astore        22
+     932: aload         20
+     934: invokevirtual #464                // Method ddx.j:()Ldec;
+     937: invokevirtual #467                // Method dec.h:()Ljava/util/EnumSet;
+     940: invokevirtual #471                // Method java/util/EnumSet.iterator:()Ljava/util/Iterator;
+     943: astore        23
+     945: aload         23
+     947: invokeinterface #476,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     952: ifeq          1014
+     955: aload         23
+     957: invokeinterface #480,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     962: checkcast     #26                 // class dhk$a
+     965: astore        24
+     967: aload         24
+     969: invokevirtual #483                // Method dhk$a.a:()Ljava/lang/String;
+     972: astore        25
+     974: aload         21
+     976: aload         25
+     978: bipush        12
+     980: invokevirtual #115                // Method qr.b:(Ljava/lang/String;I)Z
+     983: ifeq          1003
+     986: aload         20
+     988: aload         24
+     990: aload         21
+     992: aload         25
+     994: invokevirtual #486                // Method qr.o:(Ljava/lang/String;)[J
+     997: invokevirtual #489                // Method ddx.a:(Ldhk$a;[J)V
+    1000: goto          1011
+    1003: aload         22
+    1005: aload         24
+    1007: invokevirtual #493                // Method java/util/EnumSet.add:(Ljava/lang/Object;)Z
+    1010: pop
+    1011: goto          945
+    1014: aload         20
+    1016: aload         22
+    1018: invokestatic  #496                // Method dhk.a:(Lddx;Ljava/util/Set;)V
+    1021: aload_3
+    1022: ldc_w         #498                // String structures
+    1025: invokevirtual #121                // Method qr.p:(Ljava/lang/String;)Lqr;
+    1028: astore        23
+    1030: aload         20
+    1032: aload_0
+    1033: invokestatic  #503                // Method dsq.a:(Laif;)Ldsq;
+    1036: aload         23
+    1038: aload_0
+    1039: invokevirtual #507                // Method aif.A:()J
+    1042: invokestatic  #510                // Method a:(Ldsq;Lqr;J)Ljava/util/Map;
+    1045: invokevirtual #513                // Method ddx.a:(Ljava/util/Map;)V
+    1048: aload         20
+    1050: aload_0
+    1051: invokevirtual #163                // Method aif.B_:()Lhs;
+    1054: aload_2
+    1055: aload         23
+    1057: invokestatic  #516                // Method a:(Lhs;Lclt;Lqr;)Ljava/util/Map;
+    1060: invokevirtual #518                // Method ddx.b:(Ljava/util/Map;)V
+    1063: aload_3
+    1064: ldc_w         #520                // String shouldSave
+    1067: invokevirtual #131                // Method qr.q:(Ljava/lang/String;)Z
+    1070: ifeq          1079
+    1073: aload         20
+    1075: iconst_1
+    1076: invokevirtual #522                // Method ddx.a:(Z)V
+    1079: aload_3
+    1080: ldc_w         #524                // String PostProcessing
+    1083: bipush        9
+    1085: invokevirtual #134                // Method qr.c:(Ljava/lang/String;I)Lqx;
+    1088: astore        24
+    1090: iconst_0
+    1091: istore        25
+    1093: iload         25
+    1095: aload         24
+    1097: invokevirtual #192                // Method qx.size:()I
+    1100: if_icmpge     1151
+    1103: aload         24
+    1105: iload         25
+    1107: invokevirtual #527                // Method qx.b:(I)Lqx;
+    1110: astore        26
+    1112: iconst_0
+    1113: istore        27
+    1115: iload         27
+    1117: aload         26
+    1119: invokevirtual #192                // Method qx.size:()I
+    1122: if_icmpge     1145
+    1125: aload         20
+    1127: aload         26
+    1129: iload         27
+    1131: invokevirtual #530                // Method qx.d:(I)S
+    1134: iload         25
+    1136: invokevirtual #533                // Method ddx.a:(SI)V
+    1139: iinc          27, 1
+    1142: goto          1115
+    1145: iinc          25, 1
+    1148: goto          1093
+    1151: aload         18
+    1153: getstatic     #364                // Field dec$a.b:Ldec$a;
+    1156: if_acmpne     1173
+    1159: new           #535                // class deh
+    1162: dup
+    1163: aload         20
+    1165: checkcast     #24                 // class dei
+    1168: iconst_0
+    1169: invokespecial #538                // Method deh."<init>":(Ldei;Z)V
+    1172: areturn
+    1173: aload         20
+    1175: checkcast     #408                // class des
+    1178: astore        25
+    1180: aload_3
+    1181: ldc_w         #540                // String entities
+    1184: bipush        10
+    1186: invokevirtual #134                // Method qr.c:(Ljava/lang/String;I)Lqx;
+    1189: astore        26
+    1191: iconst_0
+    1192: istore        27
+    1194: iload         27
+    1196: aload         26
+    1198: invokevirtual #192                // Method qx.size:()I
+    1201: if_icmpge     1222
+    1204: aload         25
+    1206: aload         26
+    1208: iload         27
+    1210: invokevirtual #195                // Method qx.a:(I)Lqr;
+    1213: invokevirtual #543                // Method des.b:(Lqr;)V
+    1216: iinc          27, 1
+    1219: goto          1194
+    1222: aload_3
+    1223: ldc_w         #545                // String block_entities
+    1226: bipush        10
+    1228: invokevirtual #134                // Method qr.c:(Ljava/lang/String;I)Lqx;
+    1231: astore        27
+    1233: iconst_0
+    1234: istore        28
+    1236: iload         28
+    1238: aload         27
+    1240: invokevirtual #192                // Method qx.size:()I
+    1243: if_icmpge     1268
+    1246: aload         27
+    1248: iload         28
+    1250: invokevirtual #195                // Method qx.a:(I)Lqr;
+    1253: astore        29
+    1255: aload         20
+    1257: aload         29
+    1259: invokevirtual #547                // Method ddx.a:(Lqr;)V
+    1262: iinc          28, 1
+    1265: goto          1236
+    1268: aload_3
+    1269: ldc_w         #549                // String CarvingMasks
+    1272: invokevirtual #121                // Method qr.p:(Ljava/lang/String;)Lqr;
+    1275: astore        28
+    1277: aload         28
+    1279: invokevirtual #552                // Method qr.e:()Ljava/util/Set;
+    1282: invokeinterface #555,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+    1287: astore        29
+    1289: aload         29
+    1291: invokeinterface #476,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+    1296: ifeq          1347
+    1299: aload         29
+    1301: invokeinterface #480,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+    1306: checkcast     #557                // class java/lang/String
+    1309: astore        30
+    1311: aload         30
+    1313: invokestatic  #561                // Method dhg$a.valueOf:(Ljava/lang/String;)Ldhg$a;
+    1316: astore        31
+    1318: aload         25
+    1320: aload         31
+    1322: new           #563                // class ddw
+    1325: dup
+    1326: aload         28
+    1328: aload         30
+    1330: invokevirtual #486                // Method qr.o:(Ljava/lang/String;)[J
+    1333: aload         20
+    1335: invokevirtual #566                // Method ddx.C_:()I
+    1338: invokespecial #569                // Method ddw."<init>":([JI)V
+    1341: invokevirtual #572                // Method des.a:(Ldhg$a;Lddw;)V
+    1344: goto          1289
+    1347: aload         25
+    1349: areturn
+
+  private static void a(clt, int, java.lang.String);
+    descriptor: (Lclt;ILjava/lang/String;)V
+    Code:
+       0: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+       3: aload_0
+       4: getfield      #664                // Field clt.e:I
+       7: iload_1
+       8: aload_0
+       9: getfield      #666                // Field clt.f:I
+      12: aload_2
+      13: invokedynamic #678,  0            // InvokeDynamic #8:makeConcatWithConstants:(IIILjava/lang/String;)Ljava/lang/String;
+      18: invokeinterface #247,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+      23: return
+
+  private static com.mojang.serialization.Codec<der<he<cnk>>> a(hr<cnk>);
+    descriptor: (Lhr;)Lcom/mojang/serialization/Codec;
+    Code:
+       0: aload_0
+       1: invokeinterface #288,  1          // InterfaceMethod hr.t:()Lhj;
+       6: aload_0
+       7: invokeinterface #683,  1          // InterfaceMethod hr.r:()Lcom/mojang/serialization/Codec;
+      12: getstatic     #297                // Field deq$d.e:Ldeq$d;
+      15: aload_0
+      16: getstatic     #292                // Field cnr.b:Lacp;
+      19: invokeinterface #295,  2          // InterfaceMethod hr.f:(Lacp;)Lhe$c;
+      24: invokestatic  #686                // Method deq.b:(Lhj;Lcom/mojang/serialization/Codec;Ldeq$d;Ljava/lang/Object;)Lcom/mojang/serialization/Codec;
+      27: areturn
+
+  public static qr a(aif, ddx);
+    descriptor: (Laif;Lddx;)Lqr;
+    Code:
+       0: aload_1
+       1: invokevirtual #690                // Method ddx.f:()Lclt;
+       4: astore_2
+       5: new           #90                 // class qr
+       8: dup
+       9: invokespecial #691                // Method qr."<init>":()V
+      12: invokestatic  #696                // Method rd.g:(Lqr;)Lqr;
+      15: astore_3
+      16: aload_3
+      17: ldc           #63                 // String xPos
+      19: aload_2
+      20: getfield      #664                // Field clt.e:I
+      23: invokevirtual #699                // Method qr.a:(Ljava/lang/String;I)V
+      26: aload_3
+      27: ldc_w         #701                // String yPos
+      30: aload_1
+      31: invokevirtual #704                // Method ddx.al:()I
+      34: invokevirtual #699                // Method qr.a:(Ljava/lang/String;I)V
+      37: aload_3
+      38: ldc           #66                 // String zPos
+      40: aload_2
+      41: getfield      #666                // Field clt.f:I
+      44: invokevirtual #699                // Method qr.a:(Ljava/lang/String;I)V
+      47: aload_3
+      48: ldc_w         #706                // String LastUpdate
+      51: aload_0
+      52: invokevirtual #709                // Method aif.V:()J
+      55: invokevirtual #712                // Method qr.a:(Ljava/lang/String;J)V
+      58: aload_3
+      59: ldc_w         #332                // String InhabitedTime
+      62: aload_1
+      63: invokevirtual #715                // Method ddx.u:()J
+      66: invokevirtual #712                // Method qr.a:(Ljava/lang/String;J)V
+      69: aload_3
+      70: ldc_w         #434                // String Status
+      73: getstatic     #720                // Field jb.o:Lgz;
+      76: aload_1
+      77: invokevirtual #464                // Method ddx.j:()Ldec;
+      80: invokeinterface #725,  2          // InterfaceMethod gz.b:(Ljava/lang/Object;)Lacq;
+      85: invokevirtual #730                // Method acq.toString:()Ljava/lang/String;
+      88: invokevirtual #733                // Method qr.a:(Ljava/lang/String;Ljava/lang/String;)V
+      91: aload_1
+      92: invokevirtual #736                // Method ddx.t:()Ldin;
+      95: astore        4
+      97: aload         4
+      99: ifnull        140
+     102: getstatic     #344                // Field din.e:Lcom/mojang/serialization/Codec;
+     105: getstatic     #212                // Field rc.a:Lrc;
+     108: aload         4
+     110: invokeinterface #739,  3          // InterfaceMethod com/mojang/serialization/Codec.encodeStart:(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+     115: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+     118: dup
+     119: invokestatic  #245                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     122: pop
+     123: invokedynamic #251,  0            // InvokeDynamic #1:accept:(Lorg/slf4j/Logger;)Ljava/util/function/Consumer;
+     128: invokevirtual #356                // Method com/mojang/serialization/DataResult.resultOrPartial:(Ljava/util/function/Consumer;)Ljava/util/Optional;
+     131: aload_3
+     132: invokedynamic #748,  0            // InvokeDynamic #9:accept:(Lqr;)Ljava/util/function/Consumer;
+     137: invokevirtual #432                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     140: aload_1
+     141: invokevirtual #752                // Method ddx.x:()Ldgy;
+     144: astore        5
+     146: aload         5
+     148: ifnull        189
+     151: getstatic     #420                // Field dgy.a:Lcom/mojang/serialization/Codec;
+     154: getstatic     #212                // Field rc.a:Lrc;
+     157: aload         5
+     159: invokeinterface #739,  3          // InterfaceMethod com/mojang/serialization/Codec.encodeStart:(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+     164: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+     167: dup
+     168: invokestatic  #245                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     171: pop
+     172: invokedynamic #251,  0            // InvokeDynamic #1:accept:(Lorg/slf4j/Logger;)Ljava/util/function/Consumer;
+     177: invokevirtual #356                // Method com/mojang/serialization/DataResult.resultOrPartial:(Ljava/util/function/Consumer;)Ljava/util/Optional;
+     180: aload_3
+     181: invokedynamic #756,  0            // InvokeDynamic #10:accept:(Lqr;)Ljava/util/function/Consumer;
+     186: invokevirtual #432                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+     189: aload_1
+     190: invokevirtual #759                // Method ddx.r:()Ldev;
+     193: astore        6
+     195: aload         6
+     197: invokevirtual #761                // Method dev.a:()Z
+     200: ifne          215
+     203: aload_3
+     204: ldc           #55                 // String UpgradeData
+     206: aload         6
+     208: invokevirtual #764                // Method dev.b:()Lqr;
+     211: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     214: pop
+     215: aload_1
+     216: invokevirtual #770                // Method ddx.d:()[Ldej;
+     219: astore        7
+     221: new           #181                // class qx
+     224: dup
+     225: invokespecial #771                // Method qx."<init>":()V
+     228: astore        8
+     230: aload_0
+     231: invokevirtual #154                // Method aif.k:()Laid;
+     234: invokevirtual #776                // Method aid.a:()Laii;
+     237: astore        9
+     239: aload_0
+     240: invokevirtual #163                // Method aif.B_:()Lhs;
+     243: getstatic     #169                // Field jc.ap:Lacp;
+     246: invokeinterface #174,  2          // InterfaceMethod hs.d:(Lacp;)Lhr;
+     251: astore        10
+     253: aload         10
+     255: invokestatic  #177                // Method a:(Lhr;)Lcom/mojang/serialization/Codec;
+     258: astore        11
+     260: aload_1
+     261: invokevirtual #779                // Method ddx.v:()Z
+     264: istore        12
+     266: aload         9
+     268: invokevirtual #781                // Method dwt.d:()I
+     271: istore        13
+     273: iload         13
+     275: aload         9
+     277: invokevirtual #785                // Method dwt.e:()I
+     280: if_icmpge     562
+     283: aload_1
+     284: iload         13
+     286: invokevirtual #786                // Method ddx.f:(I)I
+     289: istore        14
+     291: iload         14
+     293: iflt          308
+     296: iload         14
+     298: aload         7
+     300: arraylength
+     301: if_icmpge     308
+     304: iconst_1
+     305: goto          309
+     308: iconst_0
+     309: istore        15
+     311: aload         9
+     313: getstatic     #316                // Field cmv.b:Lcmv;
+     316: invokevirtual #789                // Method dwt.a:(Lcmv;)Ldwr;
+     319: aload_2
+     320: iload         13
+     322: invokestatic  #305                // Method hx.a:(Lclt;I)Lhx;
+     325: invokeinterface #794,  2          // InterfaceMethod dwr.a:(Lhx;)Lded;
+     330: astore        16
+     332: aload         9
+     334: getstatic     #330                // Field cmv.a:Lcmv;
+     337: invokevirtual #789                // Method dwt.a:(Lcmv;)Ldwr;
+     340: aload_2
+     341: iload         13
+     343: invokestatic  #305                // Method hx.a:(Lclt;I)Lhx;
+     346: invokeinterface #794,  2          // InterfaceMethod dwr.a:(Lhx;)Lded;
+     351: astore        17
+     353: iload         15
+     355: ifne          371
+     358: aload         16
+     360: ifnonnull     371
+     363: aload         17
+     365: ifnonnull     371
+     368: goto          556
+     371: new           #90                 // class qr
+     374: dup
+     375: invokespecial #691                // Method qr."<init>":()V
+     378: astore        18
+     380: iload         15
+     382: ifeq          480
+     385: aload         7
+     387: iload         14
+     389: aaload
+     390: astore        19
+     392: aload         18
+     394: ldc           #205                // String block_states
+     396: getstatic     #207                // Field h:Lcom/mojang/serialization/Codec;
+     399: getstatic     #212                // Field rc.a:Lrc;
+     402: aload         19
+     404: invokevirtual #797                // Method dej.h:()Ldeq;
+     407: invokeinterface #739,  3          // InterfaceMethod com/mojang/serialization/Codec.encodeStart:(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+     412: iconst_0
+     413: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+     416: dup
+     417: invokestatic  #245                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     420: pop
+     421: invokedynamic #251,  0            // InvokeDynamic #1:accept:(Lorg/slf4j/Logger;)Ljava/util/function/Consumer;
+     426: invokevirtual #255                // Method com/mojang/serialization/DataResult.getOrThrow:(ZLjava/util/function/Consumer;)Ljava/lang/Object;
+     429: checkcast     #799                // class rk
+     432: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     435: pop
+     436: aload         18
+     438: ldc_w         #278                // String biomes
+     441: aload         11
+     443: getstatic     #212                // Field rc.a:Lrc;
+     446: aload         19
+     448: invokevirtual #802                // Method dej.i:()Lder;
+     451: invokeinterface #739,  3          // InterfaceMethod com/mojang/serialization/Codec.encodeStart:(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+     456: iconst_0
+     457: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+     460: dup
+     461: invokestatic  #245                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     464: pop
+     465: invokedynamic #251,  0            // InvokeDynamic #1:accept:(Lorg/slf4j/Logger;)Ljava/util/function/Consumer;
+     470: invokevirtual #255                // Method com/mojang/serialization/DataResult.getOrThrow:(ZLjava/util/function/Consumer;)Ljava/lang/Object;
+     473: checkcast     #799                // class rk
+     476: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     479: pop
+     480: aload         16
+     482: ifnull        505
+     485: aload         16
+     487: invokevirtual #804                // Method ded.d:()Z
+     490: ifne          505
+     493: aload         18
+     495: ldc           #76                 // String BlockLight
+     497: aload         16
+     499: invokevirtual #807                // Method ded.a:()[B
+     502: invokevirtual #810                // Method qr.a:(Ljava/lang/String;[B)V
+     505: aload         17
+     507: ifnull        530
+     510: aload         17
+     512: invokevirtual #804                // Method ded.d:()Z
+     515: ifne          530
+     518: aload         18
+     520: ldc           #79                 // String SkyLight
+     522: aload         17
+     524: invokevirtual #807                // Method ded.a:()[B
+     527: invokevirtual #810                // Method qr.a:(Ljava/lang/String;[B)V
+     530: aload         18
+     532: invokevirtual #811                // Method qr.g:()Z
+     535: ifne          556
+     538: aload         18
+     540: ldc           #197                // String Y
+     542: iload         13
+     544: i2b
+     545: invokevirtual #814                // Method qr.a:(Ljava/lang/String;B)V
+     548: aload         8
+     550: aload         18
+     552: invokevirtual #815                // Method qx.add:(Ljava/lang/Object;)Z
+     555: pop
+     556: iinc          13, 1
+     559: goto          273
+     562: aload_3
+     563: ldc           #73                 // String sections
+     565: aload         8
+     567: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     570: pop
+     571: iload         12
+     573: ifeq          583
+     576: aload_3
+     577: ldc           #70                 // String isLightOn
+     579: iconst_1
+     580: invokevirtual #818                // Method qr.a:(Ljava/lang/String;Z)V
+     583: new           #181                // class qx
+     586: dup
+     587: invokespecial #771                // Method qx."<init>":()V
+     590: astore        13
+     592: aload_1
+     593: invokevirtual #820                // Method ddx.c:()Ljava/util/Set;
+     596: invokeinterface #555,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     601: astore        14
+     603: aload         14
+     605: invokeinterface #476,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     610: ifeq          649
+     613: aload         14
+     615: invokeinterface #480,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     620: checkcast     #822                // class gu
+     623: astore        15
+     625: aload_1
+     626: aload         15
+     628: invokevirtual #825                // Method ddx.g:(Lgu;)Lqr;
+     631: astore        16
+     633: aload         16
+     635: ifnull        646
+     638: aload         13
+     640: aload         16
+     642: invokevirtual #815                // Method qx.add:(Ljava/lang/Object;)Z
+     645: pop
+     646: goto          603
+     649: aload_3
+     650: ldc_w         #545                // String block_entities
+     653: aload         13
+     655: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     658: pop
+     659: aload_1
+     660: invokevirtual #464                // Method ddx.j:()Ldec;
+     663: invokevirtual #828                // Method dec.g:()Ldec$a;
+     666: getstatic     #830                // Field dec$a.a:Ldec$a;
+     669: if_acmpne     789
+     672: aload_1
+     673: checkcast     #408                // class des
+     676: astore        14
+     678: new           #181                // class qx
+     681: dup
+     682: invokespecial #771                // Method qx."<init>":()V
+     685: astore        15
+     687: aload         15
+     689: aload         14
+     691: invokevirtual #834                // Method des.E:()Ljava/util/List;
+     694: invokevirtual #838                // Method qx.addAll:(Ljava/util/Collection;)Z
+     697: pop
+     698: aload_3
+     699: ldc_w         #540                // String entities
+     702: aload         15
+     704: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     707: pop
+     708: new           #90                 // class qr
+     711: dup
+     712: invokespecial #691                // Method qr."<init>":()V
+     715: astore        16
+     717: invokestatic  #842                // Method dhg$a.values:()[Ldhg$a;
+     720: astore        17
+     722: aload         17
+     724: arraylength
+     725: istore        18
+     727: iconst_0
+     728: istore        19
+     730: iload         19
+     732: iload         18
+     734: if_icmpge     779
+     737: aload         17
+     739: iload         19
+     741: aaload
+     742: astore        20
+     744: aload         14
+     746: aload         20
+     748: invokevirtual #847                // Method des.a:(Ldhg$a;)Lddw;
+     751: astore        21
+     753: aload         21
+     755: ifnull        773
+     758: aload         16
+     760: aload         20
+     762: invokevirtual #848                // Method dhg$a.toString:()Ljava/lang/String;
+     765: aload         21
+     767: invokevirtual #851                // Method ddw.a:()[J
+     770: invokevirtual #854                // Method qr.a:(Ljava/lang/String;[J)V
+     773: iinc          19, 1
+     776: goto          730
+     779: aload_3
+     780: ldc_w         #549                // String CarvingMasks
+     783: aload         16
+     785: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     788: pop
+     789: aload_0
+     790: aload_3
+     791: aload_1
+     792: invokevirtual #857                // Method ddx.q:()Lddx$a;
+     795: invokestatic  #860                // Method a:(Laif;Lqr;Lddx$a;)V
+     798: aload_3
+     799: ldc_w         #524                // String PostProcessing
+     802: aload_1
+     803: invokevirtual #863                // Method ddx.n:()[Lit/unimi/dsi/fastutil/shorts/ShortList;
+     806: invokestatic  #866                // Method a:([Lit/unimi/dsi/fastutil/shorts/ShortList;)Lqx;
+     809: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     812: pop
+     813: new           #90                 // class qr
+     816: dup
+     817: invokespecial #691                // Method qr."<init>":()V
+     820: astore        14
+     822: aload_1
+     823: invokevirtual #869                // Method ddx.e:()Ljava/util/Collection;
+     826: invokeinterface #872,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+     831: astore        15
+     833: aload         15
+     835: invokeinterface #476,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     840: ifeq          917
+     843: aload         15
+     845: invokeinterface #480,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     850: checkcast     #38                 // class java/util/Map$Entry
+     853: astore        16
+     855: aload_1
+     856: invokevirtual #464                // Method ddx.j:()Ldec;
+     859: invokevirtual #467                // Method dec.h:()Ljava/util/EnumSet;
+     862: aload         16
+     864: invokeinterface #875,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     869: invokevirtual #878                // Method java/util/EnumSet.contains:(Ljava/lang/Object;)Z
+     872: ifeq          914
+     875: aload         14
+     877: aload         16
+     879: invokeinterface #875,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     884: checkcast     #26                 // class dhk$a
+     887: invokevirtual #483                // Method dhk$a.a:()Ljava/lang/String;
+     890: new           #880                // class qy
+     893: dup
+     894: aload         16
+     896: invokeinterface #883,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     901: checkcast     #28                 // class dhk
+     904: invokevirtual #884                // Method dhk.a:()[J
+     907: invokespecial #887                // Method qy."<init>":([J)V
+     910: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     913: pop
+     914: goto          833
+     917: aload_3
+     918: ldc           #68                 // String Heightmaps
+     920: aload         14
+     922: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     925: pop
+     926: aload_3
+     927: ldc_w         #498                // String structures
+     930: aload_0
+     931: invokestatic  #503                // Method dsq.a:(Laif;)Ldsq;
+     934: aload_2
+     935: aload_1
+     936: invokevirtual #890                // Method ddx.g:()Ljava/util/Map;
+     939: aload_1
+     940: invokevirtual #892                // Method ddx.h:()Ljava/util/Map;
+     943: invokestatic  #895                // Method a:(Ldsq;Lclt;Ljava/util/Map;Ljava/util/Map;)Lqr;
+     946: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     949: pop
+     950: aload_3
+     951: areturn
+
+  private static void a(aif, qr, ddx$a);
+    descriptor: (Laif;Lqr;Lddx$a;)V
+    Code:
+       0: aload_0
+       1: invokevirtual #905                // Method aif.u_:()Ldyv;
+       4: invokeinterface #909,  1          // InterfaceMethod dyv.e:()J
+       9: lstore_3
+      10: aload_1
+      11: ldc           #58                 // String block_ticks
+      13: aload_2
+      14: invokevirtual #912                // Method ddx$a.a:()Lefu;
+      17: lload_3
+      18: invokedynamic #918,  0            // InvokeDynamic #11:apply:()Ljava/util/function/Function;
+      23: invokeinterface #923,  4          // InterfaceMethod efu.b:(JLjava/util/function/Function;)Lrk;
+      28: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+      31: pop
+      32: aload_1
+      33: ldc           #61                 // String fluid_ticks
+      35: aload_2
+      36: invokevirtual #925                // Method ddx$a.b:()Lefu;
+      39: lload_3
+      40: invokedynamic #931,  0            // InvokeDynamic #12:apply:()Ljava/util/function/Function;
+      45: invokeinterface #923,  4          // InterfaceMethod efu.b:(JLjava/util/function/Function;)Lrk;
+      50: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+      53: pop
+      54: return
+
+  public static dec$a a(qr);
+    descriptor: (Lqr;)Ldec$a;
+    Code:
+       0: aload_0
+       1: ifnull        18
+       4: aload_0
+       5: ldc_w         #434                // String Status
+       8: invokevirtual #437                // Method qr.l:(Ljava/lang/String;)Ljava/lang/String;
+      11: invokestatic  #440                // Method dec.a:(Ljava/lang/String;)Ldec;
+      14: invokevirtual #828                // Method dec.g:()Ldec$a;
+      17: areturn
+      18: getstatic     #830                // Field dec$a.a:Ldec$a;
+      21: areturn
+
+  private static dei$c a(aif, qr);
+    descriptor: (Laif;Lqr;)Ldei$c;
+    Code:
+       0: aload_1
+       1: ldc_w         #540                // String entities
+       4: invokestatic  #936                // Method a:(Lqr;Ljava/lang/String;)Lqx;
+       7: astore_2
+       8: aload_1
+       9: ldc_w         #545                // String block_entities
+      12: invokestatic  #936                // Method a:(Lqr;Ljava/lang/String;)Lqx;
+      15: astore_3
+      16: aload_2
+      17: ifnonnull     26
+      20: aload_3
+      21: ifnonnull     26
+      24: aconst_null
+      25: areturn
+      26: aload_2
+      27: aload_0
+      28: aload_3
+      29: invokedynamic #946,  0            // InvokeDynamic #13:run:(Lqx;Laif;Lqx;)Ldei$c;
+      34: areturn
+
+  private static qx a(qr, java.lang.String);
+    descriptor: (Lqr;Ljava/lang/String;)Lqx;
+    Code:
+       0: aload_0
+       1: aload_1
+       2: bipush        10
+       4: invokevirtual #134                // Method qr.c:(Ljava/lang/String;I)Lqx;
+       7: astore_2
+       8: aload_2
+       9: invokevirtual #949                // Method qx.isEmpty:()Z
+      12: ifeq          19
+      15: aconst_null
+      16: goto          20
+      19: aload_2
+      20: areturn
+
+  private static qr a(dsq, clt, java.util.Map<dsa, dsi>, java.util.Map<dsa, it.unimi.dsi.fastutil.longs.LongSet>);
+    descriptor: (Ldsq;Lclt;Ljava/util/Map;Ljava/util/Map;)Lqr;
+    Code:
+       0: new           #90                 // class qr
+       3: dup
+       4: invokespecial #691                // Method qr."<init>":()V
+       7: astore        4
+       9: new           #90                 // class qr
+      12: dup
+      13: invokespecial #691                // Method qr."<init>":()V
+      16: astore        5
+      18: aload_0
+      19: invokevirtual #952                // Method dsq.b:()Lhs;
+      22: getstatic     #955                // Field jc.az:Lacp;
+      25: invokeinterface #174,  2          // InterfaceMethod hs.d:(Lacp;)Lhr;
+      30: astore        6
+      32: aload_2
+      33: invokeinterface #958,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      38: invokeinterface #555,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      43: astore        7
+      45: aload         7
+      47: invokeinterface #476,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      52: ifeq          115
+      55: aload         7
+      57: invokeinterface #480,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      62: checkcast     #38                 // class java/util/Map$Entry
+      65: astore        8
+      67: aload         6
+      69: aload         8
+      71: invokeinterface #875,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      76: checkcast     #960                // class dsa
+      79: invokeinterface #961,  2          // InterfaceMethod hr.b:(Ljava/lang/Object;)Lacq;
+      84: astore        9
+      86: aload         5
+      88: aload         9
+      90: invokevirtual #730                // Method acq.toString:()Ljava/lang/String;
+      93: aload         8
+      95: invokeinterface #883,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     100: checkcast     #963                // class dsi
+     103: aload_0
+     104: aload_1
+     105: invokevirtual #966                // Method dsi.a:(Ldsq;Lclt;)Lqr;
+     108: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     111: pop
+     112: goto          45
+     115: aload         4
+     117: ldc_w         #968                // String starts
+     120: aload         5
+     122: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     125: pop
+     126: new           #90                 // class qr
+     129: dup
+     130: invokespecial #691                // Method qr."<init>":()V
+     133: astore        7
+     135: aload_3
+     136: invokeinterface #958,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     141: invokeinterface #555,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     146: astore        8
+     148: aload         8
+     150: invokeinterface #476,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     155: ifeq          241
+     158: aload         8
+     160: invokeinterface #480,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     165: checkcast     #38                 // class java/util/Map$Entry
+     168: astore        9
+     170: aload         9
+     172: invokeinterface #883,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     177: checkcast     #970                // class it/unimi/dsi/fastutil/longs/LongSet
+     180: invokeinterface #971,  1          // InterfaceMethod it/unimi/dsi/fastutil/longs/LongSet.isEmpty:()Z
+     185: ifeq          191
+     188: goto          148
+     191: aload         6
+     193: aload         9
+     195: invokeinterface #875,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     200: checkcast     #960                // class dsa
+     203: invokeinterface #961,  2          // InterfaceMethod hr.b:(Ljava/lang/Object;)Lacq;
+     208: astore        10
+     210: aload         7
+     212: aload         10
+     214: invokevirtual #730                // Method acq.toString:()Ljava/lang/String;
+     217: new           #880                // class qy
+     220: dup
+     221: aload         9
+     223: invokeinterface #883,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+     228: checkcast     #970                // class it/unimi/dsi/fastutil/longs/LongSet
+     231: invokespecial #974                // Method qy."<init>":(Lit/unimi/dsi/fastutil/longs/LongSet;)V
+     234: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     237: pop
+     238: goto          148
+     241: aload         4
+     243: ldc_w         #976                // String References
+     246: aload         7
+     248: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+     251: pop
+     252: aload         4
+     254: areturn
+
+  private static java.util.Map<dsa, dsi> a(dsq, qr, long);
+    descriptor: (Ldsq;Lqr;J)Ljava/util/Map;
+    Code:
+       0: invokestatic  #991                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+       3: astore        4
+       5: aload_0
+       6: invokevirtual #952                // Method dsq.b:()Lhs;
+       9: getstatic     #955                // Field jc.az:Lacp;
+      12: invokeinterface #174,  2          // InterfaceMethod hs.d:(Lacp;)Lhr;
+      17: astore        5
+      19: aload_1
+      20: ldc_w         #968                // String starts
+      23: invokevirtual #121                // Method qr.p:(Ljava/lang/String;)Lqr;
+      26: astore        6
+      28: aload         6
+      30: invokevirtual #552                // Method qr.e:()Ljava/util/Set;
+      33: invokeinterface #555,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      38: astore        7
+      40: aload         7
+      42: invokeinterface #476,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      47: ifeq          138
+      50: aload         7
+      52: invokeinterface #480,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      57: checkcast     #557                // class java/lang/String
+      60: astore        8
+      62: aload         8
+      64: invokestatic  #996                // Method acq.a:(Ljava/lang/String;)Lacq;
+      67: astore        9
+      69: aload         5
+      71: aload         9
+      73: invokeinterface #999,  2          // InterfaceMethod hr.a:(Lacq;)Ljava/lang/Object;
+      78: checkcast     #960                // class dsa
+      81: astore        10
+      83: aload         10
+      85: ifnonnull     104
+      88: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+      91: ldc_w         #1001               // String Unknown structure start: {}
+      94: aload         9
+      96: invokeinterface #1004,  3         // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+     101: goto          40
+     104: aload_0
+     105: aload         6
+     107: aload         8
+     109: invokevirtual #121                // Method qr.p:(Ljava/lang/String;)Lqr;
+     112: lload_2
+     113: invokestatic  #1007               // Method dsi.a:(Ldsq;Lqr;J)Ldsi;
+     116: astore        11
+     118: aload         11
+     120: ifnull        135
+     123: aload         4
+     125: aload         10
+     127: aload         11
+     129: invokeinterface #1011,  3         // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     134: pop
+     135: goto          40
+     138: aload         4
+     140: areturn
+
+  private static java.util.Map<dsa, it.unimi.dsi.fastutil.longs.LongSet> a(hs, clt, qr);
+    descriptor: (Lhs;Lclt;Lqr;)Ljava/util/Map;
+    Code:
+       0: invokestatic  #991                // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+       3: astore_3
+       4: aload_0
+       5: getstatic     #955                // Field jc.az:Lacp;
+       8: invokeinterface #174,  2          // InterfaceMethod hs.d:(Lacp;)Lhr;
+      13: astore        4
+      15: aload_2
+      16: ldc_w         #976                // String References
+      19: invokevirtual #121                // Method qr.p:(Ljava/lang/String;)Lqr;
+      22: astore        5
+      24: aload         5
+      26: invokevirtual #552                // Method qr.e:()Ljava/util/Set;
+      29: invokeinterface #555,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      34: astore        6
+      36: aload         6
+      38: invokeinterface #476,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      43: ifeq          161
+      46: aload         6
+      48: invokeinterface #480,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      53: checkcast     #557                // class java/lang/String
+      56: astore        7
+      58: aload         7
+      60: invokestatic  #996                // Method acq.a:(Ljava/lang/String;)Lacq;
+      63: astore        8
+      65: aload         4
+      67: aload         8
+      69: invokeinterface #999,  2          // InterfaceMethod hr.a:(Lacq;)Ljava/lang/Object;
+      74: checkcast     #960                // class dsa
+      77: astore        9
+      79: aload         9
+      81: ifnonnull     101
+      84: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+      87: ldc_w         #1016               // String Found reference to unknown structure \'{}\' in chunk {}, discarding
+      90: aload         8
+      92: aload_1
+      93: invokeinterface #1020,  4         // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      98: goto          36
+     101: aload         5
+     103: aload         7
+     105: invokevirtual #486                // Method qr.o:(Ljava/lang/String;)[J
+     108: astore        10
+     110: aload         10
+     112: arraylength
+     113: ifne          119
+     116: goto          36
+     119: aload_3
+     120: aload         9
+     122: new           #1024               // class it/unimi/dsi/fastutil/longs/LongOpenHashSet
+     125: dup
+     126: aload         10
+     128: invokestatic  #1030               // Method java/util/Arrays.stream:([J)Ljava/util/stream/LongStream;
+     131: aload_1
+     132: aload         8
+     134: invokedynamic #1040,  0           // InvokeDynamic #14:test:(Lclt;Lacq;)Ljava/util/function/LongPredicate;
+     139: invokeinterface #1046,  2         // InterfaceMethod java/util/stream/LongStream.filter:(Ljava/util/function/LongPredicate;)Ljava/util/stream/LongStream;
+     144: invokeinterface #1049,  1         // InterfaceMethod java/util/stream/LongStream.toArray:()[J
+     149: invokespecial #1050               // Method it/unimi/dsi/fastutil/longs/LongOpenHashSet."<init>":([J)V
+     152: invokeinterface #1011,  3         // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     157: pop
+     158: goto          36
+     161: aload_3
+     162: areturn
+
+  public static qx a(it.unimi.dsi.fastutil.shorts.ShortList[]);
+    descriptor: ([Lit/unimi/dsi/fastutil/shorts/ShortList;)Lqx;
+    Code:
+       0: new           #181                // class qx
+       3: dup
+       4: invokespecial #771                // Method qx."<init>":()V
+       7: astore_1
+       8: aload_0
+       9: astore_2
+      10: aload_2
+      11: arraylength
+      12: istore_3
+      13: iconst_0
+      14: istore        4
+      16: iload         4
+      18: iload_3
+      19: if_icmpge     103
+      22: aload_2
+      23: iload         4
+      25: aaload
+      26: astore        5
+      28: new           #181                // class qx
+      31: dup
+      32: invokespecial #771                // Method qx."<init>":()V
+      35: astore        6
+      37: aload         5
+      39: ifnull        90
+      42: aload         5
+      44: invokeinterface #1058,  1         // InterfaceMethod it/unimi/dsi/fastutil/shorts/ShortList.iterator:()Lit/unimi/dsi/fastutil/shorts/ShortListIterator;
+      49: astore        7
+      51: aload         7
+      53: invokeinterface #476,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      58: ifeq          90
+      61: aload         7
+      63: invokeinterface #480,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      68: checkcast     #1062               // class java/lang/Short
+      71: astore        8
+      73: aload         6
+      75: aload         8
+      77: invokevirtual #1066               // Method java/lang/Short.shortValue:()S
+      80: invokestatic  #1071               // Method rf.a:(S)Lrf;
+      83: invokevirtual #815                // Method qx.add:(Ljava/lang/Object;)Z
+      86: pop
+      87: goto          51
+      90: aload_1
+      91: aload         6
+      93: invokevirtual #815                // Method qx.add:(Ljava/lang/Object;)Z
+      96: pop
+      97: iinc          4, 1
+     100: goto          16
+     103: aload_1
+     104: areturn
+
+  private static boolean a(clt, acq, long);
+    descriptor: (Lclt;Lacq;J)Z
+    Code:
+       0: new           #88                 // class clt
+       3: dup
+       4: lload_2
+       5: invokespecial #1075               // Method clt."<init>":(J)V
+       8: astore        4
+      10: aload         4
+      12: aload_0
+      13: invokevirtual #1078               // Method clt.a:(Lclt;)I
+      16: bipush        8
+      18: if_icmple     51
+      21: getstatic     #104                // Field i:Lorg/slf4j/Logger;
+      24: ldc_w         #1080               // String Found invalid structure reference [ {} @ {} ] for chunk {}.
+      27: iconst_3
+      28: anewarray     #4                  // class java/lang/Object
+      31: dup
+      32: iconst_0
+      33: aload_1
+      34: aastore
+      35: dup
+      36: iconst_1
+      37: aload         4
+      39: aastore
+      40: dup
+      41: iconst_2
+      42: aload_0
+      43: aastore
+      44: invokeinterface #1082,  3         // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;[Ljava/lang/Object;)V
+      49: iconst_0
+      50: ireturn
+      51: iconst_1
+      52: ireturn
+
+  private static void a(qx, aif, qx, dei);
+    descriptor: (Lqx;Laif;Lqx;Ldei;)V
+    Code:
+       0: aload_0
+       1: ifnull        13
+       4: aload_1
+       5: aload_0
+       6: aload_1
+       7: invokestatic  #1087               // Method bfn.a:(Ljava/util/List;Lcmm;)Ljava/util/stream/Stream;
+      10: invokevirtual #1090               // Method aif.a:(Ljava/util/stream/Stream;)V
+      13: aload_2
+      14: ifnull        100
+      17: iconst_0
+      18: istore        4
+      20: iload         4
+      22: aload_2
+      23: invokevirtual #192                // Method qx.size:()I
+      26: if_icmpge     100
+      29: aload_2
+      30: iload         4
+      32: invokevirtual #195                // Method qx.a:(I)Lqr;
+      35: astore        5
+      37: aload         5
+      39: ldc_w         #1092               // String keepPacked
+      42: invokevirtual #131                // Method qr.q:(Ljava/lang/String;)Z
+      45: istore        6
+      47: iload         6
+      49: ifeq          61
+      52: aload_3
+      53: aload         5
+      55: invokevirtual #1093               // Method dei.a:(Lqr;)V
+      58: goto          94
+      61: aload         5
+      63: invokestatic  #1098               // Method czn.c:(Lqr;)Lgu;
+      66: astore        7
+      68: aload         7
+      70: aload_3
+      71: aload         7
+      73: invokevirtual #1102               // Method dei.a_:(Lgu;)Ldcb;
+      76: aload         5
+      78: invokestatic  #1105               // Method czn.a:(Lgu;Ldcb;Lqr;)Lczn;
+      81: astore        8
+      83: aload         8
+      85: ifnull        94
+      88: aload_3
+      89: aload         8
+      91: invokevirtual #1108               // Method dei.a:(Lczn;)V
+      94: iinc          4, 1
+      97: goto          20
+     100: return
+
+  private static java.lang.String a(dxd);
+    descriptor: (Ldxd;)Ljava/lang/String;
+    Code:
+       0: getstatic     #1112               // Field jb.d:Lgz;
+       3: aload_0
+       4: invokeinterface #725,  2          // InterfaceMethod gz.b:(Ljava/lang/Object;)Lacq;
+       9: invokevirtual #730                // Method acq.toString:()Ljava/lang/String;
+      12: areturn
+
+  private static java.lang.String a(cpn);
+    descriptor: (Lcpn;)Ljava/lang/String;
+    Code:
+       0: getstatic     #1115               // Field jb.f:Lgz;
+       3: aload_0
+       4: invokeinterface #725,  2          // InterfaceMethod gz.b:(Ljava/lang/Object;)Lacq;
+       9: invokevirtual #730                // Method acq.toString:()Ljava/lang/String;
+      12: areturn
+
+  private static void a(qr, rk);
+    descriptor: (Lqr;Lrk;)V
+    Code:
+       0: aload_0
+       1: ldc_w         #416                // String below_zero_retrogen
+       4: aload_1
+       5: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+       8: pop
+       9: return
+
+  private static void b(qr, rk);
+    descriptor: (Lqr;Lrk;)V
+    Code:
+       0: aload_0
+       1: ldc_w         #340                // String blending_data
+       4: aload_1
+       5: invokevirtual #767                // Method qr.a:(Ljava/lang/String;Lrk;)Lrk;
+       8: pop
+       9: return
+
+  private static java.util.Optional a(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+    Code:
+       0: getstatic     #1112               // Field jb.d:Lgz;
+       3: aload_0
+       4: invokestatic  #996                // Method acq.a:(Ljava/lang/String;)Lacq;
+       7: invokeinterface #1119,  2         // InterfaceMethod gz.b:(Lacq;)Ljava/util/Optional;
+      12: areturn
+
+  private static java.util.Optional b(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+    Code:
+       0: getstatic     #1115               // Field jb.f:Lgz;
+       3: aload_0
+       4: invokestatic  #996                // Method acq.a:(Ljava/lang/String;)Lacq;
+       7: invokeinterface #1119,  2         // InterfaceMethod gz.b:(Lacq;)Ljava/util/Optional;
+      12: areturn
+
+  private static java.util.Optional c(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+    Code:
+       0: getstatic     #1112               // Field jb.d:Lgz;
+       3: aload_0
+       4: invokestatic  #996                // Method acq.a:(Ljava/lang/String;)Lacq;
+       7: invokeinterface #1119,  2         // InterfaceMethod gz.b:(Lacq;)Ljava/util/Optional;
+      12: areturn
+
+  private static java.util.Optional d(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+    Code:
+       0: getstatic     #1115               // Field jb.f:Lgz;
+       3: aload_0
+       4: invokestatic  #996                // Method acq.a:(Ljava/lang/String;)Lacq;
+       7: invokeinterface #1119,  2         // InterfaceMethod gz.b:(Lacq;)Ljava/util/Optional;
+      12: areturn
+
+  private static void b(clt, int, java.lang.String);
+    descriptor: (Lclt;ILjava/lang/String;)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aload_2
+       3: invokestatic  #1121               // Method a:(Lclt;ILjava/lang/String;)V
+       6: return
+
+  private static void c(clt, int, java.lang.String);
+    descriptor: (Lclt;ILjava/lang/String;)V
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aload_2
+       3: invokestatic  #1121               // Method a:(Lclt;ILjava/lang/String;)V
+       6: return
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: getstatic     #261                // Field cpn.o:Lhk;
+       3: getstatic     #1126               // Field dcb.b:Lcom/mojang/serialization/Codec;
+       6: getstatic     #273                // Field deq$d.d:Ldeq$d;
+       9: getstatic     #266                // Field cpo.a:Lcpn;
+      12: invokevirtual #270                // Method cpn.n:()Ldcb;
+      15: invokestatic  #1128               // Method deq.a:(Lhj;Lcom/mojang/serialization/Codec;Ldeq$d;Ljava/lang/Object;)Lcom/mojang/serialization/Codec;
+      18: putstatic     #207                // Field h:Lcom/mojang/serialization/Codec;
+      21: invokestatic  #1134               // Method com/mojang/logging/LogUtils.getLogger:()Lorg/slf4j/Logger;
+      24: putstatic     #104                // Field i:Lorg/slf4j/Logger;
+      27: return
+}

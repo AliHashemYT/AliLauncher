@@ -1,0 +1,26 @@
+"""Create1.40 evidence helpers without changing completed TCP receipts."""
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).parent
+target=HERE/'capture.py';assert not target.exists()
+text=(ROOT/'native/tcp-evidence-v139/capture.py').read_text().replace('1.39','1.40').replace('v139','v140')
+assert text.count("'javaTcp','workerJoined'")==1
+target.write_text(text.replace("'javaTcp','workerJoined'","'javaTcp','javaOptions','workerJoined'"))
+target=ROOT/'native/options-diagnostics-v140/preflight-metadata-v2.py';assert not target.exists()
+text=(ROOT/'native/tcp-diagnostics-v139/preflight-metadata-v2.py').read_text().replace('1.39','1.40').replace('v139','v140').replace('stb_gates_tcp_v4.py','stb_gates_options_v5.py').replace('tcp','options')
+target.write_text(text)
+target=HERE/'record-delivery.py';assert not target.exists()
+text=(ROOT/'native/tcp-evidence-v139/record-delivery.py').read_text().replace('1.39','@NEW@').replace('1.38','1.39').replace('@NEW@','1.40').replace('v139','v140')
+text=text.replace('tcp','options').replace('TCP','socket-option')
+text=text.replace("native['addedBindingCount']==17 and native['bindingCount']==37","native['bindingCount']==2")
+text=text.replace("ref['checks']==280","ref['checks']==255").replace("probe['expectedChecks']==wrapper['expectedChecks']==32","probe['expectedChecks']==wrapper['expectedChecks']==41")
+text=text.replace('4415','@NEW_COUNT@').replace('4398','4415').replace('@NEW_COUNT@','4417').replace('8830','8834').replace('72441','72449')
+text=text.replace('==54','==55').replace('runtimePayloadCount=54','runtimePayloadCount=55')
+text=text.replace("schema['checks']==987 and schema['optionsNegativeChecks']==50","schema['checks']==1037 and schema['optionNegativeChecks']==50").replace('negativeSchemaCases=987','negativeSchemaCases=1037')
+text=text.replace("prior['runId']=='1882680'","prior['runId']=='2039454'").replace("previousAcceptedRun='1882680'","previousAcceptedRun='2039454'")
+text=text.replace('stage-options-v5.py','stage-options-v6.py').replace('stb_gates_options_v4.py','stb_gates_options_v5.py')
+text=text.replace('nativeBindingsAdded=17','nativeBindingsAdded=2').replace('nativeReferenceAssertions=280','nativeReferenceAssertions=255').replace('javaFixtureChecks=32','javaFixtureChecks=41')
+text=text.replace('ipv4_options_channel_candidate_delivered_console_pending','socket_option_candidate_delivered_console_pending')
+text=text.replace('host-loopback fixture evidence','host-socket fixture evidence').replace('plus socket-option32','plus option41')
+text=text.replace('PS4 Java IPv4 socket-option/channel validation','PS4 Java socket-option validation')
+text=text.replace('targetOptionsVerified=False','targetOptionsVerified=False,targetTcpVerifiedInThisCandidate=False')
+target.write_text(text);print('Created1.40 capture/preflight/delivery derivation helpers.')

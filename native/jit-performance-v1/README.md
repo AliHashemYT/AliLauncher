@@ -1,0 +1,35 @@
+# Executable-code and Java-throughput candidate
+
+This is a small, bounded prerequisite test for a future faster JVM. It does not compile Java, produce HotSpot nmethods, touch Java objects, enable C1, or establish GC/safepoint correctness. The current working Zero VM remains separate.
+
+## Confirmed 1.63 prerequisite
+
+The real PS4 1.63 pregame record (run1729423, build e2c2cd22-51e4-4103-9c19-0fc61c8d8b2b) reports a 16KiB anonymous RW mapping, a successful RX transition, queried protection5 with output canaries/range checks, successful RW restoration and unmap. It did not execute bytes. The calling worker's observed affinity mask was63 (six set bits), with unchanged affinity. This observation does not establish every thread's scheduling or CPU utilization.
+
+## Implemented proof
+
+`proof.c`, `orbis.cpp`, `kernels.S` and the generated `kernels.h` implement a 232-byte relocation-free System V x86-64 code buffer. A constant-return function and integer, dependent-branch and 32KiB read-memory kernels are copied to a fresh RW mapping, changed to RX, independently queried, and executed with strict finite operation counts. A C reference checks96 edge/normal input vectors, the constant return and three measured checksums (100 checks;121 normal executions total). Code/data canaries and unchanged code bytes are checked, then permissions/actions/mask and mappings are restored. The benchmark is at most8 repetitions of131072 iterations per kernel, with a two-second budget checked between complete kernel batches. It has no unbounded user-supplied code or loop count.
+
+The target signal adapter temporarily owns SIGILL/SIGBUS/SIGSEGV, uses the existing tested owned SysV jump pair and bounded Orbis context decoder, and recovers only when the current thread is armed and the fault PC is within its own code buffer. Faults outside that range are forwarded to the prior default/ignore action. No C++ objects with destructors are crossed by longjmp, and no allocation, stdio or mutex occurs in the handler. Its signal path is cross-compiled, not yet hardware-validated. A successful `generatedCodeExecuted` flag means at least one normal generated-code return was observed; fault attempts are separately recorded. It is always accompanied by `hotspotJitEnabled:false`.
+
+Host reference v2 genuinely uses VirtualAlloc RW, VirtualProtect RX and calls the same machine bytes through a SysV ABI function pointer. It also executes UD2 in a separate RX buffer and verifies actual Windows SEH recovery. Additional injected cases cover allocation denial, RX denial, query-output corruption, preexisting signal ownership, simulated target signal fault and guard restoration failure. These eight host cases do not validate Orbis fault recovery. Target C/C++ objects were compiled using the working 1.63 public-toolchain commands.
+
+## Root integration contract
+
+Use `artifacts/jit-execution-proof-reference-v2.json` and its `targetObjects`, not an unverified generated object. Link both `proof.c` and `orbis.cpp` objects; they require the already-linked owned `ps4jvm_zero_sigsetjmp`, `ps4jvm_zero_siglongjmp`, signal helpers/context decoder, `ps4java_mc_now_us`, libc memory functions and libkernel memory-protection query. No native registry rows are needed for this pre-JVM C interface.
+
+Call `ps4java_jit_execution_run(stage)` only on the intended native worker, **after the existing native fault actions are restored and before JVM creation**, while no other thread installs or changes signal actions. It refuses an already-owned callback. Add `ps4java_jit_execution_json(FILE*)` to the durable pregame/final report and preserve its raw return codes. If action/mask restoration cannot be verified, stop before creating HotSpot; do not continue with uncertain signal ownership. Map/permission/benchmark failures must be reported as failures, never as a working JIT. Root can retain the existing game when this optional prerequisite is unsupported, provided signal restoration is known clean.
+
+`JitArithmeticBenchmark.run()I` is a pure-Java companion (`artifacts/jit-arithmetic-java-reference-v1.json`, expected7). It uses96 independently generated Python golden vectors, then measures the same three arithmetic algorithms. Java uses16384 iterations×2 repetitions and a five-second budget checked between finite kernels; native uses131072×8. Report normalized per-iteration throughput and operation counts. Do not compare their raw elapsed times, describe PC timing as PS4 timing, or infer Minecraft speed from this synthetic microbenchmark. A return−1 explicitly reports a Java budget overrun. Host compilation uses the actual target modules and the host correctness run uses `-Xint`.
+
+## C1 feasibility audit
+
+The pinned BSD OpenJDK commit4393b4c31a406bdf46aea1c092c1828846a5b962 explicitly excludes compiler1/compiler2 for its Zero variant (`make/autoconf/jvm-features.m4:439`). `src/hotspot/share/runtime/arguments.cpp:3089` always selects interpreted mode under ZERO. The project builder selects `cpu/zero`, `os_cpu/bsd_zero` and excludes template-interpreter and C1/C2 units. Enabling a runtime flag cannot supply the missing compiler.
+
+The practical HotSpot route is a separate x86-64 client/template-interpreter/C1 target, retaining the proven Orbis filesystem/JNI/network layer. Prerequisites include x86 VM frames and Java calling conventions, generated runtime stubs/exception handling, safepoint polling and signal decoding, deoptimization/uncommon traps, compiled-frame OopMaps and SerialGC barriers, native transitions and stack guards. A generated integer kernel contains none of these. Correctness gates should progress from executable arithmetic to x86 interpreter Hello World/JNI, forced C1 compilation, repeated GC across compiled frames, exceptions/stack overflow and safepoint stress, then real game dependencies. Preserve the working Zero artifact until those pass.
+
+The stock x86 C1 default code cache is32MiB (`cpu/x86/c1_globals_x86.hpp:46`), below the project's256MiB direct-heap routing threshold. The current `os::pd_commit_memory(..., executable=true)` requests writable+executable access; the successful1.63 RX transition does **not** prove that code-cache policy. Keep the Java data heap non-executable. A C1 port must validate small anonymous reservations and a permitted write/execute policy, concurrent compilation/patching and instruction visibility. Arbitrary whole-heap RWX is not a substitute.
+
+OpenOrbis exposes untyped public JIT shared-memory names. [CTurt's public PS4-SDK source](https://github.com/CTurt/PS4-SDK/blob/master/libPS4/source/jit.c) is a primary homebrew reference for separate writable/executable aliases. Its code was studied, not copied. The signatures, handle cleanup, permissions, coherence and firmware11.00 behavior still require independent validation; this candidate deliberately does not call those untyped declarations or change kernel permissions. No emulator result is treated as console evidence.
+
+No GPU rewrite, game JAR modification, certificate-validation bypass, firmware/account/DNS change, controller automation or FTP transfer is part of this component.

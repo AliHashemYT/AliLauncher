@@ -1,0 +1,22 @@
+[
+  {
+    "file": "mingw-w64-ucrt-x86_64-openssl-3.6.5-1-any.pkg.tar.zst",
+    "sha256": "773e021ebad83f14b5c103db467411e8ff064663e1c7e7f730e2be72f4117064"
+  },
+  {
+    "file": "mingw-w64-ucrt-x86_64-json-c-0.19-2-any.pkg.tar.zst",
+    "sha256": "e209dfd2e0955a9ab22bf394b13d477b2d24ae2660327e3981651efd464be0d5"
+  },
+  {
+    "file": "mingw-w64-ucrt-x86_64-miniupnpc-2.3.3-4-any.pkg.tar.zst",
+    "sha256": "0729009682c1c012dd53c9b83d2d3f6b520c4cab33bfcdc09f83bf7c616a3e54"
+  },
+  {
+    "file": "mingw-w64-ucrt-x86_64-libevent-2.1.13-1-any.pkg.tar.zst",
+    "sha256": "7b2de9a16231f33a4d949a698a1aa8ca5d2bd5eb3eee64f497024bcbcee7b064"
+  },
+  {
+    "file": "mingw-w64-ucrt-x86_64-pkgconf-1~3.0.7-1-any.pkg.tar.zst",
+    "sha256": "74b6fe685d84ec6ea19b9ee285d752d122e31b6b93038f933627b05324d8f2a3"
+  }
+]

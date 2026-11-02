@@ -1,0 +1,18 @@
+from pathlib import Path
+from datetime import datetime,timezone
+import hashlib,json,subprocess
+ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).parent;PIN='4393b4c31a406bdf46aea1c092c1828846a5b962';SOURCE=ROOT/'.deps/openjdk17-bsd'
+def bind(p):
+ p=Path(p).resolve()
+ with p.open('rb') as f:h=hashlib.file_digest(f,'sha256').hexdigest()
+ return dict(path=str(p),bytes=p.stat().st_size,sha256=h)
+def main():
+ target=ROOT/'artifacts/jit-c1-feasibility-v1.json';assert not target.exists();inputs=[bind(__file__),bind(HERE/'README.md')];pinned={}
+ for n in ('make/autoconf/jvm-features.m4','src/hotspot/share/runtime/arguments.cpp','src/hotspot/cpu/x86/c1_globals_x86.hpp','src/hotspot/cpu/zero/frame_zero.cpp','src/hotspot/cpu/zero/frame_zero.inline.hpp','src/hotspot/os_cpu/bsd_x86/os_bsd_x86.cpp','src/hotspot/share/runtime/deoptimization.hpp','src/hotspot/share/code/codeCache.cpp'):
+  p=SOURCE/n;upstream=subprocess.check_output(['git','-c','safe.directory='+str(SOURCE),'-C',SOURCE,'show',PIN+':'+n]);assert p.read_bytes().replace(b'\r\n',b'\n')==upstream.replace(b'\r\n',b'\n');pinned[n]=bind(p)
+ receipt=Path('D:/PS4-Java-Builds/minecraft-console-1.63/run-20261021T172403805426Z/console-receipt.json');r=json.loads(receipt.read_text());row=next(v for v in r['files'] if v['path'].endswith('v163-1729423-pregame.json'));assert bind(row['path'])==row;d=json.loads(Path(row['path']).read_text());q=d['executionPermissionProbe'];assert q['mappedRwCode']==q['transitionRxCode']==q['queryCode']==q['restoreRwCode']==q['unmapCode']==0 and q['queryContainsCode'] and q['queryCanaries'] and q['observedProtection']==5 and not q['generatedCodeExecuted']
+ inputs.extend([bind(receipt),row,bind(ROOT/'native/openjdk/compile-native.py'),bind(ROOT/'native/minecraft-direct-memory-v1/orbis_heap.cpp'),bind(ROOT/'native/minecraft-direct-memory-v1/direct_heap.cpp'),bind(ROOT/'.deps/openorbis-0.5.4/include/orbis/libkernel.h')]);vm=json.loads((ROOT/'artifacts/hotspot-world-o3-safe-v3.json').read_text());unit=next(u for u in vm['units'] if u['member']=='zero-hotspot-primitives.o');assert bind(unit['source']['path'])==unit['source'];inputs.append(unit['source']);inputs.append(bind(ROOT/'artifacts/hotspot-world-o3-safe-v3.json'))
+ native=ROOT/'artifacts/jit-execution-proof-reference-v2.json';java=ROOT/'artifacts/jit-arithmetic-java-reference-v1.json';inputs.extend([bind(native),bind(java)])
+ output=dict(schema=1,status='source_bound_c1_prerequisite_audit_and_executable_candidate_prepared',sourceCommit=PIN,pinnedSources=pinned,consolePermissionEvidence=row,consoleRunId='1729423',consoleBuildId=r['buildId'],observedPermission=q,actualConsoleRwToRxQueryVerified=True,actualConsoleGeneratedExecutionVerified=False,hostExecutableProof=bind(native),javaArithmeticReference=bind(java),workingVmArchiveMembers=510,workingVmFamily='Zero C++ bytecode interpreter',currentZeroCanEnableC1ByFlag=False,separateX86C1PortRequired=True,stockC1ReservedCodeCacheBytes=32*1024*1024,smallCodeCacheBelowDirectRoutingThreshold=True,rwxOrDualMappingPolicyVerified=False,compiledFrameGcSafepointCorrectnessVerified=False,hotspotC1FunctionalOnPs4=False,hotspotJitEnabled=False,consolePerformanceImprovementMeasured=False,primaryHomebrewReference='https://github.com/CTurt/PS4-SDK/blob/master/libPS4/source/jit.c',externalImplementationCopied=False,requiredGates=['Known standalone executable code and bounded throughput','x86 template interpreter and Java/JNI transitions','C1 forced integer compilation and calling conventions','compiled OopMaps/GC/safepoint/deoptimization/exception stress','real game dependency and world benchmarks'],inputs=inputs)
+ target.write_text(json.dumps(output,indent=2)+'\n',encoding='utf-8');print(str(target))
+if __name__=='__main__':main()

@@ -1,0 +1,163 @@
+Compiled from "SourceFile"
+public final class enq$a<T> extends java.lang.Record implements enq$d<T> {
+  private final java.util.List<T> a;
+    descriptor: Ljava/util/List;
+  private final java.util.List<T> b;
+    descriptor: Ljava/util/List;
+  private final java.util.function.BooleanSupplier c;
+    descriptor: Ljava/util/function/BooleanSupplier;
+  private final enq$d$a<T> d;
+    descriptor: Lenq$d$a;
+  private final com.mojang.serialization.Codec<T> e;
+    descriptor: Lcom/mojang/serialization/Codec;
+  public enq$a(java.util.List<T>, java.util.List<T>, java.util.function.BooleanSupplier, enq$d$a<T>, com.mojang.serialization.Codec<T>);
+    descriptor: (Ljava/util/List;Ljava/util/List;Ljava/util/function/BooleanSupplier;Lenq$d$a;Lcom/mojang/serialization/Codec;)V
+
+  public epp$c<T> a();
+    descriptor: ()Lepp$c;
+
+  public java.util.Optional<T> a(T);
+    descriptor: (Ljava/lang/Object;)Ljava/util/Optional;
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public final int hashCode();
+    descriptor: ()I
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public java.util.List<T> b();
+    descriptor: ()Ljava/util/List;
+
+  public java.util.List<T> c();
+    descriptor: ()Ljava/util/List;
+
+  public java.util.function.BooleanSupplier d();
+    descriptor: ()Ljava/util/function/BooleanSupplier;
+
+  public enq$d$a<T> e();
+    descriptor: ()Lenq$d$a;
+
+  public com.mojang.serialization.Codec<T> f();
+    descriptor: ()Lcom/mojang/serialization/Codec;
+}
+Compiled from "SourceFile"
+public final class enq<T> {
+  private static final org.slf4j.Logger c;
+    descriptor: Lorg/slf4j/Logger;
+  public static final enq$e<java.lang.Boolean> a;
+    descriptor: Lenq$e;
+  public static final enq$b<java.lang.Boolean> b;
+    descriptor: Lenq$b;
+  private final enq$l<T> d;
+    descriptor: Lenq$l;
+  final java.util.function.Function<T, sw> e;
+    descriptor: Ljava/util/function/Function;
+  private final enq$n<T> f;
+    descriptor: Lenq$n;
+  private final com.mojang.serialization.Codec<T> g;
+    descriptor: Lcom/mojang/serialization/Codec;
+  private final T h;
+    descriptor: Ljava/lang/Object;
+  private final java.util.function.Consumer<T> i;
+    descriptor: Ljava/util/function/Consumer;
+  final sw j;
+    descriptor: Lsw;
+  T k;
+    descriptor: Ljava/lang/Object;
+  public static enq<java.lang.Boolean> a(java.lang.String, boolean, java.util.function.Consumer<java.lang.Boolean>);
+    descriptor: (Ljava/lang/String;ZLjava/util/function/Consumer;)Lenq;
+
+  public static enq<java.lang.Boolean> a(java.lang.String, boolean);
+    descriptor: (Ljava/lang/String;Z)Lenq;
+
+  public static enq<java.lang.Boolean> a(java.lang.String, enq$l<java.lang.Boolean>, boolean);
+    descriptor: (Ljava/lang/String;Lenq$l;Z)Lenq;
+
+  public static enq<java.lang.Boolean> a(java.lang.String, enq$l<java.lang.Boolean>, boolean, java.util.function.Consumer<java.lang.Boolean>);
+    descriptor: (Ljava/lang/String;Lenq$l;ZLjava/util/function/Consumer;)Lenq;
+
+  public static enq<java.lang.Boolean> a(java.lang.String, enq$l<java.lang.Boolean>, enq$b<java.lang.Boolean>, boolean, java.util.function.Consumer<java.lang.Boolean>);
+    descriptor: (Ljava/lang/String;Lenq$l;Lenq$b;ZLjava/util/function/Consumer;)Lenq;
+
+  public enq(java.lang.String, enq$l<T>, enq$b<T>, enq$n<T>, T, java.util.function.Consumer<T>);
+    descriptor: (Ljava/lang/String;Lenq$l;Lenq$b;Lenq$n;Ljava/lang/Object;Ljava/util/function/Consumer;)V
+
+  public enq(java.lang.String, enq$l<T>, enq$b<T>, enq$n<T>, com.mojang.serialization.Codec<T>, T, java.util.function.Consumer<T>);
+    descriptor: (Ljava/lang/String;Lenq$l;Lenq$b;Lenq$n;Lcom/mojang/serialization/Codec;Ljava/lang/Object;Ljava/util/function/Consumer;)V
+
+  public static <T> enq$l<T> a();
+    descriptor: ()Lenq$l;
+
+  public static <T> enq$l<T> a(sw);
+    descriptor: (Lsw;)Lenq$l;
+
+  public static <T extends apc> enq$b<T> b();
+    descriptor: ()Lenq$b;
+
+  public epf a(enr, int, int, int);
+    descriptor: (Lenr;III)Lepf;
+
+  public epf a(enr, int, int, int, java.util.function.Consumer<T>);
+    descriptor: (Lenr;IIILjava/util/function/Consumer;)Lepf;
+
+  public T c();
+    descriptor: ()Ljava/lang/Object;
+
+  public com.mojang.serialization.Codec<T> d();
+    descriptor: ()Lcom/mojang/serialization/Codec;
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+
+  public void a(T);
+    descriptor: (Ljava/lang/Object;)V
+
+  public enq$n<T> e();
+    descriptor: ()Lenq$n;
+
+  private java.lang.Object b(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Ljava/lang/Object;
+
+  private static void c(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)V
+
+  private static sw a(sw, apc);
+    descriptor: (Lsw;Lapc;)Lsw;
+
+  private static eqp a(sw, java.lang.Object);
+    descriptor: (Lsw;Ljava/lang/Object;)Leqp;
+
+  private static eqp d(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Leqp;
+
+  private sw a(enq$b, java.lang.Object);
+    descriptor: (Lenq$b;Ljava/lang/Object;)Lsw;
+
+  private static void a(java.lang.Boolean);
+    descriptor: (Ljava/lang/Boolean;)V
+
+  private static void b(java.lang.Boolean);
+    descriptor: (Ljava/lang/Boolean;)V
+
+  private static sw a(sw, java.lang.Boolean);
+    descriptor: (Lsw;Ljava/lang/Boolean;)Lsw;
+
+  static {};
+    descriptor: ()V
+}
+Compiled from "SourceFile"
+public class dcb extends dca$a {
+  public static final com.mojang.serialization.Codec<dcb> b;
+    descriptor: Lcom/mojang/serialization/Codec;
+  public dcb(cpn, com.google.common.collect.ImmutableMap<dde<?>, java.lang.Comparable<?>>, com.mojang.serialization.MapCodec<dcb>);
+    descriptor: (Lcpn;Lcom/google/common/collect/ImmutableMap;Lcom/mojang/serialization/MapCodec;)V
+
+  protected dcb x();
+    descriptor: ()Ldcb;
+
+  static {};
+    descriptor: ()V
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "previous": {
+    "path": "H:\\JAVA PS4\\native\\network-prerequisites-v2\\session.cpp",
+    "bytes": 4790,
+    "sha256": "6211a6ac4d014d7678b1a1b89b226a7765e1e55f3f28c0be1cbf249ce5dff983"
+  },
+  "current": {
+    "path": "H:\\JAVA PS4\\native\\network-prerequisites-v3\\session.cpp",
+    "bytes": 4871,
+    "sha256": "3f9493e8460f708e5aff021de42ebf0c6169cf84895b2f856f6a5b5e49d9646b"
+  },
+  "nativeSetup": {
+    "path": "H:\\JAVA PS4\\native\\network-prerequisites-v3\\native_net.hpp",
+    "bytes": 2494,
+    "sha256": "c5730be94c0e7a326447326e98fd9b1f4132045c8988a00f33058ffe23db8dbd"
+  },
+  "previousNativeSetup": {
+    "path": "H:\\JAVA PS4\\native\\network-prerequisites-v2\\native_net.hpp",
+    "bytes": 1879,
+    "sha256": "89898258b4ddfd9aa03a8e4346d5150cc5869ab129abb5cb2b0cfc40160158b3"
+  },
+  "randomDeviceUnchanged": true,
+  "upstreamResolverChanged": false,
+  "javaFixtureChanged": false,
+  "newFirmwareApis": [
+    "sceSysmoduleLoadModuleInternal"
+  ],
+  "newUndefinedImports": [],
+  "moduleId": 2147483676,
+  "firmwarePoolBytes": 262144,
+  "nonzeroInitCodeAccepted": false,
+  "nonzeroModuleCodeAccepted": false,
+  "poolDestroySdkReturnType": "void",
+  "globalNetTermCalled": false,
+  "crashCauseProvenOnHardware": false,
+  "inputs": [
+    {
+      "path": "H:\\JAVA PS4\\native\\network-prerequisites-v3\\prepare.py",
+      "bytes": 10858,
+      "sha256": "19884c8cfabf09a1aa2bfdf71e7d4203a29f26959addd0038750f40af6ad3edb"
+    }
+  ]
+}

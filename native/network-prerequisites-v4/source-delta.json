@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "previous": {
+    "path": "H:\\JAVA PS4\\native\\network-prerequisites-v3\\session.cpp",
+    "bytes": 4871,
+    "sha256": "3f9493e8460f708e5aff021de42ebf0c6169cf84895b2f856f6a5b5e49d9646b"
+  },
+  "current": {
+    "path": "H:\\JAVA PS4\\native\\network-prerequisites-v4\\session.cpp",
+    "bytes": 6244,
+    "sha256": "5e5dcc8caaf7307d1bc27d1c3903471bb259e869d964cd34c5b6de926747e433"
+  },
+  "nativeSetup": {
+    "path": "H:\\JAVA PS4\\native\\network-prerequisites-v4\\native_net.hpp",
+    "bytes": 2494,
+    "sha256": "c5730be94c0e7a326447326e98fd9b1f4132045c8988a00f33058ffe23db8dbd"
+  },
+  "randomDeviceUnchanged": true,
+  "nativeNetSetupUnchanged": true,
+  "upstreamResolverChanged": false,
+  "javaFixtureChanged": false,
+  "newFirmwareApis": [],
+  "globalNetTermCalled": false,
+  "consoleSystemDnsChanged": false,
+  "selectedDnsServers": [
+    "192.168.1.1"
+  ],
+  "dnsPolicySource": {
+    "path": "H:\\JAVA PS4\\native\\dns-policy-v1\\app_dns.cpp",
+    "bytes": 4365,
+    "sha256": "fffa633c716c3b35efb2d0d1d895b40a3184ef5eda4a53a72948ae7bab2441e4"
+  },
+  "dnsPolicyHeader": {
+    "path": "H:\\JAVA PS4\\native\\dns-policy-v1\\app_dns.h",
+    "bytes": 710,
+    "sha256": "491f54850f971ac29890140d81b50dcdc70413012c53e350344fdd56788c87bd"
+  },
+  "dnsPolicyReference": {
+    "path": "H:\\JAVA PS4\\artifacts\\application-dns-policy-reference-v1.json",
+    "bytes": 4714,
+    "sha256": "f8999660b372a7d50aad7ca837df0f9ab8a271a691ff928a22bef187ee1867c0"
+  },
+  "routerObservation": {
+    "path": "H:\\JAVA PS4\\artifacts\\router-dns-reference-v1.json",
+    "bytes": 2767,
+    "sha256": "568f638e2a03b76a9fdb78d59750649ee7200149e308713549c979e6cfd5b144"
+  },
+  "wrapOptions": [
+    "-Wl,--wrap=sceNetGetDnsInfo",
+    "-Wl,--wrap=getaddrinfo"
+  ],
+  "inputs": [
+    {
+      "path": "H:\\JAVA PS4\\native\\network-prerequisites-v4\\prepare.py",
+      "bytes": 13668,
+      "sha256": "63c095ab37c973251474b2821cfca2d2e7d279f1b96c6010ece946ad7183d334"
+    }
+  ]
+}
