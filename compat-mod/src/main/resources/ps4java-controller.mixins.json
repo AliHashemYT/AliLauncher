@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.ps4java.controller.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "ps4java-controller.refmap.json",
+  "client": ["MinecraftClientMixin", "KeyboardInputMixin", "MouseInvoker", "KeyBindingAccessor"],
+  "injectors": {"defaultRequire": 1}
+}

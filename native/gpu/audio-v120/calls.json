@@ -1,0 +1,116 @@
+[
+  {
+    "result": "ALCdevice*",
+    "name": "alcOpenDevice",
+    "arguments": "const ALCchar* name",
+    "parameters": "name"
+  },
+  {
+    "result": "ALCcontext*",
+    "name": "alcCreateContext",
+    "arguments": "ALCdevice* d,const ALCint* attrs",
+    "parameters": "d,attrs"
+  },
+  {
+    "result": "ALCboolean",
+    "name": "alcMakeContextCurrent",
+    "arguments": "ALCcontext* c",
+    "parameters": "c"
+  },
+  {
+    "result": "ALCcontext*",
+    "name": "alcGetCurrentContext",
+    "arguments": "void",
+    "parameters": ""
+  },
+  {
+    "result": "void",
+    "name": "alcDestroyContext",
+    "arguments": "ALCcontext* c",
+    "parameters": "c"
+  },
+  {
+    "result": "ALCboolean",
+    "name": "alcCloseDevice",
+    "arguments": "ALCdevice* d",
+    "parameters": "d"
+  },
+  {
+    "result": "void",
+    "name": "alGenBuffers",
+    "arguments": "ALsizei n,ALuint* b",
+    "parameters": "n,b"
+  },
+  {
+    "result": "void",
+    "name": "alBufferData",
+    "arguments": "ALuint b,ALenum f,const ALvoid* d,ALsizei s,ALsizei r",
+    "parameters": "b,f,d,s,r"
+  },
+  {
+    "result": "void",
+    "name": "alGenSources",
+    "arguments": "ALsizei n,ALuint* s",
+    "parameters": "n,s"
+  },
+  {
+    "result": "void",
+    "name": "alSourcei",
+    "arguments": "ALuint s,ALenum p,ALint v",
+    "parameters": "s,p,v"
+  },
+  {
+    "result": "void",
+    "name": "alSourcePlay",
+    "arguments": "ALuint s",
+    "parameters": "s"
+  },
+  {
+    "result": "void",
+    "name": "alSourcePause",
+    "arguments": "ALuint s",
+    "parameters": "s"
+  },
+  {
+    "result": "void",
+    "name": "alSourceStop",
+    "arguments": "ALuint s",
+    "parameters": "s"
+  },
+  {
+    "result": "void",
+    "name": "alDeleteSources",
+    "arguments": "ALsizei n,const ALuint* s",
+    "parameters": "n,s"
+  },
+  {
+    "result": "void",
+    "name": "alDeleteBuffers",
+    "arguments": "ALsizei n,const ALuint* b",
+    "parameters": "n,b"
+  },
+  {
+    "result": "ALboolean",
+    "name": "alIsSource",
+    "arguments": "ALuint s",
+    "parameters": "s"
+  },
+  {
+    "result": "ALboolean",
+    "name": "alIsBuffer",
+    "arguments": "ALuint b",
+    "parameters": "b"
+  },
+  {
+    "result": "void",
+    "name": "alGetSourcei",
+    "arguments": "ALuint s,ALenum p,ALint* v",
+    "parameters": "s,p,v"
+  },
+  {
+    "result": "ALenum",
+    "name": "alGetError",
+    "arguments": "void",
+    "parameters": ""
+  }
+]

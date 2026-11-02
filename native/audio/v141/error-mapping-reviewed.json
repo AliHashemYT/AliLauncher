@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "source": "https://www.psdevwiki.com/ps4/Error_Codes",
+  "sourceType": "public community error table",
+  "reviewMethod": "Retrieved and inspected with web.run on 2026-10-13; direct Python HTTP retrieval returned403.",
+  "signed": -2137325567,
+  "hex": "0x809b0001",
+  "symbol": "SCE_DEVICE_SERVICE_ERROR_INVALID_USER",
+  "shortError": "CE-32975-6",
+  "description": "invalid userId argument",
+  "verifiedRow": "SCE_DEVICE_SERVICE_ERROR_INVALID_USER | CE-32975-6 | 0x809B0001 | invalid userId argument",
+  "independentOfficialOrOpenOrbisDefinitionFound": false,
+  "firmwareCauseProven": false
+}
