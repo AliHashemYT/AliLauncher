@@ -37,7 +37,8 @@ def main():
         oelf=out/(name+'.oelf');target=stage/('eboot.bin' if name=='eboot' else 'game263.bin')
         checked([SDK/'bin/windows/create-fself.exe','-in',build['executable']['path'],'-out',oelf,'--eboot',target,'--paid','0x3800000000000011','--authinfo',auth],'convert-self-'+name)
         lifecycles[name]=v.validate_lifecycle(Path(build['executable']['path']));tls[name]=v.validate_tls_layout(Path(build['executable']['path']),oelf)
-        structures[name]=dict(self=v.validate_self(target,oelf,True,bytes.fromhex(auth)),oelf=v.validate_oelf(oelf))
+        expected=set(prior['oelfStructure']['needed_modules']) if name=='eboot' else {'libkernel.prx','libSceGnmDriver.prx','libSceVideoOut.prx','libSceSystemService.prx','libSceSysmodule.prx','libSceUserService.prx','libScePad.prx','libSceKeyboard.prx','libSceMouse.prx','libSceAudioOut.prx'}
+        structures[name]=dict(self=v.validate_self(target,oelf,True,bytes.fromhex(auth)),oelf=v.validate_oelf(oelf,expected))
     shutil.copyfile(front['observerJar']['path'],stage/'runtime/ps4-real-minecraft-launch.jar')
     shutil.copytree(game['imageDirectory'],stage/'jre25')
     for row in game['packaged']:
