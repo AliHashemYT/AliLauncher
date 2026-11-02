@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "target": "base PS4 firmware 11.00 / native Orbis / OpenGL 3.2 research",
+  "resolvedDate": "2026-10-13",
+  "pairingEvidence": "https://github.com/orbis-ports/ps4-mesa-docs/blob/deb190361652acbc3b0ff49fc8edac1820f16842/docs/HANDOFF-porting-kit-20260918.md",
+  "sdk": {
+    "version": "OpenOrbis 0.5.4",
+    "path": ".deps/openorbis-0.5.4",
+    "mode": "existing public SDK, read only; no proprietary Sony SDK",
+    "componentLicenses": "OpenOrbis tooling GPL-3.0; C runtime predominantly musl MIT; libc++/compiler runtime LLVM licenses. See existing project notices and the pinned overlay LICENSING.md."
+  },
+  "sources": [
+    {
+      "name": "mesa-ps4",
+      "repo": "orbis-ports/mesa-ps4",
+      "revision": "1a59cc147b54e3970814b37313e2f27357672e9d",
+      "version": "26.3.0-devel",
+      "licenseFiles": ["docs/license.rst"],
+      "license": "predominantly MIT; per-file SPDX and component licenses apply"
+    },
+    {
+      "name": "orbis-compat",
+      "repo": "orbis-ports/orbis-compat",
+      "revision": "91732677835cbe35f6da1f35464a2fb0352996db",
+      "licenseFiles": ["LICENSE", "LICENSING.md", "NOTICE.md"],
+      "license": "MIT except include/sys/ioccom.h BSD-3-Clause; retained third-party notices apply"
+    },
+    {
+      "name": "orbis-porting-kit",
+      "repo": "orbis-ports/orbis-porting-kit",
+      "revision": "0aff500d98f1f1472c95421053de7468d6adaabc",
+      "licenseFiles": ["LICENSE"],
+      "license": "MIT except cmake/orbis-tls.ld GPL-3.0-only"
+    }
+  ],
+  "defaults": {
+    "consoleTested": false,
+    "gpuAccelerated": false,
+    "softwareFallbackAllowed": false,
+    "nativePlay": false
+  }
+}

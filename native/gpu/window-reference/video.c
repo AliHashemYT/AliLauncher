@@ -1,0 +1,45 @@
+/* Actual observer with supplied typed responses: no hardware presentation. */
+#include <orbis/VideoOut.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include "../window/video_trace.h"
+static int checks,phase,real_calls,handle=7,pending;
+static int64_t arg;
+static uint64_t now;
+uint64_t sceKernelGetProcessTime(void){return now;}
+int32_t sceKernelUsleep(uint32_t micros){now+=micros;return 0;}
+void ps4java_gpu_trace(const char* op,int stage,int code){(void)op;(void)stage;(void)code;}
+int32_t __real_sceVideoOutOpen(OrbisUserServiceUserId user,int32_t bus,int32_t index,const void* param){(void)user;(void)bus;(void)index;(void)param;++real_calls;return phase==1?-101:handle;}
+int32_t __real_sceVideoOutClose(int32_t h){(void)h;++real_calls;return phase==5?-105:0;}
+int32_t __real_sceVideoOutRegisterBuffers(int32_t h,int32_t start,void* const* data,int32_t count,const OrbisVideoOutBufferAttribute* attrs){(void)h;(void)start;(void)data;(void)count;(void)attrs;++real_calls;return phase==2?-102:0;}
+int32_t __real_sceVideoOutSubmitFlip(int32_t h,int32_t index,uint32_t mode,int64_t id){(void)h;(void)index;(void)mode;++real_calls;if(phase==3)return -103;arg=id;return 0;}
+int32_t __real_sceVideoOutGetFlipStatus(int32_t h,OrbisVideoOutFlipStatus* out){(void)h;++real_calls;if(phase==4)return -104;memset(out,0,sizeof(*out));out->flipArg=arg;out->numFlipPending=pending;return 0;}
+extern int32_t __wrap_sceVideoOutOpen(OrbisUserServiceUserId,int32_t,int32_t,const void*);
+extern int32_t __wrap_sceVideoOutClose(int32_t);
+extern int32_t __wrap_sceVideoOutRegisterBuffers(int32_t,int32_t,void* const*,int32_t,const OrbisVideoOutBufferAttribute*);
+extern int32_t __wrap_sceVideoOutSubmitFlip(int32_t,int32_t,uint32_t,int64_t);
+static void check(int value,const char* reason){++checks;if(!value){fprintf(stderr,"%s\n",reason);exit(1);}}
+static void reset(void){phase=real_calls=pending=0;arg=0;now=0;ps4java_gpu_video_reset();}
+static OrbisVideoOutBufferAttribute attrs={.format=(int32_t)0x80002200,.tmode=1,.aspect=0,.width=1280,.height=720,.pixelPitch=1280};
+static void open_registered(void){check(__wrap_sceVideoOutOpen(255,0,0,NULL)==7,"real open result");check(__wrap_sceVideoOutRegisterBuffers(7,0,NULL,3,&attrs)==0,"real registration result");}
+int main(void){Ps4JavaGpuVideoStats stats;
+    reset();check(ps4java_gpu_video_wait(1)!=0,"missing submission rejected");check(real_calls==0,"no invented firmware call");
+    reset();open_registered();for(int i=1;i<=4;++i){check(__wrap_sceVideoOutSubmitFlip(7,(i-1)%3,1,i)==0,"unchanged successful forwarding");check(ps4java_gpu_video_wait(i)==0,"actual supplied acknowledgment checked");
+        ps4java_gpu_video_stats(&stats);check(stats.submitted==i&&stats.acknowledged==i&&stats.last_submitted==i&&stats.last_acknowledged==i,"monotonic submission and acknowledgment identity");}
+    check(__wrap_sceVideoOutClose(7)==0,"actual close forwarded");ps4java_gpu_video_stats(&stats);check(stats.handle==-1&&stats.opened==stats.closed&&stats.registered==1&&!stats.errors,"complete supplied ownership");
+    reset();phase=1;check(__wrap_sceVideoOutOpen(255,0,0,NULL)==-101,"open error preserved");ps4java_gpu_video_stats(&stats);check(stats.errors==1&&!stats.opened&&stats.handle==-1,"failed open not claimed");
+    reset();check(__wrap_sceVideoOutOpen(255,0,0,NULL)==7,"fallback first handle open");phase=2;check(__wrap_sceVideoOutRegisterBuffers(7,0,NULL,3,&attrs)==-102,"registration error preserved");
+    ps4java_gpu_video_stats(&stats);check(stats.registration_failures==1&&!stats.registered,"registration failure separately recorded");
+    phase=0;check(__wrap_sceVideoOutClose(7)==0,"failed registration handle released");open_registered();check(__wrap_sceVideoOutSubmitFlip(7,0,1,1)==0&&ps4java_gpu_video_wait(1)==0,"pinned WSI registered-copy fallback remains observable");
+    check(__wrap_sceVideoOutClose(7)==0,"fallback close");ps4java_gpu_video_stats(&stats);check(stats.opened==2&&stats.closed==2&&stats.registered==1&&stats.registration_failures==1&&!stats.errors,"fallback does not erase failed registration");
+    reset();open_registered();phase=3;check(__wrap_sceVideoOutSubmitFlip(7,0,1,1)==-103,"submit error preserved");ps4java_gpu_video_stats(&stats);check(stats.errors==1&&!stats.submitted&&ps4java_gpu_video_wait(1)!=0,"failed submit not acknowledged");
+    reset();open_registered();check(__wrap_sceVideoOutSubmitFlip(7,0,1,1)==0,"status failure setup");phase=4;check(ps4java_gpu_video_wait(1)==-104,"status error preserved");ps4java_gpu_video_stats(&stats);check(stats.errors==1&&!stats.acknowledged,"status error not treated as display completion");
+    reset();open_registered();check(__wrap_sceVideoOutSubmitFlip(7,0,1,1)==0,"pending setup");pending=1;check(ps4java_gpu_video_wait(1)!=0&&now>=1900000&&now<=2000000,"pending flip has bounded timeout");
+    pending=0;check(ps4java_gpu_video_wait(1)==0,"same pending flip may complete later");
+    reset();open_registered();check(__wrap_sceVideoOutSubmitFlip(8,0,1,1)==0,"wrong-handle result forwarded");ps4java_gpu_video_stats(&stats);check(stats.errors==1&&!stats.submitted,"wrong handle cannot prove presentation");
+    reset();open_registered();check(__wrap_sceVideoOutSubmitFlip(7,0,1,1)==0,"duplicate setup");check(__wrap_sceVideoOutSubmitFlip(7,0,1,1)==0,"duplicate real call still forwarded");ps4java_gpu_video_stats(&stats);check(stats.errors==1&&stats.submitted==1,"duplicate flip cannot increase proof count");
+    reset();open_registered();phase=5;check(__wrap_sceVideoOutClose(7)==-105,"close error preserved");ps4java_gpu_video_stats(&stats);check(stats.errors==1&&!stats.closed&&stats.handle==7,"failed close retains observed ownership");
+    printf("{\"status\":\"passed_typed_video_forwarding_reference\",\"checks\":%d,\"consoleTested\":false,\"hardwarePresentationVerified\":false}\n",checks);return 0;
+}

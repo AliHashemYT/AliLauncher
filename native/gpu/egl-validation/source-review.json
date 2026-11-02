@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "status": "source_review_only",
+  "mesaRevision": "1a59cc147b54e3970814b37313e2f27357672e9d",
+  "consoleTested": false,
+  "realDriverCalled": false,
+  "openGL32Verified": false,
+  "gpuOpenGLVerified": false,
+  "nativePlay": false,
+  "performanceMeasured": false,
+  "eglPlatform": {
+    "publicConstant": "EGL_PLATFORM_ORBIS_MESA",
+    "value": 12768,
+    "nativeDisplayMustBeNull": true,
+    "deviceSoftwareLabelIsHardwareEvidence": false,
+    "pbufferReadbackIsVideoOutPresentation": false
+  },
+  "generatedRequiredExtensions": [
+    "VK_KHR_maintenance1",
+    "VK_KHR_maintenance5",
+    "VK_KHR_create_renderpass2",
+    "VK_KHR_dynamic_rendering",
+    "VK_KHR_descriptor_update_template"
+  ],
+  "additionalScreenCreationRequirements": [
+    "robustness2 nullDescriptor",
+    "KHR_timeline_semaphore or Vulkan12 timelineSemaphore"
+  ],
+  "openGL32Profile": {
+    "version": 1,
+    "api-version": "1.2.0",
+    "label": "Zink OpenGL 3.2 Baseline profile",
+    "description": "Minimum requirements for Zink OpenGL 3.2 support.",
+    "capabilities": [
+      "vulkan10requirements",
+      "gl21_baseline",
+      [
+        "gl21_baseline_vk10",
+        "gl21_baseline_vk12"
+      ],
+      [
+        "gl21_baseline_line_bresenham",
+        "gl21_baseline_line_non_strict"
+      ],
+      "gl30_baseline",
+      "gl31_baseline",
+      "gl32_baseline"
+    ]
+  },
+  "referencedCapabilities": {
+    "vulkan10requirements": {
+      "features": {
+        "VkPhysicalDeviceFeatures": {
+          "robustBufferAccess": true
+        }
+      }
+    },
+    "gl21_baseline": {
+      "extensions": {
+        "VK_KHR_maintenance1": 1,
+        "VK_KHR_maintenance5": 1,
+        "VK_KHR_create_renderpass2": 1,
+        "VK_KHR_timeline_semaphore": 1,
+        "VK_EXT_custom_border_color": 1,
+        "VK_EXT_line_rasterization": 1,
+        "VK_KHR_swapchain_mutable_format": 1,
+        "VK_KHR_incremental_present": 1,
+        "VK_EXT_border_color_swizzle": 1,
+        "VK_KHR_descriptor_update_template": 1,
+        "VK_KHR_dynamic_rendering": 1
+      },
+      "features": {
+        "VkPhysicalDeviceFeatures": {
+          "logicOp": true,
+          "fillModeNonSolid": true,
+          "alphaToOne": true,
+          "shaderClipDistance": true
+        },
+        "VkPhysicalDeviceCustomBorderColorFeaturesEXT": {
+          "customBorderColorWithoutFormat": true
+        },
+        "VkPhysicalDeviceBorderColorSwizzleFeaturesEXT": {
+          "borderColorSwizzleFromImage": true
+        },
+        "VkPhysicalDeviceLineRasterizationFeaturesEXT": {
+          "rectangularLines": true
+        },
+        "VkPhysicalDeviceDynamicRenderingFeaturesKHR": {
+          "dynamicRendering": true
+        },
+        "VkPhysicalDeviceMaintenance5FeaturesKHR": {
+          "maintenance5": true
+        }
+      }
+    },
+    "gl21_baseline_vk10": {
+      "extensions": {
+        "VK_EXT_scalar_block_layout": 1
+      },
+      "features": {
+        "VkPhysicalDeviceScalarBlockLayoutFeatures": {
+          "scalarBlockLayout": true
+        },
+        "VkPhysicalDeviceTimelineSemaphoreFeatures": {
+          "timelineSemaphore": true
+        }
+      }
+    },
+    "gl21_baseline_vk12": {
+      "features": {
+        "VkPhysicalDeviceVulkan12Features": {
+          "scalarBlockLayout": true,
+          "drawIndirectCount": true,
+          "timelineSemaphore": true
+        }
+      }
+    },
+    "gl21_baseline_line_bresenham": {
+      "extensions": {
+        "VK_EXT_line_rasterization": 1
+      },
+      "features": {
+        "VkPhysicalDeviceLineRasterizationFeaturesEXT": {
+          "bresenhamLines": true
+        }
+      }
+    },
+    "gl21_baseline_line_non_strict": {
+      "properties": {
+        "VkPhysicalDeviceProperties": {
+          "limits": {
+            "strictLines": false
+          }
+        }
+      }
+    },
+    "gl30_baseline": {
+      "extensions": {
+        "VK_EXT_transform_feedback": 1,
+        "VK_EXT_conditional_rendering": 1
+      },
+      "features": {
+        "VkPhysicalDeviceFeatures": {
+          "independentBlend": true
+        },
+        "VkPhysicalDeviceTransformFeedbackFeaturesEXT": {
+          "transformFeedback": true
+        },
+        "VkPhysicalDeviceConditionalRenderingFeaturesEXT": {
+          "conditionalRendering": true
+        }
+      },
+      "formats": {
+        "VK_FORMAT_D32_SFLOAT_S8_UINT": {
+          "VkFormatProperties": {
+            "optimalTilingFeatures": [
+              "VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT"
+            ]
+          }
+        }
+      }
+    },
+    "gl31_baseline": {
+      "properties": {
+        "VkPhysicalDeviceProperties": {
+          "limits": {
+            "maxPerStageDescriptorSamplers": 16
+          }
+        }
+      }
+    },
+    "gl32_baseline": {
+      "extensions": {
+        "VK_EXT_depth_clip_enable": 1
+      },
+      "features": {
+        "VkPhysicalDeviceFeatures": {
+          "depthClamp": true,
+          "geometryShader": true,
+          "shaderTessellationAndGeometryPointSize": true
+        },
+        "VkPhysicalDeviceDepthClipEnableFeaturesEXT": {
+          "depthClipEnable": true
+        }
+      }
+    }
+  },
+  "profileDiscrepancy": {
+    "extension": "VK_EXT_border_color_swizzle",
+    "radvCondition": "gfx_level >= GFX10",
+    "runtimeAvailabilityMeasured": false,
+    "smallSceneSuccessEstablishesProfileCompliance": false
+  },
+  "inputs": [
+    {
+      "path": "H:\\JAVA PS4\\native\\gpu\\egl-validation\\source-review.py",
+      "bytes": 3800,
+      "sha256": "b127e0f429553e9ecee87c26b4653f02c7fffd38113c5b420ba18ed84fb91797"
+    },
+    {
+      "path": "H:\\JAVA PS4\\native\\gpu\\egl-validation\\README.md",
+      "bytes": 6795,
+      "sha256": "c35405c2d96f5cff2116c4b8ef73593837693553e0e3e9cb8a0074b69d2a134c"
+    },
+    {
+      "path": "H:\\JAVA PS4\\artifacts\\gpu-source-fetch.json",
+      "bytes": 6242,
+      "sha256": "0f789d3564483c8366c0df24ace0670cdf9ae710c1276bbb48eb9fc39bde33d9"
+    },
+    {
+      "path": "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\src\\egl\\drivers\\dri2\\platform_orbis.c",
+      "bytes": 21071,
+      "sha256": "faf40e5412630f135c2f4e878d91613bab669f64295db26dd86ea656a51aa85a"
+    },
+    {
+      "path": "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\include\\EGL\\eglmesaext.h",
+      "bytes": 3043,
+      "sha256": "b40b4f6c70d97829458562fef54534fe49f3d318a5b706478df4a5aea188e23e"
+    },
+    {
+      "path": "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\src\\egl\\main\\egldisplay.c",
+      "bytes": 20994,
+      "sha256": "82eba10951c39cc80b18258d947b554b72a0d6dc7dd2a049244b55db4320b8c2"
+    },
+    {
+      "path": "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\src\\egl\\drivers\\dri2\\egl_dri2.c",
+      "bytes": 101745,
+      "sha256": "b0399cbd05430d7c022ccb0462460abf1f0fd8cab3d68be42a77dd1825a0b48c"
+    },
+    {
+      "path": "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\src\\egl\\main\\eglapi.c",
+      "bytes": 87092,
+      "sha256": "669f30b7d91637a37d854483b308dac8d311fbe3a18b0f9ca0149da0f7e5cdd8"
+    },
+    {
+      "path": "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\src\\gallium\\drivers\\zink\\zink_screen.c",
+      "bytes": 156889,
+      "sha256": "4f8ef955d93153f716ebe7e27bbb5dbea76de5e627609e9dc64702f23a887b5e"
+    },
+    {
+      "path": "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\src\\gallium\\drivers\\zink\\zink_device_info.py",
+      "bytes": 39114,
+      "sha256": "77aba859a5280b28c091957ec1eca50793376601d40962a71eb95dd80ad2fea9"
+    },
+    {
+      "path": "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\src\\gallium\\drivers\\zink\\VP_ZINK_requirements.json",
+      "bytes": 36896,
+      "sha256": "ef9ab476005ca4e8d7568537bc4ad9e06224880411f1e1ea86c0f5e9eda2ad60"
+    },
+    {
+      "path": "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\src\\amd\\vulkan\\radv_physical_device.c",
+      "bytes": 168035,
+      "sha256": "9ac2457e2eaba1097ced6bed4c27a8b9fb6f44df736c0484f4112d7f6ac6bf77"
+    },
+    {
+      "path": "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\src\\amd\\common\\ac_orbis_drm.c",
+      "bytes": 599364,
+      "sha256": "c6f5e9dc5b4615be0798af4e75153d5a6ef2809bd35e1541cd96f90598fba9b5"
+    },
+    {
+      "path": "D:\\PS4-Java-Builds\\gpu-sources\\mesa-ps4-1a59cc147b54e3970814b37313e2f27357672e9d\\src\\mesa\\main\\version.c",
+      "bytes": 29345,
+      "sha256": "ac458fa911869dcec6f5aff692fb03bf1b16b972d4c2ecfde00161ff0c290572"
+    }
+  ],
+  "scope": "Bound static-source expectations and preserved profile alternatives only. No capability query, GL context, GPU draw, renderer measurement or benchmark."
+}
