@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_native_candidate_delivered_physical_test_pending",
+  "status": "physical_verifier_passed_then_native_OpenGL_bootstrap_failed",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "13ae79a9212c7560b44eca596ccd6dc32f201e65",
   "packagingSourceCommit": "13ae79a9212c7560b44eca596ccd6dc32f201e65",
@@ -75,8 +75,8 @@
     "baseline236PkgPreserved": true
   },
   "physical263Acceptance": {
-    "verifierExecution": "pending",
-    "title": "pending",
+    "verifierExecution": "passed_major46_return1",
+    "title": "failed_missing_lwjgl_opengl",
     "presentation": "pending",
     "controls": "pending",
     "audio": "pending",
