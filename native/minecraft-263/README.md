@@ -6,22 +6,22 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 ## Latest physical startup result
 
-Dev 2.39 progressed past resource-path initialization into actual graphics
-backend selection on PS4. Two archived runs failed Vulkan layer enumeration
-with `VK_ERROR_LAYER_NOT_PRESENT`; SDL's OpenGL fallback also remained
-unsupported. Main and native process returned 0 with normal VM cleanup but
-zero submitted/acknowledged frames. No title or gameplay pass is established.
-The frontend hid its previous notice when the native exit code was zero.
-See [the physical evidence and 2.40 Vulkan repair](../../docs/minecraft263-dev240-vulkan.md).
+Dev 2.40 passed the real PS4 layer queries and vkCreateInstance (result 0),
+then aborted in native VMA before presenting any frame. The retained assertion
+identifies a missing `vkGetPhysicalDeviceProperties2KHR` table entry. The actual
+client uses the pinned LWJGL helper that omits this field. The native abort
+record is correlated to this build's ELF anchor; it is not a normal exit or
+watchdog expiry. No actual title/gameplay pass is established.
+See [the 2.40 evidence and 2.41 VMA repair](../../docs/minecraft263-dev241-vma.md).
 
-Dev 2.40 recompiles the isolated global Vulkan dispatcher and adds a bounded,
-presentation-aware startup notice without changing the native exit status.
-A host regression executes the authentic client's layer-query method with
-genuine LWJGL JNI and an injected ICD, reproducing the old exception and
-passing with the repair. There are also 22 native-boundary and 215 notice
-checks. These are PC results; actual PS4 Minecraft 26.3 startup remains pending.
-The Java25 VM/image, existing game JARs, all 61 launch inputs and stable Java17
-preflight inputs remain unchanged. No world is migrated or reset.
+Dev 2.41 fills the real core/KHR function pointer in an isolated helper JAR and
+rebuilds its actual native input hash and classpath. Native VMA/assertions,
+the 2.40 loader repair, Java25 VM/image and stable Java17 inputs are preserved.
+Host tests reproduce the original omission (45 checks), then execute the real
+client's allocator method on a genuine Vulkan driver (58 checks), allocating,
+mapping and freeing three buffers. All 28 target-native/Java table offsets
+match. These are PC/ABI checks; PS4 title, rendering, controls and audio remain
+pending. No world is migrated or reset.
 
 ## Current work — authentic26.3 client integration
 
