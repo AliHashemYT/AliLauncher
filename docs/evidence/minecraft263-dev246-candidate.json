@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "private_native_candidate_uploaded_complete_SHA256_readback_verified_physical_test_pending",
+  "branch": "experimental/java25",
+  "runtimeSourceCommit": "f8d45a9dbc44981f71668de2142ad4cc873b6254",
+  "packagingSourceCommit": "f8d45a9dbc44981f71668de2142ad4cc873b6254",
+  "launcherBuildId": "alilauncher-dev246-6b26bf1fa47345a8",
+  "gameBuildId": "alilauncher-minecraft263-v246-998886fef2784bc7",
+  "previousPhysicalEvidence": "minecraft263-dev245-result.json",
+  "delivery": {
+    "remote": "/data/pkg/AliLauncher-Dev-2.46.pkg",
+    "bytesReadBack": 1123090432,
+    "sha256": "2d61bb21a7197b3e0dd6b762cd8eee61b9bd2216b36595f96514bcbb90ce6b5b",
+    "fullFileReadback": true,
+    "receiptSha256": "35cdd524ed73fbd230ebb77fecd8d87e37f6cb78058e3a2e6432b9a2c61ee033",
+    "installedOrLaunchedRemotely": false
+  },
+  "package": {
+    "version": "2.46",
+    "titleId": "PSJV00004",
+    "bytes": 1123090432,
+    "sha256": "2d61bb21a7197b3e0dd6b762cd8eee61b9bd2216b36595f96514bcbb90ce6b5b",
+    "payloadsExtractedAndVerified": 4088,
+    "all15Java17PreflightHashesMatched": true,
+    "all61ExperimentalPreflightRowsChecked": true,
+    "compiledHashResultsOnExtractedPackage": {
+      "earlyImageCode": 0,
+      "earlyJarCode": 0,
+      "tableChecks": 61,
+      "tableFailures": 0,
+      "tableFailureMask": 0,
+      "hostEproto": 134
+    },
+    "accountStorageKeystonePreserved": true,
+    "proprietaryMinecraftContentBundled": false,
+    "receiptSha256": "4fab17bfed89a3a6b5658fc6bf94155ff085eec22cf0e54c56bf5a80527faa39"
+  },
+  "implementation": {
+    "registryEntryCount": 2685,
+    "allOriginal244RegistryEntriesRetained": 2622,
+    "internalInitializerHelperOmittedFromPublicRegistry": "JNI_OnLoad_dynamic_net",
+    "genuineJNIOnLoadNetRetained": true,
+    "strictProductionValidatorUnchanged": true,
+    "netInitializerAdapterVersionHandlingCorrected": true,
+    "onlyNetworkObjectRebuilt": "net_util.o",
+    "otherTenNetworkObjectsUnchanged": true,
+    "applicationDnsUnchanged": true,
+    "bootJarUnchanged": true,
+    "all61PreflightInputsUnchanged": true,
+    "classpathUnchanged": true,
+    "java25ImageUnchanged": true,
+    "rendererAndNativeBoundaryWrappersUnchanged": true,
+    "existingGameArgumentsUnchanged": true,
+    "gameDeadlineAdded": false
+  },
+  "pcEvidence": {
+    "registryResults": {
+      "baseline244": {
+        "checks": 5267,
+        "entries": 2622
+      },
+      "corrected246": {
+        "checks": 5393,
+        "entries": 2685
+      }
+    },
+    "productionRegistryReceiptSha256": "2eb79446413ce8d69ff2aa574df8ab610401c0893078644041f9153b705a8bec",
+    "onloadInitializerChecks": 14,
+    "actualUpstreamOnloadBodyExecuted": true,
+    "controlledJniAndPlatformBoundaries": true,
+    "oldInitializerVersionMismatchReproduced": true,
+    "onloadReceiptSha256": "a5b0e6d88a8b6e96cd3b97007a9b7d57c3a51daa970b157a444503a1990812f0",
+    "actualElfNetworkNameFunctionPairs": 64,
+    "allPairsPointToActualFunctions": true,
+    "elfRegistryReceiptSha256": "c00fc67db97d96e73f06a609077fe832108c0fad2e499b2586d41bf783b8d712",
+    "runtimePreservationChecksSha256": "b0a006574b973b3775817505541581faf1cd3dc927c8e5e6c6be791978f14caf"
+  },
+  "physicalEvidence": {
+    "dev245FailedBeforeJvm": true,
+    "newBuildExecuted": false,
+    "minecraft263TitleVerified": false,
+    "ps4Java25DnsTcpTlsVerified": false,
+    "gameplayVerified": false,
+    "menuInputAudioVerified": false
+  },
+  "preservation": {
+    "stableBranchCommits": {
+      "main": "05682a082cbcdf017f3c774d8d587b01f7cc2b22",
+      "stable": "05682a082cbcdf017f3c774d8d587b01f7cc2b22"
+    },
+    "worldsMigrated": false,
+    "accountsReset": false,
+    "oldPackagesDeleted": false,
+    "java17RuntimeHashesMatched": true
+  },
+  "limitations": [
+    "Physical2.46 startup remains unverified",
+    "PC initializer fixtures do not execute PS4 networking",
+    "Prior Authlib readiness stall may have further blockers",
+    "Own Minecraft Services application review remains pending",
+    "Private development only; no public alpha or redistribution authorization claimed"
+  ]
+}
