@@ -13,6 +13,13 @@ public final class NetworkStartup247 {
         if(!"https".equals(uri.getScheme())||!"discovery.minecraftservices.com".equals(uri.getHost()))throw new SecurityException("Unexpected production discovery endpoint");
         long began=System.nanoTime();System.out.println("ALI247_PUBLIC_DISCOVERY_BEGIN host=discovery.minecraftservices.com");
         try{
+            System.out.println("ALI247_PUBLIC_DISCOVERY_DNS_BEGIN");
+            InetAddress[] addresses=InetAddress.getAllByName(uri.getHost());
+            if(addresses.length==0)throw new UnknownHostException("Production discovery returned no addresses");
+            System.out.println("ALI247_PUBLIC_DISCOVERY_DNS_READY addressCount="+addresses.length);
+            System.out.println("ALI247_PUBLIC_DISCOVERY_JSSE_BEGIN");
+            javax.net.ssl.SSLContext.getDefault();
+            System.out.println("ALI247_PUBLIC_DISCOVERY_JSSE_READY trustPolicy=default");
             System.out.println("ALI247_PUBLIC_DISCOVERY_CLIENT_BEGIN");
             MinecraftClient client=MinecraftClient.unauthenticated(Proxy.NO_PROXY);
             System.out.println("ALI247_PUBLIC_DISCOVERY_CLIENT_READY");

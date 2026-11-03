@@ -43,8 +43,10 @@ messages, file names, account data or launch arguments. Strictly shaped JDK or
 LWJGL missing-native method signatures are permitted so an unresolved JNI method
 can be identified. A failure of the reporter is itself recorded safely.
 
-The public-discovery check now records client initialization separately from
-the HTTP call and reports fatal Errors before rethrowing them. Ordinary network
+The public-discovery check now records real DNS lookup, default JSSE context
+initialization and client initialization separately from the HTTP call. It
+logs address counts, never returned addresses, and reports fatal Errors before
+rethrowing them. Ordinary network
 exceptions retain the prior defer behavior and upstream Authlib fallback;
 neither game readiness nor authentication results are fabricated. TLS trust,
 hostname verification and legitimate ownership checks remain enabled.
