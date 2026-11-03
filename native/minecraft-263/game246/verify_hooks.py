@@ -1,8 +1,8 @@
 """AliLauncher by AliHashemYT. Verify real ELF registrations, not just symbols."""
-import struct,subprocess,sys
+import json,struct,subprocess,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from common import LLVM
+from common import LLVM,ROOT
 def verify(elf):
     p=Path(elf);data=p.read_bytes();assert data[:6]==b'\x7fELF\x02\x01';phoff=struct.unpack_from('<Q',data,32)[0];shoff=struct.unpack_from('<Q',data,40)[0];phsize,phnum,shsize,shnum=struct.unpack_from('<HHHH',data,54);loads=[]
     for i in range(phnum):
@@ -27,7 +27,9 @@ def verify(elf):
     for where,addend in rel.items():
         if addend in names and where+8 in rel:targets.append(rel[where+8])
     assert targets and all(t==symbols['__wrap_'+symbol] for t in targets),('JNI registration not wrapped',targets)
-    from prepare import WRAPS
+    # Retained boundary inventory: this revision does not rebuild a boot JAR.
+    WRAPS=json.loads((ROOT/'artifacts/minecraft263-observer-components-v245.json').read_text(encoding='utf8'))['wrapSymbols']
+    assert len(WRAPS)==23
     references={}
     for name in WRAPS:
         address=symbols['__wrap_'+name];references[name]=sum(v==address for v in rel.values());assert references[name]>0,('No actual function table reference to wrapper',name)

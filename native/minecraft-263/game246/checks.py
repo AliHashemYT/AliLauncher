@@ -160,5 +160,6 @@ def main():
         result.update(genuineVerifierHostReceipt=bind(ROOT/'artifacts/minecraft263-verifier-host-v237.json'),verificationDisabled=False)
         result.update(status='PC_checks_passed_not_PS4_acceptance',all15PreflightInputsUnchanged=True,observerJarUnchanged=True,java25ImageAndExistingNonNetworkProvidersUnchanged=True,java17GameSessionUnchanged=True,transactionNativeLstatImportAbsent=True,frontendOnlyFlagStopsAutomaticGameTicketProcessing=True,frontendBuild=bind(ROOT/'artifacts/alilauncher-dev246-build-v1.json'),gameBuild=bind(ROOT/'artifacts/minecraft263-game-build-v246.json'))
     result['checkerSource']=bind(Path(__file__))
+    result['hookVerifierSource']=bind(HERE/'game246/verify_hooks.py')
     report('minecraft263-game246-source-checks-v1.json' if args.source_only else 'minecraft263-game-checks-v246.json',result)
 if __name__=='__main__':main()

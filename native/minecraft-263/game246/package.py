@@ -14,6 +14,7 @@ def main():
     front=json.loads(frontPath.read_text(encoding='utf8'));game=json.loads(gamePath.read_text(encoding='utf8'));checks=json.loads(checkPath.read_text(encoding='utf8'))
     assert checks['status']=='PC_checks_passed_not_PS4_acceptance'
     assert checks['checkerSource']==bind(HERE/'game246/checks.py')
+    assert checks['hookVerifierSource']==bind(HERE/'game246/verify_hooks.py')
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     assert front['sourceCommit']==game['sourceCommit']
     runtimeCommit=front['sourceCommit']
