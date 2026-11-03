@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "physical_startup_stalled_after_SDL_window_creation_zero_frames",
+  "reportedResult": "black screen",
+  "gameBuildId": "alilauncher-minecraft263-v243-32cfe9aafa8c4b60",
+  "nativeRun": "j25-2954944108",
+  "childRun": "sdl-18916838184",
+  "collectionReceiptSha256": "faba4164df956d69a21c9a05a40620db704643c5929c0e1a3cacddbe3855eaaf",
+  "stages": [
+    {
+      "elapsedUs": 1590405,
+      "stage": "hash-java25-image",
+      "value": 0
+    },
+    {
+      "elapsedUs": 1592911,
+      "stage": "hash-game-boot-jar",
+      "value": 0
+    },
+    {
+      "elapsedUs": 9889094,
+      "stage": "JNI-CreateJavaVM-return",
+      "value": 0
+    },
+    {
+      "elapsedUs": 9936823,
+      "stage": "startup-observer-start-result",
+      "value": 0
+    },
+    {
+      "elapsedUs": 47642869,
+      "stage": "vma-create-enter",
+      "value": 0
+    },
+    {
+      "elapsedUs": 47644696,
+      "stage": "vma-create-return",
+      "value": 0
+    },
+    {
+      "elapsedUs": 47854337,
+      "stage": "sdl-create-window-enter",
+      "value": 0
+    },
+    {
+      "elapsedUs": 47855195,
+      "stage": "sdl-create-window-return",
+      "value": 1
+    }
+  ],
+  "cpuInterval": {
+    "fromElapsedUs": 180272535,
+    "toElapsedUs": 1742598715,
+    "wallSeconds": 1562.32618,
+    "processCpuSeconds": 0.206326,
+    "processCoreEquivalents": 0.00013206333135888437,
+    "statusCodes": [
+      0,
+      0
+    ],
+    "perThreadCpuKnown": false
+  },
+  "vmaCreateAllocatorReturn": 0,
+  "sdlWindowReturnNonNull": true,
+  "zeroSubmittedAndAcknowledgedFrames": true,
+  "normalMainReturnObserved": false,
+  "processExitObserved": false,
+  "observerThreadExecutionAndExitInVmLog": true,
+  "observerSnapshotOutputCaptured": false,
+  "actualMainThreadStackKnown": false,
+  "exactBlockingCallConfirmed": false,
+  "readOnlyInstanceLogLookup": "latest/debug log files not retrieved; no account storage/world data read",
+  "runtimeArchiveChanges": false,
+  "rawEvidence": {
+    "j25-2954944108-trace.jsonl": {
+      "bytes": 98139,
+      "sha256": "092fa359378744659857ffcf4a10e79ce35be8effcef5dd89f6c8ea5c90a18ee"
+    },
+    "j25-2954944108-c1.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "j25-2954944108-c1.log.0": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "j25-2954944108-fault.jsonl": {
+      "bytes": 335,
+      "sha256": "abec49fd4962655f0c648883327e4f2f449d14709932e27f5a0ed25f8a861c3a"
+    },
+    "j25-2954944108-java.log": {
+      "bytes": 479,
+      "sha256": "3a18f8a3072801ac2d58c82744836147df13e6f904b30f510c7f4deef7cd1907"
+    },
+    "j25-2954944108-native-startup.jsonl": {
+      "bytes": 912,
+      "sha256": "7d9c53bf22727c4008126074e48eb4ca11354f6c5e343c4526a79653c38d9675"
+    },
+    "j25-2954944108-startup.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "j25-2954944108-vm.log": {
+      "bytes": 516399,
+      "sha256": "3a5a7c7f0b9160eb7c48519e14c7395d11192c04d3271fae6db8968eea3b9e90"
+    },
+    "sdl-18916838184-trace.jsonl": {
+      "bytes": 28335,
+      "sha256": "557cdeb9e75379c3111633efcb65b8a501c6a6eaee92fcca310d2af6ad883cfe"
+    },
+    "sdl-18916838184-driver.log": {
+      "bytes": 5928,
+      "sha256": "7626c2eba21e5b4f49006e10b575c85545966e5fef55a458e1e965bf9599a0e3"
+    }
+  },
+  "titleVerified": false,
+  "worldsTouched": false,
+  "rawLogsCommitted": false
+}

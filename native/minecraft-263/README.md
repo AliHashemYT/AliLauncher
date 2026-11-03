@@ -6,20 +6,19 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 ## Latest physical startup result
 
-Dev 2.42 was rejected before JVM creation with code 92 at the early boot-JAR
-hash check (1.598588 seconds), then exited with the same code at 2.060085 seconds.
-The new boot payload and full-table boot row were correct, but independent early
-macros retained the previous JAR size/hash. A host compiled regression also
-caught a diagnostic-version replacement corrupting the DataFixerUpper path in
-the generated table/classpath. This second defect was not reached on the PS4.
-See [the 2.42 result and 2.43 repair](../../docs/minecraft263-dev243-early-contract.md).
+Dev 2.43 passes the repaired early hash checks and creates Java25/C1. Real VMA
+creation returns VK_SUCCESS at 47.644696 seconds; SDL window creation returns
+nonnull at 47.855195 seconds. It then remains black with zero submitted or
+acknowledged frames. During a 1,562.326-second later interval, process CPU time
+increases only 0.206326 seconds. The exact blocking call is still unconfirmed.
 
-Dev 2.43 shares early pins with the single generated input table and rebuilds
-the table/classpath from the pinned manifest. PC regression checks reproduce
-both defects, pass the corrected early checks and all 61 inputs, and reject a
-same-size corrupted boot copy. All 15 stable preflight inputs are preserved.
-The bounded real-client stall observations remain; the earlier 2.41 black-screen
-stall and the actual 26.3 title still need physical evidence.
+The VM log shows the bounded observer executing, but its text is absent from
+captured output. Dev 2.44 retains the original output stream before Minecraft
+replaces System.out, and adds typed SDL window/WSI surface/swapchain boundaries.
+Host sink/stack and forwarding checks pass. This repairs observations; it is
+not a claimed black-screen repair or actual title pass. The single-table early
+hash and pinned-classpath repairs remain intact. See
+[the evidence and bounded physical test](../../docs/minecraft263-dev244-window-stall.md).
 
 ## Current work — authentic26.3 client integration
 

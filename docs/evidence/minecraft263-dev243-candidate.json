@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_candidate_uploaded_complete_SHA256_readback_verified_physical_test_pending",
+  "status": "physical_startup_stalled_after_SDL_window_creation_zero_frames",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "f73364ad6eeba7afa0cac239cdb517e9c635b664",
   "packagingSourceCommit": "f73364ad6eeba7afa0cac239cdb517e9c635b664",
@@ -127,16 +127,19 @@
     "bootJarUnchangedFrom242": true
   },
   "physical263Acceptance": {
-    "earlyNativeBootHash": "pending",
-    "startupSnapshots": "pending",
+    "earlyNativeBootHash": "passed",
+    "startupSnapshots": "output_missing_observer_execution_seen",
     "nativeBoundaryReturns": "pending",
-    "cpuMeasurements": "pending",
-    "title": "not_verified",
-    "presentation": "pending",
+    "cpuMeasurements": "process_getrusage_success_low_consumption_after_startup",
+    "title": "not_reached",
+    "presentation": "zero_frames",
     "controls": "pending",
     "audio": "pending",
     "worldLoading": "not_requested",
-    "saving": "not_requested"
+    "saving": "not_requested",
+    "jvmCreation": "passed",
+    "vmaAllocatorCreate": "returned_VK_SUCCESS",
+    "sdlWindowCreate": "returned_nonnull"
   },
   "limitations": {
     "privateLocalDependencyBuild": true,
@@ -165,6 +168,7 @@
     "oldEarlyFailureReproducedWithProductionFileHash": true,
     "oldIncorrectDependencyPathReproduced": true,
     "sameSizeCorruptionRejected": true,
-    "physical243RepairTest": "pending"
-  }
+    "physical243RepairTest": "early_hash_and_dependency_path_passed_full_client_still_stalls"
+  },
+  "physicalResultEvidence": "minecraft263-dev243-result.json"
 }
