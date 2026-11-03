@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "private_native_candidate_delivered_physical_test_pending",
+  "branch": "experimental/java25",
+  "runtimeSourceCommit": "13ae79a9212c7560b44eca596ccd6dc32f201e65",
+  "packagingSourceCommit": "13ae79a9212c7560b44eca596ccd6dc32f201e65",
+  "launcherBuildId": "alilauncher-dev237-09af04b4932c4003",
+  "gameBuildId": "alilauncher-minecraft263-v237-127b629f0eb6400c",
+  "previousPhysicalEvidence": "minecraft263-dev236-result.json",
+  "delivery": {
+    "remote": "/data/pkg/AliLauncher-Dev-2.37.pkg",
+    "bytesReadBack": 1086586880,
+    "sha256": "db5d12007d70753017df11b502b48c30bcb506c9aff4c1a33eb2133c180b892b",
+    "fullFileReadback": true,
+    "receiptSha256": "4f06f4f3c185c7fa8a563782e98bb240f24af524b50d57c9eabd9191836f86db",
+    "installedOrLaunchedRemotely": false
+  },
+  "package": {
+    "version": "2.37",
+    "titleId": "PSJV00004",
+    "bytes": 1086586880,
+    "sha256": "db5d12007d70753017df11b502b48c30bcb506c9aff4c1a33eb2133c180b892b",
+    "payloadsExtractedAndVerified": 3741,
+    "bothExecutableImportAndTlsChecksPassed": true,
+    "all15Java17PreflightHashesMatched": true,
+    "accountStorageKeystonePreserved": true,
+    "proprietaryMinecraftContentBundled": false,
+    "receiptSha256": "fe4fedb992838d774f90c12fe2e7c0b92a108e0c0564f9691c8823e9e9f2406b"
+  },
+  "verifier": {
+    "implementation": "genuine unmodified OpenJDK25 inference verifier",
+    "upstreamCommit": "2ec605459248a1a1414271800a5af2431cd2dabe",
+    "checkCodeSha256": "2ff898cfba4c6e2d9de3b0e4f676b5350f6dea7db6cd1630ae4f642685278be5",
+    "opcodesSha256": "a607fb99d1aaaf47963f81046622e052c1aca1f66039a291e3d4cf6f6d2e4851",
+    "bytecodeVerificationDisabled": false,
+    "typedStaticRegistryBridge": true,
+    "upstreamReturnCodesUnchanged": true,
+    "boundedNativeFirstEntryAndReturnMarkers": true,
+    "nativeStrictLinkPassed": true,
+    "privateArchiveSha256": "b77e13c5ac7d4673ebf2caa875d8d4e5fa9a8ed547e3f6a514a1a0154448afb8",
+    "providerReceiptSha256": "6b4b1036c3753f5b6354c11670fda1019ec83989b27b3964592a30d708029344"
+  },
+  "pcChecks": {
+    "status": "PC_checks_passed_not_PS4_acceptance",
+    "genuineVerifierCalls": 20,
+    "realJomlClassfileMajor": 46,
+    "concurrentWorkers": 4,
+    "invalidLegacyClassRejectedByHostJvm": true,
+    "hostJvmVerificationEnabled": true,
+    "hostVerifierDllSha256": "f46b7591650e99f2fd11d4780d9191ff6b3bf494a8b8f45536ce2de54de0b551",
+    "hostVerifierDllImportsJvmDirectly": true,
+    "hostOnlyFixtureObjectsLinkedIntoPs4": false,
+    "transactionChecks": 113,
+    "accountCapabilityAndRedactionChecks": 21,
+    "controllerPolicyChecks": 18,
+    "hostReceiptSha256": "4a03dcd36d0367374093f85269d7b591d881998d45cbc1c32c805ecc9c5d01cc",
+    "nativeChecksReceiptSha256": "55cf74ef80817c9eac89edfc9268299c90c884eb4b88277b72ce67eb06f69f97"
+  },
+  "preservation": {
+    "changedRuntimeTargets": [
+      "alilauncher-build.json",
+      "c1-payload-manifest.json",
+      "eboot.bin",
+      "game263.bin",
+      "sce_sys/param.sfo"
+    ],
+    "runtimePayloadsRemoved": 0,
+    "java25VmAndImageUnchanged": true,
+    "existingGpuSdlAudioInputProvidersUnchanged": true,
+    "java17GameSessionAndAccountBridgeUnchanged": true,
+    "worldsMigrated": false,
+    "mainAndStableCommit": "05682a082cbcdf017f3c774d8d587b01f7cc2b22",
+    "rollback234Sha256": "66d686f8fe6a8cadcfc6e6e88f7e92892e8bfe06ee03cfce876c67cd061324a7",
+    "baseline236PkgPreserved": true
+  },
+  "physical263Acceptance": {
+    "verifierExecution": "pending",
+    "title": "pending",
+    "presentation": "pending",
+    "controls": "pending",
+    "audio": "pending",
+    "worldLoading": "not_requested",
+    "saving": "not_requested",
+    "multiplayer": "not_requested",
+    "normalExit": "pending"
+  },
+  "limitations": {
+    "privateLocalDependencyBuild": true,
+    "independentFreshCloneReproduction": false,
+    "java25MaximumHeapMiB": 1536,
+    "java25GameplayMemorySafetyVerified": false,
+    "temporaryPersonalPrismRegistration": true,
+    "registrationDistributionPermissionVerified": false,
+    "ownAliLauncherMinecraftServicesReview": "pending_as_last_reported",
+    "publicAlphaReady": false,
+    "publicReleaseCreated": false,
+    "rawConsoleOrAccountLogsCommitted": false
+  }
+}

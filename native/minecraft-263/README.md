@@ -6,11 +6,13 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 ## Latest physical startup result
 
-Dev 2.35 failed before JVM creation in two console runs: directory validation
-called the unsupported raw `lstat` provider and returned code 22. The isolated
-2.36 repair and physical-test limits are documented in
-[the startup-fix notes](../../docs/minecraft263-dev236-startup-fix.md).
-Neither 2.35 nor 2.36 establishes an actual Minecraft 26.3 title-screen pass.
+Dev 2.36 passed fresh-instance validation and created Java25 on the real PS4.
+The actual Minecraft Main ran, then failed during class initialization with
+`VerifyError: Could not link verifier`. No frames were presented; the creator
+confirmed return to AliLauncher. See the
+[2.36 result and genuine-verifier repair](../../docs/minecraft263-dev237-verifier.md).
+Dev 2.37 adds the real pinned OpenJDK inference verifier; its actual Minecraft
+PS4 title screen remains unverified. The 2.35 directory-check repair is retained.
 
 ## Current work — authentic26.3 client integration
 
