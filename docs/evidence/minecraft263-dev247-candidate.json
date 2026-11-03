@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "private_startup_path_and_failure_capture_candidate_uploaded_complete_SHA256_readback_verified_physical_test_pending",
+  "branch": "experimental/java25",
+  "runtimeSourceCommit": "0d588e225694b8f6b9fef7aab3bb4ef3a70e3286",
+  "packagingSourceCommit": "9e5014bf802459a00d8e0d732cea116ce30f3780",
+  "launcherBuildId": "alilauncher-dev247-2272ff09f4334e7d",
+  "gameBuildId": "alilauncher-minecraft263-v247-3622f7c9c6a44bf6",
+  "previousPhysicalEvidence": "minecraft263-dev246-result.json",
+  "delivery": {
+    "remote": "/data/pkg/AliLauncher-Dev-2.47.pkg",
+    "bytesReadBack": 1124466688,
+    "sha256": "a7c73b96bd49849d039895d1c4cf082f8f51fd59eeaf50efd7caef3dd93bf7df",
+    "fullFileReadback": true,
+    "receiptSha256": "6481b8bf1d8d5ec0d9e96b5f4a7f8e3b1b107b8e8aa7b0e1bb8d162df6c9d19e",
+    "installedOrLaunchedRemotely": false
+  },
+  "package": {
+    "version": "2.47",
+    "titleId": "PSJV00004",
+    "bytes": 1124466688,
+    "sha256": "a7c73b96bd49849d039895d1c4cf082f8f51fd59eeaf50efd7caef3dd93bf7df",
+    "payloadsExtractedAndVerified": 4108,
+    "all15Java17PreflightHashesMatched": true,
+    "all61ExperimentalPreflightRowsChecked": true,
+    "compiledHashResultsOnExtractedPackage": {
+      "earlyImageCode": 0,
+      "earlyJarCode": 0,
+      "tableChecks": 61,
+      "tableFailures": 0,
+      "tableFailureMask": 0,
+      "hostEproto": 134
+    },
+    "accountStorageKeystonePreserved": true,
+    "proprietaryMinecraftContentBundled": false,
+    "receiptSha256": "d2af4729f2b45da4700e2c5d4c6fcd54747d699c0b4065b56a4aa9e44b9f1b0b"
+  },
+  "implementation": {
+    "selectedInstanceNativeWorkingDirectoryBeforeVm": true,
+    "selectedInstanceLogsDirectoryCheckedWithNoFollowHelper": true,
+    "originalThrowablePreservedBeforeClear": true,
+    "reporterPreloadedBeforeGameBootstrap": true,
+    "errorResultPreserved": true,
+    "generalExceptionMessagesPathsAndArgumentsOmitted": true,
+    "missingNativeSignatureStrictlyFiltered": true,
+    "causesBounded": 6,
+    "framesPerCauseBounded": 16,
+    "publicDiscoveryStages": [
+      "real DNS lookup",
+      "default JSSE context",
+      "Authlib client creation",
+      "actual HTTP request"
+    ],
+    "returnedAddressesNotLogged": true,
+    "networkAndRegistry246Unchanged": true,
+    "java25ImageUnchanged": true,
+    "rendererAnd23BoundaryWrappersUnchanged": true,
+    "classpathAndGameArgumentsUnchanged": true,
+    "bootJar": {
+      "bytes": 22693,
+      "sha256": "f0a0fb3738a13889e1a65e72f0984be1d63bf453324443fecaf828fae2cb9861",
+      "addedClasses": [
+        "org/alilauncher/port263/StartupFailure247.class",
+        "org/alilauncher/port263/NetworkStartup247.class"
+      ],
+      "allOriginalClassesByteIdentical": true
+    },
+    "all60OtherPreflightInputsUnchanged": true,
+    "gameDeadlineAdded": false
+  },
+  "pcEvidence": {
+    "actualHostJniPendingException": true,
+    "productionExceptionBoundaryExecuted": true,
+    "exceptionRedactionChecks": 13,
+    "pathChecks": 16,
+    "realRelativeLogIoAndSaveCanary": true,
+    "typedDirectoryEntryFixtures": true,
+    "symlinksAndUnknownTypesRejected": true,
+    "realPublicDiscoveryHttps": true,
+    "defaultCertificateValidation": true,
+    "accountOrTokenUsed": false,
+    "hostReceiptSha256": "d22f0ff073a5a5cf15df2b3eb2ae49b15b848ec5435749f61ed5fd70b33b59d1",
+    "actualNativeStartupObjectDirectoryImports": [
+      "opendir",
+      "readdir",
+      "closedir",
+      "stat",
+      "mkdir",
+      "chdir",
+      "getcwd"
+    ],
+    "rawLstatImported": false,
+    "objectImportReceiptSha256": "94e514e4b4a3bf665c635a911008b4df3d15d0251401e254bb42793a1c238475",
+    "all64ActualElfNetworkBindingsVerified": true,
+    "runtimePreservationReceiptSha256": "fb62ad358c67f6e930091a2d6428e9298f9a6ec1429a708c4376a87fa39a6ddd"
+  },
+  "physicalEvidence": {
+    "dev246RegistryAndVmCreationPassed": true,
+    "dev246ExactFatalThrowableKnown": false,
+    "dev246ExitWasControlledAfterJavaException": true,
+    "newBuildExecuted": false,
+    "ps4Java25DnsTcpTlsVerified": false,
+    "minecraft263TitleVerified": false,
+    "gameplayVerified": false
+  },
+  "preservation": {
+    "stableBranchCommits": {
+      "main": "05682a082cbcdf017f3c774d8d587b01f7cc2b22",
+      "stable": "05682a082cbcdf017f3c774d8d587b01f7cc2b22"
+    },
+    "worldsMigrated": false,
+    "accountsReset": false,
+    "oldPackagesDeleted": false,
+    "java17RuntimeHashesMatched": true
+  },
+  "limitations": [
+    "Physical2.47 startup remains unverified",
+    "Exact fatal throwable from2.46 was discarded by old native code",
+    "Working-directory repair is PC-verified; it is not proven to fix the fatal discovery exception",
+    "PC HTTPS does not establish PS4 TCP/TLS success",
+    "Minecraft26.3 title/input/audio/gameplay remain unverified",
+    "Private development only; no public alpha or redistribution authorization claimed"
+  ]
+}

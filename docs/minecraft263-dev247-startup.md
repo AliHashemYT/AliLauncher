@@ -21,8 +21,8 @@ does not identify a file-hash failure.
 The exact fatal throwable is absent from the preserved output. Earlier Java
 records show Log4j failing to open relative `logs/latest.log`; that error is
 observed, but is not established as the fatal throwable. The discovery check
-initializes logging before graphics preparation sets the game's working
-directory. One signal-11 observation also exists during VM startup; the VM
+initializes logging before the native working directory is explicitly set for
+the selected instance. One signal-11 observation also exists during VM startup; the VM
 subsequently starts and destroys normally. That record alone does not establish
 a fatal native crash. See [sanitized evidence](evidence/minecraft263-dev246-result.json).
 
