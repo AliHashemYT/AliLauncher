@@ -1,5 +1,5 @@
-"""AliLauncher by AliHashemYT. Reproduce2.35, check isolated2.36 and preservation."""
-import argparse,json,sys
+"""AliLauncher by AliHashemYT. Runtime preservation and captured startup evidence."""
+import argparse,json,re,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from common import *
@@ -124,5 +124,6 @@ def main():
         result.update(host238Receipt=bind(ROOT/'artifacts/minecraft263-host-checks-v238.json'),realOpenGLJniLinked=True,allSixMutationBindingsLinked=True,game263PreflightRebuilt=True)
         result.update(genuineVerifierHostReceipt=bind(ROOT/'artifacts/minecraft263-verifier-host-v237.json'),verificationDisabled=False)
         result.update(status='PC_checks_passed_not_PS4_acceptance',all15PreflightInputsUnchanged=True,observerJarUnchanged=True,java25ImageAndExistingNonGlProvidersUnchanged=True,java17GameSessionUnchanged=True,transactionNativeLstatImportAbsent=True,frontendOnlyFlagStopsAutomaticGameTicketProcessing=True,frontendBuild=bind(ROOT/'artifacts/alilauncher-dev244-build-v1.json'),gameBuild=bind(ROOT/'artifacts/minecraft263-game-build-v244.json'))
+    result['checkerSource']=bind(Path(__file__))
     report('minecraft263-game244-source-checks-v1.json' if args.source_only else 'minecraft263-game-checks-v244.json',result)
 if __name__=='__main__':main()

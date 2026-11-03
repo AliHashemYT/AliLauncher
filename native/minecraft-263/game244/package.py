@@ -13,12 +13,15 @@ def main():
     frontPath=ROOT/'artifacts/alilauncher-dev244-build-v1.json';gamePath=ROOT/'artifacts/minecraft263-game-build-v244.json';checkPath=ROOT/'artifacts/minecraft263-game-checks-v244.json'
     front=json.loads(frontPath.read_text(encoding='utf8'));game=json.loads(gamePath.read_text(encoding='utf8'));checks=json.loads(checkPath.read_text(encoding='utf8'))
     assert checks['status']=='PC_checks_passed_not_PS4_acceptance'
+    assert checks['checkerSource']==bind(HERE/'game244/checks.py')
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     assert front['sourceCommit']==game['sourceCommit']
     runtimeCommit=front['sourceCommit']
     subprocess.run(['git','merge-base','--is-ancestor',runtimeCommit,commit],cwd=ROOT,check=True)
     since=subprocess.check_output(['git','diff','--name-only',runtimeCommit,commit,'--','native/minecraft-263/game244'],cwd=ROOT,text=True).splitlines()
-    assert all(Path(p).name in ['package.py','collect.py','deliver.py'] for p in since),'Runtime source changed; rebuild the native executables'
+    # Validator-only fixes need no relink. Its exact source is bound above;
+    # every compiled runtime source/object/image remains pinned below.
+    assert all(Path(p).name in ['package.py','collect.py','deliver.py','checks.py'] for p in since),'Runtime source changed; rebuild the native executables'
     assert not subprocess.check_output(['git','diff','HEAD','--name-only'],cwd=ROOT,text=True).strip()
     for r in [*front['sources'],*game['sources'],front['executable'],game['executable'],front['observerJar'],game['image']]:assert bind(r['path'])==r
     prior=json.loads(Path('G:/OrbisCraft-Builds/dev234/package-001/package.json').read_text(encoding='utf8'));assert bind(prior['package']['path'])==prior['package']
