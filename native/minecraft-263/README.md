@@ -6,17 +6,17 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 ## Latest physical startup result
 
-Dev 2.45 returns code 22 before creating the JVM. SceNet initialization and
-application DNS configuration return zero; the strict native registry rejects
-the incorrectly generated JNI_OnLoad_dynamic_net internal-helper entry. The worker
-releases its network pool and records a controlled exit, with no Java execution
-or submitted frames. This does not test actual DNS lookup or HTTPS.
+Dev 2.46 passes the JNI registry and creates Java25 successfully. The direct
+public-discovery check then throws a Java exception; the old native handler
+clears it without recording its type and returns Orbis EPROTO/code92. Java
+shuts down cleanly before the actual Minecraft main or any presented frames.
+The logs separately confirm a relative logs/latest.log path failure because
+public discovery initializes logging before native game-directory setup.
 
-Dev 2.46 excludes that internal helper from the public table and corrects the
-network initializer version adapter; all genuine network implementations remain. The exact production
-validator reproduces the 2.45 rejection and accepts the corrected 2,685-entry
-table in PC tests, without changing its allowlist. Physical startup remains
-unverified. See [the repair and evidence](../../docs/minecraft263-dev246-registry.md).
+Dev 2.47 repairs that startup-path ordering and preserves bounded exception
+metadata before returning the real failure. PC JNI/error-redaction, no-follow
+path and genuine public HTTPS checks pass. The exact 2.46 fatal throwable and
+PS4 startup success remain unverified. See [the evidence and candidate](../../docs/minecraft263-dev247-startup.md).
 
 ## Current work — authentic26.3 client integration
 

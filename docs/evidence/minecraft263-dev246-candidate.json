@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_native_candidate_uploaded_complete_SHA256_readback_verified_physical_test_pending",
+  "status": "physical_failed_code92_during_public_discovery_after_registry_and_VM_passed",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "f8d45a9dbc44981f71668de2142ad4cc873b6254",
   "packagingSourceCommit": "f8d45a9dbc44981f71668de2142ad4cc873b6254",
@@ -78,7 +78,7 @@
   },
   "physicalEvidence": {
     "dev245FailedBeforeJvm": true,
-    "newBuildExecuted": false,
+    "newBuildExecuted": true,
     "minecraft263TitleVerified": false,
     "ps4Java25DnsTcpTlsVerified": false,
     "gameplayVerified": false,
@@ -100,5 +100,6 @@
     "Prior Authlib readiness stall may have further blockers",
     "Own Minecraft Services application review remains pending",
     "Private development only; no public alpha or redistribution authorization claimed"
-  ]
+  ],
+  "physicalResult": "minecraft263-dev246-result.json"
 }

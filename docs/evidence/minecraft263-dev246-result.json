@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "physical_failed_Java_exception_during_public_discovery_exact_throwable_lost",
+  "buildId": "alilauncher-minecraft263-v246-998886fef2784bc7",
+  "runId": "j25-3037248122",
+  "userReported": "code 92",
+  "collectionReceiptSha256": "c4933662742135029fdbb02104ec1a458d7df29d0db17273ee53895b09cb144f",
+  "readOnlyCollection": true,
+  "accountsRead": false,
+  "worldsRead": false,
+  "evidence": [
+    {
+      "file": "j25-3037248122-trace.jsonl",
+      "bytes": 78622,
+      "sha256": "1812a1822602e6825f49b1a3ae2fc153da9e3a022c4df360ec807cfe67cab32d"
+    },
+    {
+      "file": "j25-3037248122-c1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "j25-3037248122-fault.jsonl",
+      "bytes": 335,
+      "sha256": "abec49fd4962655f0c648883327e4f2f449d14709932e27f5a0ed25f8a861c3a"
+    },
+    {
+      "file": "j25-3037248122-java.log",
+      "bytes": 9933,
+      "sha256": "a9620c66bd1027fe9520c61759093082a9bad0a92abd994c9210ff8b7a68fe85"
+    },
+    {
+      "file": "j25-3037248122-native-startup.jsonl",
+      "bytes": 1094,
+      "sha256": "c4873cd7caa1a2e4a804afbd7596d1492dd7b7b28a3f04d05683bb76806cdce6"
+    },
+    {
+      "file": "j25-3037248122-startup.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "j25-3037248122-summary.json",
+      "bytes": 931,
+      "sha256": "222a2ab1f69d61a24470f54ff8e9b5088d70a7b0fd6ec88d09efbcae5ea31269"
+    },
+    {
+      "file": "j25-3037248122-vm.log",
+      "bytes": 126240,
+      "sha256": "26078b7cf4aa70a2c64006fe7cf0246591d7e8af54d0975519b675703651949c"
+    }
+  ],
+  "observations": {
+    "earlyImageAndBootHashPassed": true,
+    "registryCode": 0,
+    "vmCode": 0,
+    "vmCreated": true,
+    "publicDiscoveryFailed": 92,
+    "code92Meaning": "native Orbis EPROTO returned after clearing a pending Java exception",
+    "exactFatalThrowablePreserved": false,
+    "loggingRelativePathFailureObserved": true,
+    "loggingErrorProvenFatal": false,
+    "vmDestroyed": true,
+    "destroyCode": 0,
+    "workerJoined": true,
+    "networkPoolReleased": true,
+    "actualProcessExit": 92,
+    "minecraftEntryInvoked": false,
+    "presentedFrames": 0,
+    "oneSignal11Observation": true,
+    "signalRecordProvesFatalCrash": false
+  },
+  "timingSeconds": {
+    "hash-java25-image": 1.564449,
+    "hash-game-boot-jar": 1.567132,
+    "register-java25-JNI": 7.347734,
+    "JNI-CreateJavaVM-return": 9.525542,
+    "public-discovery-failed": 12.676559,
+    "DestroyJavaVM-return": 12.687454,
+    "worker-join": 13.104356,
+    "actual-process-exit": 13.105181
+  },
+  "confirmedDefects": [
+    "public discovery initializes game logging before native working directory setup",
+    "native checkException discards the pending throwable without recording safe structural evidence"
+  ],
+  "nextCandidate": "2.47",
+  "notClaimed": [
+    "exact fatal Java type or missing JNI method",
+    "PS4 Java25 TLS success",
+    "Minecraft26.3 title",
+    "gameplay"
+  ]
+}
