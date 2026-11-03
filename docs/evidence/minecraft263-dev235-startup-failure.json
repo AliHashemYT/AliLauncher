@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "build": "AliLauncher Dev2.35",
+  "physicalResult": "failed_immediate_PS4_Home_return",
+  "expectedGameBuildId": "alilauncher-minecraft263-d36fd3f1c4d34774",
+  "logsRetrievedReadOnly": true,
+  "logCollectionReceiptSha256": "3cd43f444b79462af0b421e7b908cd28709a11071e19c2dd5b66515626222bf7",
+  "transactionMetadataCollectionReceiptSha256": "ff1c3c081ca69469969211367d2fc9fba1797965415b0d18732db645af0c00e8",
+  "runs": [
+    {
+      "nativeRunId": "j25-2755057676",
+      "matchedInstalledBuild": true,
+      "accountCapabilityReceiveCode": 0,
+      "transactionResult": 22,
+      "transactionElapsedUs": 128862,
+      "actualProcessExitCode": 22,
+      "actualProcessExitElapsedUs": 129784,
+      "transactionReleaseCode": 22,
+      "vmJavaAndFaultOutputBytes": 0
+    },
+    {
+      "nativeRunId": "j25-2815852208",
+      "matchedInstalledBuild": true,
+      "accountCapabilityReceiveCode": 0,
+      "transactionResult": 22,
+      "transactionElapsedUs": 137542,
+      "actualProcessExitCode": 22,
+      "actualProcessExitElapsedUs": 138212,
+      "transactionReleaseCode": 22,
+      "vmJavaAndFaultOutputBytes": 0
+    }
+  ],
+  "transactionMetadata": {
+    "allThreeInstanceIdsMatched": true,
+    "selectedVersion": "26.3",
+    "selectedLoader": "vanilla",
+    "freshJava25ProfileMarkerPresent": true,
+    "worldsRead": false,
+    "accountFilesRead": false,
+    "privateInstanceIdentifiersPublished": false
+  },
+  "diagnosis": {
+    "exitType": "controlled_pre_JVM_transaction_rejection",
+    "firstInvalidPlatformCall": "directory validation uses raw lstat, deliberately unsupported by the linked Java25 provider",
+    "rawErrno": "ENOTSUP",
+    "oldTransactionReturned": "EINVAL22",
+    "homeReturnReason": "unclaimed transaction release failed; old process-exit path only requested the launcher after successful release",
+    "hostReproduction": "old source returns code22 when supplied the target raw-lstat ENOTSUP response",
+    "hostFixtureGap": "old Windows fixture aliased lstat to stat",
+    "jvmCreated": false,
+    "minecraftStarted": false,
+    "nativeFaultRecorded": false,
+    "watchdogExpiration": false
+  },
+  "fixRevision": "native/minecraft-263/game236",
+  "nextPhysicalTestPending": true,
+  "rawConsoleOrAccountLogsCommitted": false,
+  "publicReleaseCreated": false
+}

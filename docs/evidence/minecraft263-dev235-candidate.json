@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_native_candidate_delivered_physical_test_pending",
+  "status": "physical_startup_failed_controlled_pre_JVM_exit22",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "f32b71c4f2f288fd650c0c7c57a7e9129aebe341",
   "packagingSourceCommit": "c8776547aa437907285c13ae3133a8d9d551414e",
@@ -67,13 +67,13 @@
     "rollback234Sha256": "66d686f8fe6a8cadcfc6e6e88f7e92892e8bfe06ee03cfce876c67cd061324a7"
   },
   "physical263Acceptance": {
-    "titleScreen": "not_tested",
+    "titleScreen": "failed_before_JVM",
     "controls": "not_tested",
     "audio": "not_tested",
     "worldLoading": "not_tested",
     "saving": "not_tested",
     "multiplayer": "not_tested",
-    "returnToLauncher": "not_tested"
+    "returnToLauncher": "failed_direct_PS4_Home"
   },
   "authentication": {
     "temporaryProvider": "Creator-selected personal Prism registration",
