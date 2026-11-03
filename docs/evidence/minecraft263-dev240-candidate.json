@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_candidate_built_delivered_physical_Vulkan_startup_pending",
+  "status": "physical_Vulkan_instance_passed_native_VMA_assertion_failed",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "a8b6452e9dd474c4f912aeca1b426e8351e945ba",
   "packagingSourceCommit": "51ebd2ba1eb66a4cb7a542be16bf250b5bc75796",
@@ -86,17 +86,17 @@
     "baseline239PkgPreserved": true
   },
   "physical263Acceptance": {
-    "globalLayerQuery": "pending",
-    "vulkanInstanceCreation": "pending",
-    "title": "pending",
-    "presentation": "pending",
+    "globalLayerQuery": "passed_selected_native_queries",
+    "vulkanInstanceCreation": "passed_real_vkCreateInstance_0",
+    "title": "failed_native_VMA_properties2_assertion",
+    "presentation": "zero_frames",
     "zeroFrameReturnNotice": "pending",
     "controls": "pending",
     "audio": "pending",
     "worldLoading": "not_requested",
     "saving": "not_requested",
     "multiplayer": "not_requested",
-    "normalExit": "pending"
+    "normalExit": "not_reached"
   },
   "limitations": {
     "privateLocalDependencyBuild": true,
