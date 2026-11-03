@@ -137,5 +137,13 @@
     "publicReleaseCreated": false,
     "rawConsoleOrAccountLogsCommitted": false
   },
-  "physicalResultEvidence": "minecraft263-dev242-result.json"
+  "physicalResultEvidence": "minecraft263-dev242-result.json",
+  "pcCoverageGap": {
+    "manifestAndPayloadCompared": true,
+    "compiledEarlyPinsChecked": false,
+    "compiledNativeTableComparedToReceipt": false,
+    "compiledClasspathComparedToReceipt": false,
+    "earlyHashMismatchFoundPhysically": true,
+    "alteredDependencyPathFoundBy243HostRegression": true
+  }
 }
