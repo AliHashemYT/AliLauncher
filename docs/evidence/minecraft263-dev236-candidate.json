@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_native_candidate_delivered_physical_test_pending",
+  "status": "physical_startup_failed_Java_VerifyError",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "4c194cbb547b0ff3ddeba9fa57dd26a6fd72562a",
   "packagingSourceCommit": "4c194cbb547b0ff3ddeba9fa57dd26a6fd72562a",
@@ -58,13 +58,13 @@
     "baseline235PkgPreserved": true
   },
   "physical263Acceptance": {
-    "titleScreen": "pending",
+    "titleScreen": "failed_before_presentation_VerifyError",
     "controls": "pending",
     "audio": "pending",
     "worldLoading": "not_requested",
     "saving": "not_requested",
     "multiplayer": "not_requested",
-    "returnToLauncherAfterFailure": "pending"
+    "returnToLauncherAfterFailure": "passed_creator_confirmed"
   },
   "limitations": {
     "privateIncrementalLocalDependencyBuild": true,
