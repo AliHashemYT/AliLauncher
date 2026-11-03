@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_native_candidate_delivered_physical_test_pending",
+  "status": "physical_native_bootstrap_progressed_then_resource_realpath_failed",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "121502f146448bb9a3d1e534087d8ec9cf31d7b5",
   "packagingSourceCommit": "41feeb715c33d915ca36dd346b7762460387b8f3",
@@ -114,9 +114,9 @@
     "baseline237PkgPreserved": true
   },
   "physical263Acceptance": {
-    "nativeLibraryBootstrap": "pending",
+    "nativeLibraryBootstrap": "progressed_to_Minecraft_constructor",
     "newFilesystemBindings": "pending",
-    "title": "pending",
+    "title": "failed_missing_realpath0",
     "presentation": "pending",
     "controls": "pending",
     "audio": "pending",
