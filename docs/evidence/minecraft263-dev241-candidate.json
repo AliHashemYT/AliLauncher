@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_candidate_delivered_physical_VMA_startup_pending",
+  "status": "physical_startup_stalled_black_screen_no_new_VMA_abort",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "47dac28532c88b5254f160e0e1893f95521ff73b",
   "packagingSourceCommit": "47dac28532c88b5254f160e0e1893f95521ff73b",
@@ -99,16 +99,16 @@
     "baseline240PkgPreserved": true
   },
   "physical263Acceptance": {
-    "properties2FunctionTable": "pending",
-    "vmaAllocatorCreation": "pending",
-    "title": "pending",
-    "presentation": "pending",
+    "properties2FunctionTable": "prior_assertion_did_not_recur",
+    "vmaAllocatorCreation": "return_not_recorded_unverified",
+    "title": "not_reached",
+    "presentation": "zero_frames",
     "controls": "pending",
     "audio": "pending",
     "worldLoading": "not_requested",
     "saving": "not_requested",
     "multiplayer": "not_requested",
-    "normalExit": "pending"
+    "normalExit": "not_recorded"
   },
   "limitations": {
     "privateLocalDependencyBuild": true,

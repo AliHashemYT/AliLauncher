@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "physical_black_screen_startup_stall_native_monitor_alive_exact_cause_unresolved",
+  "build": "AliLauncher Dev2.41",
+  "gameBuildId": "alilauncher-minecraft263-v241-8b6968dae1804c44",
+  "nativeRunId": "j25-3017930065",
+  "graphicsRunId": "sdl-18020049083",
+  "collectionReceiptSha256": [
+    "6af62311c6ead66633faeb5d983bbc7314844103af88cd6e6ee671ffbc8c0a6e",
+    "897c1aaabbe6cf84ff2621ae78dafff28809227ee9fa483c78b3a9ec8a61b0c8"
+  ],
+  "firstCapturedHeartbeatElapsedUs": 1682107949,
+  "secondCapturedHeartbeatElapsedUs": 2267641942,
+  "observedIntervalUs": 585533993,
+  "unchangedLogBindings": {
+    "j25-3017930065-vm.log": {
+      "bytes": 511720,
+      "sha256": "a5950a32275119c95ed41a7e4a93609e372481fdcec9d48d0df62206f21cd32a"
+    },
+    "j25-3017930065-java.log": {
+      "bytes": 479,
+      "sha256": "3a18f8a3072801ac2d58c82744836147df13e6f904b30f510c7f4deef7cd1907"
+    },
+    "j25-3017930065-fault.jsonl": {
+      "bytes": 335,
+      "sha256": "abec49fd4962655f0c648883327e4f2f449d14709932e27f5a0ed25f8a861c3a"
+    },
+    "sdl-18020049083-driver.log": {
+      "bytes": 5928,
+      "sha256": "d2a2ed5e2ff5f243700fc90d2bc723169fd7d106d67b09e927a330348638b8b7"
+    }
+  },
+  "vulkanCreateInstanceResult": 0,
+  "vulkanCreateInstanceElapsedUs": 44252870,
+  "lastCompilationVmUptimeSeconds": 39.26,
+  "newNativeAbortRecorded": false,
+  "genericAbortLogBytes": 2779,
+  "genericAbortLogUnchangedFrom240": true,
+  "mainReturnRecorded": false,
+  "vmDestroyRecorded": false,
+  "processExitRecorded": false,
+  "watchdogExpiryRecorded": false,
+  "submittedFrames": 0,
+  "acknowledgedFrames": 0,
+  "presentationWidth": 0,
+  "presentationHeight": 0,
+  "currentJavaPhase": 405,
+  "titlePassed": false,
+  "gameplayPassed": false,
+  "vmaAllocatorReturnPhysicallyVerified": false,
+  "busyVersusBlockedConfirmed": false,
+  "nativeHangLocationConfirmed": false,
+  "firstCapturedNativeMonitorDoesNotProveGameProgress": true,
+  "rawConsoleOrAccountLogsCommitted": false,
+  "worldsRead": false,
+  "accountsRead": false,
+  "nextCandidate": "game242 bounded actual-client native-call/thread/CPU observations; no claimed hang fix"
+}
