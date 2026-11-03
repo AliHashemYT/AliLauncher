@@ -8,7 +8,7 @@ development, base PS4 firmware 11.00. Minecraft 26.3's title remains unverified.
 The console run `j25-3037248122` identifies
 `alilauncher-minecraft263-v246-998886fef2784bc7`, native version 0.26. Its early
 image and boot-JAR hashes pass. Registry registration returns zero at 7.347734
-seconds, and JNI_CreateJavaVM returns zero at 9.525637 seconds. The former
+seconds, and JNI_CreateJavaVM returns zero at 9.525542 seconds. The former
 registry rejection is physically resolved for this run.
 
 At 12.676559 seconds, the direct public-discovery call has a pending Java
