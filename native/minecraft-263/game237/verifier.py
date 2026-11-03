@@ -28,7 +28,8 @@ def prepare(out,game):
     sources,pin=pinned_sources();commands=[];objects=[]
     support=json.loads((ROOT/'artifacts/java25-bootstrap-support-v4.json').read_text(encoding='utf8'))
     flags=list(next(r['command'] for r in support['units'] if Path(r['source']['path']).name=='Adler32.c'));flags=flags[:flags.index('-c')]
-    flags+=['-I',HERE/'game237','-I',SOURCE/'src/java.base/share/native/libverify']
+    flags=[f for f in flags if not str(f).startswith('-DLIBRARY_NAME=')]
+    flags+=['-DLIBRARY_NAME=verify','-I',HERE/'game237','-I',SOURCE/'src/java.base/share/native/libverify']
     def command(c,label):
         r=run(c,out,label,240);commands.append(r);assert not r['exitCode'],r['log']['path'];return r
     verify=out/'check_code.o';command([*flags,'-c',sources[0],'-o',verify],'compile-genuine-OpenJDK25-verifier');objects.append(bind(verify))
