@@ -8,12 +8,12 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 Dev 2.45 returns code 22 before creating the JVM. SceNet initialization and
 application DNS configuration return zero; the strict native registry rejects
-the incorrectly generated JNI_OnLoad_dynamic_net build-marker entry. The worker
+the incorrectly generated JNI_OnLoad_dynamic_net internal-helper entry. The worker
 releases its network pool and records a controlled exit, with no Java execution
 or submitted frames. This does not test actual DNS lookup or HTTPS.
 
-Dev 2.46 removes only that marker from the callable table, retaining the real
-JNI_OnLoad_net and all genuine network implementations. The exact production
+Dev 2.46 excludes that internal helper from the public table and corrects the
+network initializer version adapter; all genuine network implementations remain. The exact production
 validator reproduces the 2.45 rejection and accepts the corrected 2,685-entry
 table in PC tests, without changing its allowlist. Physical startup remains
 unverified. See [the repair and evidence](../../docs/minecraft263-dev246-registry.md).

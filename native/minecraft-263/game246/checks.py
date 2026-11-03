@@ -136,11 +136,20 @@ def main():
         assert registry==production['productionRegistrySource'] and bind(registry['path'])==registry
         previous=json.loads((ROOT/'artifacts/minecraft263-game-build-v245.json').read_text(encoding='utf8'))
         assert game['preflight']==previous['preflight'] and game['packaged']==previous['packaged'] and game['classpath']==previous['classpath']
-        assert all(game['networkProvider'][k]==previous['networkProvider'][k] for k in ['archive','dnsObject','baselineChannels'])
+        assert all(game['networkProvider'][k]==previous['networkProvider'][k] for k in ['dnsObject','baselineChannels'])
+        assert game['networkProvider']['baseline245Channels']==previous['networkProvider']['archive']
+        assert previous['networkProvider']['archive']['path'] not in game['linkCommand']
         assert len(newNames)==2685 and 'JNI_OnLoad_dynamic_net' not in newNames and 'JNI_OnLoad_net' in newNames
-        assert len(net['symbols'])==64 and net['excludedStaticBuildMarkers']==['JNI_OnLoad_dynamic_net']
+        assert len(net['symbols'])==64 and net['excludedStaticBuildHelpers']==['JNI_OnLoad_dynamic_net']
+        priorNet=json.loads((ROOT/'artifacts/minecraft263-network-components-v245.json').read_text(encoding='utf8'))
+        assert len(net['units'])==len(priorNet['units'])==11
+        changedUnits=[Path(a['source']['path']).name for a,b in zip(net['units'],priorNet['units']) if a!=b]
+        assert changedUnits==['net_util.c'] and net['onlyNetUtilObjectReplaced']
+        onload=json.loads((ROOT/'artifacts/minecraft263-onload-host-v246.json').read_text(encoding='utf8'))
+        assert onload['oldVersionMismatchReproduced'] and onload['realUpstreamBodyExecuted'] and onload['successAndFailureCasesPreserved']
+        assert bind(net['onloadAdapter']['path'])==net['onloadAdapter']==onload['correctedAdapter']
         checked([sys.executable,ROOT/'scripts/verify-native-jni-registry.py',game['executable']['path'],ROOT/'artifacts/minecraft263-network-components-v246.json','--output',ROOT/'artifacts/minecraft263-network-registrations-v246.json'],'verify-actual-ELF-network-registry-pairs')
-        result.update(strictProductionRegistryRegression=bind(ROOT/'artifacts/minecraft263-host-checks-v246.json'),code24522Reproduced=True,onlyInvalidBuildMarkerRemoved=True,networkArchiveAndBootJarUnchanged=True,all64ActualElfNetworkPairsVerified=True)
+        result.update(strictProductionRegistryRegression=bind(ROOT/'artifacts/minecraft263-host-checks-v246.json'),code24522Reproduced=True,onlyInternalOnloadHelperRemovedFromRegistry=True,bootJarUnchanged=True,onlyNetworkInitializerObjectReplaced=True,onloadHostProof=bind(ROOT/'artifacts/minecraft263-onload-host-v246.json'),all64ActualElfNetworkPairsVerified=True)
         result.update(networkComponentReceipt=bind(ROOT/'artifacts/minecraft263-network-components-v246.json'),actualAuthlibHostReceipt=bind(ROOT/'artifacts/minecraft263-host-checks-v245.json'),missingNetworkBindingsInOldRegistryConfirmed=True,allNewNetworkJniBindingsRegistered=True,java17VmObjectsReused=False,tlsValidationDisabled=False)
         result.update(earlyPreflightContract=early,capturedOutputHostReceipt=bind(ROOT/'artifacts/minecraft263-host-checks-v244.json'),nativeWindowAndWsiBoundaryCount=14,gameplayDeadlineAdded=False)
         result.update(startupObserverHostReceipt=bind(ROOT/'artifacts/minecraft263-host-checks-v242.json'),nativeFunctionRegistrations=hooks,gameDeadlineAdded=False,hangCauseConfirmed=False)

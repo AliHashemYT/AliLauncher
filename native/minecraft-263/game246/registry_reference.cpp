@@ -1,4 +1,4 @@
-/* AliLauncher — created and maintained by AliHashemYT.
+/* AliLauncher â€” created and maintained by AliHashemYT.
  * Host-only validation. Sentinel function addresses are never invoked.
  * The production registry source is compiled unchanged as a separate unit.
  */
@@ -39,5 +39,5 @@ int main(int argc,char**argv){
     auto copied=good;CHECK(ps4jvm_register_builtin_java(copied.data(),copied.size())==EBUSY);
     void*p=reinterpret_cast<void*>(1);CHECK(ps4jvm_builtin_java_lookup(handle,"JNI_OnLoad_dynamic_net",&p)==ENOENT);CHECK(p==nullptr);
     p=reinterpret_cast<void*>(1);CHECK(ps4jvm_builtin_java_lookup(nullptr,"Java_Fixture",&p)==EINVAL);CHECK(p==nullptr);CHECK(ps4jvm_builtin_java_lookup(handle,"Java_Fixture",nullptr)==EINVAL);
-    printf("REGISTRY246_REFERENCE_PASSED checks=%u tableEntries=%zu invalidMarkerRejected=true strictValidationPreserved=true callableBodiesInjectedNotInvoked=true\n",checks,good.size());return 0;
+    printf("REGISTRY246_REFERENCE_PASSED checks=%u tableEntries=%zu internalHelperRejected=true strictValidationPreserved=true callableBodiesInjectedNotInvoked=true\n",checks,good.size());return 0;
 }

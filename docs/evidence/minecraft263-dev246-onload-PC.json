@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "PC_only_initializer_contract_verified",
+  "upstreamSourceSha256": "986d73d438a034ecb1f9e6c6f227f30ae6ecd06d1eb10ddb7fe2d16480f03e4b",
+  "upstreamMacroHeaderSha256": "74fcbeaaf10a95d3025d16da442157d21ac097971972564e643709270e01e02d",
+  "oldAdapterSourceSha256": "fc8f3599974b2279e83257e2bd21330e0e273bd38718ed9269f974b72bee5eb3",
+  "correctedAdapterSha256": "ba5f96f21805bbf2a1f86bc310ca80572bf959c341aff102280de1610f8886d0",
+  "hostReceiptSha256": "a5b0e6d88a8b6e96cd3b97007a9b7d57c3a51daa970b157a444503a1990812f0",
+  "checks": 14,
+  "oldVersionMismatchReproduced": true,
+  "exactUpstreamInitializerBodyExecuted": true,
+  "controlledJniAndPlatformBoundaries": true,
+  "realSocketsOrTlsTested": false,
+  "physicalPs4Tested": false,
+  "onlyNetworkInitializerObjectRebuilt": true,
+  "registryGuardUnchanged": true
+}

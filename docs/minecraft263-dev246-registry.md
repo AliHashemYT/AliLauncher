@@ -21,19 +21,18 @@ Collection receipts and selected sanitized evidence are recorded in
 outside Git.
 
 The generated 2.45 registry incorrectly included `JNI_OnLoad_dynamic_net`, a
-static-build detection marker emitted by upstream OpenJDK's JNI macro. The
+internal initializer body for static builds emitted by upstream OpenJDK's JNI macro. The
 unchanged production validator deliberately permits exact real initializers
-and Java JNI exports; it rejects that marker with EINVAL/22 before publishing
+and Java JNI exports; it rejects that helper with EINVAL/22 before publishing
 the table. The genuine `JNI_OnLoad_net` must remain registered.
 
 ## Focused change and PC evidence
 
 `native/minecraft-263/game246/components.py` derives the callable inventory from
-the frozen 2.45 archive, excluding exactly that build marker. `build.py` rebuilds
+the frozen 2.45 archive, excluding exactly that internal helper. `build.py` rebuilds
 the 2,685-entry table and the affected native identity objects and relinks both
-executables. The genuine network archive, application DNS implementation,
-Java25 image, boot JAR, classpath, renderer, account integration and game arguments
-remain unchanged. All 2,622 entries from 2.44 remain available; all 64 callable
+executables. Application DNS, the Java25 image, boot JAR, classpath, renderer,
+account integration and game arguments remain unchanged. All 2,622 entries from 2.44 remain available; all 64 callable
 network exports point to their actual implementations. The production validator
 and its allowlist are not weakened.
 
@@ -43,7 +42,22 @@ test and never invoked: it tests validation and lookup, not Java or networking.
 It reproduces the complete 2.45 rejection, then runs fresh processes for the
 old accepted 2.44 table (5,267 checks) and corrected table (5,393 checks). It
 checks every lookup, duplicate/order/null/size/unknown-initializer rejection,
-immutable publication and marker absence. These are PC results only.
+immutable publication and internal-helper absence. These are PC results only.
+
+The related initializer audit also found that the 2.45 adapter calls OpenJDK's
+static wrapper, which always returns JNI 1.8, then incorrectly requires JNI 1.2.
+This would reject even successful network initialization. The corrected adapter
+calls the real `JNI_OnLoad_dynamic_net` body, validates its actual JNI 1.2 result
+and pending exceptions, then reports JNI 1.8 to the static VM. The internal
+helper remains linked and used; only its public registry entry is omitted.
+
+A separate PC reference compiles and executes the exact upstream initializer
+body and macro with controlled JNI/platform boundaries. It reproduces the old
+adapter's rejection and checks successful initialization, IPv4 policy, platform
+failure, missing JNI environment and pending exceptions. This proves the adapter
+logic, not PS4 sockets. Only `net_util.o` is rebuilt in the network closure;
+the other ten network objects remain hash-identical. Upstream implementation
+bodies and notices are preserved.
 
 The native/package checks additionally inspect the actual ELF name/function
 pairs and execute the production early file-hash contract against every one

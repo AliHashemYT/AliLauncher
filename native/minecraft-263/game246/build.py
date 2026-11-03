@@ -3,7 +3,7 @@
 Rebuild the generated callable registry; retain the genuine Java25 network port,
 production registry validator, renderer, boot JAR, and all 61 input pins.
 """
-import json,re,subprocess,sys,uuid
+import json,re,shutil,subprocess,sys,uuid
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from common import *
@@ -53,15 +53,20 @@ def main():
     table=gd/'builtin-table.cpp'
     table.write_text('#include "orbis_builtin_java.h"\n'+''.join('extern "C" void f'+str(i)+'() __asm__("'+n+'");\n' for i,n in enumerate(symbols))+'static const Ps4jvmBuiltinSymbol symbols[]={\n'+''.join('{"'+n+'",&f'+str(i)+'},\n' for i,n in enumerate(symbols))+'};\nextern "C" int ps4jvm_register_compiled_java(){return ps4jvm_register_builtin_java(symbols,sizeof(symbols)/sizeof(symbols[0]));}\n',encoding='utf8')
     replacement[oldTable['path']]=compile_old(game,oldTable['path'],table,gd/'builtin-table.o',gd)
+    previousChannels=game['networkProvider']['archive'];assert bind(previousChannels['path'])==previousChannels
+    channels=gd/'libjava25-channels-network246.a';shutil.copyfile(previousChannels['path'],channels)
+    netUtil=next(u for u in network['units'] if Path(u['source']['path']).name=='net_util.c')
+    command([LLVM/'llvm-ar.exe','r',channels,netUtil['object']['path']],'replace-only-checked-network-initializer')
     link=list(game['linkCommand']);elf=gd/'game263.elf';link[link.index('-o')+1]=str(elf)
     for old,new in replacement.items():assert link.count(old)==1;link[link.index(old)]=new
+    assert link.count(previousChannels['path'])==1;link[link.index(previousChannels['path'])]=str(channels)
     command(link,'link-real-game246-callable-registry-fix')
     generated={'game_main.cpp','game-graphics.c','java25_identity.h','sdl_probe_identity.h','early.h','builtin-table.cpp'}
-    sourceRows=[*[r for r in game['sources'] if Path(r['path']).name not in generated],*sources,*[bind(gd/n) for n in ['java25_identity.h','sdl_probe_identity.h','early.h']],bind(HERE/'game246/build.py'),bind(HERE/'game246/contract.py'),bind(HERE/'game246/components.py')]
+    sourceRows=[*[r for r in game['sources'] if Path(r['path']).name not in generated|{'net_util.c'}],*sources,*[bind(gd/n) for n in ['java25_identity.h','sdl_probe_identity.h','early.h']],bind(HERE/'game246/build.py'),bind(HERE/'game246/contract.py'),bind(HERE/'game246/components.py'),netUtil['source'],network['onloadAdapter']]
     old244=json.loads((ROOT/'artifacts/minecraft263-game-build-v244.json').read_text(encoding='utf8'))
     original=set(re.findall(r'__asm__\("([^"]+)"\)',Path(next(r['path'] for r in old244['sources'] if Path(r['path']).name=='builtin-table.cpp')).read_text(encoding='utf8')))
     assert original<=set(symbols)
-    report('minecraft263-game-build-v246.json',dict(game,buildId=gid,sourceCommit=commit,outputDirectory=str(gd),executable=bind(elf),objects=[bind(replacement.get(r['path'],r['path'])) for r in game['objects']],sources=sourceRows,commands=commands[:],linkCommand=link,baseline245=bind(gp),earlyPreflightContract=contract,networkProvider=dict(game['networkProvider'],component=bind(np),symbols=network['symbols'],addedRegistrySymbols=sorted(set(symbols)-original),excludedStaticBuildMarkers=['JNI_OnLoad_dynamic_net']),productionRegistryRegression=bind(ROOT/'artifacts/minecraft263-host-checks-v246.json'),physicalPs4Tested=False,titleScreenVerified=False))
+    report('minecraft263-game-build-v246.json',dict(game,buildId=gid,sourceCommit=commit,outputDirectory=str(gd),executable=bind(elf),objects=[bind(replacement.get(r['path'],r['path'])) for r in game['objects']],sources=sourceRows,commands=commands[:],linkCommand=link,baseline245=bind(gp),earlyPreflightContract=contract,networkProvider=dict(game['networkProvider'],component=bind(np),archive=bind(channels),symbols=network['symbols'],addedRegistrySymbols=sorted(set(symbols)-original),excludedStaticBuildHelpers=['JNI_OnLoad_dynamic_net'],baseline245Channels=previousChannels,initializerVersionResultCorrected=True),productionRegistryRegression=bind(ROOT/'artifacts/minecraft263-host-checks-v246.json'),physicalPs4Tested=False,titleScreenVerified=False))
     replacement={};frontSources=[];fo=dict(front['objects'])
     for key in ['launcher_auth_handoff','launcher_platform']:
         old=fo[key]['path'];source=fd/(key+'.cpp');source.write_bytes(Path(next(r['path'] for r in front['sources'] if Path(r['path']).name==key+'.cpp')).read_bytes())

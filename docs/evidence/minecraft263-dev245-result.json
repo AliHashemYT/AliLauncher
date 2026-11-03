@@ -65,10 +65,10 @@
     "actualProcessExit": 8.075222
   },
   "diagnosis": {
-    "cause": "JNI_OnLoad_dynamic_net build marker incorrectly included in strict callable registry",
+    "cause": "JNI_OnLoad_dynamic_net internal initializer helper incorrectly included in strict public callable registry",
     "productionValidatorModified": false,
     "proof": "exact SHA-bound production validator rejects complete 245 table with EINVAL; accepts original244 and corrected246 tables in separate processes",
-    "hostReceiptSha256": "777acdeb2138349fac473a33fdfded1cf05f55ccfc839cc08875bf05c938a2c4",
+    "hostReceiptSha256": "2eb79446413ce8d69ff2aa574df8ab610401c0893078644041f9153b705a8bec",
     "correctedEntryCount": 2685,
     "callableNetworkEntries": 64
   },
