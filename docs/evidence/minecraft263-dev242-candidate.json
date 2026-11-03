@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_diagnostic_actual_client_candidate_uploaded_physical_test_pending",
+  "status": "physical_pre_JVM_boot_hash_rejection_confirmed",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "83aaea975c87d8ce7f821e1324ffc648af2d9fdf",
   "packagingSourceCommit": "83aaea975c87d8ce7f821e1324ffc648af2d9fdf",
@@ -114,15 +114,16 @@
     "rollback234Sha256": "66d686f8fe6a8cadcfc6e6e88f7e92892e8bfe06ee03cfce876c67cd061324a7"
   },
   "physical263Acceptance": {
-    "startupSnapshots": "pending",
-    "nativeBoundaryReturns": "pending",
-    "cpuMeasurements": "pending",
+    "startupSnapshots": "not_reached",
+    "nativeBoundaryReturns": "not_reached",
+    "cpuMeasurements": "not_reached",
     "title": "not_verified",
     "presentation": "pending",
     "controls": "pending",
     "audio": "pending",
     "worldLoading": "not_requested",
-    "saving": "not_requested"
+    "saving": "not_requested",
+    "earlyNativeBootHash": "failed_code_92"
   },
   "limitations": {
     "privateLocalDependencyBuild": true,
@@ -135,5 +136,6 @@
     "publicAlphaReady": false,
     "publicReleaseCreated": false,
     "rawConsoleOrAccountLogsCommitted": false
-  }
+  },
+  "physicalResultEvidence": "minecraft263-dev242-result.json"
 }

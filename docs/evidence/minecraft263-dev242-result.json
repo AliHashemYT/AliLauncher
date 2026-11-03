@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "physical_pre_JVM_boot_hash_rejection_confirmed",
+  "reportedResult": "code 92",
+  "gameBuildId": "alilauncher-minecraft263-v242-554356a93c9b457f",
+  "runId": "j25-2997917197",
+  "collectionReceiptSha256": "81a71f9bdb0412bd4832800b534a7d417cad07c24dbc8e004013c0ff34d84c96",
+  "sanitizedEvents": [
+    {
+      "stage": "hash-java25-image",
+      "elapsedUs": 1596544,
+      "code": 0
+    },
+    {
+      "stage": "hash-major69-probe",
+      "elapsedUs": 1598588,
+      "code": 92
+    },
+    {
+      "stage": "actual-process-exit",
+      "elapsedUs": 2060085,
+      "code": 92
+    }
+  ],
+  "vmCreated": false,
+  "javaInvoked": false,
+  "watchdogExpired": false,
+  "presentedFrames": 0,
+  "diagnosis": "Independent early boot-JAR hash/size macros retained the old 13130-byte boot JAR; the packaged observer JAR and 61-row table correctly name the new 14844-byte JAR. Rejected before JVM creation.",
+  "expectedOldBoot": {
+    "bytes": 13130,
+    "sha256": "eb395c1d1d2530d6886d25afc11afbbf73817bf89f0fd20c40216d7136e3f76a"
+  },
+  "packagedBoot": {
+    "bytes": 14844,
+    "sha256": "1fdcf312f999823c58a6d0bd5558b28846953bb2c1355ec7794e18a3512354eb"
+  },
+  "rawEvidence": {
+    "j25-2997917197-trace.jsonl": {
+      "bytes": 1052,
+      "sha256": "0b50ffb2909267db4ab4d28d4f3013370bcac6328eaa922291f6ce1e81e9a78c"
+    },
+    "j25-2997917197-fault.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "j25-2997917197-java.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "j25-2997917197-native-startup.jsonl": {
+      "bytes": 715,
+      "sha256": "2b7af6488f22d7a31215ea00787f3cc232195621c8449472afab923f136bb0f8"
+    },
+    "j25-2997917197-summary.json": {
+      "bytes": 932,
+      "sha256": "df5de4337912ac9a12f0841a11327bc43baec8259f85435ca9f77ae6381775d5"
+    },
+    "j25-2997917197-vm.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "prior241StallInvestigatedByThisRun": false,
+  "titleScreenReached": false,
+  "worldsTouched": false,
+  "rawLogsCommitted": false,
+  "additionalSourceDefect": {
+    "physicalExecutionReached": false,
+    "hostReproduced": true,
+    "incorrectNativeTableAndClasspathDependency": "com/mojang/datafixerupper/10.0.22/datafixerupper-10.0.22.jar",
+    "pinnedDependency": "com/mojang/datafixerupper/10.0.21/datafixerupper-10.0.21.jar",
+    "cause": "Global replacement of diagnostic version 0.21 to 0.22 also altered dependency paths; build receipt retained the correct values."
+  }
+}

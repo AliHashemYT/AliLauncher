@@ -6,22 +6,20 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 ## Latest physical startup result
 
-Dev 2.41 remained black with its native monitor alive for about 38 minutes.
-Two archived live captures, 585.53 seconds apart, show identical Java, VM,
-driver and fault logs, no new abort, and zero submitted/displayed frames.
-Vulkan instance creation returned 0; the previous properties2 assertion did
-not recur. A complete PS4 VMA return and the exact stall cause remain unproved.
-A heartbeat is not evidence of game progress. No title/gameplay pass exists.
-See [the 2.41 stall evidence and bounded 2.42 observations](../../docs/minecraft263-dev242-stall.md).
+Dev 2.42 was rejected before JVM creation with code 92 at the early boot-JAR
+hash check (1.598588 seconds), then exited with the same code at 2.060085 seconds.
+The new boot payload and full-table boot row were correct, but independent early
+macros retained the previous JAR size/hash. A host compiled regression also
+caught a diagnostic-version replacement corrupting the DataFixerUpper path in
+the generated table/classpath. This second defect was not reached on the PS4.
+See [the 2.42 result and 2.43 repair](../../docs/minecraft263-dev243-early-contract.md).
 
-Dev 2.42 retains the actual client/runtime and repairs while observing nine
-native initialization boundaries and at most four JVM thread snapshots. It
-also samples process-wide CPU totals independently of rendering. It does not
-claim a hang fix, skip initialization, rewrite the renderer, increase heap or
-add a game deadline. Host forwarding/JVM/privacy checks and ELF function-table
-binding checks are separate from the required physical startup test.
-All original boot classes, stable Java17 inputs, worlds and account paths
-remain intact. Only the original startup observer is added to boot.jar.
+Dev 2.43 shares early pins with the single generated input table and rebuilds
+the table/classpath from the pinned manifest. PC regression checks reproduce
+both defects, pass the corrected early checks and all 61 inputs, and reject a
+same-size corrupted boot copy. All 15 stable preflight inputs are preserved.
+The bounded real-client stall observations remain; the earlier 2.41 black-screen
+stall and the actual 26.3 title still need physical evidence.
 
 ## Current work — authentic26.3 client integration
 
