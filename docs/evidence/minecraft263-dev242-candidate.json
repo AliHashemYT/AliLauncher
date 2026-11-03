@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "private_diagnostic_actual_client_candidate_uploaded_physical_test_pending",
+  "branch": "experimental/java25",
+  "runtimeSourceCommit": "83aaea975c87d8ce7f821e1324ffc648af2d9fdf",
+  "packagingSourceCommit": "83aaea975c87d8ce7f821e1324ffc648af2d9fdf",
+  "launcherBuildId": "alilauncher-dev242-ea26adb9160f46c3",
+  "gameBuildId": "alilauncher-minecraft263-v242-554356a93c9b457f",
+  "previousPhysicalEvidence": "minecraft263-dev241-result.json",
+  "delivery": {
+    "remote": "/data/pkg/AliLauncher-Dev-2.42.pkg",
+    "bytesReadBack": 1118109696,
+    "sha256": "cd37cd1ebdf80e2728c53cd4f4597400fb1a9e1cee231a5e84d425b87ab69267",
+    "fullFileReadback": true,
+    "receiptSha256": "0ed470aa42341bde5d477d5d6d52dfb5ec7cc009e8c904b08e2951839fc51d55",
+    "installedOrLaunchedRemotely": false
+  },
+  "package": {
+    "version": "2.42",
+    "titleId": "PSJV00004",
+    "bytes": 1118109696,
+    "sha256": "cd37cd1ebdf80e2728c53cd4f4597400fb1a9e1cee231a5e84d425b87ab69267",
+    "payloadsExtractedAndVerified": 4017,
+    "all15Java17PreflightHashesMatched": true,
+    "all61ExperimentalPreflightRowsChecked": true,
+    "accountStorageKeystonePreserved": true,
+    "proprietaryMinecraftContentBundled": false,
+    "receiptSha256": "fc42003b520097a89b607452dfdca429aeec35489b2d20aa77ff3819eaf0ee68"
+  },
+  "implementation": {
+    "diagnosticCandidate": true,
+    "actualMinecraftMainPreserved": true,
+    "hangCauseConfirmed": false,
+    "hangRepairClaimed": false,
+    "boundedTypedNativeBoundaries": 9,
+    "perStageAndSideLogLimit": 8,
+    "threadSnapshotSeconds": [
+      60,
+      90,
+      120,
+      150
+    ],
+    "maximumSnapshotThreads": 24,
+    "maximumStackFramesPerThread": 16,
+    "threadNamesPathsArgumentsExcluded": true,
+    "gameDeadlineAdded": false,
+    "processCpuSampler": "guarded getrusage RUSAGE_SELF user/system totals every 15 seconds; physical measurements pending",
+    "nativeFunctionRegistrations": {
+      "vmaJniRegistrationPointsToTypedWrapper": true,
+      "allNineNativeFunctionTablesReferenceWrappers": true,
+      "relativeReferenceCounts": {
+        "Java_org_lwjgl_util_vma_Vma_nvmaCreateAllocator": 1,
+        "vk_common_GetPhysicalDeviceProperties2": 1,
+        "radv_GetPhysicalDeviceMemoryProperties2": 1,
+        "shaderc_compiler_initialize": 1,
+        "shaderc_compile_into_spv": 1,
+        "FT_Init_FreeType": 1,
+        "SDL_CreateWindow": 1,
+        "spvc_context_create": 1,
+        "spvc_context_parse_spirv": 1
+      }
+    },
+    "bootJar": {
+      "target": "/app0/game263/boot.jar",
+      "bytes": 14844,
+      "sha256": "1fdcf312f999823c58a6d0bd5558b28846953bb2c1355ec7794e18a3512354eb",
+      "existingBootClassesChanged": false,
+      "addedClasses": [
+        "org/alilauncher/port263/StartupObserver242.class"
+      ]
+    },
+    "experimentalPreflightRowsChangedFrom241": 1,
+    "otherExperimentalRowsUnchangedFrom241": 60,
+    "nativeVmaArchiveUnchanged": true,
+    "previousVulkanAndVmaRepairsRetained": true,
+    "nativeAssertionsDisabled": false,
+    "verificationDisabled": false
+  },
+  "pcChecks": {
+    "status": "PC_checks_passed_not_PS4_acceptance",
+    "actualJvmThreadSnapshotExecuted": true,
+    "waitingThreadObserved": true,
+    "threadNamesAndSourcePathsExcluded": true,
+    "cooperativeObserverStop": true,
+    "typedForwardingChecks": 44,
+    "wrapperBoundaryInjected": true,
+    "actualPs4GpuTest": false,
+    "argumentsReturnsOutputPreserved": true,
+    "transactionChecks": 113,
+    "accountCapabilityAndRedactionChecks": 21,
+    "controllerPolicyChecks": 18,
+    "previousHostVulkanAndNativeLayoutChecksRetained": true,
+    "hostReceiptSha256": "ad5cde2668c33da323132d64ddc9b3a216153116aa213ae2c05f01edf63dda3c",
+    "nativeChecksReceiptSha256": "baa55b9a13735a8ef1ea47ffd5fc6469d01929535e12b6489664738918405e43",
+    "componentReceiptSha256": "ef9214098238d480d043e3293cbeedddb910640c7feb318be898db1b8a5cf0c2"
+  },
+  "preservation": {
+    "changedRuntimeTargets": [
+      "alilauncher-build.json",
+      "c1-payload-manifest.json",
+      "eboot.bin",
+      "game263.bin",
+      "game263/boot.jar",
+      "sce_sys/param.sfo"
+    ],
+    "addedRuntimeTargets": [],
+    "removedRuntimeTargets": [],
+    "java17SessionAndAccountBridgeUnchanged": true,
+    "java25ImageAndExistingNativeProvidersUnchanged": true,
+    "worldsMigrated": false,
+    "accountStorageUnchanged": true,
+    "mainAndStableCommit": "05682a082cbcdf017f3c774d8d587b01f7cc2b22",
+    "rollback234Sha256": "66d686f8fe6a8cadcfc6e6e88f7e92892e8bfe06ee03cfce876c67cd061324a7"
+  },
+  "physical263Acceptance": {
+    "startupSnapshots": "pending",
+    "nativeBoundaryReturns": "pending",
+    "cpuMeasurements": "pending",
+    "title": "not_verified",
+    "presentation": "pending",
+    "controls": "pending",
+    "audio": "pending",
+    "worldLoading": "not_requested",
+    "saving": "not_requested"
+  },
+  "limitations": {
+    "privateLocalDependencyBuild": true,
+    "independentFreshCloneReproduction": false,
+    "java25MaximumHeapMiB": 1536,
+    "java25GameplayMemorySafetyVerified": false,
+    "temporaryPersonalPrismRegistration": true,
+    "registrationDistributionPermissionVerified": false,
+    "ownAliLauncherMinecraftServicesReview": "pending_as_last_reported",
+    "publicAlphaReady": false,
+    "publicReleaseCreated": false,
+    "rawConsoleOrAccountLogsCommitted": false
+  }
+}

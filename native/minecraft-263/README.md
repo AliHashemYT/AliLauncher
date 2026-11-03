@@ -6,22 +6,22 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 ## Latest physical startup result
 
-Dev 2.40 passed the real PS4 layer queries and vkCreateInstance (result 0),
-then aborted in native VMA before presenting any frame. The retained assertion
-identifies a missing `vkGetPhysicalDeviceProperties2KHR` table entry. The actual
-client uses the pinned LWJGL helper that omits this field. The native abort
-record is correlated to this build's ELF anchor; it is not a normal exit or
-watchdog expiry. No actual title/gameplay pass is established.
-See [the 2.40 evidence and 2.41 VMA repair](../../docs/minecraft263-dev241-vma.md).
+Dev 2.41 remained black with its native monitor alive for about 38 minutes.
+Two archived live captures, 585.53 seconds apart, show identical Java, VM,
+driver and fault logs, no new abort, and zero submitted/displayed frames.
+Vulkan instance creation returned 0; the previous properties2 assertion did
+not recur. A complete PS4 VMA return and the exact stall cause remain unproved.
+A heartbeat is not evidence of game progress. No title/gameplay pass exists.
+See [the 2.41 stall evidence and bounded 2.42 observations](../../docs/minecraft263-dev242-stall.md).
 
-Dev 2.41 fills the real core/KHR function pointer in an isolated helper JAR and
-rebuilds its actual native input hash and classpath. Native VMA/assertions,
-the 2.40 loader repair, Java25 VM/image and stable Java17 inputs are preserved.
-Host tests reproduce the original omission (45 checks), then execute the real
-client's allocator method on a genuine Vulkan driver (58 checks), allocating,
-mapping and freeing three buffers. All 28 target-native/Java table offsets
-match. These are PC/ABI checks; PS4 title, rendering, controls and audio remain
-pending. No world is migrated or reset.
+Dev 2.42 retains the actual client/runtime and repairs while observing nine
+native initialization boundaries and at most four JVM thread snapshots. It
+also samples process-wide CPU totals independently of rendering. It does not
+claim a hang fix, skip initialization, rewrite the renderer, increase heap or
+add a game deadline. Host forwarding/JVM/privacy checks and ELF function-table
+binding checks are separate from the required physical startup test.
+All original boot classes, stable Java17 inputs, worlds and account paths
+remain intact. Only the original startup observer is added to boot.jar.
 
 ## Current work — authentic26.3 client integration
 
