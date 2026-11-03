@@ -6,19 +6,22 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 ## Latest physical startup result
 
-Dev 2.38 passed Java25 VM creation and the genuine legacy verifier on PS4,
-then reached Minecraft's constructor and vanilla resource-pack ZIP filesystem.
-The previous native OpenGL bootstrap error did not recur. Resource loading
-stopped at missing `UnixNativeDispatcher.realpath0(long)`; process exit -1
-occurred at 44.476806 seconds and returned to the launcher. The actual referenced
-crash report was saved and retrieved. No frames or title screen were verified.
-See [the physical evidence and checked 2.39 repair](../../docs/minecraft263-dev239-resources.md).
+Dev 2.39 progressed past resource-path initialization into actual graphics
+backend selection on PS4. Two archived runs failed Vulkan layer enumeration
+with `VK_ERROR_LAYER_NOT_PRESENT`; SDL's OpenGL fallback also remained
+unsupported. Main and native process returned 0 with normal VM cleanup but
+zero submitted/acknowledged frames. No title or gameplay pass is established.
+The frontend hid its previous notice when the native exit code was zero.
+See [the physical evidence and 2.40 Vulkan repair](../../docs/minecraft263-dev240-vulkan.md).
 
-Dev 2.39 adds the checked Java25 realpath JNI binding, preserving the exact
-VM/image, C1, graphics/input/audio providers and all 61 game launch inputs.
-Host proof includes 1,618 resolver/JNI checks and genuine source-built ZIPFS
-reads of 59 archives and 89 shader resources. These are PC checks; actual PS4
-Minecraft 26.3 title, rendering, input and audio remain unverified.
+Dev 2.40 recompiles the isolated global Vulkan dispatcher and adds a bounded,
+presentation-aware startup notice without changing the native exit status.
+A host regression executes the authentic client's layer-query method with
+genuine LWJGL JNI and an injected ICD, reproducing the old exception and
+passing with the repair. There are also 22 native-boundary and 215 notice
+checks. These are PC results; actual PS4 Minecraft 26.3 startup remains pending.
+The Java25 VM/image, existing game JARs, all 61 launch inputs and stable Java17
+preflight inputs remain unchanged. No world is migrated or reset.
 
 ## Current work — authentic26.3 client integration
 
