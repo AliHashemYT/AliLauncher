@@ -6,14 +6,19 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 ## Latest physical startup result
 
-Dev 2.37 executed the genuine legacy verifier on the real PS4 (major 46,
-return 1), then stopped in Minecraft's native-library bootstrap because
-`lwjgl_opengl` was unported. Crash-report saving also lacked Java25 `mkdir0`.
-No frames were presented. See the
-[2.37 evidence and 2.38 bootstrap repair](../../docs/minecraft263-dev238-bootstrap.md).
-Dev 2.38 adds genuine OpenGL JNI/Mesa availability and six checked filesystem
-bindings while retaining Vulkan as the requested renderer. Its actual PS4
-Minecraft title screen and rendering remain unverified.
+Dev 2.38 passed Java25 VM creation and the genuine legacy verifier on PS4,
+then reached Minecraft's constructor and vanilla resource-pack ZIP filesystem.
+The previous native OpenGL bootstrap error did not recur. Resource loading
+stopped at missing `UnixNativeDispatcher.realpath0(long)`; process exit -1
+occurred at 44.476806 seconds and returned to the launcher. The actual referenced
+crash report was saved and retrieved. No frames or title screen were verified.
+See [the physical evidence and checked 2.39 repair](../../docs/minecraft263-dev239-resources.md).
+
+Dev 2.39 adds the checked Java25 realpath JNI binding, preserving the exact
+VM/image, C1, graphics/input/audio providers and all 61 game launch inputs.
+Host proof includes 1,618 resolver/JNI checks and genuine source-built ZIPFS
+reads of 59 archives and 89 shader resources. These are PC checks; actual PS4
+Minecraft 26.3 title, rendering, input and audio remain unverified.
 
 ## Current work — authentic26.3 client integration
 

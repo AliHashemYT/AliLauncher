@@ -38,7 +38,7 @@ Raw console and crash-report data stay outside Git. Sanitized evidence is in
 Compile the established project `nio-realpath-v1` resolver and JNI adapter
 against the genuine generated Java25 `(J)[B` contract. Register its real symbol
 in the existing bounded static JNI table and add the two new objects only to
-a private copy of the2.38 bootstrap archive.
+a private copy of the 2.38 bootstrap archive.
 
 The resolver checks that every prefix exists and that nonfinal components are
 directories. Dot and parent components are resolved only after these checks.
@@ -49,7 +49,7 @@ lexical path is returned as a supposedly verified canonical path.
 
 The existing guarded kernel metadata provider supplies the real filesystem
 checks. No Java17 VM/JNI object is substituted. The Java25 VM/image, C1 policy,
-61 game inputs, all existing native providers, all15 Java17 preflight inputs,
+61 game inputs, all existing native providers, all 15 Java17 preflight inputs,
 account bridge, ownership/TLS checks and world paths remain unchanged.
 Frontend sources are copied unchanged into the new build directory before
 compilation so their quoted identity header resolves to the actual new build.
