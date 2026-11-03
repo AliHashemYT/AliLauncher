@@ -6,19 +6,20 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 ## Latest physical startup result
 
-Dev 2.43 passes the repaired early hash checks and creates Java25/C1. Real VMA
-creation returns VK_SUCCESS at 47.644696 seconds; SDL window creation returns
-nonnull at 47.855195 seconds. It then remains black with zero submitted or
-acknowledged frames. During a 1,562.326-second later interval, process CPU time
-increases only 0.206326 seconds. The exact blocking call is still unconfirmed.
+Dev 2.44 retained four actual thread snapshots. Minecraft's main thread waits
+on userProperties/friendsEnabled; the properties/profile/key tasks wait on
+Authlib's service-discovery readiness. VMA, SDL window/surface creation and the
+traced present-mode/format queries return, with zero frames submitted.
 
-The VM log shows the bounded observer executing, but its text is absent from
-captured output. Dev 2.44 retains the original output stream before Minecraft
-replaces System.out, and adds typed SDL window/WSI surface/swapchain boundaries.
-Host sink/stack and forwarding checks pass. This repairs observations; it is
-not a claimed black-screen repair or actual title pass. The single-table early
-hash and pinned-classpath repairs remain intact. See
-[the evidence and bounded physical test](../../docs/minecraft263-dev244-window-stall.md).
+The old Java25 binary has a net initializer but lacks InetAddress, TCP socket
+and SocketDispatcher JNI. The genuine Authlib host reference reproduces an
+uncaught scheduled linkage Error leaving its readiness future pending; the
+exact first linkage message was not captured on PS4. Dev 2.45 adds the genuine
+Java25 HTTP/TCP JNI closure, native network/application-DNS setup and a direct
+public-discovery check that exposes remaining errors. It preserves TLS and
+ownership validation and unchanged upstream failure handling. PC HTTPS passes;
+physical networking and the real title still need verification. See
+[the evidence and native integration](../../docs/minecraft263-dev245-network.md).
 
 ## Current work — authentic26.3 client integration
 

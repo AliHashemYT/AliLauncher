@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_candidate_uploaded_complete_SHA256_readback_verified_physical_test_pending",
+  "status": "physical_main_wait_on_authlib_discovery_readiness_confirmed",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "697f4efac9e573177994b981b4519ec471bda283",
   "packagingSourceCommit": "24712ef28842cfa5ac248677e5f9845240dde9c5",
@@ -147,12 +147,12 @@
     "allExistingBootJarFileEntriesUnchangedFrom243": true
   },
   "physical263Acceptance": {
-    "earlyNativeBootHash": "pending_current_package",
-    "startupSnapshots": "pending_retained_sink_test",
-    "nativeBoundaryReturns": "pending_new_calls",
-    "cpuMeasurements": "pending_current_package",
-    "title": "not_verified",
-    "presentation": "pending",
+    "earlyNativeBootHash": "passed",
+    "startupSnapshots": "four_requests_main_and_worker_waits_captured",
+    "nativeBoundaryReturns": "VMA_window_and_surface_queries_returned",
+    "cpuMeasurements": "near_idle_while_waiting",
+    "title": "not_reached",
+    "presentation": "zero_frames",
     "controls": "pending",
     "audio": "pending",
     "worldLoading": "not_requested",
@@ -187,5 +187,6 @@
     "hangCauseConfirmed": false,
     "hangFixClaimed": false,
     "physicalRepairVerified": false
-  }
+  },
+  "physicalResultEvidence": "minecraft263-dev244-result.json"
 }

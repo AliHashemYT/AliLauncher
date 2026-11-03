@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "physical_main_wait_on_authlib_discovery_readiness_confirmed",
+  "reportedResult": "black screen",
+  "gameBuildId": "alilauncher-minecraft263-v244-b8dbb1071e924c28",
+  "nativeRun": "j25-3024891694",
+  "childRun": "sdl-19556154227",
+  "collectionReceiptSha256": "bf3eaa5b4e84c7ed917d978dea3f3d1ee21f92ff03e50acfa27a0d28aeb835fa",
+  "observerSnapshotRequests": 4,
+  "mainState": "WAITING",
+  "mainRelevantFrames": [
+    "java.util.concurrent.CompletableFuture#join",
+    "net.minecraft.client.Minecraft#userProperties",
+    "net.minecraft.client.Minecraft#friendsEnabled",
+    "net.minecraft.client.gui.screens.social.PlayerSocialManager#constructor",
+    "net.minecraft.client.Minecraft#constructor",
+    "net.minecraft.client.main.Main#main"
+  ],
+  "dependentWorkerChain": [
+    "MinecraftServicesUserApiService#fetchProperties",
+    "MinecraftServicesDiscoveryService#getUrl",
+    "MinecraftServicesDiscoveryService#getEndpoint",
+    "RetryableFetch#lambda$fetch$0",
+    "CompletableFuture#join"
+  ],
+  "otherWaitingTasks": [
+    "MinecraftServicesSessionService#fetchProfile",
+    "MinecraftServicesDiscoveryService#getServicesKeySet"
+  ],
+  "surfaceQueriesReturned": true,
+  "vmaCreateReturn": 0,
+  "sdlWindowReturnedNonNull": true,
+  "sdlVulkanSurfaceReturnedTrue": true,
+  "zeroPresentedFrames": true,
+  "processExitObserved": false,
+  "firstMissingNativeExceptionPhysicallyCaptured": false,
+  "oldRegistryOnlyHasNetworkInitializer": true,
+  "InetAddressAndNetSocketJniMissingInOldElf": true,
+  "hostActualAuthlibLinkageErrorReadinessHangReproduced": true,
+  "exactFirstLinkageMessageStillPending": true,
+  "rawEvidence": {
+    "j25-3024891694-trace.jsonl": {
+      "bytes": 92160,
+      "sha256": "338636a2e62074063545f4968a27f565541df0926708143452a0d12d39459209"
+    },
+    "j25-3024891694-c1.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "j25-3024891694-c1.log.0": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "j25-3024891694-fault.jsonl": {
+      "bytes": 335,
+      "sha256": "abec49fd4962655f0c648883327e4f2f449d14709932e27f5a0ed25f8a861c3a"
+    },
+    "j25-3024891694-java.log": {
+      "bytes": 28616,
+      "sha256": "fd1fa640326ee3a424824d57efb80a82227492c09351771988c3fd59a1cb3dc8"
+    },
+    "j25-3024891694-native-startup.jsonl": {
+      "bytes": 915,
+      "sha256": "1ed2e3a2452552068c8a0b71dfa754ba4bd0348552040ca5bd34b563803e8587"
+    },
+    "j25-3024891694-startup.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "j25-3024891694-vm.log": {
+      "bytes": 512426,
+      "sha256": "ab1193515914badeb4ee6a5375bf4be49f82e6257f1de91aeabca405d8f5fea9"
+    },
+    "sdl-19556154227-trace.jsonl": {
+      "bytes": 20447,
+      "sha256": "c7476916f8831b9fc1a7f74eefeef4c6026ab263bab563934a46b1ea3fc7520c"
+    },
+    "sdl-19556154227-driver.log": {
+      "bytes": 5928,
+      "sha256": "7eef7edf69a7e100049f22e9be856603f79343ce1848d7262e42b72b945770ae"
+    }
+  },
+  "worldsTouched": false,
+  "rawConsoleOrAccountLogsCommitted": false
+}
