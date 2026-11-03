@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "private_native_candidate_delivered_physical_test_pending",
+  "branch": "experimental/java25",
+  "runtimeSourceCommit": "121502f146448bb9a3d1e534087d8ec9cf31d7b5",
+  "packagingSourceCommit": "41feeb715c33d915ca36dd346b7762460387b8f3",
+  "launcherBuildId": "alilauncher-dev238-9ca3eeec3f3c4ba4",
+  "gameBuildId": "alilauncher-minecraft263-v238-99bc14a2d59f492e",
+  "previousPhysicalEvidence": "minecraft263-dev237-result.json",
+  "delivery": {
+    "remote": "/data/pkg/AliLauncher-Dev-2.38.pkg",
+    "bytesReadBack": 1113194496,
+    "sha256": "a3aad932908fb316b791166b0757922cc05993f9fe91b8ca49ab4bfea938ada7",
+    "fullFileReadback": true,
+    "receiptSha256": "c7bc4d168127e290e405c9b65d4df299c303827be84a31c7e4c2a827d4d01d25",
+    "installedOrLaunchedRemotely": false
+  },
+  "package": {
+    "version": "2.38",
+    "titleId": "PSJV00004",
+    "bytes": 1113194496,
+    "sha256": "a3aad932908fb316b791166b0757922cc05993f9fe91b8ca49ab4bfea938ada7",
+    "payloadsExtractedAndVerified": 3959,
+    "bothExecutableImportsAndTlsLayoutsPassed": true,
+    "all15Java17PreflightHashesMatched": true,
+    "updatedJava25App0InputsMatched": true,
+    "accountStorageKeystonePreserved": true,
+    "proprietaryMinecraftContentBundled": false,
+    "receiptSha256": "4c9c47e033292b4452fbdbea70b8e0ecdd90705b5255317abb45626adabb1400"
+  },
+  "newProviders": {
+    "genuineLwjglVersion": "3.4.3",
+    "openGlCTranslationUnits": 193,
+    "openGlJniExports": 2271,
+    "windowsWglExcluded": true,
+    "coreRegistryEntryLimitUnchanged": 4096,
+    "openGlFunctionProvider": "actual preserved Mesa eglGetProcAddress",
+    "requestedMinecraftRenderer": "vulkan",
+    "nativeOpenGlContextOrFallbackVerified": false,
+    "mutationDescriptors": {
+      "mkdir0": "(JI)V",
+      "rmdir0": "(J)V",
+      "unlink0": "(J)V",
+      "rename0": "(JJ)V",
+      "chmod0": "(JI)V",
+      "lstat0": "(JLsun/nio/fs/UnixFileAttributes;)V"
+    },
+    "allSixMutationBindingsRecompiledAgainstJava25": true,
+    "java25VmObjectsSubstitutedWithJava17": false,
+    "mesaDependenciesVerifiedAgainstRetainedReceipt": true,
+    "mesaArchives": [
+      {
+        "name": "libEGL.a",
+        "sha256": "997f960e4f5a98590e23dc2226b022d52f22e7e339bcc8da437fb0b12162d1bd"
+      },
+      {
+        "name": "libgallium-26.3.0-devel.a",
+        "sha256": "782ec67ad04037456c2c80930fdbabca96e1543fa8eb2c7707e63bf6d13b1f08"
+      },
+      {
+        "name": "libglapi.a",
+        "sha256": "600e3543e335f862f39597c68bf8abbcf2314b6a4681cbd9ddb0f964665e75c4"
+      },
+      {
+        "name": "libexpat.a",
+        "sha256": "7b981426215437c6fe20506a675a6c2dcd6c8ab155fe69821c700e1150deb840"
+      }
+    ],
+    "bootstrapReceiptSha256": "a8d09ea2cbc964ca097909da3fc0e1e98939a3f1f9cf306081d4d6b9b167a69c"
+  },
+  "pcChecks": {
+    "status": "PC_checks_passed_not_PS4_acceptance",
+    "filesystemNativeBoundaryChecks": 259,
+    "filesystemTotalChecks": 425,
+    "allSixActualJniBodiesExecuted": true,
+    "sourceBuiltJava25MetadataFields": 14,
+    "actualTemporaryWindowsFileLifecycle": true,
+    "filesystemSyscallBoundaryInjected": true,
+    "patchedOrbisJavaBranchExecuted": true,
+    "genuineWindowsLwjglAndGlAddresses": true,
+    "hostGlResolverFixtureUsed": true,
+    "missingGlContextRejected": true,
+    "unknownHostGlSymbolReturnedZero": true,
+    "hostOnlyFixtureObjectsLinkedIntoPs4": false,
+    "transactionChecks": 113,
+    "accountCapabilityAndRedactionChecks": 21,
+    "controllerPolicyChecks": 18,
+    "nativeStrictLinksPassed": true,
+    "retainedRealInferenceVerifierLinked": true,
+    "bytecodeVerificationDisabled": false,
+    "hostReceiptSha256": "3b8a3abe2a23a4fe061476dc03e1c64bac99ad92508aaf6f3549c275fa4b07e4",
+    "nativeChecksReceiptSha256": "a01df96467eba18f6d705513b79ec0fb137fad784eb5c6b3a4f7e3b2ff2f32fb"
+  },
+  "preservation": {
+    "changedRuntimeTargets": [
+      "alilauncher-build.json",
+      "c1-payload-manifest.json",
+      "eboot.bin",
+      "game263.bin",
+      "game263/lwjgl-orbis-game-3.4.3.jar",
+      "sce_sys/param.sfo"
+    ],
+    "addedRuntimeTargets": [
+      "game263/lwjgl-opengl-orbis-game-3.4.3.jar"
+    ],
+    "runtimePayloadsRemoved": 0,
+    "java25VmAndImageUnchanged": true,
+    "existingVulkanSdlAudioInputProvidersUnchanged": true,
+    "java17GameSessionAndAccountBridgeUnchanged": true,
+    "worldsMigrated": false,
+    "mainAndStableCommit": "05682a082cbcdf017f3c774d8d587b01f7cc2b22",
+    "rollback234Sha256": "66d686f8fe6a8cadcfc6e6e88f7e92892e8bfe06ee03cfce876c67cd061324a7",
+    "baseline237PkgPreserved": true
+  },
+  "physical263Acceptance": {
+    "nativeLibraryBootstrap": "pending",
+    "newFilesystemBindings": "pending",
+    "title": "pending",
+    "presentation": "pending",
+    "controls": "pending",
+    "audio": "pending",
+    "worldLoading": "not_requested",
+    "saving": "not_requested",
+    "multiplayer": "not_requested",
+    "normalExit": "pending"
+  },
+  "limitations": {
+    "privateLocalDependencyBuild": true,
+    "independentFreshCloneReproduction": false,
+    "java25MaximumHeapMiB": 1536,
+    "java25GameplayMemorySafetyVerified": false,
+    "temporaryPersonalPrismRegistration": true,
+    "registrationDistributionPermissionVerified": false,
+    "ownAliLauncherMinecraftServicesReview": "pending_as_last_reported",
+    "publicAlphaReady": false,
+    "publicReleaseCreated": false,
+    "rawConsoleOrAccountLogsCommitted": false
+  }
+}

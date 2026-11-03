@@ -6,13 +6,14 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 ## Latest physical startup result
 
-Dev 2.36 passed fresh-instance validation and created Java25 on the real PS4.
-The actual Minecraft Main ran, then failed during class initialization with
-`VerifyError: Could not link verifier`. No frames were presented; the creator
-confirmed return to AliLauncher. See the
-[2.36 result and genuine-verifier repair](../../docs/minecraft263-dev237-verifier.md).
-Dev 2.37 adds the real pinned OpenJDK inference verifier; its actual Minecraft
-PS4 title screen remains unverified. The 2.35 directory-check repair is retained.
+Dev 2.37 executed the genuine legacy verifier on the real PS4 (major 46,
+return 1), then stopped in Minecraft's native-library bootstrap because
+`lwjgl_opengl` was unported. Crash-report saving also lacked Java25 `mkdir0`.
+No frames were presented. See the
+[2.37 evidence and 2.38 bootstrap repair](../../docs/minecraft263-dev238-bootstrap.md).
+Dev 2.38 adds genuine OpenGL JNI/Mesa availability and six checked filesystem
+bindings while retaining Vulkan as the requested renderer. Its actual PS4
+Minecraft title screen and rendering remain unverified.
 
 ## Current work — authentic26.3 client integration
 
