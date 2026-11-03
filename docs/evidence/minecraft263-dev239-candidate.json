@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_candidate_built_and_delivered_physical_263_startup_pending",
+  "status": "physical_failed_graphics_backend_selection_native_zero_exit",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "7b1924b3db26095e1395923de3fc086ac775bea2",
   "packagingSourceCommit": "7b1924b3db26095e1395923de3fc086ac775bea2",
@@ -79,16 +79,16 @@
     "baseline238PkgPreserved": true
   },
   "physical263Acceptance": {
-    "realpathBinding": "pending",
-    "resourceLoading": "pending",
-    "title": "pending",
-    "presentation": "pending",
+    "realpathBinding": "progressed_past_prior_resource_failure",
+    "resourceLoading": "reached_graphics_backend_selection",
+    "title": "failed_Vulkan_layer_enumeration",
+    "presentation": "zero_frames",
     "controls": "pending",
     "audio": "pending",
     "worldLoading": "not_requested",
     "saving": "not_requested",
     "multiplayer": "not_requested",
-    "normalExit": "pending"
+    "normalExit": "native_exit_0_VM_destroy_0_not_gameplay_success"
   },
   "limitations": {
     "privateLocalDependencyBuild": true,

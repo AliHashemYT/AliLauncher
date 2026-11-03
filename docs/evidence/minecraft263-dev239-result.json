@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "physical_failed_graphics_startup_normal_native_zero_exit",
+  "build": "AliLauncher Dev2.39",
+  "gameBuildId": "alilauncher-minecraft263-v239-6a6f9839f70d4fae",
+  "collections": [
+    {
+      "receiptSha256": "8c6c42d4e8b04fe0c9e4253d1ce2a8765f99bdc89d43714165604ee9723849af",
+      "bytes": 1367061,
+      "readOnly": true
+    },
+    {
+      "receiptSha256": "6c0b7d447088e95209e02ae18c710960f17f1bfac220e6ce6b136db412e4ea99",
+      "bytes": 586340,
+      "readOnly": true
+    }
+  ],
+  "runs": [
+    {
+      "nativeRunId": "j25-3038490597",
+      "events": {
+        "JNI-CreateJavaVM-return": {
+          "elapsedUs": 9711958,
+          "stage": "JNI-CreateJavaVM-return",
+          "value": 0
+        },
+        "actual-Minecraft-bootstrap-begin": {
+          "elapsedUs": 9760277,
+          "stage": "actual-Minecraft-bootstrap-begin",
+          "value": 0
+        },
+        "actual-Minecraft-bootstrap-return": {
+          "elapsedUs": 47237368,
+          "stage": "actual-Minecraft-bootstrap-return",
+          "value": 0
+        },
+        "DestroyJavaVM-return": {
+          "elapsedUs": 47245663,
+          "stage": "DestroyJavaVM-return",
+          "value": 0
+        },
+        "worker-join": {
+          "elapsedUs": 48171500,
+          "stage": "worker-join",
+          "value": 0
+        },
+        "actual-process-exit": {
+          "elapsedUs": 48172333,
+          "stage": "actual-process-exit",
+          "value": 0
+        }
+      },
+      "firstFailure": "Vulkan BackendCreationException: VK_ERROR_LAYER_NOT_PRESENT: Error enumerating validation layers",
+      "openGlFallbackFailure": "No dynamic OpenGL support in current SDL video driver (orbis)",
+      "submittedFrames": 0,
+      "acknowledgedFrames": 0,
+      "timeout": false,
+      "titleVerified": false
+    },
+    {
+      "nativeRunId": "j25-1902924919",
+      "events": {
+        "JNI-CreateJavaVM-return": {
+          "elapsedUs": 9194718,
+          "stage": "JNI-CreateJavaVM-return",
+          "value": 0
+        },
+        "actual-Minecraft-bootstrap-begin": {
+          "elapsedUs": 9241310,
+          "stage": "actual-Minecraft-bootstrap-begin",
+          "value": 0
+        },
+        "actual-Minecraft-bootstrap-return": {
+          "elapsedUs": 46854115,
+          "stage": "actual-Minecraft-bootstrap-return",
+          "value": 0
+        },
+        "DestroyJavaVM-return": {
+          "elapsedUs": 46880510,
+          "stage": "DestroyJavaVM-return",
+          "value": 0
+        },
+        "worker-join": {
+          "elapsedUs": 47150089,
+          "stage": "worker-join",
+          "value": 0
+        },
+        "actual-process-exit": {
+          "elapsedUs": 47150915,
+          "stage": "actual-process-exit",
+          "value": 0
+        }
+      },
+      "firstFailure": "Vulkan BackendCreationException: VK_ERROR_LAYER_NOT_PRESENT: Error enumerating validation layers",
+      "openGlFallbackFailure": "No dynamic OpenGL support in current SDL video driver (orbis)",
+      "submittedFrames": 0,
+      "acknowledgedFrames": 0,
+      "timeout": false,
+      "titleVerified": false
+    }
+  ],
+  "formerRealpathFailureRecurred": false,
+  "actualClientReachedGraphicsBackendSelection": true,
+  "nativeExitCodePreserved": 0,
+  "normalMainReturnNotAFeaturePass": true,
+  "noErrorNoticeCause": "frontend displayed only nonzero native exit codes",
+  "titleScreenPassed": false,
+  "gameplayPassed": false,
+  "rawConsoleOrAccountLogsCommitted": false,
+  "worldsRead": false,
+  "accountsRead": false,
+  "nextRepair": "game240 loader-owned Vulkan global function dispatch plus presentation-aware startup notice"
+}
