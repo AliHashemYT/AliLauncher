@@ -6,20 +6,17 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 ## Latest physical startup result
 
-Dev 2.44 retained four actual thread snapshots. Minecraft's main thread waits
-on userProperties/friendsEnabled; the properties/profile/key tasks wait on
-Authlib's service-discovery readiness. VMA, SDL window/surface creation and the
-traced present-mode/format queries return, with zero frames submitted.
+Dev 2.45 returns code 22 before creating the JVM. SceNet initialization and
+application DNS configuration return zero; the strict native registry rejects
+the incorrectly generated JNI_OnLoad_dynamic_net build-marker entry. The worker
+releases its network pool and records a controlled exit, with no Java execution
+or submitted frames. This does not test actual DNS lookup or HTTPS.
 
-The old Java25 binary has a net initializer but lacks InetAddress, TCP socket
-and SocketDispatcher JNI. The genuine Authlib host reference reproduces an
-uncaught scheduled linkage Error leaving its readiness future pending; the
-exact first linkage message was not captured on PS4. Dev 2.45 adds the genuine
-Java25 HTTP/TCP JNI closure, native network/application-DNS setup and a direct
-public-discovery check that exposes remaining errors. It preserves TLS and
-ownership validation and unchanged upstream failure handling. PC HTTPS passes;
-physical networking and the real title still need verification. See
-[the evidence and native integration](../../docs/minecraft263-dev245-network.md).
+Dev 2.46 removes only that marker from the callable table, retaining the real
+JNI_OnLoad_net and all genuine network implementations. The exact production
+validator reproduces the 2.45 rejection and accepts the corrected 2,685-entry
+table in PC tests, without changing its allowlist. Physical startup remains
+unverified. See [the repair and evidence](../../docs/minecraft263-dev246-registry.md).
 
 ## Current work — authentic26.3 client integration
 

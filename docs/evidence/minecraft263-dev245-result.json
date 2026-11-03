@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "physical_failure_controlled_pre_JVM_registry_rejection",
+  "buildId": "alilauncher-minecraft263-v245-db60d0c9b6c44d1b",
+  "runId": "j25-3097672521",
+  "reportedResult": "code 22",
+  "collectionReceiptSha256": "a04d12109361dadf256df1f67c7ce54fb3cab646588807fec578406f9f82d736",
+  "readOnlyCollection": true,
+  "accountsRead": false,
+  "worldsRead": false,
+  "evidence": [
+    {
+      "file": "j25-3097672521-trace.jsonl",
+      "bytes": 1849,
+      "sha256": "57e2ac5bb49440f5094fcbf014cccebd6228ed825db11603b25c5af4aa0ba93b"
+    },
+    {
+      "file": "j25-3097672521-fault.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "j25-3097672521-java.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "j25-3097672521-native-startup.jsonl",
+      "bytes": 777,
+      "sha256": "3f96db6698a4f413d3cb13f4584145c1eb1d04c5e614259e0753b2c784dd1781"
+    },
+    {
+      "file": "j25-3097672521-summary.json",
+      "bytes": 932,
+      "sha256": "cc976b8323e0b49290632c641362c0c30a0f54e8f047fc181df6e0065dd06073"
+    },
+    {
+      "file": "j25-3097672521-vm.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "observations": {
+    "nativeSceNetInitCode": 0,
+    "networkPoolId": 3000,
+    "applicationDnsConfigurationCode": 0,
+    "registryCode": 22,
+    "vmCreated": false,
+    "javaInvoked": false,
+    "timeout": false,
+    "presentationAcknowledgments": 0,
+    "actualProcessExit": 22,
+    "networkPoolReleased": true,
+    "workerJoined": true,
+    "javaVmAndFaultLogsEmpty": true
+  },
+  "timingSeconds": {
+    "hashJavaImage": 1.612095,
+    "hashGameBootJar": 1.614892,
+    "nativeNetworkAcquired": 7.662593,
+    "applicationDnsConfigured": 7.663186,
+    "registryRejected": 7.664654,
+    "workerJoined": 8.074178,
+    "actualProcessExit": 8.075222
+  },
+  "diagnosis": {
+    "cause": "JNI_OnLoad_dynamic_net build marker incorrectly included in strict callable registry",
+    "productionValidatorModified": false,
+    "proof": "exact SHA-bound production validator rejects complete 245 table with EINVAL; accepts original244 and corrected246 tables in separate processes",
+    "hostReceiptSha256": "777acdeb2138349fac473a33fdfded1cf05f55ccfc839cc08875bf05c938a2c4",
+    "correctedEntryCount": 2685,
+    "callableNetworkEntries": 64
+  },
+  "notProven": [
+    "PS4 DNS lookup",
+    "PS4 TCP connection",
+    "PS4 Java25 HTTPS",
+    "Minecraft 26.3 title",
+    "Minecraft 26.3 gameplay"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_network_candidate_uploaded_complete_SHA256_readback_verified_physical_test_pending",
+  "status": "physical_test_failed_code22_before_JVM",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "789b808037ad2019de53b4d32ffe74be3a9e3077",
   "packagingSourceCommit": "b8c6c23b977d1753037463855e99d92d620e5581",
@@ -202,5 +202,7 @@
     "java17VmObjectsReused": false,
     "consoleRepairSuccess": "pending",
     "nativeSceNetInitializationAddedToGameProcess": true
-  }
+  },
+  "physicalResult": "minecraft263-dev245-result.json",
+  "titleScreenVerified": false
 }
