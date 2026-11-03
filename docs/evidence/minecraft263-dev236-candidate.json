@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "private_native_candidate_delivered_physical_test_pending",
+  "branch": "experimental/java25",
+  "runtimeSourceCommit": "4c194cbb547b0ff3ddeba9fa57dd26a6fd72562a",
+  "packagingSourceCommit": "4c194cbb547b0ff3ddeba9fa57dd26a6fd72562a",
+  "launcherBuildId": "alilauncher-dev236-ce674670c232419a",
+  "gameBuildId": "alilauncher-minecraft263-v236-501b45ef3a644a47",
+  "confirmedPreviousFailure": "minecraft263-dev235-startup-failure.json",
+  "delivery": {
+    "remote": "/data/pkg/AliLauncher-Dev-2.36.pkg",
+    "bytesReadBack": 1085210624,
+    "sha256": "318ce11f2682df8e6dd8e59aa891fc06a289dc6ce9ad6bb99b5a1a4b6c1ff5b6",
+    "fullFileReadback": true,
+    "receiptSha256": "076624ab4418f4114d41af8ac09a063bd2f88da08d49713d7d11dc2f69b38c33",
+    "installedOrLaunchedRemotely": false
+  },
+  "pkg": {
+    "bytes": 1085210624,
+    "sha256": "318ce11f2682df8e6dd8e59aa891fc06a289dc6ce9ad6bb99b5a1a4b6c1ff5b6",
+    "titleId": "PSJV00004",
+    "version": "2.36",
+    "payloadsExtractedAndVerified": 3724,
+    "existingJava17PreflightRowsChecked": 15,
+    "bothExecutableTlsLayoutsPassed": true,
+    "accountStorageKeystonePreserved": true,
+    "proprietaryMinecraftContentBundled": false,
+    "validationReceiptSha256": "eb5f119b7b5a758491879a0b1873c62f877b2e11d7b91d9d12ff7fc35d80a5d4"
+  },
+  "pcChecks": {
+    "status": "PC_checks_passed_not_PS4_acceptance",
+    "oldFailureReproducedChecks": 11,
+    "productionNoFollowHelperFixtureChecks": 113,
+    "accountCapabilityAndRedaction": 21,
+    "controllerPolicy": 18,
+    "strictNativeLinksPassed": true,
+    "nativeTransactionRawLstatImportAbsent": true,
+    "all15Java17PreflightInputsUnchanged": true,
+    "java25ImageAndProvidersUnchanged": true,
+    "noGameplayTimerAdded": true,
+    "receiptSha256": "8558d12e84b9816dfdf359a1a18e5ec82aa3f5fd33a832db1945d782866c50a8"
+  },
+  "preservation": {
+    "changedRuntimeTargets": [
+      "alilauncher-build.json",
+      "c1-payload-manifest.json",
+      "eboot.bin",
+      "game263.bin",
+      "sce_sys/param.sfo"
+    ],
+    "runtimePayloadsRemoved": 0,
+    "java17GameSessionUnchanged": true,
+    "accountBridgeUnchanged": true,
+    "worldsMigrated": false,
+    "mainAndStableCommit": "05682a082cbcdf017f3c774d8d587b01f7cc2b22",
+    "rollback234Sha256": "66d686f8fe6a8cadcfc6e6e88f7e92892e8bfe06ee03cfce876c67cd061324a7",
+    "baseline235PkgPreserved": true
+  },
+  "physical263Acceptance": {
+    "titleScreen": "pending",
+    "controls": "pending",
+    "audio": "pending",
+    "worldLoading": "not_requested",
+    "saving": "not_requested",
+    "multiplayer": "not_requested",
+    "returnToLauncherAfterFailure": "pending"
+  },
+  "limitations": {
+    "privateIncrementalLocalDependencyBuild": true,
+    "independentFreshCloneReproduction": false,
+    "java25MaximumHeapMiB": 1536,
+    "java25HeapGameplaySafetyVerified": false,
+    "temporaryPersonalPrismRegistration": true,
+    "registrationDistributionPermissionVerified": false,
+    "ownAliLauncherMinecraftServicesReview": "pending_as_last_reported",
+    "publicAlphaReady": false,
+    "publicReleaseCreated": false,
+    "rawConsoleOrAccountLogsCommitted": false
+  }
+}

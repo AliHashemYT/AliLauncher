@@ -4,6 +4,14 @@ This directory is an in-progress Orbis port, not a playable Minecraft 26.3 relea
 Stable AliLauncher 2.31, the Java17 C1 runtime, 1.8.9/1.20.1 profiles, account
 storage and worlds are not replaced. Never open a previous world in the new port.
 
+## Latest physical startup result
+
+Dev 2.35 failed before JVM creation in two console runs: directory validation
+called the unsupported raw `lstat` provider and returned code 22. The isolated
+2.36 repair and physical-test limits are documented in
+[the startup-fix notes](../../docs/minecraft263-dev236-startup-fix.md).
+Neither 2.35 nor 2.36 establishes an actual Minecraft 26.3 title-screen pass.
+
 ## Current work — authentic26.3 client integration
 
 The real-client candidate and its PC/native build evidence are documented in
