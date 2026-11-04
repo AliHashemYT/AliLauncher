@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "private_virtual_path_anchor_candidate_uploaded_complete_SHA256_readback_verified_physical_test_pending",
+  "branch": "experimental/java25",
+  "runtimeSourceCommit": "41113dcd6016fec276fa88088a99dacac065d3f5",
+  "packagingSourceCommit": "41113dcd6016fec276fa88088a99dacac065d3f5",
+  "launcherBuildId": "alilauncher-dev248-d3bca892339245fb",
+  "gameBuildId": "alilauncher-minecraft263-v248-ee9621c919734b54",
+  "previousPhysicalEvidence": "minecraft263-dev247-result.json",
+  "delivery": {
+    "remote": "/data/pkg/AliLauncher-Dev-2.48.pkg",
+    "bytesReadBack": 1125449728,
+    "sha256": "21d3dec46e01a4f917c09a43de5da79e09bb9000e010639dbd09f4b161f9cd6b",
+    "fullFileReadback": true,
+    "receiptSha256": "bb709c7b0ea108b4b516cb1a9722d355abd09f25a7e8aa766edfc9195c26e242",
+    "installedOrLaunchedRemotely": false
+  },
+  "package": {
+    "version": "2.48",
+    "titleId": "PSJV00004",
+    "bytes": 1125449728,
+    "sha256": "21d3dec46e01a4f917c09a43de5da79e09bb9000e010639dbd09f4b161f9cd6b",
+    "payloadsExtractedAndVerified": 4122,
+    "all15Java17PreflightHashesMatched": true,
+    "all61ExperimentalPreflightRowsChecked": true,
+    "compiledHashResultsOnExtractedPackage": {
+      "earlyImageCode": 0,
+      "earlyJarCode": 0,
+      "tableChecks": 61,
+      "tableFailures": 0,
+      "tableFailureMask": 0,
+      "hostEproto": 134
+    },
+    "accountStorageKeystonePreserved": true,
+    "proprietaryMinecraftContentBundled": false,
+    "receiptSha256": "84fdceba01c24472b535785026a88d850109f675e213c91425739395940e9d16"
+  },
+  "implementation": {
+    "startupUsesAlreadyLinkedOrbisCompatPathAnchor": true,
+    "actualRelativeLogResolutionComparedWithSelectedInstance": true,
+    "lateWrongAnchorRejected": true,
+    "selectedInstanceAndLogsValidatedWithNoFollowHelper": true,
+    "ownStartupObjectImportsNoChdirGetcwdOrRawLstat": true,
+    "osCwdFabricated": false,
+    "unsupportedOsApiResultsUnchanged": true,
+    "all61BootInputsByteIdenticalTo247": true,
+    "java25ImageUnchanged": true,
+    "networkAndRegistry246Unchanged": true,
+    "rendererAnd23BoundaryWrappersUnchanged": true,
+    "bounded247JavaFailureReporterRetained": true,
+    "publicDiscoveryDnsJsseAndHttpStageEvidenceRetained": true,
+    "classpathAndGameArgumentsUnchanged": true,
+    "gameDeadlineAdded": false
+  },
+  "pcEvidence": {
+    "anchorChecks": 24,
+    "actualUpstreamSetterAndAnchorBodyExecuted": true,
+    "original247ChdirFailureReproduced": true,
+    "original247GetcwdFailureReproduced": true,
+    "unavailableOsCallsNotMadeByNewHelper": true,
+    "realRelativeLogIoAndSaveCanary": true,
+    "typedDirectoryEntryAndPlatformBoundariesSupplied": true,
+    "symlinksUnknownTypesAndLateAnchorRejected": true,
+    "hostReceiptSha256": "f4465a79824c88faa64f745a0b4581fb7e2ecbbfbc72da38c4997669e92de417",
+    "upstreamSourceSha256": "d09fdfd14b923ae2da1745ed3e92c2de2597d16c531fa133eb1a0f7baac9cd54",
+    "upstreamHeaderSha256": "7f4dab88b92461188564dd07cea6a43866949a24818240248ef5375744804b31",
+    "upstreamLicenseSha256": "db8a638802eec755d47bcc4f3c92713b427f4ad4321ea8ed6ee0379c4a94510b",
+    "actualNativeAnchorSymbolsLinked": true,
+    "all64ActualElfNetworkBindingsVerified": true,
+    "retained247ExceptionAndHttpsHostProofSha256": "d22f0ff073a5a5cf15df2b3eb2ae49b15b848ec5435749f61ed5fd70b33b59d1",
+    "runtimePreservationReceiptSha256": "50a02767f96275725dfc3457fade7f65a3aec96ebdb9b853d82037f94338e0d9"
+  },
+  "physicalEvidence": {
+    "dev247Code78BeforeJvmConfirmed": true,
+    "dev247RuntimeAndBootHashesPassed": true,
+    "dev246UnderlyingDiscoveryThrowableStillUnknown": true,
+    "newBuildExecuted": false,
+    "actualPs4VirtualAnchorSelectionVerified": false,
+    "ps4Java25DnsTcpTlsVerified": false,
+    "minecraft263TitleVerified": false,
+    "gameplayVerified": false
+  },
+  "preservation": {
+    "stableBranchCommits": {
+      "main": "05682a082cbcdf017f3c774d8d587b01f7cc2b22",
+      "stable": "05682a082cbcdf017f3c774d8d587b01f7cc2b22"
+    },
+    "worldsMigrated": false,
+    "accountsReset": false,
+    "oldPackagesDeleted": false,
+    "java17RuntimeHashesMatched": true,
+    "upstreamNoticesAndOrbisCompatMitLicenseIncluded": true
+  },
+  "limitations": [
+    "Physical2.48 startup remains unverified",
+    "The exact first failed OS cwd call was not distinguished by2.47 aggregate logging",
+    "PC controlled-boundary anchor tests do not prove its selection timing on PS4",
+    "The earlier code92 discovery Java failure remains unresolved until real exception evidence is captured",
+    "Minecraft26.3 title, input, audio and gameplay remain unverified",
+    "Private development only; no public alpha or redistribution authorization claimed"
+  ]
+}
