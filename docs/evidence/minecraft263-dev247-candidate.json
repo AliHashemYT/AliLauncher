@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "private_startup_path_and_failure_capture_candidate_uploaded_complete_SHA256_readback_verified_physical_test_pending",
+  "status": "reported_test_code92_but_active_mounted246_no_matching247_run",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "0d588e225694b8f6b9fef7aab3bb4ef3a70e3286",
   "packagingSourceCommit": "9e5014bf802459a00d8e0d732cea116ce30f3780",
@@ -102,7 +102,9 @@
     "newBuildExecuted": false,
     "ps4Java25DnsTcpTlsVerified": false,
     "minecraft263TitleVerified": false,
-    "gameplayVerified": false
+    "gameplayVerified": false,
+    "reportedCode92WasObservedWith246Mounted": true,
+    "installedOnDiskVersionVerified": false
   },
   "preservation": {
     "stableBranchCommits": {
@@ -121,5 +123,6 @@
     "PC HTTPS does not establish PS4 TCP/TLS success",
     "Minecraft26.3 title/input/audio/gameplay remain unverified",
     "Private development only; no public alpha or redistribution authorization claimed"
-  ]
+  ],
+  "latestTestCorrelation": "minecraft263-dev247-test-correlation.json"
 }

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "observationDate": "2026-11-04",
+  "status": "reported247_test_not_established_active_mounted_build246",
+  "userReportedCode": 92,
+  "expectedVersion": "2.47",
+  "expectedGameBuildId": "alilauncher-minecraft263-v247-3622f7c9c6a44bf6",
+  "matching247RunPrefixes": [],
+  "observedActiveVersion": "2.46",
+  "observedActiveLauncherBuildId": "alilauncher-dev246-6b26bf1fa47345a8",
+  "observedActiveGameBuildId": "alilauncher-minecraft263-v246-998886fef2784bc7",
+  "activeMountedMetadata": {
+    "remote": "/mnt/sandbox/PSJV00004_000/app0/alilauncher-build.json",
+    "bytes": 917,
+    "sha256": "290192f6d61875287f572d91e3139af6e26a0b039bc67b97d3de4c9594b63d26"
+  },
+  "additionalObserved246Run": {
+    "runId": "2951918677",
+    "buildId": "alilauncher-minecraft263-v246-998886fef2784bc7",
+    "traceBytes": 79642,
+    "traceSha256": "3d316aa56e05e8ef543573b205efa173e681f96a84137e1d7f5b3674f3d187f7",
+    "registryCode": 0,
+    "vmCreateCode": 0,
+    "publicDiscoveryFailure": 92,
+    "actualExitCode": 92
+  },
+  "collectionReceiptSha256": "c4146e1259748a952417182654745318cfe6df2f53f4625f4dce4d46562c4bfd",
+  "mountedAuditReceiptSha256": "72246dec8f5386b6c5e06ee561386ea20cc257635db5671be3b191072335abff",
+  "installedOnDiskVersionVerified": false,
+  "noNewPkgRequiredUntil247Runs": true,
+  "physical247StartupVerified": false,
+  "readOnly": true,
+  "accountsRead": false,
+  "worldsRead": false,
+  "remoteInstallOrLaunchPerformed": false,
+  "candidatePackageReverified": {
+    "date": "2026-11-04",
+    "remote": "/data/pkg/AliLauncher-Dev-2.47.pkg",
+    "bytesReadBack": 1124466688,
+    "sha256": "a7c73b96bd49849d039895d1c4cf082f8f51fd59eeaf50efd7caef3dd93bf7df",
+    "fullFileReadback": true,
+    "receiptSha256": "d40cc827944eed5aa91515f94d67574da93bddd0fb61163e3c1fa971a516faf6",
+    "uploadedAgain": false
+  }
+}

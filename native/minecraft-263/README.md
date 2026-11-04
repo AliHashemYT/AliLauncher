@@ -18,6 +18,13 @@ metadata before returning the real failure. PC JNI/error-redaction, no-follow
 path and genuine public HTTPS checks pass. The exact 2.46 fatal throwable and
 PS4 startup success remain unverified. See [the evidence and candidate](../../docs/minecraft263-dev247-startup.md).
 
+On November 4, the subsequent code92 report still corresponds to active 2.46:
+mounted application metadata identifies 2.46 and no matching 2.47 trace exists.
+A further 2.46 run records the same public-discovery failure. This does not
+establish that 2.47 ran or failed. Fully close the old application and test the
+existing verified 2.47 package before producing another candidate. See
+[the build correlation](../../docs/evidence/minecraft263-dev247-test-correlation.json).
+
 ## Current work — authentic26.3 client integration
 
 The real-client candidate and its PC/native build evidence are documented in
