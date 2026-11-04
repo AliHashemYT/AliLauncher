@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "creatorAndMaintainer": "AliHashemYT",
+  "status": "physical247_failed_controlled_preJVM_unsupported_cwd_requirement",
+  "reportedCode": 78,
+  "runId": "j25-3027119508",
+  "buildId": "alilauncher-minecraft263-v247-3622f7c9c6a44bf6",
+  "nativeVersion": "0.27",
+  "evidence": [
+    {
+      "name": "j25-3027119508-trace.jsonl",
+      "bytes": 1129,
+      "sha256": "7548ed933fc919ab26bfdbd750ae843da6d4ae16333ac84768cd9a3d0855a2b6"
+    },
+    {
+      "name": "j25-3027119508-fault.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "j25-3027119508-java.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "j25-3027119508-native-startup.jsonl",
+      "bytes": 714,
+      "sha256": "aa6a8e61c7433be225daaeec95276508197617c7de6cbf62e3488931ddb6b0eb"
+    },
+    {
+      "name": "j25-3027119508-summary.json",
+      "bytes": 932,
+      "sha256": "68742171261a081c7a78c90d27f93046070aee5922a5b09b5795461de77604cc"
+    },
+    {
+      "name": "j25-3027119508-vm.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "collectionReceiptSha256": "b1f8acb5e363c3944234662b04ad6e94dde06e1d5565c0965da767bc617188a0",
+  "getcwdDisassemblyReceiptSha256": "58abc84819c45aea424da6583da069e325d7f8781a4c79ced326ec99789b3adc",
+  "observations": {
+    "all61HashChecksReachedAndPassed": true,
+    "startupPathHelperCode": 78,
+    "vmCreated": false,
+    "javaInvoked": false,
+    "timeout": false,
+    "workerJoined": true,
+    "actualProcessExit": 78,
+    "presentedFrames": 0,
+    "javaVmAndFaultLogsEmpty": true
+  },
+  "timingSeconds": {
+    "hash-java25-image": 1.57609,
+    "hash-game-boot-jar": 1.578618,
+    "startup-working-directory-and-logs": 7.49176,
+    "worker-join": 8.099564,
+    "actual-process-exit": 8.100466
+  },
+  "diagnosis": {
+    "nativeGetcwdIsEnosysStub": true,
+    "oldHelperIncorrectlyRequiresOsWorkingDirectory": true,
+    "whichCwdCallFailedFirstNotLogged": true,
+    "replacementUsesExistingVirtualPathAnchor": true
+  },
+  "accountsRead": false,
+  "worldsRead": false,
+  "physical248Tested": false,
+  "underlyingDiscoveryExceptionStillUnresolved": true
+}

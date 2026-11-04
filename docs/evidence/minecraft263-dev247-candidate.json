@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "creatorAndMaintainer": "AliHashemYT",
-  "status": "reported_test_code92_but_active_mounted246_no_matching247_run",
+  "status": "physical247_failed_preJVM_startup_path_helper_code78",
   "branch": "experimental/java25",
   "runtimeSourceCommit": "0d588e225694b8f6b9fef7aab3bb4ef3a70e3286",
   "packagingSourceCommit": "9e5014bf802459a00d8e0d732cea116ce30f3780",
@@ -99,7 +99,7 @@
     "dev246RegistryAndVmCreationPassed": true,
     "dev246ExactFatalThrowableKnown": false,
     "dev246ExitWasControlledAfterJavaException": true,
-    "newBuildExecuted": false,
+    "newBuildExecuted": true,
     "ps4Java25DnsTcpTlsVerified": false,
     "minecraft263TitleVerified": false,
     "gameplayVerified": false,
@@ -124,5 +124,6 @@
     "Minecraft26.3 title/input/audio/gameplay remain unverified",
     "Private development only; no public alpha or redistribution authorization claimed"
   ],
-  "latestTestCorrelation": "minecraft263-dev247-test-correlation.json"
+  "latestTestCorrelation": "minecraft263-dev247-test-correlation.json",
+  "physicalResult": "minecraft263-dev247-result.json"
 }

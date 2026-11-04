@@ -6,24 +6,16 @@ storage and worlds are not replaced. Never open a previous world in the new port
 
 ## Latest physical startup result
 
-Dev 2.46 passes the JNI registry and creates Java25 successfully. The direct
-public-discovery check then throws a Java exception; the old native handler
-clears it without recording its type and returns Orbis EPROTO/code92. Java
-shuts down cleanly before the actual Minecraft main or any presented frames.
-The logs separately confirm a relative logs/latest.log path failure because
-public discovery initializes logging before native game-directory setup.
+A confirmed Dev 2.47 run passes the 61 file checks but stops before JVM creation:
+the new startup-directory helper returns ENOSYS/code78. The bound OpenOrbis
+getcwd is an unsupported stub, so requiring a real OS cwd was a regression.
+The earlier code92 Java exception therefore has not reached its reporter yet.
 
-Dev 2.47 repairs that startup-path ordering and preserves bounded exception
-metadata before returning the real failure. PC JNI/error-redaction, no-follow
-path and genuine public HTTPS checks pass. The exact 2.46 fatal throwable and
-PS4 startup success remain unverified. See [the evidence and candidate](../../docs/minecraft263-dev247-startup.md).
-
-On November 4, the subsequent code92 report still corresponds to active 2.46:
-mounted application metadata identifies 2.46 and no matching 2.47 trace exists.
-A further 2.46 run records the same public-discovery failure. This does not
-establish that 2.47 ran or failed. Fully close the old application and test the
-existing verified 2.47 package before producing another candidate. See
-[the build correlation](../../docs/evidence/minecraft263-dev247-test-correlation.json).
+Dev 2.48 uses the existing orbis-compat relative-path anchor and verifies the
+actual resolved log path instead. PC references execute the upstream anchor,
+reproduce the unavailable-cwd regression, and preserve save/error checks.
+Physical anchor selection, networking and Minecraft26.3 startup remain pending.
+See [the repair and evidence](../../docs/minecraft263-dev248-anchor.md).
 
 ## Current work — authentic26.3 client integration
 
