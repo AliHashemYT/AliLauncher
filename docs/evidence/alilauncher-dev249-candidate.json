@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "date": "2026-11-07",
+  "creator": "AliHashemYT",
+  "branch": "codex/cyrene-usb-milestone",
+  "sourceCommit": "fdd5ab9ef13cb8c6b50a2ce07d65201f3a94db26",
+  "version": "2.49",
+  "buildId": "alilauncher-dev249-218335071aab4e3b",
+  "titleId": "PSJV00004",
+  "privateOnly": true,
+  "publicReleaseReady": false,
+  "physicalPS4Acceptance": "pending_manual_test",
+  "ftpDestination": "/data/pkg/AliLauncher-Dev-2.49.pkg",
+  "packageBytes": 978321408,
+  "packageSha256": "32a97fbb8d2fe7df49277471aa6750b3a3f3d8c7e5c20776a45ce3b059525876",
+  "ftpUploaded": true,
+  "completeReadbackVerified": true,
+  "readbackBytes": 978321408,
+  "readbackSha256": "32a97fbb8d2fe7df49277471aa6750b3a3f3d8c7e5c20776a45ce3b059525876",
+  "nativeFrontendUnitsRecompiled": 24,
+  "extractedPayloadsVerified": 3618,
+  "all15CurrentPreflightHashesVerified": true,
+  "obsoleteBridgePinAbsent": true,
+  "originalSessionBodyUnchanged": true,
+  "nonServiceJavaClassesByteIdentical": true,
+  "java17C1GpuAudioNetworkingRetained": true,
+  "savedAccountStorageUnchanged": true,
+  "keystoneSha256": "d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac",
+  "originalWorldsTouched": false,
+  "changedExecutableAndRuntimePayloads": [
+    "eboot.bin",
+    "runtime/ps4-real-minecraft-launch.jar",
+    "sce_sys/param.sfo"
+  ],
+  "PCResults": {
+    "usbChecks": 51,
+    "uiChecks": 2338,
+    "uiLayoutStates": 42,
+    "pairedBenchmarkToolUnitTests": 12,
+    "actualSparseJava17CompilationPassed": true,
+    "hostSymlinkFixtureExercised": false
+  },
+  "performance": {
+    "matchedPhysicalCyreneComparisonAvailable": false,
+    "userCyreneVersion": "latest Vanilla; exact version unknown",
+    "measuredChunkSpeedup": null,
+    "rendererReplaced": false,
+    "runtimeReplaced": false,
+    "C2ParallelGCRequiresSeparateRuntimePort": true
+  },
+  "limitations": [
+    "Physical PS4 USB/UI/gameplay acceptance remains pending.",
+    "No matched Cyrene chunk-speedup measurement or runtime optimization is claimed.",
+    "Private archived-dependency build; redistribution/authentication permission gates remain separate.",
+    "USB mrpack installation is limited to the existing 1.20.1 Fabric installer and may require loader preparation.",
+    "Modern Forge TOML imports and non-mod Modrinth browsing not implemented.",
+    "GPU allocation control remains automatic/read-only; only1536/2048MiB Java presets are selectable.",
+    "Experimental Java25/26.3 work is not included in this Java17 candidate."
+  ],
+  "receipts": [
+    {
+      "localReceipt": "alilauncher-dev249-build-v1.json",
+      "sha256": "5e6c0e943b2b9a99a3476b0ba312870ab3e1067236651dcd6352c2ecc52e06e3"
+    },
+    {
+      "localReceipt": "alilauncher-dev249-package-v1.json",
+      "sha256": "70487a77d179475aeab95104b5c3a41a1be5746167edcbae1db006be5c862184"
+    },
+    {
+      "localReceipt": "alilauncher-dev249-delivery-v1.json",
+      "sha256": "da7feb276a3d05fac8d0b7318250a39e1264d51d3b1563ac62913c78a9a53948"
+    },
+    {
+      "localReceipt": "alilauncher-usb249-reference-v1.json",
+      "sha256": "4febef04b009fc0997bb2a6f616adb6cfa8f6dcb345152f87e33f364fd277992"
+    },
+    {
+      "localReceipt": "alilauncher-ui249-reference-v1.json",
+      "sha256": "5deda526a45ee57cfcb5fef95d309d41409c5e5da44223f4120d94fa44d9c49a"
+    }
+  ]
+}
