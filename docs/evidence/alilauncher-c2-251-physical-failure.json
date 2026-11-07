@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "version": "2.51",
+  "physicalTest": "failed",
+  "reportedStage": "C2 test",
+  "rawFilesPreservedOutsideGit": true,
+  "collectedFiles": 39,
+  "collectionErrors": [],
+  "isolatedRuntime": {
+    "nativePreflight": "passed",
+    "moduleStartCode": 0,
+    "jniCreateCode": 0,
+    "javaWorkloadInvoked": true,
+    "c2CompilerThreads": 2,
+    "c2CompilationEntriesObserved": true,
+    "parallelCollectorSelected": true,
+    "correctnessSuiteCompleted": false,
+    "destroyJavaVmObserved": false
+  },
+  "firstFailure": {
+    "signal": "SIGFPE",
+    "nativeSignalCode": 2,
+    "desktopHeaderFpeIntdiv": 1,
+    "operation": "interpreted signed integer divide f7 f9",
+    "method": "C2Benchmark251.exception(int)",
+    "jvmUptimeSeconds": 9.473246,
+    "cause": "native BSD signal-code mismatch prevented Java implicit divide exception recovery"
+  },
+  "secondaryFailure": "SIGBUS during fatal report followed by120s error-report timeout",
+  "nativeTraceBytes": 8388686,
+  "usb": {
+    "moduleLoad": 0,
+    "symbolResolution": 0,
+    "init": 0,
+    "enumerationCode": 0,
+    "enumeratedDevices": 0,
+    "contentBearingPaths": 0,
+    "physicalDetectionPassed": false
+  },
+  "evidence": [
+    {
+      "filename": "c2-251-1173141-hs-error.log",
+      "bytes": 33624,
+      "sha256": "38697cdf5608303aa90d45cb13685f03925400928fa59540df7ec46cf7a11567"
+    },
+    {
+      "filename": "c2-251-1173141-java.log",
+      "bytes": 1269,
+      "sha256": "c28f312fda1b005ed5205157622cb457b6f0ad49cf6cd4e170b0e4e292cddbb0"
+    },
+    {
+      "filename": "c2-251-1173141-native.log",
+      "bytes": 8388686,
+      "sha256": "488d8c0a617ad379f6f498ed78e33f2f0196836314d8b9297296ee9cb7e4449e"
+    },
+    {
+      "filename": "c2-251-1173141-vm.log",
+      "bytes": 21257,
+      "sha256": "6d555f96e786143d0a6a99c4c983e7f2ed4b2dbf37f5874ce2428ae09aa8146a"
+    },
+    {
+      "filename": "c2-251-1173141.jsonl",
+      "bytes": 1129,
+      "sha256": "f20f3b54b22cb71a715f94b4869bf4e4e1365cd123d0a1a0091dd9b1ad601e9f"
+    }
+  ],
+  "noUserWorldsOpenedByC2Test": true
+}

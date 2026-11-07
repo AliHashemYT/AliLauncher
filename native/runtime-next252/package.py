@@ -36,7 +36,10 @@ def main():
         assert bind(stage/row['target'])['sha256']==row['sha256'],row['target']
     for p in stage.rglob('*'):
         if p.is_file():p.chmod(0o666)
-    shutil.copytree(bench['runtimeDirectory'],stage/'runtime-c2',dirs_exist_ok=True);shutil.copyfile(bench['binary']['path'],stage/'c2bench.bin')
+    for row in bench['runtimeFiles']:
+        dest=stage/row['target'][6:];dest.parent.mkdir(parents=True,exist_ok=True)
+        if not dest.is_file()or bind(dest)['sha256']!=row['file']['sha256']:shutil.copyfile(row['file']['path'],dest)
+    if not (stage/'c2bench.bin').is_file()or bind(stage/'c2bench.bin')['sha256']!=bench['binary']['sha256']:shutil.copyfile(bench['binary']['path'],stage/'c2bench.bin')
     shutil.copytree(HERE,stage/'sources/runtime-next252',ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copyfile(ROOT/'docs/alilauncher-mega252.md',stage/'ALILAUNCHER-MEGA-DEV-2.52.md')
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();metadata=json.loads((stage/'alilauncher-build.json').read_text())
@@ -62,7 +65,7 @@ def main():
         for n in range(1,len(parts)+1):
             name='/'.join(parts[:n])
             if name not in dirs:dirs[name]=ET.SubElement(dirs['/'.join(parts[:n-1])],'dir',{'targ_name':parts[n-1]})
-    tree.write(gp4,encoding='utf8',xml_declaration=True)
+    tree.write(gp4,encoding='utf-8',xml_declaration=True)
     commands.append(run([tool,'pkg_build',gp4.name,out],out,'build-consolidated-C2-repair-package',cwd=stage))
     pkg=out/(content+'.pkg');commands.append(run([tool,'pkg_validate',pkg],out,'validate-full-package'))
     assert not re.search(r'\[(FAIL|ERROR|BAD)\]',Path(commands[-1]['log']['path']).read_text())
