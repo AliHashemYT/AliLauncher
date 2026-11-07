@@ -40,7 +40,7 @@ def main():
         dest=stage/row['target'][6:];dest.parent.mkdir(parents=True,exist_ok=True)
         if not dest.is_file()or bind(dest)['sha256']!=row['file']['sha256']:shutil.copyfile(row['file']['path'],dest)
     if not (stage/'c2bench.bin').is_file()or bind(stage/'c2bench.bin')['sha256']!=bench['binary']['sha256']:shutil.copyfile(bench['binary']['path'],stage/'c2bench.bin')
-    shutil.copytree(HERE,stage/'sources/runtime-next252',ignore=shutil.ignore_patterns('__pycache__'))
+    shutil.copytree(HERE,stage/'sources/runtime-next252',ignore=shutil.ignore_patterns('__pycache__'),dirs_exist_ok=True)
     shutil.copyfile(ROOT/'docs/alilauncher-mega252.md',stage/'ALILAUNCHER-MEGA-DEV-2.52.md')
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();metadata=json.loads((stage/'alilauncher-build.json').read_text())
     metadata.update(version='2.52',sourceCommit=commit,frontendSourceCommit=prior['sourceCommit'],frontendVersion='2.51',isolatedC2Revision='2.52',physicalPS4Tested=False,failed251SignalCode=2,c2GameActivationEnabled=False)
