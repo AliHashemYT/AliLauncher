@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "source": "https://github.com/CyreneLauncher/orbis-openjdk",
+  "sourceCommit": "82edc43c2020f675d44d133d6f27f5d28e675be9",
+  "license": "GPL-2.0-only with applicable upstream exceptions; preserve archive legal notices",
+  "runtimeActivationVerifiedOnPS4": false,
+  "artifacts": [
+    {"id":"cyrene21","version":21,"root":"jdk21","bytes":25712576,"sha256":"eccec64974f6ff839bce863eb20205e6248cc9a8c633832c13532a160bb96717","url":"https://github.com/CyreneLauncher/orbis-openjdk/releases/download/download/jre21-orbis-x86_64.tar.xz"},
+    {"id":"cyrene25","version":25,"root":"jdk25","bytes":25953632,"sha256":"e677fef4cc0f6ddf91e775e2a8e2b2085b7eb0d43f4c5d9edfdcbccba2457032","url":"https://github.com/CyreneLauncher/orbis-openjdk/releases/download/download/jre25-orbis-x86_64.tar.xz"}
+  ],
+  "decoder": {"coordinate":"org.tukaani:xz:1.12","url":"https://repo.maven.apache.org/maven2/org/tukaani/xz/1.12/xz-1.12.jar","bytes":168792,"sha256":"3e158a87bd73d8afb4b6e8239c013b7d049c48563f45860ce99cd2e448cf4a6b","sourceUrl":"https://repo.maven.apache.org/maven2/org/tukaani/xz/1.12/xz-1.12-sources.jar","sourceSha256":"c35c682fa8b617c1f6f21270df14bad4e11df2fe46962dfe45e765b7aec0181b","license":"0BSD"}
+}

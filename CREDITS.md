@@ -25,6 +25,11 @@ relicense third-party or derived components.
 - **OpenOrbis** and its contributors: public PS4 toolchain and homebrew interfaces.
 - **OpenJDK**, Oracle and OpenJDK/BSD-port contributors: Java class libraries,
   HotSpot, C1 and associated runtime code, under their component licenses.
+- **CyreneLauncher/orbis-openjdk** and its contributors: pinned Orbis runtime
+  sources, C2/Parallel GC platform work and native PRX adapters. AliLauncher
+  integration and verification do not transfer ownership of that upstream code.
+- **XZ for Java** authors and contributors: the pinned 1.12 archive decoder,
+  under 0BSD; its notice accompanies the new runtime installer.
 - **Mesa**, Zink, RADV and the PS4 port contributors: graphics implementations.
 - **LWJGL**, **GLFW**, **SDL**, **libffi**, **OpenAL Soft**, **stb**, **FreeType**,
   **zlib**, **miniz** and **nlohmann/json**: their respective libraries.
