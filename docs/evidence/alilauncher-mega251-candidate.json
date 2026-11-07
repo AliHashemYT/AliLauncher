@@ -6,7 +6,7 @@
   "sourceCommit": "bbe06f5cd41b2dc9c924190d53908f6671029893",
   "branch": "experimental/java25",
   "buildId": "alilauncher-dev251-7b62c41d2ca14802",
-  "status": "private_candidate_PC_native_package_and_full_FTP_readback_verified_PS4_pending",
+  "status": "physical_C2_test_failed_native_divide_signal_mismatch",
   "package": {
     "filename": "AliLauncher-Mega-Dev-2.51.pkg",
     "bytes": 1245380608,
@@ -38,8 +38,8 @@
   "tlsValidationDisabled": false,
   "physical": {
     "usb250": "failed",
-    "usb251": "pending",
-    "c2CompiledExecution": "pending",
+    "usb251": "failed detection: native storage module initialized/resolved; device enumeration returned count0, no content-bearing path",
+    "c2CompiledExecution": "failed: SIGFPE at interpreter IDIV during divide-by-zero recovery; C2 compilation and Parallel GC selection observed, correctness suite incomplete",
     "java25BeyondJce": "pending",
     "minecraft263Title": "unverified",
     "legacyGameRegression": "pending"
@@ -122,5 +122,10 @@
       "localReceipt": "alilauncher-c2-upstream-tree251.json",
       "sha256": "2892bd15d079912efd09b5c7436a1e8c4f5f664c27eec463b9e0201fed99bc14"
     }
-  ]
+  ],
+  "consoleEvidence": {
+    "collectedFiles": 39,
+    "errors": [],
+    "rawLogsCommitted": false
+  }
 }
