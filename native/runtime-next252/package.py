@@ -74,7 +74,10 @@ def main():
     sfo=v.parse_sfo(stage/'sce_sys/param.sfo');_,entries=v.package_metadata(pkg,content,sfo,(stage/'sce_sys/icon0.png').read_bytes());verified=[]
     for rel in targets:
         p=extract/'uroot'/rel;data=p.read_bytes()if p.is_file()else entries[{'sce_sys/param.sfo':0x1000,'sce_sys/icon0.png':0x1200}[rel]]
-        if rel=='sce_sys/param.sfo':assert v.parse_sfo(data)==sfo
+        if rel=='sce_sys/param.sfo':
+            actual=v.parse_sfo(data)
+            assert all(actual.get(k)==value for k,value in sfo.items())
+            assert set(actual)-set(sfo)<={'PUBTOOLINFO','PUBTOOLVER'},'Unexpected generated package metadata'
         else:assert data==(stage/rel).read_bytes(),rel
         verified.append(dict(target=rel,bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
     assert bind(extract/'uroot/sce_sys/keystone')['sha256']==prior['keystone']['sha256']
