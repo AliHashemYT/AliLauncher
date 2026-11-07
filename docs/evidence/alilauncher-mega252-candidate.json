@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "project": "AliLauncher",
+  "version": "2.52",
+  "status": "C2_crash_repair_native_host_package_FTP_verified_PS4_pending",
+  "branch": "experimental/java25",
+  "sourceCommit": "c67ec06079434426a822f489f5be9d86e4a9de21",
+  "validationCommit": "0b7267aaa408a7ad94c34f1b33079dae7cc30865",
+  "frontendVersion": "2.51 retained byte-identical",
+  "package": {
+    "filename": "AliLauncher-Mega-Dev-2.52.pkg",
+    "remotePath": "/data/pkg/AliLauncher-Mega-Dev-2.52.pkg",
+    "bytes": 1246232576,
+    "sha256": "b1679f691542711b76565be604bbdc5b60febf5b10ad1f4879b36f14bc483998"
+  },
+  "completeReadbackVerified": true,
+  "payloadFiles": 4038,
+  "java17PreflightInputs": 15,
+  "java25PreflightInputs": 70,
+  "c2ArchiveMembers": 640,
+  "c2ChangedArchiveMembers": [
+    "os_cpu-orbis_x86-os_orbis_x86.o"
+  ],
+  "hostSignalGuardChecks": 4116,
+  "hostExpandedJavaCorrectnessPassed": true,
+  "upstreamNativeBoundaryAuditPassed": 121,
+  "physicalC2CorrectnessPassed": false,
+  "physicalTest": "pending",
+  "gameC1RuntimeUnchanged": true,
+  "frontendAuthAndGameInputsByteIdenticalTo251": true,
+  "worldsAndAccountsReadByTest": false,
+  "verboseNativeTraceDisabledBeforeVm": true,
+  "oldEvidencePreserved": true,
+  "usbDetection": "still unresolved:251 native device count0",
+  "minecraft263Title": "unverified",
+  "ps4PerformanceGain": null,
+  "publicRelease": false,
+  "evidence": [
+    {
+      "localReceipt": "alilauncher-c2-runtime252.json",
+      "sha256": "1c2e96a46a2e7885a156e4a02c9df148d1355cfb20a609c28db99ad4a5b896de"
+    },
+    {
+      "localReceipt": "alilauncher-c2-prx252.json",
+      "sha256": "9590eeff09c8fb7fb4ad2fb96a526ce3f9021ae93ca3e05a2e753103b899f9a2"
+    },
+    {
+      "localReceipt": "alilauncher-c2-benchmark252.json",
+      "sha256": "e18a3fec6b5189b5d7bd01001181dd3a2347b6f3f9c6e8a379607ac40ebbcac9"
+    },
+    {
+      "localReceipt": "alilauncher-c2-regression252.json",
+      "sha256": "f689ea2d26464c227ab88b4300e643f4462394b1cdee1d4e0d4543250c687bef"
+    },
+    {
+      "localReceipt": "alilauncher-dev252-package-v1.json",
+      "sha256": "626eb0b1e28736eb41ead06b99dbf767575952a769c36ae509399dc767289ff5"
+    },
+    {
+      "localReceipt": "alilauncher-dev252-delivery-v1.json",
+      "sha256": "403a2266d05195eb87dd3b1583176bcfecbbe6a20cdeb3b8d5d1a910b62c2208"
+    }
+  ]
+}
