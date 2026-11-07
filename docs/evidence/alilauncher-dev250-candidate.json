@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "date": "2026-11-07",
+  "creator": "AliHashemYT",
+  "branch": "codex/cyrene-usb-milestone",
+  "sourceCommit": "9cb2fbb0ad3a34d0d54b9869d01cbf66cb348f42",
+  "version": "2.50",
+  "buildId": "alilauncher-dev250-511f8c84ba2e4e53",
+  "titleId": "PSJV00004",
+  "privateOnly": true,
+  "publicReleaseReady": false,
+  "physicalPS4Acceptance": "pending_manual_test",
+  "ftpDestination": "/data/pkg/AliLauncher-Mega-Dev-2.50.pkg",
+  "packageBytes": 979435520,
+  "packageSha256": "6137f6013a56c4bbca275f1d566285d11dab8f4d6b6dc342a8312c9bce5191fc",
+  "ftpUploaded": true,
+  "completeReadbackVerified": true,
+  "readbackBytes": 979435520,
+  "readbackSha256": "6137f6013a56c4bbca275f1d566285d11dab8f4d6b6dc342a8312c9bce5191fc",
+  "nativeUnitsRecompiled": 25,
+  "extractedPayloadsVerified": 3632,
+  "all15CurrentPreflightHashesVerified": true,
+  "obsoleteBridgePinAbsent": true,
+  "originalSessionBodyUnchanged": true,
+  "nonServiceJavaClassesByteIdentical": true,
+  "java17C1GpuAudioNetworkingRetained": true,
+  "savedAccountStorageUnchanged": true,
+  "keystoneSha256": "d09eb8ab5f3b700164fc8ad85c54c2acbad71244e942aeedf7e3e7eb56408aac",
+  "originalWorldsTouched": false,
+  "changedExecutableAndRuntimePayloads": [
+    "eboot.bin",
+    "runtime/ps4-real-minecraft-launch.jar",
+    "sce_sys/param.sfo"
+  ],
+  "PCResults": {
+    "nativeKernelBoundaryChecks": 57,
+    "nativeKernelImportsCompiled": true,
+    "fileManagerChecks": 49,
+    "guidedUsbChecks": 51,
+    "uiChecks": 2587,
+    "uiLayoutStates": 46,
+    "runtimeRecoveryChecks": 34,
+    "inheritedServiceChecks": 74,
+    "downloadRecoveryChecks": 15,
+    "pairedBenchmarkToolTests": 12,
+    "sparseJava17CompilationPassed": true,
+    "hardLinkAliasFixtureExecuted": true,
+    "symlinkFixtureExecuted": false
+  },
+  "usb": {
+    "prior249PhysicalResult": "failed_not_recognized",
+    "queriedMountFamilies": [
+      "/usb0..7",
+      "/mnt/usb0..7"
+    ],
+    "actualKernelOperations": [
+      "sceKernelOpen",
+      "sceKernelGetdents",
+      "sceKernelClose"
+    ],
+    "physicalNativeResults": "pending",
+    "perMountDiagnostics": true,
+    "rescan": true
+  },
+  "manualFileManager": [
+    "two panes",
+    "any regular file type",
+    "folder copy",
+    "multi-select",
+    "copy/paste both directions",
+    "rename",
+    "new folder",
+    "confirmed overwrite with verified backup",
+    "recoverable delete/restore",
+    "progress/cancel",
+    "instance game containment"
+  ],
+  "performance": {
+    "matchedPhysicalCyreneComparisonAvailable": false,
+    "measuredChunkSpeedup": null,
+    "rendererReplaced": false,
+    "runtimeReplaced": false
+  },
+  "remainingBlockers": [
+    "Physical PS4 USB, file-manager, JNI-I/O and gameplay acceptance is pending.",
+    "Java21/25 on-demand activation requires a compatible native runtime loader, ABI and approved artifacts; catalog is informational.",
+    "Adjustable GPU budgets are not implemented;1536/2048MiB Java presets remain, graphics is automatic.",
+    "Native filesystem free-space query is unavailable; UI reports unknown.",
+    "Measured chunk optimization and matched Cyrene comparison remain outstanding.",
+    "Complete Forge/NeoForge processor-install recovery is not implemented.",
+    "Minecraft26.3 experimental work is preserved separately; no new title/gameplay result.",
+    "Multi-item copy is not globally atomic under forced process termination.",
+    "Public alpha authentication permission, licensing and fresh-install gates remain separate."
+  ],
+  "receipts": [
+    {
+      "localReceipt": "alilauncher-dev250-build-v1.json",
+      "sha256": "9fb5e49f0754590e1a5f5807ad3944633e897423ad66febee7fe7b5194f53c60"
+    },
+    {
+      "localReceipt": "alilauncher-dev250-package-v1.json",
+      "sha256": "4b45719d798d519c4f14629770068406181edc740a2757586c3af8308372cfd9"
+    },
+    {
+      "localReceipt": "alilauncher-dev250-delivery-v1.json",
+      "sha256": "796d26841751ada7d547b6d58983a6748a5aa6630db4ff6a2b3ba7ede3b488dc"
+    },
+    {
+      "localReceipt": "alilauncher-mega250-regressions-v1.json",
+      "sha256": "393f46b3633c228b5cfb075804634635f971d2f919bc2b85869c8cac86a598a9"
+    },
+    {
+      "localReceipt": "alilauncher-file-manager250-reference-v1.json",
+      "sha256": "552cac1fdfc0d63865c47affb9c0ba2ecf20f6182223df2ed4b8e1699b383d0b"
+    },
+    {
+      "localReceipt": "alilauncher-ui250-reference-v1.json",
+      "sha256": "9e2f962cd4ee12cb6b79a2191b1345840439fa56adfb000a629d628b514326c5"
+    },
+    {
+      "localReceipt": "alilauncher-native250-reference-v1.json",
+      "sha256": "ab23324864f54733e6ebdc99b8180a666e6a778ed0ad88cf02777f56b820c29f"
+    },
+    {
+      "localReceipt": "alilauncher-runtime-recovery250-reference-v1.json",
+      "sha256": "6cb6fc26285496b112201a0424cf0e7c306cab3f942cfce0a00b0cda26ff3706"
+    }
+  ]
+}
