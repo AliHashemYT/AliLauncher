@@ -18,6 +18,10 @@ No new game or launcher PKG is produced by this repository setup.
 ## Development branches
 
 - `main` and `stable`: preserved launcher source baseline.
+- `codex/cyrene-usb-milestone`: private native USB/content candidate and pinned
+  Cyrene runtime comparison. See [Dev2.49](docs/alilauncher-dev249-usb.md).
+  Physical USB acceptance and a matched chunk-performance comparison remain
+  unverified; this branch does not claim a measured speedup.
 - `experimental/java25`: isolated Java25/Minecraft26.3 port. PortCheck0.12 passed
   its selected Java25 C1/LWJGL/JNI/SDL/Vulkan/native-presentation checks on PS4;
   actual Minecraft26.3 title/gameplay and a Java-owned Vulkan draw loop remain

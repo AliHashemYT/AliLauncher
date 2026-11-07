@@ -1,0 +1,124 @@
+"""AliLauncher by AliHashemYT: USB frontend/services on proven Java17 runtime.
+
+Recompile every frontend unit against the merged headers. Rebind all fifteen
+game inputs to the actual bridge; never disable the native hash preflight.
+"""
+import hashlib, importlib.util, json, re, shutil, subprocess, uuid, zipfile
+from pathlib import Path
+from common import *
+
+def main():
+    branch = subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip()
+    assert branch == 'codex/cyrene-usb-milestone'
+    assert not subprocess.check_output(['git','diff','HEAD','--name-only'],cwd=ROOT,text=True).strip()
+    base = json.loads(BASE.read_text(encoding='utf8'))
+    package = json.loads(BASE_PACKAGE.read_text(encoding='utf8'))
+    assert bind(package['package']['path']) == package['package'], 'Preserve verified rollback'
+    assert bind(base['observerJar']['path']) == base['observerJar']
+    out = output('alilauncher-dev249'); commands=[]
+    commit = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    # Source-local quoted includes must resolve to the same current UI structs.
+    tree = out/'frontend-source'
+    shutil.copytree(ROOT/'native/launcher-v231',tree,ignore=shutil.ignore_patterns('__pycache__'))
+    archived = Path(package['outputDirectory'])/'package/sources/alilauncher-dev234'
+    for part in ['core','auth']:
+        for source in (archived/part).glob('*'):
+            if source.is_file() and source.suffix in ['.cpp','.h','.c']:
+                shutil.copyfile(source,tree/part/source.name)
+    for part in ['core','input']:
+        for source in (HERE/part).glob('*') if (HERE/part).exists() else []:
+            if source.is_file(): shutil.copyfile(source,tree/part/source.name)
+    # Verify every original compile source against its receipt even when the
+    # original development directory has since been archived outside the repo.
+    for row in base['sources']:
+        original=Path(row['path'])
+        if '/native/dev-v234/' in original.as_posix():
+            original=archived/original.relative_to(ROOT/'native/dev-v234')
+        actual=bind(original)
+        assert all(actual[k]==row[k] for k in ['bytes','sha256']), str(original)
+    classes=out/'service-classes'; classes.mkdir()
+    sources=[HERE/'services'/name for name in ['LauncherServicesWorker.java','UsbContent.java']]
+    assert all(p.is_file() for p in sources)
+    command=[JDK/'javac.exe','-encoding','UTF-8','-source','17','-target','17',
+             '-XDstringConcat=inline','-proc:none','-sourcepath',str(HERE/'services'),
+             '-cp',base['observerJar']['path'],'-d',classes,*sources]
+    commands.append(run(command,out,'compile-usb-services'))
+    replacements={p.relative_to(classes).as_posix():p.read_bytes() for p in classes.rglob('*.class')}
+    jar=out/'ps4-real-minecraft-launch.jar'; preserved=0
+    owners={p.stem for p in sources}
+    with zipfile.ZipFile(base['observerJar']['path']) as old, zipfile.ZipFile(jar,'w') as new:
+        for info in old.infolist():
+            name=info.filename
+            if name.startswith('org/ps4java/services/') and name.rsplit('/',1)[-1].split('$')[0].removesuffix('.class') in owners:
+                continue
+            new.writestr(info,old.read(name)); preserved+=1
+        for name,data in sorted(replacements.items()):
+            info=zipfile.ZipInfo(name,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_STORED
+            new.writestr(info,data)
+    # No game/authentication/renderer class may change as a side effect.
+    with zipfile.ZipFile(base['observerJar']['path']) as old, zipfile.ZipFile(jar) as new:
+        for name in old.namelist():
+            if not name.startswith('org/ps4java/services/'):
+                assert old.read(name)==new.read(name), name
+    identity='alilauncher-dev249-'+uuid.uuid4().hex[:16]
+    (out/'identity.h').write_text('#pragma once\n#define PS4JAVA_GPU_BUILD_ID "'+identity+'"\n',encoding='utf8')
+    objects=dict(base['objects']); swapped={}; compiled=[]
+    for row in base['commands']:
+        command=list(row['command'])
+        if '-c' not in command: continue
+        original=Path(command[command.index('-c')+1])
+        if original.name=='session.cpp':continue
+        if not any(original.is_relative_to(ROOT/'native'/p) for p in ['launcher-v231','dev-v234']):continue
+        prefix=ROOT/'native'/('dev-v234' if original.is_relative_to(ROOT/'native/dev-v234') else 'launcher-v231')
+        source=tree/original.relative_to(prefix);dest=out/('frontend-'+source.stem+'.o')
+        old=command[command.index('-o')+1]
+        command=[v.replace(str(ROOT/'native/launcher-v231'),str(tree)).replace(str(ROOT/'native/dev-v234'),str(tree)) for v in command if v!='-H']
+        command[1:1]=['-I',str(out),'-I',str(tree/'auth'),'-I',str(tree/'core')]
+        command[command.index('-c')+1]=str(source);command[command.index('-o')+1]=str(dest)
+        commands.append(run(command,out,'compile-'+source.stem));swapped[old]=str(dest);compiled.append(bind(source))
+        for key,value in list(objects.items()):
+            if value['path']==old:objects[key]=bind(dest)
+    inputs=[]
+    for row in base['preflightInputs']:
+        source=Path(package['outputDirectory'])/'package'/row['path'].removeprefix('/app0/')
+        if row['path'].endswith('/ps4-real-minecraft-launch.jar'):source=jar
+        actual=bind(source)
+        if source!=jar:assert all(actual[k]==row[k] for k in ['bytes','sha256'])
+        inputs.append(dict(path=row['path'],bytes=actual['bytes'],sha256=actual['sha256']))
+    assert len(inputs)==15
+    olddir=Path(base['objects']['session']['path']).parent
+    shutil.copyfile(olddir/'session.cpp',out/'session.cpp');shutil.copyfile(olddir/'launch_profile.h',out/'launch_profile.h')
+    header=(olddir/'minecraft_inputs.h').read_text(encoding='utf8')
+    byPath={row['path']:row for row in inputs};matched=[]
+    def inputRow(match):
+        path=match[1];assert path in byPath and path not in matched;matched.append(path)
+        row=byPath[path]
+        return '{"'+path+'",'+str(row['bytes'])+'ULL,"'+row['sha256']+'"}'
+    header=re.sub(r'\{"([^"]+)",\s*\d+ULL,\s*"[0-9a-f]{64}"\}',inputRow,header)
+    assert len(matched)==15
+    (out/'minecraft_inputs.h').write_text(header,encoding='utf8')
+    command=list(next(row['command'] for row in base['commands'] if '-c' in row['command'] and Path(row['command'][row['command'].index('-c')+1]).name=='session.cpp'))
+    command[1:1]=['-I',str(out),'-I',str(tree/'auth'),'-I',str(tree/'core')]
+    command[command.index('-c')+1]=str(out/'session.cpp');command[command.index('-o')+1]=str(out/'session.o')
+    commands.append(run(command,out,'compile-current-15-input-preflight'))
+    swapped[objects['session']['path']]=str(out/'session.o');objects['session']=bind(out/'session.o')
+    link=list(next(row['command'] for row in base['commands'] if '-pie' in row['command']))
+    providers=[]
+    for value in link:
+        if value.endswith(('.o','.a')):providers.append(bind(value))
+    for old,new in swapped.items():assert link.count(old)==1;link[link.index(old)]=new
+    elf=out/'alilauncher-dev249.elf';link[link.index('-o')+1]=str(elf)
+    link=[v for v in link if not v.startswith('--Map=')]+['--Map='+str(out/'link.map')]
+    commands.append(run(link,out,'link-native-usb-milestone'))
+    assert inputs[13]['sha256'].encode() in elf.read_bytes()
+    report('alilauncher-dev249-build-v1.json',dict(schema=1,version='2.49',buildId=identity,
+        sourceCommit=commit,sourceBranch=branch,outputDirectory=str(out),executable=bind(elf),
+        observerJar=bind(jar),baseline=bind(BASE),baselinePackage=bind(BASE_PACKAGE),rollback=package['package'],
+        objects=objects,commands=commands,preflightInputs=inputs,preflightHeader=bind(out/'minecraft_inputs.h'),
+        sources=[*compiled,*[bind(p) for p in sources],*[bind(p) for p in sorted(HERE.rglob('*')) if p.is_file() and '__pycache__' not in p.parts]],
+        retainedLinkProviders=providers,preservedBridgeEntries=preserved,changedBridgeClasses=sorted(replacements),
+        gameSessionBodyUnchanged=True,java17VmUnchanged=True,gpuAudioNetworkingUnchanged=True,
+        accountClassesByteIdentical=True,worldsMigrated=False,physicalPS4Tested=False,
+        measuredChunkSpeedup=None,privateOnly=True,publicRedistributionReady=False))
+
+if __name__=='__main__':main()
