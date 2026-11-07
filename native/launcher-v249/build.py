@@ -20,6 +20,9 @@ def main():
     # Source-local quoted includes must resolve to the same current UI structs.
     tree = out/'frontend-source'
     shutil.copytree(ROOT/'native/launcher-v231',tree,ignore=shutil.ignore_patterns('__pycache__'))
+    # Frozen sources are read-only; only the newly generated build copy changes.
+    for copied in tree.rglob('*'):
+        if copied.is_file():copied.chmod(0o666)
     archived = Path(package['outputDirectory'])/'package/sources/alilauncher-dev234'
     for part in ['core','auth']:
         for source in (archived/part).glob('*'):
