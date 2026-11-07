@@ -40,6 +40,14 @@ def inspect(path,data):
             # Exact synthetic rejected-URI fixture, not a file-wide exception.
             fixture=(b'https://' + b'user:pass@api.minecraftservices.com/minecraft/profile')
             if name=='credential-in-url' and re.fullmatch(r'native/launcher-v[0-9]+/auth/AuthReference.java',path) and data[m.start():].startswith(fixture) and b'AccountSession.allowed(bad)' in data:continue
+            # Reviewed synthetic JWT-shaped redaction input, never obtained
+            # from an account or network. Exact file AND match hashes pin this
+            # exception, including its historical blob; editing the fixture or
+            # putting any other token here still fails. Do not exempt a whole
+            # test directory, credential rule, commit, or JWT-shaped value.
+            if (name=='jwt-credential' and path=='native/launcher-v250/services/RuntimeRecoveryReference.java'
+                and hashlib.sha256(data).hexdigest()=='51dce4dd842f5173d2d9139812f0eddc3c9fdd8266b4501c45700678246881eb'
+                and hashlib.sha256(m.group()).hexdigest()=='f0fb40303ea0b9a003d7cbd0e3340e0ba43f8c61cb1b56982c86a89b413c1f7e'):continue
             findings.append(dict(path=path,rule=name,line=data.count(b'\n',0,m.start())+1))
     # Actual Mojang game implementations must not be confused with the tiny
     # project-authored host fixture used by three historical owner-thread tests.
