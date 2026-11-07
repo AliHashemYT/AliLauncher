@@ -1,9 +1,10 @@
 """AliLauncher by AliHashemYT. Verify every extracted private USB candidate byte."""
-import hashlib, importlib.util, json, re, shutil, subprocess, zipfile
+import argparse, hashlib, importlib.util, json, re, shutil, subprocess, zipfile
 import xml.etree.ElementTree as ET
 from common import *
 
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--resume-stage',type=Path);args=parser.parse_args()
     buildPath=ROOT/'artifacts/alilauncher-dev249-build-v1.json'
     build=json.loads(buildPath.read_text(encoding='utf8'))
     prior=json.loads(BASE_PACKAGE.read_text(encoding='utf8'))
@@ -12,10 +13,13 @@ def main():
     assert not subprocess.check_output(['git','diff','HEAD','--name-only'],cwd=ROOT,text=True).strip()
     for row in [build['executable'],build['observerJar'],*build['sources']]:assert bind(row['path'])==row
     assert bind(prior['package']['path'])==prior['package']
-    out=output('alilauncher-dev249-package');stage=out/'package';commands=[]
-    shutil.copytree(Path(prior['outputDirectory'])/'package',stage)
+    out=args.resume_stage.resolve() if args.resume_stage else output('alilauncher-dev249-package');stage=out/'package';commands=[]
+    if args.resume_stage:
+        assert out.is_relative_to(Path('G:/OrbisCraft-Builds/alilauncher-dev249-package').resolve()) and stage.is_dir()
+        assert not list(out.glob('*.pkg')), 'Never replace a built package'
+    else:shutil.copytree(Path(prior['outputDirectory'])/'package',stage)
     for row in prior['payloads']:
-        if row['target']=='sce_sys/param.sfo':continue
+        if row['target']=='sce_sys/param.sfo' or args.resume_stage and row['target']=='eboot.bin':continue
         assert bind(stage/row['target'])['sha256']==row['sha256'], row['target']
     for p in stage.rglob('*'):
         if p.is_file():p.chmod(0o666)
@@ -25,7 +29,8 @@ def main():
     commands.append(run([SDK/'bin/windows/create-fself.exe','-in',build['executable']['path'],'-out',oelf,'--eboot',stage/'eboot.bin','--paid','0x3800000000000011','--authinfo',auth],out,'convert-native-self'))
     lifecycle=validator.validate_lifecycle(Path(build['executable']['path']))
     tls=validator.validate_tls_layout(Path(build['executable']['path']),oelf)
-    structure=validator.validate_oelf(oelf,set(prior['oelfStructure']['needed_modules']))
+    structure=validator.validate_oelf(oelf)
+    assert set(structure['needed_modules'])==set(prior['oelfStructure']['needed_modules'])
     converted=validator.validate_self(stage/'eboot.bin',oelf,True,bytes.fromhex(auth))
     shutil.copyfile(build['observerJar']['path'],stage/'runtime/ps4-real-minecraft-launch.jar')
     shutil.copytree(HERE,stage/'sources/alilauncher-dev249',ignore=shutil.ignore_patterns('__pycache__'))
