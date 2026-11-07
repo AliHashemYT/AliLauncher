@@ -9,7 +9,7 @@
   "titleId": "PSJV00004",
   "privateOnly": true,
   "publicReleaseReady": false,
-  "physicalPS4Acceptance": "pending_manual_test",
+  "physicalPS4Acceptance": "failed_USB_not_recognized_user_report_2026-11-07",
   "ftpDestination": "/data/pkg/AliLauncher-Dev-2.49.pkg",
   "packageBytes": 978321408,
   "packageSha256": "32a97fbb8d2fe7df49277471aa6750b3a3f3d8c7e5c20776a45ce3b059525876",
@@ -78,5 +78,7 @@
       "localReceipt": "alilauncher-ui249-reference-v1.json",
       "sha256": "5deda526a45ee57cfcb5fef95d309d41409c5e5da44223f4120d94fa44d9c49a"
     }
-  ]
+  ],
+  "physicalUsbVerified": false,
+  "followup": "Dev2.50 adds both mount families and real native kernel diagnostics; hardware success remains unverified."
 }
