@@ -9,7 +9,7 @@
   "titleId": "PSJV00004",
   "privateOnly": true,
   "publicReleaseReady": false,
-  "physicalPS4Acceptance": "pending_manual_test",
+  "physicalPS4Acceptance": "failed_USB_not_detected_user_report",
   "ftpDestination": "/data/pkg/AliLauncher-Mega-Dev-2.50.pkg",
   "packageBytes": 979435520,
   "packageSha256": "6137f6013a56c4bbca275f1d566285d11dab8f4d6b6dc342a8312c9bce5191fc",
@@ -60,7 +60,9 @@
     ],
     "physicalNativeResults": "pending",
     "perMountDiagnostics": true,
-    "rescan": true
+    "rescan": true,
+    "prior250Result": "FAILED_physical_USB_detection",
+    "nativeEvidence": "27 scans: /usb0..7 open/read/close success with2directory entries; /mnt/usb0..7 open ENOENT2. Actual USB content not visible; empty mount placeholders do not establish a mounted device."
   },
   "manualFileManager": [
     "two panes",
