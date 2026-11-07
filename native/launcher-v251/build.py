@@ -44,7 +44,15 @@ def main():
     # handoff while compiling the new UI with one consistent header layout.
     routeSources=[]
     for name,target in [('launcher_platform.cpp','core/platform.cpp'),('launcher_store.cpp','core/store.cpp'),('launcher_auth_handoff.cpp','auth/handoff.cpp')]:
-        row=next(r for r in gameFront['sources'] if Path(r['path']).name==name);assert bind(row['path'])==row
+        rows=[r for r in gameFront['sources'] if Path(r['path']).name==name]
+        if not rows and name=='launcher_store.cpp':
+            # Later incremental receipts omitted this retained source row.
+            # Recover its checked origin, proving the object was retained too.
+            origin=json.loads((ROOT/'artifacts/alilauncher-dev235-build-v1.json').read_text(encoding='utf8'))
+            assert origin['objects']['launcher_store']==gameFront['objects']['launcher_store']
+            rows=[r for r in origin['sources'] if Path(r['path']).name==name]
+        assert len(rows)==1,name
+        row=rows[0];assert bind(row['path'])==row
         text=Path(row['path']).read_text(encoding='utf8')
         if name=='launcher_platform.cpp':
             anchor='  if(!action)action=bridge.input(usb,ui,store,&selected,copying);'
