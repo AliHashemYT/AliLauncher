@@ -29,6 +29,9 @@ def main():
     else:shutil.copytree(Path(prior['outputDirectory'])/'package',stage)
     mutable={'sce_sys/param.sfo','c2bench.bin','runtime-c2/bench.jar','runtime-c2/jdk17/lib/server/libjvm.prx','runtime-c2/integration-provenance.json','alilauncher-build.json','c1-payload-manifest.json'}
     for row in prior['payloads']:
+        # PkgTool normalizes SFO storage when building; its semantic entries
+        # are checked below and version is deliberately changed for252.
+        if row['target']=='sce_sys/param.sfo':continue
         if args.resume_stage and row['target']in mutable:continue
         assert bind(stage/row['target'])['sha256']==row['sha256'],row['target']
     for p in stage.rglob('*'):
