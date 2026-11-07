@@ -53,6 +53,8 @@ before USB detection can be marked fixed on hardware.
   per file and2GiB total per operation. No-follow checks, same-file/alias
   rejection, case/name collision checks and exclusive staging protect originals.
   This is not an unlimited whole-disk file manager.
+  A combined folder listing above2048 entries is rejected with a clear error
+  rather than silently omitting files. Organize large directories into subfolders.
 - **Guided imports remain:** version-checked world folders/ZIPs, metadata-audited
   mods, resource/data/shader packs, custom icons and isolated `.mrpack` imports.
   The existing modpack installer currently targets1.20.1 Fabric and explicitly
