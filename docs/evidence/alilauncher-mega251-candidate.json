@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "project": "AliLauncher",
+  "creator": "AliHashemYT",
+  "version": "2.51",
+  "sourceCommit": "bbe06f5cd41b2dc9c924190d53908f6671029893",
+  "branch": "experimental/java25",
+  "buildId": "alilauncher-dev251-7b62c41d2ca14802",
+  "status": "private_candidate_PC_native_package_and_full_FTP_readback_verified_PS4_pending",
+  "package": {
+    "filename": "AliLauncher-Mega-Dev-2.51.pkg",
+    "bytes": 1245380608,
+    "sha256": "7e56a6671f86fdc836c83f52eeb03af31a07155ac2ef86d4edb188b807c4e8de",
+    "remotePath": "/data/pkg/AliLauncher-Mega-Dev-2.51.pkg"
+  },
+  "ftpUpload": true,
+  "completeReadback": true,
+  "payloadFiles": 4027,
+  "java17PreflightInputs": 15,
+  "java25PreflightInputs": 70,
+  "c2RuntimeFiles": 284,
+  "c2CompilerNativeUnits": 640,
+  "c2NativeStrictLink": true,
+  "c2UpstreamBoundaryAudit": 121,
+  "c2SourceCanonicalTreesMatched": true,
+  "c2SourceMaterialDifferences": 0,
+  "c2SourceLineEndingOnlyDifferences": 175,
+  "c2GameActivationEnabled": false,
+  "runtimeInstallerHostVersions": [
+    21,
+    25
+  ],
+  "runtimeInstallerChecks": 52,
+  "uiChecks": 2596,
+  "uiLayoutStates": 47,
+  "repositoryPythonTests": 16,
+  "java25JceFailureReproducedAndRepairedOnHost": true,
+  "tlsValidationDisabled": false,
+  "physical": {
+    "usb250": "failed",
+    "usb251": "pending",
+    "c2CompiledExecution": "pending",
+    "java25BeyondJce": "pending",
+    "minecraft263Title": "unverified",
+    "legacyGameRegression": "pending"
+  },
+  "measuredChunkImprovement": null,
+  "measuredPs4FpsImprovement": null,
+  "worldsMigrated": false,
+  "accountsChanged": false,
+  "stableBranchesPreserved": true,
+  "mainAndStableCommit": "05682a082cbcdf017f3c774d8d587b01f7cc2b22",
+  "rawLogsCommitted": false,
+  "publicRelease": false,
+  "remaining": [
+    "Physical USB mapping/read/write validation",
+    "C2 native code-cache, signal, safepoint, thread and Parallel GC validation before Minecraft integration",
+    "Actual Minecraft26.3 startup beyond JSSE and real title",
+    "Matched Minecraft chunk/mesh/FPS benchmarking",
+    "Safe measured GPU-memory controls",
+    "Forge/NeoForge support beyond existing validated versions",
+    "Fresh-install alpha gates, license closure and Minecraft Services application approval"
+  ],
+  "evidence": [
+    {
+      "localReceipt": "alilauncher-dev251-build-v1.json",
+      "sha256": "6b1103766f996f3189c036b2b97c175c0e25297f2be4c3ea2a28af3e0c2af301"
+    },
+    {
+      "localReceipt": "alilauncher-dev251-package-v1.json",
+      "sha256": "af31d1ad1025b61718e10d4f00a6ec0ea84a588bdb1fe5406484fa0c12216f24"
+    },
+    {
+      "localReceipt": "alilauncher-dev251-delivery-v1.json",
+      "sha256": "6e3e81049945ec029a43a8851c57c3a4a300540fd82729a38353383192af57ac"
+    },
+    {
+      "localReceipt": "alilauncher-mega251-regressions-v1.json",
+      "sha256": "30c186580e04d4fb5a4853e58c0be5cd517c74a20d83f603aa8344afb4aea481"
+    },
+    {
+      "localReceipt": "alilauncher-native251-reference-v1.json",
+      "sha256": "f9fb35d2ba277b300469bb02411a67bd0cdb641ede27241b5377fb068628d3ce"
+    },
+    {
+      "localReceipt": "alilauncher-file-manager251-reference-v1.json",
+      "sha256": "bf447bfa0372cbc6686f76ee4388966409278a3228800bfafad7491638f33f95"
+    },
+    {
+      "localReceipt": "alilauncher-runtime-installer251-reference.json",
+      "sha256": "9b229ff3807d1ed02d584f67ba43fc6db527dcb08e761a6671a1efa930373baf"
+    },
+    {
+      "localReceipt": "alilauncher-runtime-recovery251-reference-v1.json",
+      "sha256": "1474c072b2901f8ecc930756d91785d80b3bd62bea7a90055e9fce60599719e3"
+    },
+    {
+      "localReceipt": "alilauncher-ui251-reference-v1.json",
+      "sha256": "7c083596f9ea473fbead88dbe62983bec5e0c10d3f72ac22b2a0cf69cec7ea01"
+    },
+    {
+      "localReceipt": "java25-security-policy251-reference.json",
+      "sha256": "b178fb5b95930e9eacf0c063bae66b68d19823aaa5da0666ee6123019259f242"
+    },
+    {
+      "localReceipt": "minecraft263-extracted-contract251.json",
+      "sha256": "75727d2b5dd6bbaae584acddc7490f91268f55e5c3dbd9bdd9e4c18d7a6206a3"
+    },
+    {
+      "localReceipt": "alilauncher-c2-core251.json",
+      "sha256": "86d68fa7df83177ee3aabc6fe00344853229dc74b7a4788ee311cceb4cd24788"
+    },
+    {
+      "localReceipt": "alilauncher-c2-prx251.json",
+      "sha256": "72ab29e91569485efba256312fe05c2a74b83eb423c69539f7b477c75b5e5d7b"
+    },
+    {
+      "localReceipt": "alilauncher-c2-benchmark251.json",
+      "sha256": "b5b4852a6be951c6487121ec3c652c9e6fee3da943a92d5d12449d1ed82f4eb0"
+    },
+    {
+      "localReceipt": "alilauncher-c2-upstream-tree251.json",
+      "sha256": "2892bd15d079912efd09b5c7436a1e8c4f5f664c27eec463b9e0201fed99bc14"
+    }
+  ]
+}
