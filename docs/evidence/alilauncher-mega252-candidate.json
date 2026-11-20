@@ -28,6 +28,9 @@
   "physicalC2CorrectnessPassed": false,
   "physicalTest": "The crash reported during the requested test came from the 2.51 worker. No 2.52 worker journal was present at collection.",
   "observedWorkerCrash": {
+    "installedAppVer": "2.51",
+    "installedTitleId": "PSJV00004",
+    "installedPackageBytes": 1245380608,
     "run": "c2-251-1183862",
     "jniCreateJavaVm": 0,
     "lastJournalStage": "compiled-Java-workload-begin",
