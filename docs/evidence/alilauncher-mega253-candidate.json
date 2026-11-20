@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "version": "2.53",
+  "branch": "experimental/java25",
+  "sourceCommit": "9ee73fb698e5e4f2c9a0a8a16b225cde8e1a3809",
+  "buildId": "alilauncher-mega-dev253-affe1d1b65a67090",
+  "titleId": "PSJV00004",
+  "testedOnPS4": false,
+  "delivery": {
+    "remotePath": "/data/pkg/AliLauncher-Mega-Dev-2.53.pkg",
+    "bytes": 1296760832,
+    "sha256": "12ecfca49c1e1203d8c6d62211331d91b2e44980b1c8a16f35b9ce4da46e82f7",
+    "fullFTPReadback": true
+  },
+  "rollback": "/data/pkg/AliLauncher-Mega-Dev-2.52.pkg",
+  "host": {
+    "packagePayloadsVerified": 4056,
+    "game17Preflight": 15,
+    "game25Contract": 70,
+    "game25PackageResident": 16,
+    "uiAndStorageChecks": {
+      "test-usb": 203,
+      "persist-and-reopen-isolated-profiles": {
+        "exitCode": 0
+      },
+      "test-ui": 2597,
+      "FileManagerReference": 50,
+      "UsbReference": 52,
+      "NativeUsbReference": 5
+    },
+    "runtimeInstallRepairChecks": {
+      "21": 28,
+      "25": 28
+    },
+    "downloaderAndRecovery": [
+      {
+        "status": "PC_REFERENCE_PASSED_NOT_PS4",
+        "checks": 33,
+        "symlinkFixtureExecuted": true,
+        "networkRequests": 0,
+        "originalLogPreserved": true,
+        "automaticSharing": false,
+        "runtimeInstallerReady": true
+      },
+      {
+        "status": "PC_download_recovery_passed_not_PS4",
+        "checks": 15,
+        "realHttpUsed": false,
+        "originalPreserved": true
+      }
+    ]
+  },
+  "previousHardware": {
+    "game25Run": "j25-2962517043",
+    "stage": "First HTTPS socket during discovery",
+    "firstFailure": "java.lang.UnsatisfiedLinkError: sun.nio.ch.UnixDispatcher.init()",
+    "exitCode": 92,
+    "entryPointReached": false,
+    "java17Standalone": "2.52 isolated C2 and Parallel GC passed"
+  },
+  "hardwarePending": [
+    "C2 Minecraft boot, gameplay and matched C1 benchmark",
+    "USB media visibility and bidirectional copy",
+    "Java 25 gate 11 retry and actual game title",
+    "install/repair of optional runtimes on console"
+  ]
+}
