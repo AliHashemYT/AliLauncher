@@ -2,6 +2,23 @@
 
 AliLauncher — created and maintained by AliHashemYT.
 
+## Physical result on November 20, 2026
+
+The isolated Java 17 C2 and Parallel GC suite passed on the base PS4.
+Installed app metadata identified PSJV00004 version 2.52. Run
+`c2-252-1155386` passed divide-by-zero recovery before and after warmup,
+object and array checks, and the four-worker calculation. The VM logged C2
+compilation of all three exception-test methods. The Java workload took
+1.645 seconds. The collector beans reported six young collections totaling
+18 ms and one full collection taking 9 ms. Both the VM shutdown and worker
+returned zero. The tester observed the launcher return.
+
+The previous crash is archived separately under run `c2-251-1183862`.
+Minecraft still uses C1. A matched Minecraft workload is needed to measure
+the effect on chunk delivery and frame times.
+
+## Build and test procedure
+
 2.51's separate C2 test **failed on the physical PS4**. The launcher started
 the native module, all runtime hashes passed, JNI_CreateJavaVM returned zero,
 two C2 compiler threads ran, Parallel GC was selected and actual compilation

@@ -3,7 +3,7 @@
   "creator": "AliHashemYT",
   "project": "AliLauncher",
   "version": "2.52",
-  "status": "reported_crash_identified_as_251_worker_252_physical_test_pending",
+  "status": "isolated_C2_Parallel_GC_correctness_and_shutdown_passed_on_PS4",
   "branch": "experimental/java25",
   "sourceCommit": "c67ec06079434426a822f489f5be9d86e4a9de21",
   "validationCommit": "0b7267aaa408a7ad94c34f1b33079dae7cc30865",
@@ -25,8 +25,31 @@
   "hostSignalGuardChecks": 4116,
   "hostExpandedJavaCorrectnessPassed": true,
   "upstreamNativeBoundaryAuditPassed": 121,
-  "physicalC2CorrectnessPassed": false,
-  "physicalTest": "The crash reported during the requested test came from the 2.51 worker. No 2.52 worker journal was present at collection.",
+  "physicalC2CorrectnessPassed": true,
+  "physicalTest": "Verified on the base PS4 for the isolated Java 17 test workload. User observed the return to AliLauncher.",
+  "physicalRun": {
+    "run": "c2-252-1155386",
+    "installedAppVer": "2.52",
+    "installedTitleId": "PSJV00004",
+    "javaReportedProcessors": 4,
+    "javaReportedMaxHeapBytes": 358088704,
+    "jitMethodsObserved": ["kernel", "exception", "longDivide", "remainder", "objects", "arrays"],
+    "gc": {
+      "PS Scavenge": {"collections": 6, "totalMillis": 18},
+      "PS MarkSweep": {"collections": 1, "totalMillis": 9}
+    },
+    "javaWorkloadElapsedNs": 1644990355,
+    "arithmeticElapsedNs": 56959538,
+    "javaWorkloadReturn": 0,
+    "destroyJavaVmReturn": 0,
+    "workerFinished": 0,
+    "evidenceSha256": {
+      "java.log": "57747ba2def039b4d9968a068cdae114d7edd78caba75f21650cba7b7d1efddc",
+      "vm.log": "721fb4cfd66502b0a9c8db63563d7ed8d81e6b64f58b4386f5cce9d557c957f0",
+      "native.log": "4ba8402e111323f9b60b691f961f11a9c67b8d453893c809dfe9cd92717a6888",
+      "journal": "4df0fa813446ce3b74a716caf4641ca22b471682b59a286b2306064431ea7149"
+    }
+  },
   "observedWorkerCrash": {
     "installedAppVer": "2.51",
     "installedTitleId": "PSJV00004",
