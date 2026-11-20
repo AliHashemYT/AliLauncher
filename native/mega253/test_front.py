@@ -30,6 +30,9 @@ def main():
     def step(cmd,label):commands.append(run(cmd,out,label))
     step([LLVM/'clang++.exe','-std=c++17','-static','-I',HERE/'usb',src,'-o',out/'usb.exe'],'compile-usb')
     step([out/'usb.exe'],'test-usb')
+    step([LLVM/'clang++.exe','-std=c++17','-O2','-static','-ffunction-sections','-Wl,--gc-sections',
+          '-I',tree/'core',tree/'core/store.cpp',HERE/'test_profiles.cpp','-o',out/'store.exe'],'compile-profile-store')
+    step([out/'store.exe',(out/'new-store').as_posix()],'persist-and-reopen-isolated-profiles')
     ui=json.loads((ROOT/'artifacts/alilauncher-ui251-reference-v1.json').read_text())
     cmd=[t.replace(str(baseline/'core'),str(tree/'core')) for t in ui['command']]
     ui_test=out/'reference_usb_ui.cpp'
