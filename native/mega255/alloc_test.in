@@ -1,0 +1,19 @@
+/* AliLauncher by AliHashemYT. Host regression fixture for the upstream copy routines. */
+#include <assert.h>
+#include <stdint.h>
+#include <string.h>
+#include <stdlib.h>
+#define unlikely(x) (x)
+static int deny;
+static void *ralloc_size(const void *ctx, size_t n) { return deny ? NULL : malloc(n); }
+/* ROUTINES */
+int main(void) {
+    char *a = ralloc_strdup(NULL, "function");
+    char *b = ralloc_strndup(NULL, "function", 3);
+    assert(a && b && !strcmp(a,"function") && !strcmp(b,"fun"));
+    free(a); free(b);
+    deny = 1;
+    assert(!ralloc_strdup(NULL,"name") && !ralloc_strndup(NULL,"name",2));
+    assert(!ralloc_strdup(NULL,"") && !ralloc_strdup(NULL,NULL));
+    return 0;
+}
