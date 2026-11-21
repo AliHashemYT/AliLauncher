@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "version": "2.55",
+  "branch": "experimental/java25",
+  "sourceCommit": "3ed5c1ca190c6633f7b34e7a7d112fa5f3142f62",
+  "game263BuildId": "alilauncher-minecraft263-v255-8396324be8923f29",
+  "delivery": {
+    "path": "/data/pkg/AliLauncher-Mega-Dev-2.55.pkg",
+    "bytes": 1298071552,
+    "sha256": "dd4a1ae657c4ec5aed02f1451988ff45f250762d6584c5d3ddcbe507f27a7823",
+    "fullFTPReadback": true
+  },
+  "physical254": {
+    "game263": {
+      "run": "j25-2898901553",
+      "presentations": 205,
+      "elapsedSeconds": 57.674216,
+      "status": 134,
+      "signal": "SIGSEGV",
+      "offset": "0xf37dbb",
+      "failure": "Mesa ralloc_strdup null write after failed native malloc during shader compilation",
+      "titleVerified": false
+    },
+    "c2": {
+      "run": "1795287959888913",
+      "lastMarker": "orbis-jvm: vm early log_configuration returned",
+      "argumentsParseReturned": false,
+      "faultFileBytes": 0,
+      "rootCause": "unresolved"
+    }
+  },
+  "host255": {
+    "mesaForcedAllocationFailurePassed": true,
+    "linkedC2JimageZipAndCanonicalization": true,
+    "preflight17": 15,
+    "preflight25": 70,
+    "corruptPolicyRejected": true,
+    "extractedPayloads": 4074,
+    "changedInheritedPayloads": [
+      "alilauncher-build.json",
+      "c1-payload-manifest.json",
+      "game-c2.bin",
+      "game263.bin",
+      "sce_sys/param.sfo"
+    ]
+  },
+  "physical255": "awaiting title tests"
+}
