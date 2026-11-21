@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "version": "2.54",
+  "branch": "experimental/java25",
+  "sourceCommit": "2d64ae3f58cc15c8b78db99e50e2f2b1d441047c",
+  "game263BuildId": "alilauncher-minecraft263-v254-8396324be8923f29",
+  "delivery": {
+    "path": "/data/pkg/AliLauncher-Mega-Dev-2.54.pkg",
+    "bytes": 1297481728,
+    "sha256": "efa28ff0bdedd146fbac6d03b6de62af3682321cde88db9a870ba373c9b65de1",
+    "fullFTPReadback": true
+  },
+  "physical253": {
+    "game263": {
+      "runs": [
+        "j25-2875934811",
+        "j25-2882629587"
+      ],
+      "userObserved": "red Mojang loading screen then crash",
+      "fatal": "VmaAllocation_T destructor: explicit map count nonzero",
+      "titleVerified": false
+    },
+    "c2": {
+      "run": "1795203184915974",
+      "lastStage": "entered JNI_CreateJavaVM",
+      "vmReturned": false,
+      "rootCause": "unresolved"
+    }
+  },
+  "host254": {
+    "officialClassDefinedWithFix": true,
+    "mappedAndUnmappedReleaseOrderPassed": true,
+    "VmaCallsInHostTest": "fixture",
+    "includedPayloadsChecked": 4066,
+    "java17Preflight": 15,
+    "java25StartupContract": 70,
+    "changedInheritedPayloads": [
+      "alilauncher-build.json",
+      "c1-payload-manifest.json",
+      "game-c2.bin",
+      "game263.bin",
+      "game263/boot.jar",
+      "sce_sys/param.sfo"
+    ]
+  },
+  "physical254": {
+    "tested": false,
+    "game263Title": "pending",
+    "c2GameVMStartup": "pending"
+  }
+}
