@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "creator": "AliHashemYT",
+  "version": "2.56",
+  "branch": "experimental/java25",
+  "sourceCommit": "5b08288b9d9613ace94921e888fe58b813aff25b",
+  "game263BuildId": "alilauncher-minecraft263-v256-9d3def010a98a0b4",
+  "delivery": {
+    "path": "/data/pkg/AliLauncher-Mega-Dev-2.56.pkg",
+    "bytes": 1298923520,
+    "sha256": "9e6b86ab28d6558daa48abeb38d1e932bb9ea6df81de7d9cc3c3794f704c3da0",
+    "fullFTPReadback": true
+  },
+  "physical255": {
+    "game263": {
+      "run": "j25-2886181163",
+      "presentations": 337,
+      "processExit": -1,
+      "stage": "initial accessibility screen text layout",
+      "exception": "NoClassDefFoundError: java/awt/font/TextAttribute",
+      "titleVerified": false
+    },
+    "c2": {
+      "run": "1795289554939824",
+      "lastMarker": "C2 process configured options",
+      "imageOpened": true,
+      "faultFileBytes": 0,
+      "gcLogBytes": 0,
+      "diagnosis": "Incompatible stat adapters in the logging/startup path. Exact fault PC unavailable."
+    }
+  },
+  "host256": {
+    "menuTextTest": "Real ClientLanguage, left-to-right and right-to-left text; ICU numeric shaping and indexed property change events passed.",
+    "targetDesktopClassesAdded": [
+      "java/awt/font/JavaAWTFontAccessImpl.class",
+      "java/awt/font/NumericShaper$Range$1.class",
+      "java/awt/font/NumericShaper$Range.class",
+      "java/awt/font/NumericShaper.class",
+      "java/awt/font/TextAttribute.class",
+      "java/beans/ChangeListenerMap.class",
+      "java/beans/IndexedPropertyChangeEvent.class",
+      "java/beans/PropertyChangeListenerProxy.class",
+      "java/beans/PropertyChangeSupport$PropertyChangeListenerMap.class",
+      "java/beans/PropertyChangeSupport.class",
+      "java/beans/Transient.class"
+    ],
+    "targetImageSHA": "9d3def010a98a0b43fa754cf26bc6752860b66f01a3567e9b76a3b80fb4dd918",
+    "missingRelevantDesktopDependencies": [],
+    "auditedLibraries": {
+      "icu4j": [
+        "java/awt/font/NumericShaper",
+        "java/awt/font/TextAttribute"
+      ],
+      "authlib": [
+        "java/beans/Transient"
+      ],
+      "commons-compress": [
+        "java/beans/PropertyChangeListener",
+        "java/beans/PropertyChangeSupport"
+      ],
+      "commons-lang3": [
+        "java/beans/PropertyChangeListener",
+        "java/beans/PropertyChangeSupport"
+      ],
+      "log4j-core": [
+        "java/beans/PropertyChangeEvent",
+        "java/beans/PropertyChangeListener"
+      ]
+    },
+    "c2SDKStatSize": 128,
+    "upstreamRawStatSize": 120,
+    "c2DirectStatVerifiedInLinkedExecutable": true,
+    "java17RequestedModuleRootsAvailable": 12,
+    "extractedPayloads": 4085,
+    "preflight17": 15,
+    "preflight25": 70,
+    "corruptPolicyRejected": true,
+    "changedInheritedPayloads": [
+      "alilauncher-build.json",
+      "c1-payload-manifest.json",
+      "game-c2.bin",
+      "game263.bin",
+      "jre25/lib/modules",
+      "sce_sys/param.sfo"
+    ]
+  },
+  "physical256": "awaiting tests"
+}
