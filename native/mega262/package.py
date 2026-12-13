@@ -1,5 +1,6 @@
 """AliLauncher by AliHashemYT. Assemble 2.62 from the delivered 2.61 payload: game263 (locks, LAN, file stores,
-smooth pointer) and eboot.bin (every Java 17 game on C2 + Parallel GC). game-c2.bin is the 2.61 file, unchanged."""
+smooth pointer), eboot.bin (every Java 17 game on C2 + Parallel GC) and game-c2.bin (relinked with the same
+platform object, so its bootstrap accepts those instances)."""
 import hashlib
 import importlib.util
 import json
@@ -34,11 +35,12 @@ def main():
     front=load('frontend253.json')
     game=load('minecraft263-game262.json')
     front262=load('frontend262.json')
-    c2=load('game-c2-261.json')
+    c2=load('game-c2-262.json')
     assert load('mega253-regression.json')['front']==bind(ROOT/'artifacts/frontend253.json')
     for row in front['sourceRecipes']+[front['jar'],game['recipe'],old['package'],c2['executable'],front262['executable']]:
         assert bind(row['path'])==row
-    assert all(v in c2['link']['command'] for v in front['replacements'].values())
+    swapped=[v for v in front['replacements'].values() if v not in c2['link']['command']]
+    assert [Path(v).name for v in swapped]==['frontend-platform.o'] and front262['platformObject']['path'] in c2['link']['command']
     out=output('alilauncher-mega262-package')
     print(out,flush=True)
     stage=out/'package'
@@ -53,7 +55,7 @@ def main():
     commands=[]
     images={}
     modules=prior['structure']['needed_modules']
-    images_info=[('eboot.bin',front262['executable'],modules),('game263.bin',game['executable'],prior['additionalNativeImages']['game263']['oelf']['needed_modules'])]
+    images_info=[('eboot.bin',front262['executable'],modules),('game-c2.bin',c2['executable'],modules),('game263.bin',game['executable'],prior['additionalNativeImages']['game263']['oelf']['needed_modules'])]
     for target,row,allowed in images_info:
         elf=Path(row['path'])
         assert bind(elf)==row
@@ -127,7 +129,7 @@ def main():
         verified.append(dict(target=rel,bytes=size,sha256=sha))
     digests={r['target']:r['sha256'] for r in verified}
     changes=[r['target'] for r in old['payloads'] if digests[r['target']]!=r['sha256']]
-    assert set(changes)=={'game263.bin','eboot.bin','sce_sys/param.sfo',
+    assert set(changes)=={'game263.bin','eboot.bin','game-c2.bin','sce_sys/param.sfo',
                           'alilauncher-build.json','c1-payload-manifest.json'},changes
     assert len(front['inputs'])==15 and len(game['preflight'])==70
     for row in front['inputs']:

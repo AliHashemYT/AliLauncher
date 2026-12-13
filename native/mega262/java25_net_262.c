@@ -34,6 +34,9 @@ extern jint fdval(JNIEnv *env, jobject fdo);
 extern jint convertReturnVal(JNIEnv *env, jint n, jboolean reading);
 extern jlong convertLongReturnVal(JNIEnv *env, jlong n, jboolean reading);
 extern jint handleSocketError(JNIEnv *env, jint errorValue);
+/* net_util_md.c (linked): on BSD, SO_REUSEADDR on a datagram socket also sets SO_REUSEPORT, and SO_SNDBUF/
+ * SO_RCVBUF are clamped. Upstream setIntOption0 uses it when mayNeedConversion is set. */
+extern int NET_SetSockOpt(int fd, int level, int opt, const void *arg, int len);
 
 /* sun.nio.ch.IOStatus */
 #define ALI_IOS_UNAVAILABLE (-2)
@@ -80,7 +83,7 @@ extern int ali262_fcntl(int, int, ...) __asm__("_fcntl");
 extern int ali262_fstatfs(int, AliStatfs *) __asm__("_fstatfs");
 extern int ali262_open(const char *, int, int) __asm__("sceKernelOpen");
 extern int ali262_close(int) __asm__("sceKernelClose");
-extern int ali262_fsync(int) __asm__("sceKernelFsync");
+extern int ali262_msync(void *, unsigned long, int) __asm__("msync"); /* libkernel POSIX: -1 + errno */
 extern int ali262_futimes(int, const AliTimeval *) __asm__("sceKernelFutimes");
 extern int ali262_utimes(const char *, const AliTimeval *) __asm__("sceKernelUtimes");
 extern long ali262_recvfrom(int, void *, unsigned long, int, void *, uint32_t *) __asm__("recvfrom");
@@ -191,7 +194,7 @@ JNIEXPORT void JNICALL
 Java_sun_nio_ch_Net_setIntOption0(JNIEnv *env, jclass clazz, jobject fdo, jboolean mayNeedConversion, jint level,
                                   jint opt, jint arg, jboolean isIPv6)
 {
-   (void)clazz; (void)mayNeedConversion; (void)isIPv6;
+   (void)clazz; (void)isIPv6;
    const int native = ali262_option(level, opt);
    unsigned char carg = (unsigned char)arg;
    AliLinger linger;
@@ -206,7 +209,10 @@ Java_sun_nio_ch_Net_setIntOption0(JNIEnv *env, jclass clazz, jobject fdo, jboole
       parg = &linger;
       arglen = sizeof(linger);
    }
-   if (ali262_setsockopt(fdval(env, fdo), level, native, parg, arglen) < 0)
+   const int fd = fdval(env, fdo);
+   const int n = mayNeedConversion ? NET_SetSockOpt(fd, level, native, parg, (int)arglen)
+                                   : ali262_setsockopt(fd, level, native, parg, arglen);
+   if (n < 0)
       JNU_ThrowByNameWithLastError(env, "java/net/SocketException", "sun.nio.ch.Net.setIntOption");
 }
 
@@ -728,14 +734,12 @@ Java_java_nio_MappedMemoryUtils_unload0(JNIEnv *env, jclass cls, jlong address, 
    (void)env; (void)cls; (void)address; (void)len;
 }
 
-/* Shared file mappings sit in the unified buffer cache; fsync of the descriptor writes them out. */
+/* As upstream (unix MappedMemoryUtils.c): msync the range. The descriptor Java passes here is the invalid one
+ * from duplicateForMapping and must not be used. FreeBSD MS_SYNC is 0 (the SDK header has the Linux value). */
 JNIEXPORT void JNICALL
 Java_java_nio_MappedMemoryUtils_force0(JNIEnv *env, jclass cls, jobject fdo, jlong address, jlong len)
 {
-   (void)cls; (void)address; (void)len;
-   const int rc = ali262_fsync(fdval(env, fdo));
-   if (rc != 0) {
-      errno = ali262_sce_errno(rc);
-      JNU_ThrowIOExceptionWithLastError(env, "msync failed");
-   }
+   (void)cls; (void)fdo;
+   if (ali262_msync((void *)(uintptr_t)address, (unsigned long)len, 0) != 0)
+      JNU_ThrowIOExceptionWithLastError(env, "msync with parameter MS_SYNC failed");
 }
