@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "creator": "AliHashemYT",
+ "version": "2.57",
+ "branch": "experimental/java25",
+ "sourceCommit": "a1435b1ca5a7befff061f1dbf8470c3315fae906",
+ "buildId": "alilauncher-mega-dev257-f97f7af0814d41fe",
+ "game263BuildId": "alilauncher-minecraft263-v257-9d51f38e9ae1ecea",
+ "delivery": {
+  "path": "/data/pkg/AliLauncher-Mega-Dev-2.57.pkg",
+  "bytes": 1299644416,
+  "sha256": "112b7ab19a63c72632cdb9d2b66e3bf363308aad813a83cf084f0dacb783cbfd",
+  "fullFTPReadback": true
+ },
+ "changedInheritedPayloads": [
+  "alilauncher-build.json",
+  "c1-payload-manifest.json",
+  "game263.bin",
+  "jre25/lib/modules",
+  "sce_sys/param.sfo"
+ ],
+ "host257": {
+  "addedClasses": [
+   "javax/sound/sampled/AudioFormat.class",
+   "javax/sound/sampled/AudioFormat$Encoding.class"
+  ],
+  "soundFormatTest": "Minecraft OpenAlUtil.audioFormatToOpenAl accepted source-built AudioFormat (mono16, stereo16, mono8).",
+  "menuTextTest256": "passed",
+  "clientJdkGate": {
+   "blocking": 0,
+   "tolerated": 51,
+   "libraryOnlyRecorded": 162
+  }
+ },
+ "physical256": "not tested; superseded by 2.57",
+ "physical257": "awaiting tests"
+}
