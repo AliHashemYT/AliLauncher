@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "creator": "AliHashemYT",
+ "version": "2.59",
+ "branch": "experimental/java25",
+ "sourceCommit": "8c36746a5e076a4e41207a55ec50c7a5e308ed25",
+ "buildId": "alilauncher-mega-dev259-9ccb4f6d49e779db",
+ "delivery": {
+  "path": "/data/pkg/AliLauncher-Mega-Dev-2.59.pkg",
+  "bytes": 1300955136,
+  "sha256": "171e13959b31c7fa5cc233f36d535bf840439d4246192df2b1dbdd98330027bf",
+  "fullFTPReadback": true
+ },
+ "changedInheritedPayloads": [
+  "alilauncher-build.json",
+  "c1-payload-manifest.json",
+  "game-c2.bin",
+  "sce_sys/param.sfo"
+ ],
+ "physical258": {
+  "game263": {
+   "run": "j25-2916312289",
+   "reached": "red Mojang screen, 133 client ticks, Vulkan RADV",
+   "failure": "VK_ERROR_DEVICE_LOST on present"
+  },
+  "c2": {
+   "run": "1797150446187838",
+   "reached": "DataFixerUpper bootstrap, ~49 s, 10 GCs; legacy verifier fix confirmed",
+   "failure": "native malloc OOM in C2 compiler (256 MiB libc heap)"
+  }
+ },
+ "physical259": "awaiting tests"
+}
