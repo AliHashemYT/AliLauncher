@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "creator": "AliHashemYT",
+ "version": "2.58",
+ "branch": "experimental/java25",
+ "sourceCommit": "479e216bf20df6bfe7184480aa2c224e1dfb7402",
+ "buildId": "alilauncher-mega-dev258-283ed027465145c0",
+ "game263BuildId": "alilauncher-minecraft263-v258-9d51f38e9ae1ecea",
+ "delivery": {
+  "path": "/data/pkg/AliLauncher-Mega-Dev-2.58.pkg",
+  "bytes": 1300365312,
+  "sha256": "9523fc361713d45e67d5011cea8d07258db856cc242419791a9195bbfcf1d36d",
+  "fullFTPReadback": true
+ },
+ "changedInheritedPayloads": [
+  "alilauncher-build.json",
+  "c1-payload-manifest.json",
+  "game-c2.bin",
+  "game263.bin",
+  "sce_sys/param.sfo"
+ ],
+ "physical257": {
+  "game263": {
+   "run": "j25-2955218747",
+   "code": 92,
+   "stage": "configure-java25",
+   "gateImage": 92,
+   "cause": "VM pinned_image_bytes 41465544 != packaged image 41525035"
+  },
+  "c2": {
+   "run": "1797145927846616",
+   "reached": "Minecraft Main invoked; Parallel GC 4 collections",
+   "exception": "java.lang.VerifyError: Could not link verifier",
+   "cause": "no static legacy verifier in C2 runtime"
+  }
+ },
+ "physical258": "awaiting tests"
+}
