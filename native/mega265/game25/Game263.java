@@ -1,0 +1,51 @@
+/* AliLauncher — created and maintained by AliHashemYT.
+ * 2.63 game25.bin entry: the generic Java 25 + SDL3 route (26.4 and later SDL3-era releases).
+ * Same class name and native methods as the 26.3 entry so the linked JNI bindings in
+ * game-graphics.o and game_main stay as they are; it ships in /app0/game25/boot.jar, never
+ * in /app0/game263/boot.jar. Version and asset index come from game25.bin, which read them from
+ * the install receipt and hash-checked every file the receipt names. */
+package org.alilauncher.port263;
+import java.nio.file.*;
+import org.ps4java.auth.LauncherAccount;
+
+public final class Game263 {
+    private static native int prepareGraphics();
+    private static native void phase(int phase);
+    static final String ASSETS="/data/ps4java/port263/content/assets";
+    private Game263(){}
+
+    public static void run(String directory)throws Throwable {
+        phase(401);
+        Path game=Path.of(directory).toAbsolutePath().normalize();
+        if(!game.toString().matches("/data/ps4java/launcher/v1/instances/i-[a-z0-9-]{1,45}/game"))throw new IllegalArgumentException("Experimental game directory rejected");
+        if(Runtime.version().feature()!=25)throw new IllegalStateException("Actual Java25 required");
+        if(!System.getProperty("os.name").equals("Orbis"))throw new IllegalStateException("This boot path requires native Orbis");
+        // game25.bin read and checked the receipt and hashed every file it names before Java started.
+        String version=System.getProperty("alilauncher.game25.version",""),index=System.getProperty("alilauncher.game25.assetIndex",""),assets=ASSETS;
+        if(!version.matches("[0-9][A-Za-z0-9._-]{0,31}")||version.contains("..")||!index.matches("[A-Za-z0-9._-]{1,32}")||index.contains(".."))throw new IllegalStateException("game25 launch values rejected");
+        if(!Files.isRegularFile(Path.of(assets,"indexes",index+".json"),LinkOption.NOFOLLOW_LINKS))throw new IllegalStateException("game25 asset index missing");
+        System.out.println("JAVA25_GAME_RUNTIME feature=25 maxHeapBytes="+Runtime.getRuntime().maxMemory()+" backend=native-vulkan mode=authenticated route=game25 version="+version+" assetIndex="+index);
+        phase(402);
+        LauncherAccount.invokeOwned(new String[]{"--version",version,"--versionType","release","--gameDir",game.toString(),"--assetsDir",assets,"--assetIndex",index,"--width","1280","--height","720","--graphicsBackend","vulkan"},arguments->{
+            phase(403);int result=prepareGraphics();if(result!=0)throw new IllegalStateException("Native Orbis graphics preparation failed: "+result);
+            phase(404);
+            // Pinned / shape-checked rewrites, defined before Minecraft loads the classes.
+            TransientBufferFix.install();
+            JnaBootstrapFix.install();
+            // 2.64: Minecraft sizes its worker pool (chunk generation and meshing) from max.bg.threads when
+            // Util first loads, which is after this point. game25.bin passes 1, the 2.55 limit that kept
+            // native pipeline compiles apart; with those compiles under a lock, 4 workers (2.65: of 6 processors) are safe.
+            if(PipelineCompileLock.install()){System.setProperty("max.bg.threads","4");System.out.println("ALI265 workers: max.bg.threads=4 of "+Runtime.getRuntime().availableProcessors()+" processors");}
+            else System.out.println("ALI264 workers: max.bg.threads stays "+System.getProperty("max.bg.threads"));
+            GameDistances.apply(game);
+            GameSampler.start();
+            // Reflect only to keep this bootstrap free of bundled game classes.
+            Class<?> main=Class.forName("net.minecraft.client.main.Main");
+            phase(405);
+            try{main.getMethod("main",String[].class).invoke(null,(Object)arguments);}
+            catch(java.lang.reflect.InvocationTargetException failure){throw failure.getCause();}
+            phase(406);
+        });
+        phase(407);
+    }
+}
