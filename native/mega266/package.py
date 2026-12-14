@@ -167,7 +167,7 @@ def main():
             sha = hashlib.sha256(entries[0x1200]).hexdigest()
         verified.append(dict(target=rel, bytes=size, sha256=sha))
     digests = {r['target']: r['sha256'] for r in verified}
-    changes = [r['target'] for r in old['payloads'] if digests[r['target']] != r['sha256']]
+    changes = [r['target'] for r in old['payloads'] if r['target'] in digests and digests[r['target']] != r['sha256']]
     assert set(changes) == {'game25.bin', 'game25/boot.jar', 'sce_sys/param.sfo', 'alilauncher-build.json', 'c1-payload-manifest.json',
                             'launcher/account-default.ini', 'launcher/registration-policy.json'}, changes
     removed = {r['target'] for r in old['payloads']} - set(digests)
