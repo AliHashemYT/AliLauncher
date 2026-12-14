@@ -41,6 +41,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--clients', default='', help="'all' or comma list of release ids")
     ap.add_argument('--libraries', action='store_true', help='also fetch LWJGL library jars')
+    ap.add_argument('--all-libraries', default='', help='comma list of versions whose every class library is fetched')
     ap.add_argument('--jobs', type=int, default=8)
     a = ap.parse_args()
 
@@ -75,6 +76,9 @@ def main():
             for lib in java_libraries(version_json(vid)):
                 if lib['name'].startswith('org.lwjgl'):
                     jobs.append((lib['url'], library_path(lib['path']), lib['sha1'], lib['size']))
+    for vid in [x for x in a.all_libraries.split(',') if x]:
+        for lib in java_libraries(version_json(vid)):
+            jobs.append((lib['url'], library_path(lib['path']), lib['sha1'], lib['size']))
     jobs = list({str(j[1]): j for j in jobs}.values())
     failed = []
 
