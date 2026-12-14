@@ -56,6 +56,12 @@ python native/mega267/package.py
 python native/mega267/deliver.py
 ```
 
+## Known side effects (from review)
+
+- Realms world upload may time out: its upload workers and its HTTP client share the 4-thread Download pool.
+- Slow or missing network can delay sounds and skins until the 5 s HTTP timeouts end. Nothing blocks the render thread.
+- No deadlock was found in the 26.4 code that uses either pool.
+
 ## Not verified
 
 These changes have not been tested on a PS4.
