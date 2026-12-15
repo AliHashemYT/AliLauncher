@@ -1,0 +1,9 @@
+"""AliLauncher by AliHashemYT. 2.69: run the unchanged 2.62 70-input game263 contract against the 2.69 package,
+writing 2.69 receipts (the 2.62 ones stay as they are)."""
+from pathlib import Path
+source=Path(__file__).resolve().parents[1]/'mega262/verify_contract.py'
+text=source.read_text(encoding='utf8')
+for a,b in (('minecraft263-extracted-contract262.json','minecraft263-extracted-contract269.json'),
+            ('minecraft263-contract262-reference.json','minecraft263-contract269-reference.json'),('game-contract262','game-contract269')):
+    assert text.count(a)==1,a;text=text.replace(a,b)
+exec(compile(text,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})
