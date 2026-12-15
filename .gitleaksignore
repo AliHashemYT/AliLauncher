@@ -4,3 +4,5 @@
 # separately pins the complete fixture blob and matching value by SHA-256.
 # No directory-wide, commit-wide, rule-wide or token-value exclusion is used.
 baae05ada3aa7d14ff3dbf71bbc9edfec41c3808:native/launcher-v250/services/RuntimeRecoveryReference.java:jwt:19
+# Reviewed made-up mod file name (MODPROJ-mod1.jar) in the 2.69 service test, not a key.
+8e01dcee446c4869447fe02b6477b42b5595a306:native/mega269/front/test/Services269.java:generic-api-key:48
