@@ -112,7 +112,7 @@ def main():
         (fdir / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, fdir / rel)
     pins = (HERE / 'game25/FabricPins.java').read_text(encoding='utf8')
-    assert all(f'{{"{rel}", "{sha}"' in pins for rel, sha in fabric['files'].items()) and pins.count('{"lib/') + pins.count('{"mods/') == len(fabric['files'])
+    assert all(f'{{"{rel}", "{sha}"' in pins for rel, sha in fabric['files'].items()) and set(re.findall(r'\{"((?:lib|mods)/[^"]+)"', pins)) - {'mods/alilauncher-controller-1.0.0.jar'} == set(fabric['files'])  # 1.0.0: the 2.69 link, only known so it can be replaced
     # New data folders: the generic Java 17 route, the small 1.20.1 mod set, the rules for new versions and Mojang's list.
     extra = {rel: Path(row['path']) for rel, row in generic['files'].items()}
     extra.update({smooth['packagePath'] + '/' + rel: Path(smooth['stage']) / rel for rel in smooth['files']})
