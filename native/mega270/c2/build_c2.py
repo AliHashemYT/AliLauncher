@@ -120,8 +120,14 @@ def main():
         at = next(i for i, a in enumerate(link) if Path(a).name == 'frontend-ui.o') + 1
         for new in front['added']:
             assert bind(new) == front['objects'][Path(new).name]
-            if Path(new).name not in [Path(a).name for a in link]:
+            mine = [a for a in link if Path(a).name == Path(new).name]
+            assert len(mine) <= 1, mine
+            if mine:  # added by the 2.69 frontend already
+                link[link.index(mine[0])] = new
+                swapped[mine[0]] = new
+            else:
                 link.insert(at, new)
+    assert stub or not [a for a in link if 'alilauncher-frontend269' in a]
     game, requests = game_objects(out, link, steps)
     for a, b in game.items():
         assert link.count(a) == 1, a

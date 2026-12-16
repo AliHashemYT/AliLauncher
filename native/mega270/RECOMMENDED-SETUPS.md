@@ -27,7 +27,7 @@ The first start of a version downloads it from Mojang, so you need internet and 
 - AliLauncher looks for newer versions once a day and adds them by itself.
 - If a game fails to start twice with new mods, it goes back to the ones that worked.
 - A mod that you removed or turned off stays away. Mods that you added are never touched.
-- Turn it off for one game: Options for this game, Keep Sodium and controller up to date.
+- Turn it off for one game: Options for this game, Update mods by itself.
 - 1.20.1 always keeps its own versions, because newer Sodium loses the PS4 memory fixes.
 - Games that you made before 2.70 keep all their mods.
 
