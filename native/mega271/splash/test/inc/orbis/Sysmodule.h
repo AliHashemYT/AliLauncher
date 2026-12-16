@@ -1,0 +1,1 @@
+enum{ORBIS_SYSMODULE_INTERNAL_VIDEO_OUT=0};int32_t sceSysmoduleLoadModuleInternal(uint32_t);

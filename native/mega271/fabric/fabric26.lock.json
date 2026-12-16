@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build": "2.71",
+  "minecraft": "26.4",
+  "patchedLoader": "fabric-loader-0.20.1+alilauncher.1.jar",
+  "sources": {
+    "libraries": "https://meta.fabricmc.net/v2/versions/loader/26.4/0.20.1/profile/json (files from https://maven.fabricmc.net/, sha1/sha256/sha512 checked)",
+    "mods": "https://api.modrinth.com/v2 (newest release for 26.4 + fabric, sha512 checked)"
+  },
+  "libraries": [
+    {"dir": "libs", "file": "fabric-loader-0.20.1.jar", "sha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad"},
+    {"dir": "libs", "file": "sponge-mixin-0.17.5+mixin.0.8.7.jar", "sha256": "03f0065023bfc3045d71bfb99872451d9ad5a0800a5a0dac34ab8c7d5c134f5d"},
+    {"dir": "libs", "file": "asm-9.10.1.jar", "sha256": "ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb"},
+    {"dir": "libs", "file": "asm-analysis-9.10.1.jar", "sha256": "dede75a21306b65974ecd8f87114ff6970f09fb794157a4ca09ab25c888c2bfc"},
+    {"dir": "libs", "file": "asm-commons-9.10.1.jar", "sha256": "6d0abefb7cbf972ea16edb37ec14835372505063a45f976ab7ea889ed9497895"},
+    {"dir": "libs", "file": "asm-tree-9.10.1.jar", "sha256": "3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b"},
+    {"dir": "libs", "file": "asm-util-9.10.1.jar", "sha256": "1bb99d091fba2597dc6d51193e9bbcf0d8447e7ed96bd8f0198b18152f09655c"}
+  ],
+  "mods": [
+    {"dir": "mods", "file": "fabric-api-0.169.4+26.4.jar", "sha256": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7"},
+    {"dir": "mods", "file": "sodium-fabric-0.9.4+mc26.4.jar", "sha256": "bc0ba7ee823b83b141064d7cc6a6c4ad1c364675ca9004d0bfa39dcb3e1004ce"},
+    {"dir": "mods", "file": "yet_another_config_lib_v3-3.9.12+26.4-fabric.jar", "sha256": "d7e29f1f9608f2d2a3c40e95e98e921d12d03959c77850f78da8f4255506b461", "role": "optional"},
+    {"dir": "mods", "file": "controlify-4.1.0+mc26.4-universal.jar", "sha256": "e9c2b2bd9367f9e46f497adf139331bf7a3cfb958c0fff4bbe51c5c877ea4e1c", "role": "optional"}
+  ],
+  "link": {"dir": "G:/OrbisCraft-Builds/controller270/mod", "file": "alilauncher-controller-1.1.0.jar", "sha256": "f1881a8e72ee3cd3a1891235d97e2b2a9f3302a278b59e8bcfca635e929d58be"},
+  "olderLinks": [{"file": "alilauncher-controller-1.0.0.jar", "sha256": "f28831ba73dc0a5e2e96212145bf69f1cd73a885b6117baa973aa86654c35f6b"}]
+}
