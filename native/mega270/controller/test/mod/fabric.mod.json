@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"ali269padtest","version":"1.0.0","name":"AliLauncher pad test (PC only)","environment":"client","entrypoints":{"client":["ali269test.PadTest"]},"depends":{"controlify":"*"}}

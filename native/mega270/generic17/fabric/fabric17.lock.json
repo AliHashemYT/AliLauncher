@@ -1,0 +1,73 @@
+{
+ "schema": 1,
+ "about": "AliLauncher by AliHashemYT. 2.70: upstream Fabric files for Minecraft 1.14 to 1.20.4 (maven.fabricmc.net), checked by build_generic17.py",
+ "patchedLoader": "fabric-loader-0.20.1+alilauncher.17.jar",
+ "patchedSha256": "632c6da3dfdd28695e0177f81d44671458c028e2ec27f50b6e4b7700afb7a900",
+ "libraries": [
+  {
+   "dir": "libs",
+   "file": "fabric-loader-0.20.1.jar",
+   "sha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad"
+  },
+  {
+   "dir": "libs",
+   "file": "sponge-mixin-0.17.5+mixin.0.8.7.jar",
+   "sha256": "03f0065023bfc3045d71bfb99872451d9ad5a0800a5a0dac34ab8c7d5c134f5d"
+  },
+  {
+   "dir": "libs",
+   "file": "asm-9.10.1.jar",
+   "sha256": "ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb"
+  },
+  {
+   "dir": "libs",
+   "file": "asm-analysis-9.10.1.jar",
+   "sha256": "dede75a21306b65974ecd8f87114ff6970f09fb794157a4ca09ab25c888c2bfc"
+  },
+  {
+   "dir": "libs",
+   "file": "asm-commons-9.10.1.jar",
+   "sha256": "6d0abefb7cbf972ea16edb37ec14835372505063a45f976ab7ea889ed9497895"
+  },
+  {
+   "dir": "libs",
+   "file": "asm-tree-9.10.1.jar",
+   "sha256": "3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b"
+  },
+  {
+   "dir": "libs",
+   "file": "asm-util-9.10.1.jar",
+   "sha256": "1bb99d091fba2597dc6d51193e9bbcf0d8447e7ed96bd8f0198b18152f09655c"
+  }
+ ],
+ "intermediary": {
+  "1.14": "c33b213dc5bf826430f071bfc3d8c2f4a22ab5e284628fb6eb51174c9bab723a",
+  "1.14.1": "dba29df6bee6a55390d5dd3754397048456d0037fdefbb921bbf157da9f95fb8",
+  "1.14.2": "d870d315d71bd344f56f27a91dd855e63bf5f05f45124081917224520b1476a6",
+  "1.14.3": "22fa72b7c4d6e55d2c04e5d713995fcc9d0798e352b1348e16072673baec24ce",
+  "1.14.4": "4a04f2966028194e33a45f0ca89b15d4595ecde4f0ac5e845aec46e7f7f3a44f",
+  "1.15": "5c8cc27b721109079f7cf146e74109f75e700896b9d2cddd7f511fdaec678499",
+  "1.15.1": "653fa940ff9f075cf1f83af04f92d51342735d10e93c2f630565ae505d69f1a9",
+  "1.15.2": "39733282ac7ea8010506abbec1c143522a812cde1cd4903a0d8b88ced9f64205",
+  "1.16": "a1c5ecde1a86c89a6d653dd8fd18ea840592609decfb242ce6921d3d2742b1b9",
+  "1.16.1": "11a04e6faa68d9b9ac5c499e6382e0223b83ee95635a07b9b190ea0ac4b20df6",
+  "1.16.2": "c34780e171797f21ecd17a5c28c9670fbafc34da8c80c3da7ba65547f0c1c941",
+  "1.16.3": "e26cf0c4a32e0555b0a5494d556951cc545ecd7c4d822c7e57fb5673a22624ad",
+  "1.16.4": "d973debe0878c33c06393d896c8c1905121166e02b77ab85b54c50e896ea9e33",
+  "1.16.5": "81ce6ae1ac18393416227a0afb805b1923b88a3aed308966ccc3f1badf61d4e2",
+  "1.17": "87da075b93bfdaa21d5d09b980d468d25a808c59a79b2a12030a71e3c79639ec",
+  "1.17.1": "5e2c014969682e99b5d0b79c8f2eeb7ae204703e3f51c7cc2d6b19f548647080",
+  "1.18": "d25ddef8d9bccd87857e8f59897d42097a9b4cc04cba126c2c0125df36fe4ac2",
+  "1.18.1": "290af99ea3d9d2c1cd0dfeb3620f521b7de655bcd2474ca1b13bdafdd513dfe5",
+  "1.18.2": "c81ff5f544881baa84eb5b04720805bb9fed40494715688fc881655cdf4b352e",
+  "1.19": "38a68bc3395ee20e602d8cefdb1900310dead225fde16a95e4d7faf58b15684d",
+  "1.19.1": "4a50aa4d904d59258581c2907c914dd336a33167af4b10b03aaf73aa51cfc620",
+  "1.19.2": "a98525d120f1fca94c224253ebf6f0206a0e401f1797139c40977cc6bdf58e07",
+  "1.19.3": "ae08eb459342986c4af0dc664e7224710105c57c19b4d9e693cb436afc30c658",
+  "1.19.4": "c18dfa919ef8539a679682be9db2534c7cea95ec841b5dc488625aa03be05b36",
+  "1.20": "297816a8f98570a5f502a530fb6af121a1725835a02c09baeeff8d5ac3fe24cd",
+  "1.20.2": "eb7292226a6a3c07e3545898ee463f7990eb6c840a5971a8a5e73804c84d7e67",
+  "1.20.3": "716a6dee722d5db2f086a6d1640c903499621eb688c389e53f5742d99bc5fcc4",
+  "1.20.4": "e02f1f4f81d05de83bb253e2d75d78335c19edee803e34fc6eb4e834baaf8b46"
+ }
+}

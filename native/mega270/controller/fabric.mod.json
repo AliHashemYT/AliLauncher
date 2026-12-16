@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "alilauncher-controller",
+  "version": "1.1.0",
+  "name": "AliLauncher Controller Link",
+  "description": "Connects the PS4 controller to Controlify through Minecraft's own SDL3.",
+  "authors": ["AliHashemYT"],
+  "environment": "client",
+  "entrypoints": { "preLaunch": ["com.alihashemyt.padlink.PadDefaults"] },
+  "depends": { "minecraft": ">=26.4- <26.5-" }
+}
