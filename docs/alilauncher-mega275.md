@@ -30,5 +30,6 @@ at 1920x1080. 26.4 has not run with the new graphics driver yet.
 
 ## Checks
 
-On the PC: the module list as above, the launcher screens and services (the suites of 2.74 and new ones), both 26.x programs pin
+On the PC: the module list as above, real 26.4 with Fabric, Sodium and Controlify on the list and classes of the new image (41
+checks, `native/mega275-check`), the launcher screens and services (the suites of 2.74 and new ones), both 26.x programs pin
 the new image, and the package checks of 2.74. Not yet run on a PS4: 2.75 itself.
