@@ -90,7 +90,7 @@ def main():
                                     converted=v.validate_self(cdest, coelf, True, bytes.fromhex(auth)), imports=v25.validate_oelf(coelf, set(modules)))
     # The launcher jar with the service fixes; session.o in both binaries pins it.
     jar = stage / 'runtime/ps4-real-minecraft-launch.jar'
-    assert bind(jar)['sha256'] == front['baseJar']['sha256']
+    assert bind(jar)['sha256'] == load('frontend269.json')['jar']['sha256']
     jar.chmod(0o666)
     shutil.copyfile(front['jar']['path'], jar)
     assert all(front['jar']['sha256'].encode() in Path(r['path']).read_bytes() for r in (front['executable'], c2['executable']))
