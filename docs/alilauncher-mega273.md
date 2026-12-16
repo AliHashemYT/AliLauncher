@@ -23,5 +23,6 @@ On a PC, with the PS4's set of Java classes:
 - Minecraft 1.20.1 with a pack that ran under launcher 2.15 (BBS 2.7, Fabric API 0.92.12, Sodium 0.5.13): all 60 mods load
   with today's start code, and 7391 game classes load with the changes those mods make to them. 12 classes do not: they need
   parts of Java for macOS and for Java's own profiler, also without mods.
+- The same check passes for Fabulously Optimized 5.2.8 (49 mod files), with one optional link to a mod that is not in the pack.
 
 **2.73 has not run on a PS4 yet.** The BBS pack has not run there with the C2 compiler, which replaced C1 in 2.62.
