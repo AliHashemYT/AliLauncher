@@ -15,7 +15,7 @@ once = older.once
 OLD_COMPILER = {'game25': '"-XX:CICompilerCount=2","-XX:-UseDynamicNumberOfCompilerThreads","-XX:CompileThreshold=500","-XX:C1MaxInlineSize=70","-XX:C1MaxInlineLevel=12","-XX:C1InlineStackLimit=10"',
                 'game263': '"-XX:CICompilerCount=2","-XX:CompileThreshold=500"'}
 CODE = '"-XX:ReservedCodeCacheSize=96m",'
-NEW_COMPILER = '"-XX:CICompilerCount=3","-XX:-UseDynamicNumberOfCompilerThreads","-XX:ReservedCodeCacheSize=128m","-XX:CompilerThreadStackSize=2048"'
+NEW_COMPILER = '"-XX:CICompilerCount=3","-XX:-UseDynamicNumberOfCompilerThreads","-XX:ReservedCodeCacheSize=128m","-XX:CompilerThreadStackSize=2048","-XX:CompileCommand=quiet","-XX:CompileCommand=exclude,*::<clinit>"' # 2.72: C2 ran out of memory in Blocks.<clinit>; they run once
 OPTIONS = 'JavaVMOption options[48]={};static_assert(sizeof(strings)/sizeof(strings[0])+5<=sizeof(options)/sizeof(options[0]),"VM option capacity");size_t count=0;for(auto s:strings)options[count++].optionString=const_cast<char*>(s);\n'
 
 
@@ -96,7 +96,7 @@ def build(out, name, receipt, vm, steps):
     c[c.index('-c') + 1], c[c.index('-o') + 1] = str(source), str(top / 'java25_compilation.o'); steps.append(run(c, top, 'compile-java25-compilation')); swap(link, next(a for a in link if a.endswith('java25_compilation.o')), top / 'java25_compilation.o')
     c[c.index('-c') + 1], c[c.index('-o') + 1] = str(HERE / 'java25c2/numa.cpp'), str(top / 'numa.o'); steps.append(run(c, top, 'compile-numa')); link.insert(link.index(str(top / 'java25_compilation.o')), str(top / 'numa.o'))
     elf = top / f'{name}.elf'; swap(link, base['executable']['path'], elf); steps.append(run(link, top, 'link-' + name)); data = elf.read_bytes()
-    for need in (identity, 'optimizing-compiler', '-XX:TieredStopAtLevel=1', '-XX:ReservedCodeCacheSize=128m', 'alilauncher-screen.ini', 'C2 CompilerThread', vm_image()): assert need.encode() in data, need
+    for need in (identity, 'optimizing-compiler', '-XX:TieredStopAtLevel=1', '-XX:ReservedCodeCacheSize=128m', 'alilauncher-screen.ini', '-XX:CompileCommand=exclude,*::<clinit>', 'C2 CompilerThread', vm_image()): assert need.encode() in data, need
     assert base['buildId'].encode() not in data
     old, new = r['symbols'](base['executable']['path'], top, name + '-symbols-before'), r['symbols'](elf, top, name + '-symbols')
     allowed = lambda n: n.startswith(('_Z', '__cxx_global_var_init', '_GLOBAL__')) # names inside the C++ of the VM
