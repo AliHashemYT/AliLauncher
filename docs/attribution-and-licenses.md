@@ -36,7 +36,7 @@ files are six-line original test fixtures, not decompiled game sources. They
 are never packaged as replacement Minecraft implementations.
 
 Minecraft/OptiFine JARs, assets, user worlds, downloaded mod binaries, firmware
-modules and PKGs are excluded. A public release needs a component-by-component
-redistribution/source audit; this private source backup is not that clearance.
+modules and PKGs are excluded from Git. What the released package contains, and
+under which licences, is listed in THIRD_PARTY_NOTICES.md.
 
 See [CREDITS.md](../CREDITS.md) and [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).

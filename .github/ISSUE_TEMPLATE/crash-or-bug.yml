@@ -1,0 +1,40 @@
+name: Crash or bug
+description: A game closed, froze or did something wrong
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tip: in AliLauncher, Settings, **Report the last crash** fills this in for you.
+        Do not post your email, login codes or account files. Everybody can read this page.
+  - type: input
+    id: launcher
+    attributes:
+      label: AliLauncher version
+      placeholder: "2.82"
+    validations:
+      required: true
+  - type: input
+    id: console
+    attributes:
+      label: PS4 model and firmware
+      placeholder: "Base PS4, 11.00"
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Minecraft version, and mods or modpack
+      placeholder: "26.4 with Sodium and shaders"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what were you doing?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Crash text, if you have it
+      render: text

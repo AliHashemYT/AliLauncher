@@ -37,6 +37,10 @@ relicense third-party or derived components.
   contributors: mod-loading infrastructure and APIs.
 - **Fabulously Optimized**, **Controlify** and individual mod authors: their
   authentic modpack/mods. Compatibility does not transfer their authorship.
+- **Complementary Reimagined** by Complementary Development (<https://www.complementary.dev>):
+  the shader pack AliLauncher offers. It is downloaded unchanged from Modrinth and is not
+  part of the package.
+- **Sodium** and **Iris** and their contributors: the renderer and shader mods.
 - **Prism Launcher** and **Bandit Launcher**: architectural/reference research;
   no claim of endorsement or permission to reuse their authentication identity.
 - Font and artwork authors retain their supplied licenses; see the component
@@ -46,8 +50,7 @@ Minecraft is developed by Mojang/Microsoft. Minecraft client JARs, assets,
 OptiFine and user worlds are not included in this source repository. Official
 downloads and legitimate entitlement checks remain separate requirements.
 
-See [third-party notices](THIRD_PARTY_NOTICES.md). This private development
-repository is not a public binary release or a completed license clearance.
+See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 Experimental26.3 shader and memory dependencies have additional upstream credits
 in [the native26.3 attribution record](docs/minecraft263-upstream.md).

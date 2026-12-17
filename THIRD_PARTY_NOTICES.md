@@ -1,5 +1,30 @@
 # Dependency notices
 
+## What the AliLauncher package contains
+
+Each part keeps its own licence. Where a licence asks for the source, it is in the package under `sources/`, at the address named here, or on the releases page.
+
+| Part | Licence | Source |
+|---|---|---|
+| OpenJDK 17 (BSD port) with PS4 changes | GPL-2.0 with Classpath Exception where marked | `sources/java/` in the package; newer changes in `sources/` and in this repository |
+| OpenJDK 25 (FreeBSD port, commit `2ec605459248a1a1414271800a5af2431cd2dabe`) | GPL-2.0 with Classpath Exception where marked | `openjdk25-freebsd-source.tar.gz` on the releases page, <https://github.com/freebsd/openjdk>; changes in this repository and in `sources/` |
+| Mesa (Zink, RADV) with the PS4 port | MIT and others, see its licence file | Archive in `sources/` |
+| SDL 3, GLFW, zlib | zlib | `sources/`, <https://github.com/libsdl-org/SDL> |
+| LWJGL 2 and 3 | BSD-3-Clause | `sources/java/`, <https://github.com/LWJGL/lwjgl3> |
+| libffi | MIT | `sources/java/` |
+| Fabric Loader, Fabric API | Apache-2.0 | <https://github.com/FabricMC>; loader changes in this repository |
+| Mixin, ASM | MIT, BSD-3-Clause | <https://github.com/FabricMC/Mixin>, <https://gitlab.ow2.org/asm/asm> |
+| Controlify, YetAnotherConfigLib | LGPL-3.0-or-later | <https://github.com/isXander> |
+| Sodium for 1.20.1, Lithium | LGPL-3.0 | <https://github.com/CaffeineMC> |
+| Sodium for 26.4 | PolyForm Shield 1.0.0: <https://polyformproject.org/licenses/shield/1.0.0> | <https://github.com/CaffeineMC/sodium> |
+| FerriteCore | MIT | <https://github.com/malte0811/FerriteCore> |
+| Java libraries Minecraft uses (Guava, Netty, Log4j, Gson, ICU4J, JOML and others) | Apache-2.0, MIT, Unicode and others, inside each JAR | The projects themselves |
+| Barlow font | OFL-1.1 | `launcher/OFL.txt` in the package |
+
+Not in the package, downloaded by the console: Minecraft itself, Iris, Complementary Reimagined, Fabulously Optimized and everything from **+ Add more**.
+
+## Older detailed notes
+
 The project license covers original launcher, diagnostic and controller-mod sources. Dependencies and downloaded game content retain their own licenses and terms. The independent implementation includes no Bandit Launcher source or branding.
 
 Dependency source/package locations and bundled notices:
