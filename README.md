@@ -33,7 +33,7 @@ Updating: install the new PKG over the old one. Games, worlds and the login stay
 | 26.4 with Sodium, controller support and Iris | Played on a PS4 |
 | 1.20.1, plain, with Sodium and controller support, or with Fabulously Optimized | Played on a PS4 |
 | 1.8.9, plain or Forge | Played on a PS4 with earlier versions of the launcher |
-| 26.3 | Started on a PS4, had problems there; experimental |
+| 26.3 | Cannot be downloaded on a new PS4 at the moment; use 26.4 |
 | 1.13 to 1.20.4, the rest | Experimental: checked on a PC, not version by version on a PS4 |
 | 1.20.5 to 26.2, and before 1.13 except 1.8.9 | Listed, cannot start yet |
 

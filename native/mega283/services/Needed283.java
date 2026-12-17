@@ -7,7 +7,8 @@ import java.util.stream.*;
 import org.ps4java.auth.AccountSession;
 
 /** AliLauncher, created and maintained by AliHashemYT. 2.83 on the PC: the sign-in of a new PS4 downloads nothing, and the real
- * files of 1.20.1 and 26.3 come from Mojang when they are asked for. usage: folder, package files. */
+ * files of 1.20.1 and 26.3 come from Mojang when they are asked for. usage: folder, package files, versions.
+ * 26.3 is not in the usual list: Mojang changed its description in December 2026 and the launcher refuses one it does not know. */
 public final class Needed283 {
     static int checks; static Path root;
     static void check(boolean ok, String what) { checks++; if (!ok) throw new AssertionError(what); }
@@ -41,9 +42,11 @@ public final class Needed283 {
         for (Map.Entry<String, Step> s : steps().entrySet()) { game("i-x", s.getKey()); String said = outcome(s.getValue()); check(!said.startsWith("nothing"), s.getKey() + " has a game: " + said); for (Map.Entry<String, Step> t : steps().entrySet()) if (t != s && !t.getKey().equals(s.getKey())) check(outcome(t.getValue()).equals("nothing[]"), "only that one"); }
         VersionCatalog.owned = () -> false; for (String v : new String[]{"1.20.1", "26.3", "26.4"}) try { job("game.install", v); throw new AssertionError("no account"); } catch (IOException e) { check(e.getMessage().startsWith("Sign in"), e.getMessage()); }
         VersionCatalog.owned = () -> true;
-        for (String v : new String[]{"1.20.1", "26.3", "26.4"}) { job("game.install", v); long n = files(); job("game.install", v); check(files() <= n + 4, "again: nothing new"); }
+        List<String> wanted = Arrays.asList(a[2].split(",")); for (String v : wanted) { job("game.install", v); long n = files(); job("game.install", v); check(files() <= n + 4, "again: nothing new"); }
+        if (wanted.contains("26.4")) check(Files.isRegularFile(Places.PORT25.resolve("versions/26.4/game25-receipt.ini")) && Official25Install.installed("26.4", true), "26.4");
+        if (wanted.contains("26.3")) check(Files.isRegularFile(Places.ASSETS25.resolveSibling("installed.json")), "26.3");
+        if (!wanted.contains("1.20.1")) { System.out.println("NEEDED283_PASSED " + checks); return; }
         check(Files.size(root.resolve("shared/1.20.1/launch.properties")) > 1000 && Files.size(root.resolve("shared/1.20.1/minecraft-1.20.1-orbis-official.jar")) > 20000000, "1.20.1"); OfficialGameInstall.verify(root);
-        check(Files.isRegularFile(Places.ASSETS25.resolveSibling("installed.json")) && Files.isRegularFile(Places.PORT25.resolve("versions/26.4/game25-receipt.ini")), "26.x");
         // A damaged file is repaired by the same button.
         Path jar; try (Stream<Path> s = Files.walk(root.resolve("shared/libraries"))) { jar = s.filter(p -> p.toString().endsWith(".jar")).findFirst().get(); } byte[] good = Files.readAllBytes(jar); Files.write(jar, new byte[]{1}); job("game.install", "1.20.1"); check(Arrays.equals(good, Files.readAllBytes(jar)), "repaired");
         System.out.println("NEEDED283_PASSED " + checks);

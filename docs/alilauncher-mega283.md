@@ -10,4 +10,5 @@ Created and maintained by AliHashemYT. The release build for a PS4 that never ha
 - **First page.** Without any game the launcher opens New Game.
 - The number of the Microsoft app is only in the one file of the package the sign-in reads.
 
-Both 26.x programs are those of 2.81. Checked on a PC, with the real downloads of 1.20.1, 26.3 and 26.4. See the release notes for what was tried on a PS4.
+Both 26.x programs are those of 2.81. Checked on a PC, with the real downloads of 1.20.1 and 26.4.
+26.3 cannot be downloaded at the moment: Mojang changed its description and the launcher only accepts the one it was checked with. See the release notes for what was tried on a PS4.

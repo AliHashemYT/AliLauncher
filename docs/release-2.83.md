@@ -24,6 +24,7 @@ Updating keeps your games, worlds and login.
 
 - BSL shaders closed 26.4 on the PS4. Use Complementary.
 - Changing shader packs while playing can fill the memory of the PS4.
+- 26.3 cannot be downloaded on a new PS4 at the moment, because Mojang changed its files. Pick 26.4.
 - 1.20.5 to 26.2 are listed and cannot start yet.
 - 2.83 itself was checked on a PC. The last versions played on a PS4 are 2.79 (Fabulously Optimized) and 2.80 (26.4).
 
