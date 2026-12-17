@@ -16,10 +16,13 @@ Creator: [AliHashemYT on YouTube](https://www.youtube.com/@AliHashemYT).
 
 ## Install
 
-1. Download the PKG from the [releases page](https://github.com/AliHashemYT/AliLauncher/releases) and compare its SHA-256 with `SHA256SUMS.txt`.
-2. Copy it to the PS4 (USB stick in exFAT, or FTP) and install it with your package installer.
-3. Open AliLauncher, choose Account and sign in by scanning the code with your phone.
-4. Choose New Game, pick a version and play. The first start downloads the game and takes a while.
+1. Download the PKG from the [releases page](https://github.com/AliHashemYT/AliLauncher/releases) and put it on a USB stick (exFAT).
+2. Turn your jailbreak on, plug the stick into the PS4 and install the PKG with your package installer.
+3. Open AliLauncher. Scan the code with your phone and sign in with the Microsoft account that owns Minecraft.
+4. Pick the first Minecraft in the list and give it a name. It downloads once, which takes a while. Leave the PS4 on.
+5. Press PLAY.
+
+To check the download, compare its SHA-256 with `SHA256SUMS.txt`.
 
 Updating: install the new PKG over the old one. Games, worlds and the login stay. Make a backup of worlds you care about anyway.
 

@@ -2,7 +2,14 @@
 
 AliLauncher, created and maintained by AliHashemYT. Every version has its own notes in [`docs/`](docs).
 
-## 2.82: first release candidate
+## 2.83
+
+- Signing in works on a PS4 that never had AliLauncher. 2.82 and older needed a folder that only existed on the test console.
+- The menu opens right after signing in. Only the Minecraft you pick is downloaded, with one progress number for all of it.
+- The first page for a new player is New Game, with the best choice on top.
+- Sign-in problems say in plain words what is wrong and what to do.
+
+## 2.82
 
 - Complementary Reimagined takes the place of BSL as the shader pack that is added by itself. It comes from Modrinth, on its lowest settings, and is off
   until you turn it on.
