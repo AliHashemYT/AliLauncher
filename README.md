@@ -159,6 +159,15 @@ It was made and tested on a base PS4 on firmware 11.00. Other consoles and firmw
 You sign in on your own phone, on Microsoft's own page. AliLauncher never sees your password.
 </details>
 
+## 🤖 A note on AI
+
+Let's be honest: a lot of this was made with AI. Yes, it's AI slop, and I know some people hate that. So do I. I hate AI slop. But
+getting real Java Minecraft to run on a PS4 is a huge job, and for one person it was impossible without it. I test it on a real PS4 myself,
+and the games marked ✅ above really run there. If you find something broken, [open an issue](https://github.com/AliHashemYT/AliLauncher/issues/new/choose)
+and I'll fix it.
+
+— AliHashemYT
+
 ## 🧑‍💻 Source code
 
 The newest sources are in `native/mega*`, one folder per version, with notes in [`docs/`](docs). See the [changelog](CHANGELOG.md) and the
