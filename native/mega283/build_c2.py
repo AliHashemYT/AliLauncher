@@ -39,7 +39,7 @@ r = recipe('build_games.py', [("load('game-c2-273.json'), load('frontend274.json
     ("    driver(link, 'opengl'); left", "    bootstrap278(link, out, steps); screen283(link, out, steps); driver(link, 'opengl'); left"),
     # Other button texts: the compiler makes other copies of the string helpers of the C++ library and keeps ali_title apart.
     ("    assert not a - b and", "    assert not a - b - {'__vm_wait'} and"), # an empty function next to the old mremap
-    (r"|^\$|^\.L', n)", r"|^\$|^\.L|^_ZNSt3__1(4pair|pl)', n)"), ("'ali_notice', 'ali_qr', 'ALI_'", "'ali_notice', 'ali_qr', 'ali_title', 'ali_get_files', 'lc_files_here', 'AuthScreen', 'serviceThreadPvE7faultFd', 'ALI_', 'ali_screen', 'screen', 'ali_game_size'")])
+    (r"|^\$|^\.L', n)", r"|^\$|^\.L|^_ZNSt3__1(4pair|pl)', n)"), ("'ali_notice', 'ali_qr', 'ALI_'", "'ali_notice', 'ali_qr', 'ali_title', 'ali_get_files', 'lc_files_here', 'ali_mods_first', 'AuthScreen', 'serviceThreadPvE7faultFd', 'ALI_', 'ali_screen', 'screen', 'ali_game_size'")])
 sys.path[:0] = [str(Path(__file__).resolve().parent / 'native')]
 import screen17 # after the recipe: both load a common.py
 r['bootstrap278'] = bootstrap

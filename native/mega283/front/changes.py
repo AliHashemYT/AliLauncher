@@ -176,6 +176,16 @@ GET_FILES = r"""void ali_get_files(LcUi&u,const LcStore&s){ // the Minecraft of 
  const std::string version=s.items[u.selected].minecraft;lc_navigate(u,s,4);ali_request(u,"game.install",s,"\"version\":"+quote(version)+",\"play\":1");
  u.serviceTitle="Getting Minecraft "+version;u.serviceMessage="Looking what is needed...";u.message="Only needed once for each version. Leave the PS4 on. You can stop and go on later.";
 }
+// A game that was never played gets its mods (Sodium, the controller mod, Iris and the shaders) before its first start, not after it.
+// Asked once per game while AliLauncher runs: without internet, or when it fails, PLAY starts the game with the mods of the package.
+bool ali_mods_first(LcUi&u,const LcStore&s){
+ static std::vector<std::string> asked;const LcInstance&i=s.items[u.selected];
+ if(u.serviceBusy||i.lastPlayed||!ali_auto_mods(i))return false;
+ const std::string id=i.id;for(const std::string&a:asked)if(a==id)return false;
+ FILE*f=fopen((std::string(s.root)+"/instances/"+id+"/auto-mods.ini").c_str(),"rb");if(f){fclose(f);return false;}
+ asked.push_back(id);ali_request(u,"mods.auto",s,"\"quiet\":false");
+ u.serviceTitle="Getting Sodium, the controller mod and shaders";u.serviceMessage="Looking for mods that fit...";u.message="Only once, before the first start of a new game.";return true;
+}
 """
 
 
@@ -189,9 +199,9 @@ def first_time(tree, change):
            (' if(action=="game.install"&&!outcome){ // the files', ' if(action=="game.install"&&!outcome&&field(lastRequest,"play")=="1"){ // PLAY waits on the page of the game\n  u.serviceMessage.clear();u.message="Minecraft is here now. Open your game and press X on PLAY.";if(u.tab==4&&!u.modal)u.openGame=field(lastRequest,"instanceId");return true;}\n if(action=="game.install"&&!outcome){ // the files'))
     change('store271.inc', ('// What the screens need to know about a game, read once per reload.\n', FILES_HERE))
     change('store.h', ('int lc_legacy189_ready(int forge=0);', 'int lc_legacy189_ready(int forge=0);\nint lc_files_here(const LcInstance*); // 0: its Minecraft must be downloaded first'))
-    change('ui.h', ('int ali_menu_tab(const LcUi&', 'void ali_get_files(LcUi&,const LcStore&);\nint ali_menu_tab(const LcUi&'))
+    change('ui.h', ('int ali_menu_tab(const LcUi&', 'void ali_get_files(LcUi&,const LcStore&);\nbool ali_mods_first(LcUi&,const LcStore&);\nint ali_menu_tab(const LcUi&'))
     change('ali_actions.cpp', ('void ali_usb_list(LcUi&u,const LcStore&s,const std::string&path){\n', GET_FILES + 'void ali_usb_list(LcUi&u,const LcStore&s,const std::string&path){\n'))
-    change('ui.cpp', ('then press Play. See Downloads.";return 0;}\n', 'then press Play. See Downloads.";return 0;}\n  if(!lc_files_here(&s.items[u.selected])){ali_get_files(u,s);return 0;}\n'))
+    change('ui.cpp', ('then press Play. See Downloads.";return 0;}\n', 'then press Play. See Downloads.";return 0;}\n  if(!lc_files_here(&s.items[u.selected])){ali_get_files(u,s);return 0;}\n  if(ali_mods_first(u,s))return 0;\n'))
     change('platform.cpp',
            ('?"You are not signed in yet (error "+std::to_string(account)+"). Press X to try again.":"The launcher could not start its sign-in (error "+std::to_string(account)+"). Restart AliLauncher.";}',
             '?"You are not signed in yet. Press X to sign in with your phone.":"The sign-in could not start (error "+std::to_string(account)+"). Close AliLauncher and open it again.";}\n'
