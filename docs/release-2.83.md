@@ -4,6 +4,14 @@ Minecraft: Java Edition on a jailbroken PS4, made by AliHashemYT. You need your 
 
 **Made for a base PS4 on firmware 11.00. Other consoles and firmware versions were not tried.**
 
+## What's new in 2.83
+
+- Signing in works on a PS4 that never had AliLauncher.
+- The menu opens right after signing in. Only the Minecraft you pick is downloaded.
+- A new game gets Sodium, the controller mod, Iris and the shaders before its first start.
+- 26.4 with shaders starts again (in 2.82 turning shaders on stopped 26.4 at its start).
+- Plain words for sign-in problems, and New Game as the first page for a new player.
+
 ## What it does
 
 - Plays 26.4 and 1.20.1 with Sodium and controller support. Many other versions are in the list and are experimental.
@@ -26,7 +34,7 @@ Updating keeps your games, worlds and login.
 - Changing shader packs while playing can fill the memory of the PS4.
 - 26.3 cannot be downloaded on a new PS4 at the moment, because Mojang changed its files. Pick 26.4.
 - 1.20.5 to 26.2 are listed and cannot start yet.
-- 2.83 itself was checked on a PC. The last versions played on a PS4 are 2.79 (Fabulously Optimized) and 2.80 (26.4).
+- Played on a PS4 with 2.83: signing in, 1.20.1, and 26.4 with Iris and Complementary. The last fix (mods and shaders before the first start of a new game) was checked on a PC.
 
 ## Files
 
