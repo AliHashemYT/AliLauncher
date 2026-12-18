@@ -164,8 +164,9 @@ final class AutoMods {
         try{m=new ModFile(w.download(Json.text(o.file,"url",""),Json.text(Json.object(o.file.get("hashes")),"sha512",""),"SHA-512",Json.number(o.file,"size",-1)));}
         catch(LauncherServicesWorker.Stopped|LauncherServicesWorker.NetworkProblem|FileSystemException e){throw e;}
         catch(IOException|RuntimeException e){String why=String.valueOf(e.getMessage());if(why.startsWith("Incomplete download")||why.matches("Download failed \\(HTTP (429|5..)\\)"))throw e;say(o,why);return null;}
-        // Older Controlify files do not say that they need Fabric API; without it the game ends at its start.
-        if(route.equals("port17")&&m.info.id.equals("controlify")&&!m.info.depends.containsKey("fabric"))m.info.depends.putIfAbsent("fabric-api","*");
+        // Controlify files do not always say that they need Fabric API; without it the game ends at its start.
+        // 2.83: on every route. On 26.4 the set with Iris left Fabric API out and the game stopped at once.
+        if(m.info.id.equals("controlify")&&!m.info.depends.containsKey("fabric"))m.info.depends.putIfAbsent("fabric-api","*");
         // Controlify carries libraries for PCs that are never loaded on the PS4. Any other mod with such files needs them.
         if(m.desktop&&!project.equals(CONTROLIFY)){say(o,"needs a PC");return null;}
         if(!m.info.client||!fitsSystem(m.info)||!o.exact&&!m.info.depends.containsKey("minecraft")){say(o,"another Minecraft, Java or Fabric version");return null;}

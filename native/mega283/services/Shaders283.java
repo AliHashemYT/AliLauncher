@@ -17,7 +17,7 @@ public final class Shaders283 {
             String id = p.getFileName().toString(), said = Json.text(AddContent283.run(id, 0, "mods.auto", "quiet", true), "message", ""); Map<String, Map<String, Object>> in = LauncherServicesWorker.enabledMods(mods);
             StringBuilder b = new StringBuilder(); for (String m : in.keySet()) b.append(m).append(' ').append(Json.text(in.get(m), "version", "")).append(", "); System.out.println(mc + ": " + said + "\n   " + b + "\n   shader packs " + AddContent283.in(game.resolve("shaderpacks")));
             if (!in.containsKey("iris")) { check(AddContent283.in(game.resolve("shaderpacks")).isEmpty(), "no shaders without Iris"); continue; }
-            check(in.containsKey("sodium"), "sodium"); for (String m : in.keySet()) check(LauncherServicesWorker.clashes(in.get(m), in).isEmpty(), mc + " " + LauncherServicesWorker.clashes(in.get(m), in));
+            check(in.containsKey("sodium"), "sodium"); if (in.containsKey("controlify")) check(in.containsKey("fabric-api"), mc + ": Controlify without Fabric API stops the game at its start"); for (String m : in.keySet()) check(LauncherServicesWorker.clashes(in.get(m), in).isEmpty(), mc + " " + LauncherServicesWorker.clashes(in.get(m), in));
             String pack = LauncherServicesWorker.properties(p.resolve(ShaderSet.MARKER)).getProperty("pack"), iris = read(game.resolve("config/iris.properties")); check(pack.startsWith("Complementary") && Files.size(game.resolve("shaderpacks/" + pack)) > 500000, pack);
             check(read(game.resolve("shaderpacks/" + pack + ".txt")).equals(ShaderSet.LOWEST) && iris.contains("shaderPack=" + pack + "\n") && iris.contains("enableShaders=false\n"), "settings");
             // The pack really knows every one of these settings.

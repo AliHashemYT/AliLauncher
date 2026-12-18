@@ -8,6 +8,7 @@ AliLauncher, created and maintained by AliHashemYT. Every version has its own no
 - The menu opens right after signing in. Only the Minecraft you pick is downloaded, with one progress number for all of it.
 - The first page for a new player is New Game, with the best choice on top.
 - Sign-in problems say in plain words what is wrong and what to do.
+- 26.4 with shaders starts again. Turning shaders on made a mod list without Fabric API, which the controller mod needs, so 26.4 stopped at its start (2.82 too).
 
 ## 2.82
 

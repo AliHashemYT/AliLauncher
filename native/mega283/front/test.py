@@ -56,6 +56,9 @@ def main():
     text = (OLD / 'services/test_services.py').read_text(encoding='utf8').replace('artifacts/frontend271.json', 'artifacts/frontend283.json').replace('alilauncher-services271-test', 'alilauncher-services283-test').replace('services271-test.json', 'services283-test.json')
     # 2.83 downloads 1.20.1 and 26.3 on demand: services/Needed283.java does that with the real files.
     new = out / 'New271.java'; new.write_text(once((OLD / 'services/test/New271.java').read_text(encoding='utf8'), 'new String[]{"1.20.1","1.8.9","26.3"}', 'new String[]{"1.8.9"}').replace('"handled at sign-in"', '"gets its files when it starts"'), encoding='utf8')
+    # 2.83: Controlify needs Fabric API on 26.x too (it does not say so). Modrinth has Fabric API for 26.4, so the test site has it as well.
+    text26 = new.read_text(encoding='utf8'); sodium26 = 'offer(AutoMods.SODIUM,"sodium-26.4.jar","release",mod("sodium","0.9.4+mc26.4",d("minecraft","26.4.x","java",">=25")),"26.4");'
+    new.write_text(once(text26, sodium26, sodium26 + 'offer(AutoMods.FABRIC_API,"fabric-api-0.169.4+26.4.jar","release",mod("fabric-api","0.169.4+26.4",d("minecraft","26.4.x"),"provides",Arrays.asList("fabric")),"26.4");'), encoding='utf8')
     text = once(text, "str(HERE / 'test/New271.java')", repr(str(new)))
     exec(compile(text, 'test_services.py', 'exec'), {'__name__': '__main__', '__file__': str(OLD / 'services/test_services.py')})
     report('front283-test.json', dict(schema=1, front=bind(ROOT / 'artifacts/frontend283.json'), results=results, outputDirectory=str(out), recipe=bind(__file__), physicalPS4Tested=False)); print('FRONT283_TESTED')

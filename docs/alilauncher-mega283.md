@@ -8,6 +8,8 @@ Created and maintained by AliHashemYT. The release build for a PS4 that never ha
   needs. Making a game, or pressing PLAY, downloads its version. Stopped downloads continue.
 - **Plain words.** Sign-in problems say what is wrong and what to do. Technical details stay behind "Details".
 - **First page.** Without any game the launcher opens New Game.
+- **Shaders on 26.4.** The automatic mods only knew that older Controlify files need Fabric API. With Iris the new set for 26.4
+  left Fabric API out and the game stopped at its start (seen on a PS4 with 2.82). Now it applies on every version, and the shader test checks it.
 - The number of the Microsoft app is only in the one file of the package the sign-in reads.
 
 Both 26.x programs are those of 2.81. Checked on a PC, with the real downloads of 1.20.1 and 26.4.
